@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Menu Simulasi TKA SMA — IPA &amp; IPS</title>
+<meta name="description" content="Sepuluh set simulasi TKA SMA: 5 set IPA dan 5 set IPS, masing-masing 135 soal dengan timer per mata uji.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef2f5; --ink:#13202e; --muted:#5b6b7a;
+    --line:#d9e2ea; --navy:#0f2a44; --navy2:#16406a;
+    --ipa:#0e7c6b; --ipa-bg:#e2f2ee; --ipa-ink:#07594c;
+    --ips:#b85c14; --ips-bg:#fbeede; --ips-ink:#8a410a;
+    --accent:#f2b33d; --radius:18px;
+    --shadow:0 10px 30px rgba(15,42,68,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d151d; --surface:#16212d; --surface2:#1c2a38; --ink:#e8eff5; --muted:#a7b8c6;
+      --line:#2b3d4e; --navy:#0a1c2e; --navy2:#12365a;
+      --ipa:#3ec9ae; --ipa-bg:#12332d; --ipa-ink:#8fe6d3;
+      --ips:#f0a35e; --ips-bg:#3a2614; --ips-ink:#ffc894;
+      --accent:#f2b33d; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.55; padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:inherit}
+  button{font:inherit; min-height:44px; cursor:pointer}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+
+  /* ---------- Hero ---------- */
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 72%); color:#fff; overflow:hidden; position:relative}
+  .hero::after{
+    content:""; position:absolute; right:-90px; top:-90px; width:340px; height:340px; border-radius:50%;
+    border:46px solid rgba(242,179,61,.22); pointer-events:none;
+  }
+  .hero::before{
+    content:""; position:absolute; right:120px; bottom:-150px; width:230px; height:230px; border-radius:50%;
+    border:30px solid rgba(62,201,174,.20); pointer-events:none;
+  }
+  .hero-in{position:relative; z-index:1; padding-top:44px; padding-bottom:38px}
+  .kicker{display:inline-flex; align-items:center; gap:8px; font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#ffd88a}
+  .kicker::before{content:""; width:26px; height:3px; background:var(--accent); border-radius:2px}
+  h1{font-family:"Bricolage Grotesque",sans-serif; font-size:clamp(2.1rem,5.4vw,3.4rem); line-height:1.05; margin:.35em 0 .3em; font-weight:800; letter-spacing:-.01em}
+  h1 .hl{color:var(--accent)}
+  .lead{max-width:640px; color:#d7e4ef; font-size:1.05rem; margin:0 0 26px}
+  .stats{display:flex; flex-wrap:wrap; gap:10px}
+  .stat{background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.18); border-radius:14px; padding:10px 16px; min-width:118px}
+  .stat b{display:block; font-family:"Bricolage Grotesque",sans-serif; font-size:1.35rem; line-height:1.15}
+  .stat span{font-size:.8rem; color:#c3d4e3}
+
+  /* ---------- Filter bar ---------- */
+  .toolbar{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+  .toolbar-in{display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding-top:14px; padding-bottom:14px}
+  .filters{display:flex; gap:8px; flex-wrap:wrap}
+  .filter-btn{
+    border:1.5px solid var(--line); background:var(--surface); color:var(--ink);
+    border-radius:999px; padding:8px 20px; font-weight:700; font-size:.95rem; transition:background .15s,border-color .15s,color .15s;
+  }
+  .filter-btn:hover{border-color:var(--muted)}
+  .filter-btn[aria-pressed="true"]{background:var(--navy); border-color:var(--navy); color:#fff}
+  @media (prefers-color-scheme: dark){ .filter-btn[aria-pressed="true"]{background:#e8eff5; border-color:#e8eff5; color:#0d151d} }
+  .filter-btn .n{font-weight:600; opacity:.65; font-size:.85em; margin-left:4px}
+  .count{margin-left:auto; color:var(--muted); font-size:.9rem; font-weight:600}
+
+  /* ---------- Cards ---------- */
+  section{padding:34px 0 6px}
+  h2{font-family:"Bricolage Grotesque",sans-serif; font-size:clamp(1.45rem,3.4vw,1.9rem); margin:0 0 6px; font-weight:800}
+  .sub{color:var(--muted); margin:0 0 22px; max-width:680px}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:18px; padding-bottom:10px}
+  @media (max-width:380px){ .grid{grid-template-columns:1fr} }
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px; display:flex; flex-direction:column; gap:14px; box-shadow:var(--shadow);
+    transition:transform .15s, border-color .15s;
+  }
+  .card:hover{transform:translateY(-3px)}
+  .card[hidden]{display:none}
+  .card-top{display:flex; align-items:flex-start; gap:14px}
+  .set-no{
+    font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.9rem; line-height:1;
+    width:56px; height:56px; flex:0 0 56px; display:grid; place-items:center; border-radius:16px;
+  }
+  .card.ipa .set-no{background:var(--ipa-bg); color:var(--ipa-ink)}
+  .card.ips .set-no{background:var(--ips-bg); color:var(--ips-ink)}
+  .badge{display:inline-block; font-size:.72rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; padding:3px 10px; border-radius:999px}
+  .card.ipa .badge{background:var(--ipa-bg); color:var(--ipa-ink)}
+  .card.ips .badge{background:var(--ips-bg); color:var(--ips-ink)}
+  .card h3{margin:5px 0 0; font-size:1.22rem; line-height:1.3}
+  .pilihan{margin:0; color:var(--muted); font-size:.94rem}
+  .pilihan b{color:var(--ink)}
+  .meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:auto}
+  .chip{background:var(--surface2); border-radius:999px; padding:5px 12px; font-size:.82rem; font-weight:600; color:var(--muted)}
+  .chip b{color:var(--ink)}
+  .wajib{font-size:.85rem; color:var(--muted); border-top:1px dashed var(--line); padding-top:12px; margin:0}
+  .cta{
+    display:flex; align-items:center; justify-content:center; gap:8px; text-decoration:none;
+    font-weight:800; border-radius:13px; padding:13px 18px; min-height:50px; color:#fff; transition:filter .15s;
+  }
+  .cta:hover{filter:brightness(1.1)}
+  .cta:focus-visible,.filter-btn:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+  .card.ipa .cta{background:var(--ipa)}
+  .card.ips .cta{background:var(--ips)}
+  @media (prefers-color-scheme: dark){ .card.ipa .cta,.card.ips .cta{color:#0d151d} }
+  .empty{display:none; text-align:center; color:var(--muted); padding:36px 0; font-weight:600}
+  .empty.show{display:block}
+
+  /* ---------- Struktur ---------- */
+  .panel{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden}
+  .rows{display:flex; flex-direction:column}
+  .row{display:grid; grid-template-columns:1fr auto auto; gap:14px; align-items:center; padding:16px 22px; border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:none}
+  .row .name{font-weight:700}
+  .row .desc{color:var(--muted); font-size:.88rem; font-weight:400}
+  .row .num{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.15rem; text-align:right; white-space:nowrap}
+  .row .num small{display:block; font-family:"Plus Jakarta Sans",sans-serif; font-weight:600; font-size:.72rem; color:var(--muted); letter-spacing:.05em; text-transform:uppercase}
+  .row.total{background:var(--surface2)}
+  .tag{display:inline-block; font-size:.7rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; padding:2px 9px; border-radius:999px; background:var(--surface2); color:var(--muted); margin-left:8px; vertical-align:2px}
+  .tag.pil{background:var(--ips-bg); color:var(--ips-ink)}
+  @media (max-width:560px){
+    .row{grid-template-columns:1fr auto; padding:14px 16px}
+    .row .num.time{display:none}
+    .tag{margin-left:0; display:inline-block; margin-top:4px}
+  }
+
+  /* ---------- Bentuk soal ---------- */
+  .tiga{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px}
+  .info{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)}
+  .info .abbr{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.5rem; color:var(--navy2)}
+  @media (prefers-color-scheme: dark){ .info .abbr{color:#9fc6ee} }
+  .info h3{margin:2px 0 8px; font-size:1.05rem}
+  .info p{margin:0 0 10px; color:var(--muted); font-size:.94rem}
+  .contoh{background:var(--surface2); border-radius:12px; padding:12px 14px; font-size:.88rem}
+  .contoh ul{margin:6px 0 0; padding-left:18px; color:var(--muted)}
+  .contoh li{margin:2px 0}
+  .contoh .benar{color:var(--ipa-ink); font-weight:700}
+
+  /* ---------- Skor & catatan ---------- */
+  .note{display:flex; gap:16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)}
+  .note .ico{flex:0 0 44px; width:44px; height:44px; border-radius:13px; background:var(--ips-bg); color:var(--ips-ink); display:grid; place-items:center}
+  .note h3{margin:0 0 6px; font-size:1.05rem}
+  .note p{margin:0; color:var(--muted); font-size:.95rem}
+  .skala{display:flex; align-items:center; gap:12px; margin-top:16px; flex-wrap:wrap}
+  .skala .bar{flex:1 1 220px; height:12px; border-radius:999px; background:linear-gradient(90deg,#c0392b,#e67e22,#f2b33d,#27ae60,#0e7c6b)}
+  .skala b{font-family:"Bricolage Grotesque",sans-serif; font-size:1.1rem}
+  .duo{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  @media (max-width:760px){ .duo{grid-template-columns:1fr} }
+
+  /* ---------- Jadwal 4 hari ---------- */
+  .hari{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px}
+  .day{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); position:relative}
+  .day .dlabel{font-size:.75rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+  .day h3{margin:4px 0 8px; font-size:1.08rem; line-height:1.35}
+  .day p{margin:0; color:var(--muted); font-size:.92rem}
+  .day .dur{margin-top:12px; display:inline-block; background:var(--surface2); border-radius:999px; padding:4px 12px; font-size:.82rem; font-weight:700}
+  .tips{margin:20px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px 26px}
+  .tips li{padding-left:28px; position:relative; color:var(--muted); font-size:.95rem}
+  .tips li b{color:var(--ink)}
+  .tips li::before{
+    content:""; position:absolute; left:0; top:5px; width:16px; height:16px; border-radius:50%;
+    background:var(--ipa-bg);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5 7 11.5 12 5' fill='none' stroke='%230e7c6b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-size:12px; background-repeat:no-repeat; background-position:center;
+  }
+
+  footer{margin-top:44px; border-top:1px solid var(--line); padding:24px 0 34px; color:var(--muted); font-size:.9rem}
+  footer p{margin:0 0 6px; max-width:760px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <span class="kicker">Tes Kemampuan Akademik · SMA</span>
+    <h1>Simulasi TKA SMA<br><span class="hl">IPA &amp; IPS</span></h1>
+    <p class="lead">Sepuluh set latihan lengkap dengan timer per mata uji dan tingkat kesulitan mendekati pelaksanaan aslinya. Pilih set sesuai jurusan dan pasangan mata pelajaran pilihanmu, lalu kerjakan per sesi seperti hari-H.</p>
+    <div class="stats">
+      <div class="stat"><b>10 set</b><span>5 IPA · 5 IPS</span></div>
+      <div class="stat"><b>135 soal</b><span>per set, paket lengkap</span></div>
+      <div class="stat"><b>5 mata uji</b><span>3 wajib + 2 pilihan</span></div>
+      <div class="stat"><b>345 menit</b><span>total waktu per set</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap toolbar-in">
+    <div class="filters" role="group" aria-label="Filter jurusan">
+      <button type="button" class="filter-btn" data-filter="semua" aria-pressed="true">Semua<span class="n">10</span></button>
+      <button type="button" class="filter-btn" data-filter="ipa" aria-pressed="false">IPA<span class="n">5</span></button>
+      <button type="button" class="filter-btn" data-filter="ips" aria-pressed="false">IPS<span class="n">5</span></button>
+    </div>
+    <p class="count" id="count" aria-live="polite">Menampilkan 10 set</p>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section aria-labelledby="judul-set">
+    <h2 id="judul-set">Pilih set simulasi</h2>
+    <p class="sub">Setiap set berisi tiga mata uji wajib yang sama — Bahasa Indonesia dan Literasi, Bahasa Inggris, serta Matematika dan Numerasi — ditambah dua mata pelajaran pilihan sesuai pasangan pada kartu.</p>
+
+    <div class="grid" id="grid">
+
+      <!-- IPA -->
+      <article class="card ipa" data-jurusan="ipa">
+        <div class="card-top">
+          <div class="set-no" aria-hidden="true">1</div>
+          <div><span class="badge">IPA · Set 1</span><h3>Fisika + Kimia</h3></div>
+        </div>
+        <p class="pilihan">Pilihan: <b>Fisika</b> dan <b>Kimia</b>, masing-masing 25 soal / 60 menit.</p>
+        <p class="wajib">Wajib: Bahasa Indonesia &amp; Literasi · Bahasa Inggris · Matematika &amp; Numerasi</p>
+        <div class="meta"><span class="chip"><b>135</b> soal</span><span class="chip"><b>345</b> menit</span><span class="chip">Timer per sesi</span></div>
+        <a class="cta" href="../simulasi-tka-ipa-set-1/">Mulai Simulasi IPA Set 1 <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card ipa" data-jurusan="ipa">
+        <div class="card-top">
+          <div class="set-no" aria-hidden="true">2</div>
+          <div><span class="badge">IPA · Set 2</span><h3>Fisika + Biologi</h3></div>
+        </div>
+        <p class="pilihan">Pilihan: <b>Fisika</b> dan <b>Biologi</b>, masing-masing 25 soal / 60 menit.</p>
+        <p class="wajib">Wajib: Bahasa Indonesia &amp; Literasi · Bahasa Inggris · Matematika &amp; Numerasi</p>
+        <div class="meta"><span class="chip"><b>135</b> soal</span><span class="chip"><b>345</b> menit</span><span class="chip">Timer per sesi</span></div>
+        <a class="cta" href="../simulasi-tka-ipa-set-2/">Mulai Simulasi IPA Set 2 <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card ipa" data-jurusan="ipa">
+        <div class="card-top">
+          <div class="set-no" aria-hidden="true">3</div>
+          <div><span class="badge">IPA · Set 3</span><h3>Kimia + Biologi</h3></div>
+        </div>
+        <p class="pilihan">Pilihan: <b>Kimia</b> dan <b>Biologi</b>, masing-masing 25 soal / 60 menit.</p>
+        <p class="wajib">Wajib: Bahasa Indonesia &amp; Literasi · Bahasa Inggris · Matematika &amp; Numerasi</p>
+        <div class="meta"><span class="chip"><b>135</b> soal</span><span class="chip"><b>345</b> menit</span><span class="chip">Timer per sesi</span></div>
+        <a class="cta" href="../simulasi-tka-ipa-set-3/">Mulai Simulasi IPA Set 3 <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card ipa" data-jurusan="ipa">
+        <div class="card-top">
+          <div class="set-no" aria-hidden="true">4</div>
+          <div><span class="badge">IPA · Set 4</span><h3>Matematika Tingkat Lanjut + Fisika</h3></div>
+        </div>
+        <p class="pilihan">Pilihan: <b>Matematika Tingkat Lanjut</b> dan <b>Fisika</b>, masing-masing 25 soal / 60 menit.</p>
+        <p class="wajib">Wajib: Bahasa Indonesia &amp; Literasi · Bahasa Inggris · Matematika &amp; Numerasi</p>
+        <div class="meta"><span class="chip"><b>135</b> soal</span><span class="chip"><b>345</b> menit</span><span class="chip">Timer per sesi</span></div>
+        <a class="cta" href="../simulasi-tka-ipa-set-4/">Mulai Simulasi IPA Set 4 <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card ipa" data-jurusan="ipa">
+        <div class="card-top">
+          <div class="set-no" aria-hidden="true">5</div>
+          <div><span class="badge">IPA · Set 5</span><h3>Kimia + Matematika Tingkat Lanjut</h3></div>
+        </div>
+        <p class="pilihan">Pilihan: <b>Kimia</b> dan <b>Matematika Tingkat Lanjut</b>, masing-masing 25 soal / 60 menit.</p>
+        <p class="wajib">Wajib: Bahasa Indonesia &amp; Literasi · Bahasa Inggris · Matematika &amp; Numerasi</p>
+        <div class="meta"><span class="chip"><b>135</b> soal</span><span class="chip"><b>345</b> menit</span><span class="chip">Timer per sesi</span></div>
+        <a class="cta" href="../simulasi-tka-ipa-set-5/">Mulai Simulasi IPA Set 5 <span aria-hidden="true">→</span></a>
+      </article>
+
+      <!-- IPS -->
+      <article class="card ips" data-jurusan="ips">
+        <div class="card-top">
+          <div class="set-no" aria-hidden="true">1</div>
+          <div><span class="badge">IPS · Set 1</span><h3>Ekonomi + Geografi</h3></div>
+        </div>
+        <p class="pilihan">Pilihan: <b>Ekonomi</b> dan <b>Geografi</b>, masing-masing 25 soal / 60 menit.</p>
+        <p class="wajib">Wajib: Bahasa Indonesia &amp; Literasi · Bahasa Inggris · Matematika &amp; Numerasi</p>
+        <div class="meta"><span class="chip"><b>135</b> soal</span><span class="chip"><b>345</b> menit</span><span class="chip">Timer per sesi</span></div>
+        <a class="cta" href="../simulasi-tka-ips-set-1/">Mulai Simulasi IPS Set 1 <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card ips" data-jurusan="ips">
+        <div class="card-top">
+          <div class="set-no" aria-hidden="true">2</div>
+          <div><span class="badge">IPS · Set 2</span><h3>Ekonomi + Sosiologi</h3></div>
+        </div>
+        <p class="pilihan">Pilihan: <b>Ekonomi</b> dan <b>Sosiologi</b>, masing-masing 25 soal / 60 menit.</p>
+        <p class="wajib">Wajib: Bahasa Indonesia &amp; Literasi · Bahasa Inggris · Matematika &amp; Numerasi</p>
+        <div class="meta"><span class="chip"><b>135</b> soal</span><span class="chip"><b>345</b> menit</span><span class="chip">Timer per sesi</span></div>
+        <a class="cta" href="../simulasi-tka-ips-set-2/">Mulai Simulasi IPS Set 2 <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card ips" data-jurusan="ips">
+        <div class="card-top">
+          <div class="set-no" aria-hidden="true">3</div>
+          <div><span class="badge">IPS · Set 3</span><h3>Geografi + Sejarah</h3></div>
+        </div>
+        <p class="pilihan">Pilihan: <b>Geografi</b> dan <b>Sejarah</b>, masing-masing 25 soal / 60 menit.</p>
+        <p class="wajib">Wajib: Bahasa Indonesia &amp; Literasi · Bahasa Inggris · Matematika &amp; Numerasi</p>
+        <div class="meta"><span class="chip"><b>135</b> soal</span><span class="chip"><b>345</b> menit</span><span class="chip">Timer per sesi</span></div>
+        <a class="cta" href="../simulasi-tka-ips-set-3/">Mulai Simulasi IPS Set 3 <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card ips" data-jurusan="ips">
+        <div class="card-top">
+          <div class="set-no" aria-hidden="true">4</div>
+          <div><span class="badge">IPS · Set 4</span><h3>Sosiologi + Sejarah</h3></div>
+        </div>
+        <p class="pilihan">Pilihan: <b>Sosiologi</b> dan <b>Sejarah</b>, masing-masing 25 soal / 60 menit.</p>
+        <p class="wajib">Wajib: Bahasa Indonesia &amp; Literasi · Bahasa Inggris · Matematika &amp; Numerasi</p>
+        <div class="meta"><span class="chip"><b>135</b> soal</span><span class="chip"><b>345</b> menit</span><span class="chip">Timer per sesi</span></div>
+        <a class="cta" href="../simulasi-tka-ips-set-4/">Mulai Simulasi IPS Set 4 <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card ips" data-jurusan="ips">
+        <div class="card-top">
+          <div class="set-no" aria-hidden="true">5</div>
+          <div><span class="badge">IPS · Set 5</span><h3>Ekonomi + Sejarah</h3></div>
+        </div>
+        <p class="pilihan">Pilihan: <b>Ekonomi</b> dan <b>Sejarah</b>, masing-masing 25 soal / 60 menit.</p>
+        <p class="wajib">Wajib: Bahasa Indonesia &amp; Literasi · Bahasa Inggris · Matematika &amp; Numerasi</p>
+        <div class="meta"><span class="chip"><b>135</b> soal</span><span class="chip"><b>345</b> menit</span><span class="chip">Timer per sesi</span></div>
+        <a class="cta" href="../simulasi-tka-ips-set-5/">Mulai Simulasi IPS Set 5 <span aria-hidden="true">→</span></a>
+      </article>
+
+    </div>
+    <p class="empty" id="empty">Tidak ada set pada filter ini.</p>
+  </section>
+
+  <section aria-labelledby="judul-struktur">
+    <h2 id="judul-struktur">Struktur satu set</h2>
+    <p class="sub">Semua set memakai struktur yang sama. Timer berjalan terpisah untuk tiap mata uji — sisa waktu satu sesi tidak bisa dipindahkan ke sesi berikutnya.</p>
+    <div class="panel">
+      <div class="rows">
+        <div class="row">
+          <div><span class="name">Bahasa Indonesia dan Literasi</span><span class="tag">Wajib</span><div class="desc">Pemahaman bacaan, kebahasaan, dan literasi teks</div></div>
+          <div class="num">30<small>soal</small></div>
+          <div class="num time">75<small>menit</small></div>
+        </div>
+        <div class="row">
+          <div><span class="name">Bahasa Inggris</span><span class="tag">Wajib</span><div class="desc">Reading comprehension, vocabulary, dan grammar dalam konteks</div></div>
+          <div class="num">30<small>soal</small></div>
+          <div class="num time">75<small>menit</small></div>
+        </div>
+        <div class="row">
+          <div><span class="name">Matematika dan Numerasi</span><span class="tag">Wajib</span><div class="desc">Bilangan, aljabar, geometri, data, dan penalaran kuantitatif</div></div>
+          <div class="num">25<small>soal</small></div>
+          <div class="num time">75<small>menit</small></div>
+        </div>
+        <div class="row">
+          <div><span class="name">Mata Pelajaran Pilihan 1</span><span class="tag pil">Pilihan</span><div class="desc">Sesuai pasangan pada kartu set yang dipilih</div></div>
+          <div class="num">25<small>soal</small></div>
+          <div class="num time">60<small>menit</small></div>
+        </div>
+        <div class="row">
+          <div><span class="name">Mata Pelajaran Pilihan 2</span><span class="tag pil">Pilihan</span><div class="desc">Sesuai pasangan pada kartu set yang dipilih</div></div>
+          <div class="num">25<small>soal</small></div>
+          <div class="num time">60<small>menit</small></div>
+        </div>
+        <div class="row total">
+          <div><span class="name">Total satu set</span><div class="desc">Dikerjakan dalam lima sesi terpisah</div></div>
+          <div class="num">135<small>soal</small></div>
+          <div class="num time">345<small>menit</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="judul-bentuk">
+    <h2 id="judul-bentuk">Bentuk soal</h2>
+    <p class="sub">Tiga bentuk soal muncul bergantian di semua mata uji. Perhatikan instruksinya sebelum menjawab — cara memilih jawaban yang benar berbeda di tiap bentuk.</p>
+    <div class="tiga">
+      <article class="info">
+        <div class="abbr">PG</div>
+        <h3>Pilihan Ganda</h3>
+        <p>Satu soal, lima opsi (A–E), dan hanya <b>satu jawaban benar</b>. Pilih opsi yang paling tepat; jawaban lain berfungsi sebagai pengecoh.</p>
+        <div class="contoh">
+          Ibu kota provinsi yang dilalui garis khatulistiwa adalah …
+          <ul>
+            <li>A. Palembang</li>
+            <li class="benar">B. Pontianak ✓</li>
+            <li>C. Banjarmasin</li>
+            <li>D. Makassar</li>
+            <li>E. Manado</li>
+          </ul>
+        </div>
+      </article>
+      <article class="info">
+        <div class="abbr">MCMA</div>
+        <h3>Pilihan Ganda Kompleks</h3>
+        <p><i>Multiple Choice Multiple Answer</i> — satu soal bisa memiliki <b>lebih dari satu jawaban benar</b>. Tandai semua opsi yang benar; memilih terlalu sedikit atau terlalu banyak mengurangi nilai soal tersebut.</p>
+        <div class="contoh">
+          Manakah yang termasuk bilangan prima? (pilih semua yang benar)
+          <ul>
+            <li class="benar">☑ 2 &nbsp; ☑ 3</li>
+            <li>☐ 9</li>
+            <li class="benar">☑ 11</li>
+            <li>☐ 15</li>
+          </ul>
+        </div>
+      </article>
+      <article class="info">
+        <div class="abbr">Kategori</div>
+        <h3>Soal Kategori (Benar/Salah)</h3>
+        <p>Satu soal berisi beberapa pernyataan. Nilai <b>setiap pernyataan</b> sebagai Benar atau Salah — jangan hanya menilai satu baris, karena semua baris ikut menentukan nilai.</p>
+        <div class="contoh">
+          Tentukan Benar atau Salah:
+          <ul>
+            <li>Air mendidih pada 100°C di permukaan laut — <span class="benar">Benar</span></li>
+            <li>Es lebih padat daripada air cair — <span class="benar">Salah</span></li>
+            <li>Uap air adalah gas — <span class="benar">Benar</span></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="judul-skor">
+    <h2 id="judul-skor">Skor dan asal soal</h2>
+    <p class="sub">Dua hal yang perlu dipahami sebelum mulai, supaya hasil simulasi dibaca dengan benar.</p>
+    <div class="duo">
+      <article class="note">
+        <div class="ico" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+        </div>
+        <div>
+          <h3>Skor estimasi 200–800</h3>
+          <p>Hasil tiap mata uji dilaporkan sebagai skor estimasi pada rentang <b>200–800</b>, dihitung dari jawabanmu di simulasi ini. Skor ini <b>bukan skor resmi TKA</b> dan tidak dikeluarkan oleh Kemendikdasmen — gunakan untuk memantau perkembangan antar-set, bukan sebagai prediksi nilai akhir.</p>
+          <div class="skala"><b>200</b><div class="bar" role="img" aria-label="Skala skor estimasi dari 200 sampai 800"></div><b>800</b></div>
+        </div>
+      </article>
+      <article class="note">
+        <div class="ico" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </div>
+        <div>
+          <h3>Soal orisinal untuk latihan</h3>
+          <p>Seluruh soal ditulis khusus untuk simulasi ini mengikuti kerangka dan tingkat kesulitan TKA SMA. Soal-soal ini <b>bukan salinan soal resmi</b>, bukan bocoran, dan tidak berasal dari naskah ujian mana pun — kemiripan topik muncul karena materinya memang sama.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="judul-urutan">
+    <h2 id="judul-urutan">Saran urutan pengerjaan: 4 hari</h2>
+    <p class="sub">Pelaksanaan TKA berlangsung beberapa hari dengan sesi terpisah. Tiru ritme itu: satu mata uji wajib per hari, lalu dua mata pelajaran pilihan di hari terakhir. Jangan mengerjakan 345 menit sekaligus — hasilnya tidak menggambarkan kondisi ujian sebenarnya.</p>
+    <div class="hari">
+      <article class="day">
+        <span class="dlabel">Hari 1</span>
+        <h3>Bahasa Indonesia dan Literasi</h3>
+        <p>30 soal bacaan dan kebahasaan. Kerjakan di jam yang sama dengan rencana jadwal ujianmu, tanpa jeda di tengah sesi.</p>
+        <span class="dur">75 menit · 1 sesi</span>
+      </article>
+      <article class="day">
+        <span class="dlabel">Hari 2</span>
+        <h3>Bahasa Inggris</h3>
+        <p>30 soal reading dan language use. Setelah selesai, catat kosakata dan pola soal yang membuatmu ragu untuk direview.</p>
+        <span class="dur">75 menit · 1 sesi</span>
+      </article>
+      <article class="day">
+        <span class="dlabel">Hari 3</span>
+        <h3>Matematika dan Numerasi</h3>
+        <p>25 soal dengan alokasi rata-rata 3 menit per soal. Siapkan kertas coretan seperti di ruang ujian.</p>
+        <span class="dur">75 menit · 1 sesi</span>
+      </article>
+      <article class="day">
+        <span class="dlabel">Hari 4</span>
+        <h3>Dua Mata Pelajaran Pilihan</h3>
+        <p>Kerjakan Pilihan 1 (60 menit), istirahat <b>minimal 30–60 menit</b> jauh dari layar, lalu Pilihan 2 (60 menit). Jeda ini meniru pergantian sesi pada pelaksanaan asli.</p>
+        <span class="dur">60 + 60 menit · 2 sesi</span>
+      </article>
+    </div>
+    <ul class="tips">
+      <li><b>Satu sesi, satu timer.</b> Begitu sesi dimulai, selesaikan sampai waktu habis atau kamu menekan selesai — jangan dijeda untuk mengerjakan hal lain.</li>
+      <li><b>Jeda antarhari dipakai review, bukan mengulang soal yang sama.</b> Pelajari pembahasan dan topik yang salah sebelum lanjut ke mata uji berikutnya.</li>
+      <li><b>Ganti set untuk latihan berikutnya.</b> Set baru berarti soal baru; mengulang set yang sama hanya mengukur ingatan, bukan kemampuan.</li>
+      <li><b>Catat skor estimasi tiap mata uji.</b> Bandingkan antar-set pada mata uji yang sama untuk melihat tren, bukan hanya totalnya.</li>
+      <li><b>Latihan singkat tetap boleh.</b> Kalau waktu terbatas, kerjakan satu sesi saja hari ini dan lanjutkan sesi berikutnya besok — urutannya tetap sama.</li>
+      <li><b>Kondisikan seperti ujian.</b> HP disenyapkan, tanpa membuka catatan, dan duduk di meja selama sesi berlangsung.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Simulasi TKA SMA — IPA &amp; IPS.</b> Sepuluh set latihan orisinal dengan timer per mata uji. Skor yang ditampilkan adalah skor estimasi 200–800 untuk keperluan latihan, bukan skor resmi Tes Kemampuan Akademik.</p>
+    <p>Pilih jurusanmu lewat filter di atas, lalu mulai dari Set 1 dan naik berurutan agar perkembanganmu mudah dipantau.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var count = document.getElementById('count');
+  var empty = document.getElementById('empty');
+  var labels = { semua: 'Menampilkan 10 set', ipa: 'Menampilkan 5 set IPA', ips: 'Menampilkan 5 set IPS' };
+
+  function apply(filter){
+    var visible = 0;
+    cards.forEach(function(card){
+      var show = filter === 'semua' || card.getAttribute('data-jurusan') === filter;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    buttons.forEach(function(btn){
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-filter') === filter ? 'true' : 'false');
+    });
+    count.textContent = labels[filter] || ('Menampilkan ' + visible + ' set');
+    empty.classList.toggle('show', visible === 0);
+  }
+
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){ apply(btn.getAttribute('data-filter')); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Simulasi TKA SMA IPA Set 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f4; --surface:#ffffff; --surface2:#f6f8fa; --ink:#16222e; --muted:#5b6b7a;
+  --line:#d7dee6; --navy:#123a5f; --navy2:#0d2c49; --teal:#0b7a74; --teal-soft:#e2f2f0;
+  --amber:#b97a08; --amber-soft:#fdf0d7; --red:#b3261e; --red-soft:#fbe9e7;
+  --green:#1d7a3a; --green-soft:#e4f3e8; --chip:#e8eef4;
+  --shadow:0 10px 30px rgba(18,42,66,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0d141b; --surface:#16212c; --surface2:#1b2836; --ink:#e8eef4; --muted:#9db0c0;
+    --line:#2b3c4d; --navy:#7db3e0; --navy2:#a9cdec; --teal:#3fc1b8; --teal-soft:#123331;
+    --amber:#e8b44a; --amber-soft:#3a2d10; --red:#ff8a80; --red-soft:#3d1a17;
+    --green:#6fce8b; --green-soft:#17301f; --chip:#22344a;
+    --shadow:0 10px 30px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input,select{font:inherit}
+button{min-height:44px;cursor:pointer}
+a{color:var(--teal)}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.12;margin:.2em 0 .35em;letter-spacing:-.01em}
+h2{font-size:1.35rem;margin:1.4em 0 .6em}
+h3{font-size:1.05rem;margin:1.2em 0 .5em}
+p{margin:.5em 0}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.tag{display:inline-block;background:var(--chip);color:var(--ink);border-radius:999px;padding:3px 11px;font-size:.8rem;font-weight:600;margin:2px 4px 2px 0}
+.tag.teal{background:var(--teal-soft);color:var(--teal)}
+.tag.amber{background:var(--amber-soft);color:var(--amber)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);border-radius:12px;padding:10px 18px;font-weight:600;text-decoration:none}
+.btn:hover{border-color:var(--teal)}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+@media (prefers-color-scheme:dark){.btn.primary{color:#0d1b2a}}
+.btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme:dark){.btn.teal{color:#06231f}}
+.btn.danger{background:var(--red);border-color:var(--red);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hero{padding:28px 24px;border-radius:20px;background:linear-gradient(135deg,var(--navy2),#14506e 60%,#0b7a74);color:#fff;box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.hero{background:linear-gradient(135deg,#10283f,#0f3d54 60%,#0a4f4a)}}
+.hero h1{color:#fff}
+.hero .tag{background:rgba(255,255,255,.16);color:#fff}
+.hero p{color:#dcebf5;max-width:70ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{font-size:.85rem;color:var(--muted)}
+.num{font-family:"IBM Plex Mono",monospace}
+label.f{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text],select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);min-height:48px}
+.modegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+@media(max-width:640px){.modegrid{grid-template-columns:1fr}}
+.mode{border:2px solid var(--line);border-radius:14px;padding:16px;background:var(--surface2);text-align:left;width:100%;color:var(--ink)}
+.mode[aria-pressed=true]{border-color:var(--teal);background:var(--teal-soft)}
+.mode b{font-size:1.05rem}
+.mode span{display:block;color:var(--muted);font-size:.9rem;margin-top:4px}
+.rules{margin:8px 0;padding-left:20px}
+.rules li{margin:5px 0}
+/* Exam */
+.examhead{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line);
+  padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.examhead .subj{font-weight:800}
+.timer{font-family:"IBM Plex Mono",monospace;font-size:1.35rem;font-weight:600;background:var(--chip);border-radius:10px;padding:4px 14px}
+.timer.warn{background:var(--red-soft);color:var(--red)}
+.autosave{font-size:.82rem;color:var(--muted)}
+.examgrid{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:16px;align-items:start;margin-top:16px}
+@media(max-width:900px){.examgrid{grid-template-columns:1fr}}
+.navpanel{position:sticky;top:76px}
+@media(max-width:900px){.navpanel{position:static}}
+.navnums{display:flex;flex-wrap:wrap;gap:7px}
+.navnum{width:42px;height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);
+  font-weight:700;position:relative;padding:0}
+.navnum.answered{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme:dark){.navnum.answered{color:#06231f}}
+.navnum.current{outline:3px solid var(--navy);outline-offset:1px}
+.navnum.flagged::after{content:"";position:absolute;top:-4px;right:-4px;width:13px;height:13px;border-radius:50%;
+  background:var(--amber);border:2px solid var(--surface)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.83rem;color:var(--muted);margin-top:12px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:5px;border:1px solid var(--line)}
+.stimulus{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0;
+  font-family:"Newsreader",Georgia,serif;font-size:1.06rem}
+.stimulus .slabel{font-family:"Public Sans",sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.stimulus p{margin:.45em 0}
+.stimulus table{font-family:"Public Sans",sans-serif;font-size:.92rem;table-layout:fixed}
+.stimulus th,.stimulus td{padding:7px 6px;overflow-wrap:break-word}
+.stem{font-size:1.08rem;font-weight:600;margin:14px 0 6px}
+.stem p{font-weight:400}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--surface);color:var(--ink);border-radius:14px;padding:13px 15px;line-height:1.5}
+.opt:hover{border-color:var(--teal)}
+.opt .letter{flex:0 0 32px;height:32px;border-radius:50%;background:var(--chip);display:flex;align-items:center;justify-content:center;font-weight:800}
+.opt.sel{border-color:var(--teal);background:var(--teal-soft)}
+.opt.sel .letter{background:var(--teal);color:#fff}
+@media (prefers-color-scheme:dark){.opt.sel .letter{color:#06231f}}
+.opt.correct{border-color:var(--green);background:var(--green-soft)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.bsrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border:1.5px solid var(--line);
+  border-radius:14px;padding:13px 15px;background:var(--surface)}
+.bsbtns{display:flex;gap:8px}
+.bsbtn{min-width:76px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:700;padding:9px 12px}
+.bsbtn.sel-b{background:var(--teal);border-color:var(--teal);color:#fff}
+.bsbtn.sel-s{background:var(--navy);border-color:var(--navy);color:#fff}
+@media (prefers-color-scheme:dark){.bsbtn.sel-b{color:#06231f}.bsbtn.sel-s{color:#0d1b2a}}
+@media(max-width:560px){.bsrow{grid-template-columns:1fr}.bsbtn{flex:1}}
+.feedback{border-radius:14px;padding:16px 18px;margin-top:16px;border:1px solid var(--line)}
+.feedback.ok{background:var(--green-soft);border-color:var(--green)}
+.feedback.no{background:var(--red-soft);border-color:var(--red)}
+.feedback.part{background:var(--amber-soft);border-color:var(--amber)}
+.progress{height:10px;background:var(--chip);border-radius:999px;overflow:hidden}
+.progress>i{display:block;height:100%;background:var(--teal);border-radius:999px;transition:width .3s}
+.bar-row{display:grid;grid-template-columns:minmax(120px,220px) 1fr 86px;gap:10px;align-items:center;margin:8px 0;font-size:.92rem}
+@media(max-width:560px){.bar-row{grid-template-columns:1fr 70px}.bar-row .progress{grid-column:1/-1;order:3}}
+.scorecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:16px 0}
+.scorecard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.scorecard .big{font-size:2.2rem;font-weight:800;line-height:1.05;color:var(--navy)}
+.scorecard .of{color:var(--muted);font-size:.85rem}
+.modal-back{position:fixed;inset:0;background:rgba(8,20,32,.55);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:var(--surface);color:var(--ink);border-radius:18px;max-width:560px;width:100%;padding:24px;max-height:88vh;overflow:auto;box-shadow:var(--shadow)}
+.modal h2{margin-top:0}
+.hidden{display:none!important}
+.review-item{border-top:1px solid var(--line);padding:18px 0}
+.kv{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+footer{color:var(--muted);font-size:.85rem;margin-top:36px;text-align:center}
+@media print{.examhead,.btnrow,.navpanel{display:none!important}body{background:#fff}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal-root"></div>
+<script>
+"use strict";
+/* ===== Data soal Set 4 (orisinal) =====
+   Q(tipe, elemen, level, stimulus, stem, opsi, kunci, pembahasan)
+   tipe: "pg" kunci=indeks | "mcma" kunci=[indeks...] | "bs" opsi=pernyataan, kunci=[true/false...]
+   level: 1 pemahaman, 2 aplikasi, 3 penalaran/HOTS */
+function Q(t,e,l,s,q,o,k,p){return{t:t,e:e,l:l,s:s,q:q,o:o,k:k,p:p};}
+var SUBJECTS=[];
+/* ---------- 1. BAHASA INDONESIA DAN LITERASI (30 soal, 75 menit) ---------- */
+var ST_BI_A="Stimulus untuk soal 1–4.<p>Di Desa Tanjung Rawa, luas hutan mangrove menyusut dari 90 hektare pada 2010 menjadi 42 hektare pada 2019 akibat penebangan dan alih fungsi tambak. Sejak 2020 warga menanam kembali mangrove di lahan kritis. Pada 2024 luasnya mencapai 68 hektare. Dalam kurun yang sama, tangkapan kepiting bakau nelayan naik dari rata-rata 4 kg menjadi 7 kg per hari, dan genangan rob di permukiman berkurang dari 14 kali menjadi 5 kali setahun. Namun, sebagian bibit yang ditanam di tepi alur pelayaran mati karena terjangan gelombang kapal.</p>";
+var ST_BI_B="Stimulus untuk soal 5–7.<p>Minuman manis kemasan kini mudah ditemukan di kantin sekolah dengan harga yang sangat terjangkau. Padahal, satu botol minuman bersoda dapat mengandung gula setara delapan sendok teh, melebihi anjuran konsumsi gula harian remaja. Larangan total mungkin sulit ditegakkan, tetapi sekolah dapat mewajibkan kantin menyediakan air putih gratis, membatasi penjualan minuman manis hanya dua hari seminggu, dan menempelkan label kandungan gula yang mudah dibaca. Kebijakan yang realistis lebih mungkin dipatuhi daripada larangan yang hanya tertulis di tata tertib.</p>";
+var ST_BI_C="Stimulus untuk soal 8–10.<p>Sejak kakeknya sakit, Nara membuka bengkel sepeda kecil itu sepulang sekolah. Ia menolak bayaran dari Bu Lastri yang sepedanya ia perbaiki, tetapi mencatat dengan rapi setiap baut yang ia pakai di buku kecil bersampul cokelat. “Kalau bengkel ini tutup, anak-anak kampung harus berjalan tiga kilometer ke kota,” katanya kepada ibunya. Malam itu, untuk pertama kalinya, Nara berani menelepon pemasok dan menegosiasikan harga ban dalam agar bengkel tetap berjalan.</p>";
+var ST_BI_D="Stimulus untuk soal 11–13.<p>Data kunjungan perpustakaan keliling selama satu semester:</p><table><tr><th>Desa</th><th>Kunjungan</th><th>Pengunjung</th><th>Buku dipinjam</th></tr><tr><td>Sukamaju</td><td>12</td><td>480</td><td>390</td></tr><tr><td>Karanganyar</td><td>12</td><td>360</td><td>355</td></tr><tr><td>Banyuurip</td><td>8</td><td>400</td><td>210</td></tr><tr><td>Tegalrejo</td><td>8</td><td>240</td><td>228</td></tr></table>";
+var ST_BI_E="Stimulus untuk soal 14–16.<p>Sumur resapan adalah lubang yang dibuat untuk menampung air hujan agar meresap ke dalam tanah, bukan mengalir deras ke selokan. Di kawasan yang tanahnya tertutup beton, air hujan hampir seluruhnya menjadi limpasan permukaan sehingga selokan cepat penuh dan banjir mudah terjadi. Sumur resapan mengurangi limpasan itu sekaligus menambah cadangan air tanah. Agar berfungsi, sumur harus dibuat di tanah yang permeabel, dijauhkan dari septic tank, dan dibersihkan dari endapan lumpur secara berkala.</p>";
+var ST_BI_F="Stimulus untuk soal 17–19.<p><i>Stasiun Pagi</i><br>Kereta menelan kabut di ujung rel,<br>peron basah menyimpan jejak semalam.<br>Ibu menggenggam tiket seperti doa,<br>ayah menatap jam yang enggan beranjak.<br>Ketika peluit membelah dingin,<br>koper-koper berangkat, rindu tinggal —<br>duduk di bangku kayu paling ujung,<br>menunggu namanya dipanggil pulang.</p>";
+var ST_BI_G="Stimulus untuk soal 20–22.<p>Remaja membutuhkan tidur 8–10 jam, tetapi jam biologis mereka cenderung bergeser sehingga sulit tidur sebelum pukul 23.00. Jika sekolah dimulai pukul 06.30, banyak siswa hanya tidur sekitar enam jam. Penelitian di beberapa kota menunjukkan pengunduran jam masuk menjadi 07.30 berkaitan dengan berkurangnya keterlambatan dan meningkatnya konsentrasi pagi. Kekhawatiran bahwa jam pulang menjadi lebih sore dapat diatasi dengan memangkas kegiatan seremonial dan mengefisienkan pergantian jam pelajaran.</p>";
+var ST_BI_H="Stimulus untuk soal 23–25.<p>Kopi robusta tumbuh baik di dataran rendah yang panas dan lembap, berbeda dengan arabika yang menyukai ketinggian. Biji robusta mengandung kafein hampir dua kali lipat arabika sehingga rasanya lebih pahit dan “nendang”. Melalui fermentasi terkontrol selama 24–48 jam, sebagian rasa pahit dan bau tanah pada robusta dapat dikurangi, membuka peluang robusta lokal bersaing di pasar kopi spesialti yang selama ini didominasi arabika.</p>";
+SUBJECTS.push({id:"bi",name:"Bahasa Indonesia dan Literasi",short:"B. Indonesia",minutes:75,qs:[
+Q("pg","Memahami Informasi",1,ST_BI_A,"Berdasarkan teks, luas hutan mangrove Desa Tanjung Rawa pada 2024 adalah …",["42 hektare","56 hektare","68 hektare","90 hektare","110 hektare"],2,"Teks menyebutkan luas mangrove mencapai 68 hektare pada 2024 setelah penanaman kembali sejak 2020."),
+Q("pg","Menginterpretasi",2,ST_BI_A,"Simpulan yang paling tepat dari teks tersebut adalah …",["Penanaman mangrove tidak berpengaruh pada kehidupan warga.","Pemulihan mangrove berkaitan dengan membaiknya hasil tangkapan dan berkurangnya rob.","Tambak adalah penyebab utama naiknya tangkapan kepiting.","Gelombang kapal adalah satu-satunya penyebab kerusakan mangrove.","Warga berhenti menanam mangrove sejak 2024."],1,"Kenaikan luas mangrove diikuti naiknya tangkapan kepiting dan berkurangnya genangan rob, sehingga simpulan itu didukung data teks."),
+Q("mcma","Memahami Informasi",2,ST_BI_A,"Pilih semua pernyataan yang sesuai dengan isi teks.",["Luas mangrove pada 2019 lebih kecil daripada pada 2010.","Tangkapan kepiting naik setelah penanaman kembali.","Genangan rob bertambah menjadi 14 kali setahun pada 2024.","Sebagian bibit mati karena gelombang kapal.","Penanaman kembali dimulai pada 2010."],[0,1,3],"Pernyataan 1, 2, dan 4 sesuai teks. Rob justru berkurang menjadi 5 kali, dan penanaman dimulai 2020."),
+Q("pg","Mengevaluasi",3,ST_BI_A,"Tindakan lanjutan yang paling tepat berdasarkan masalah dalam teks adalah …",["Menghentikan penanaman mangrove di seluruh desa.","Menanam bibit yang lebih tua dan memasang penahan gelombang di tepi alur pelayaran.","Mengubah seluruh mangrove menjadi tambak kepiting.","Melarang nelayan melaut selama setahun.","Memindahkan permukiman warga ke kota."],1,"Masalah yang tersisa adalah bibit mati terjangan gelombang kapal; penahan gelombang dan bibit lebih kuat menjawab masalah itu tanpa menghentikan program yang terbukti berhasil."),
+Q("pg","Menginterpretasi",2,ST_BI_B,"Gagasan utama teks tersebut adalah …",["Minuman bersoda mengandung delapan sendok teh gula.","Sekolah perlu kebijakan realistis untuk membatasi minuman manis di kantin.","Air putih gratis wajib disediakan di semua tempat umum.","Larangan total adalah cara terbaik mengubah perilaku siswa.","Harga minuman kemasan terlalu murah bagi remaja."],1,"Seluruh teks mengarah pada usulan kebijakan yang realistis: air putih gratis, pembatasan hari penjualan, dan label gula."),
+Q("bs","Memahami Informasi",1,ST_BI_B,"Tentukan Benar atau Salah untuk setiap pernyataan berikut.",["Satu botol minuman bersoda dapat melebihi anjuran gula harian remaja.","Penulis menyarankan larangan total penjualan minuman manis.","Label kandungan gula diusulkan agar mudah dibaca siswa."],[true,false,true],"Pernyataan 1 dan 3 sesuai teks. Penulis justru menilai larangan total sulit ditegakkan dan mengusulkan pembatasan."),
+Q("pg","Mengevaluasi",3,ST_BI_B,"Alasan penulis menolak larangan total adalah …",["gula tidak berbahaya bagi remaja","kantin sekolah akan bangkrut","larangan yang tidak realistis cenderung tidak dipatuhi","siswa tidak menyukai minuman manis","air putih lebih mahal daripada soda"],2,"Kalimat terakhir menegaskan kebijakan realistis lebih mungkin dipatuhi daripada larangan yang hanya tertulis."),
+Q("pg","Menginterpretasi",2,ST_BI_C,"Watak Nara yang paling menonjol dalam kutipan tersebut adalah …",["mudah menyerah dan penakut","bertanggung jawab dan peduli pada warga","sombong dan suka dipuji","perhitungan dan pelit","ragu-ragu mengambil keputusan"],1,"Nara membuka bengkel, menolak bayaran dari tetangga, mencatat rapi, dan berani bernegosiasi demi kelangsungan bengkel bagi warga."),
+Q("mcma","Menginterpretasi",2,ST_BI_C,"Pilih semua bukti yang menunjukkan kepedulian Nara.",["Ia menolak bayaran dari Bu Lastri.","Ia mencatat setiap baut di buku kecil.","Ia memikirkan anak-anak kampung yang harus berjalan jauh jika bengkel tutup.","Ia menelepon pemasok pada malam hari.","Ia membuka bengkel sepulang sekolah."],[0,2,4],"Menolak bayaran, memikirkan anak kampung, dan membuka bengkel sepulang sekolah menunjukkan kepedulian; mencatat baut menunjukkan ketelitian."),
+Q("pg","Mengevaluasi",3,ST_BI_C,"Nilai yang dapat diteladani dari sikap Nara adalah …",["keberhasilan hanya ditentukan oleh modal besar","tanggung jawab dapat dimulai dari langkah kecil yang konsisten","menolong orang lain harus menunggu keadaan lapang","negosiasi adalah cara menekan pihak lain","pekerjaan keluarga sebaiknya dihindari"],1,"Nara menjaga bengkel tetap berjalan melalui tindakan-tindakan kecil yang konsisten meski kakeknya sakit."),
+Q("pg","Memahami Informasi",1,ST_BI_D,"Desa dengan rata-rata pengunjung per kunjungan tertinggi adalah …",["Sukamaju","Karanganyar","Banyuurip","Tegalrejo","Sukamaju dan Karanganyar sama tinggi"],2,"Banyuurip: 400÷8 = 50 pengunjung per kunjungan, lebih tinggi daripada Sukamaju (40), Karanganyar (30), dan Tegalrejo (30)."),
+Q("bs","Memahami Informasi",2,ST_BI_D,"Tentukan Benar atau Salah untuk setiap pernyataan berikut.",["Karanganyar meminjamkan hampir semua bukunya kepada pengunjung (355 dari 360 pengunjung).","Sukamaju memiliki jumlah buku dipinjam terbanyak.","Banyuurip dikunjungi lebih sering daripada Sukamaju."],[true,true,false],"Pernyataan 1 dan 2 benar menurut tabel. Banyuurip hanya dikunjungi 8 kali, Sukamaju 12 kali."),
+Q("pg","Mengevaluasi",3,ST_BI_D,"Rekomendasi paling tepat untuk pengelola perpustakaan keliling adalah …",["Menghentikan kunjungan ke Banyuurip karena peminjaman rendah.","Menambah koleksi dan promosi peminjaman di Banyuurip karena pengunjungnya banyak tetapi peminjamannya rendah.","Mengurangi kunjungan ke Sukamaju karena pengunjungnya terlalu banyak.","Memindahkan semua kunjungan ke Tegalrejo.","Menutup layanan di Karanganyar."],1,"Banyuurip ramai pengunjung (50 per kunjungan) tetapi hanya 210 buku dipinjam; masalahnya pada daya tarik koleksi/promosi, bukan minat datang."),
+Q("pg","Menginterpretasi",2,ST_BI_E,"Mengapa kawasan berbeton mudah banjir menurut teks?",["Air hujan meresap terlalu cepat ke tanah.","Air hujan menjadi limpasan permukaan yang membebani selokan.","Beton menyerap air hujan dalam jumlah besar.","Sumur resapan menutup aliran selokan.","Air tanah naik ke permukaan jalan."],1,"Tanah tertutup beton membuat air hujan hampir seluruhnya menjadi limpasan sehingga selokan cepat penuh."),
+Q("mcma","Memahami Informasi",1,ST_BI_E,"Pilih semua syarat agar sumur resapan berfungsi menurut teks.",["Dibuat di tanah yang permeabel.","Dijauhkan dari septic tank.","Dibersihkan dari endapan lumpur secara berkala.","Ditutup beton agar tidak kemasukan air.","Dibuat sedalam mungkin tanpa batas."],[0,1,2],"Tiga syarat pertama disebutkan eksplisit dalam teks."),
+Q("pg","Mengevaluasi",3,ST_BI_E,"Sebuah sekolah di tanah liat padat membuat sumur resapan, tetapi air tetap menggenang. Penjelasan paling masuk akal adalah …",["sumur resapan hanya bekerja di musim kemarau","tanah liat padat kurang permeabel sehingga air sulit meresap","air hujan tidak dapat ditampung lubang","sumur resapan menambah limpasan permukaan","genangan disebabkan air tanah yang bertambah"],1,"Teks mensyaratkan tanah permeabel; tanah liat padat menghambat peresapan sehingga sumur tidak efektif."),
+Q("pg","Menginterpretasi",2,ST_BI_F,"Citraan yang dominan pada larik “peron basah menyimpan jejak semalam” adalah …",["citraan pendengaran","citraan penglihatan dan perabaan","citraan penciuman","citraan pengecapan","citraan gerak saja"],1,"“Peron basah” dan “jejak” membangkitkan bayangan visual sekaligus rasa basah/dingin pada kulit."),
+Q("bs","Menginterpretasi",3,ST_BI_F,"Tentukan Benar atau Salah untuk setiap tafsir berikut.",["“Rindu tinggal” menunjukkan perasaan yang tertinggal setelah keberangkatan.","Puisi menggambarkan kegembiraan menyambut kedatangan kereta.","“Tiket seperti doa” menunjukkan harapan dan kecemasan ibu."],[true,false,true],"Puisi bernada perpisahan dan penantian, bukan kegembiraan menyambut kedatangan."),
+Q("pg","Mengevaluasi",3,ST_BI_F,"Makna simbolik “bangku kayu paling ujung” dalam puisi adalah …",["tempat duduk termahal di stasiun","ruang penantian bagi yang ditinggalkan","tanda kereta akan segera tiba","lambang kemiskinan keluarga","tempat petugas stasiun beristirahat"],1,"Rindu digambarkan duduk di bangku paling ujung menunggu dipanggil pulang — simbol penantian pihak yang ditinggalkan."),
+Q("pg","Memahami Informasi",1,ST_BI_G,"Menurut teks, kebutuhan tidur remaja adalah …",["5–6 jam","6–7 jam","7–8 jam","8–10 jam","10–12 jam"],3,"Kalimat pertama teks menyebutkan remaja membutuhkan tidur 8–10 jam."),
+Q("mcma","Menginterpretasi",2,ST_BI_G,"Pilih semua pernyataan yang mendukung usulan pengunduran jam masuk sekolah.",["Jam biologis remaja bergeser sehingga sulit tidur lebih awal.","Pengunduran jam masuk berkaitan dengan berkurangnya keterlambatan.","Konsentrasi pagi siswa meningkat setelah jam masuk diundur.","Jam pulang yang lebih sore tidak dapat diatasi.","Kegiatan seremonial dapat dipangkas untuk menghemat waktu."],[0,1,2,4],"Empat pernyataan mendukung usulan; pernyataan 4 justru bertentangan dengan solusi yang ditawarkan teks."),
+Q("pg","Mengevaluasi",3,ST_BI_G,"Kelemahan argumen dalam teks yang paling perlu diuji adalah …",["teks tidak menyebut kebutuhan tidur remaja","hubungan jam masuk dan konsentrasi dinyatakan sebagai kaitan, belum tentu sebab-akibat tunggal","teks terlalu banyak memakai angka","penulis tidak membahas jam pulang sama sekali","usulan jam masuk 07.30 tidak disebutkan"],1,"Teks memakai kata “berkaitan dengan”; faktor lain (transportasi, kebiasaan) bisa ikut berperan sehingga klaim sebab-akibat perlu diuji."),
+Q("pg","Menginterpretasi",2,ST_BI_H,"Informasi tersirat dari teks adalah …",["arabika tidak mengandung kafein","fermentasi dapat meningkatkan nilai jual robusta","robusta hanya tumbuh di pegunungan","pasar spesialti menolak semua kopi lokal","kafein membuat kopi terasa manis"],1,"Fermentasi mengurangi pahit dan bau tanah sehingga robusta berpeluang masuk pasar spesialti — nilai jualnya naik."),
+Q("bs","Memahami Informasi",1,ST_BI_H,"Tentukan Benar atau Salah untuk setiap pernyataan berikut.",["Robusta tumbuh baik di dataran rendah yang panas dan lembap.","Kandungan kafein robusta lebih rendah daripada arabika.","Fermentasi terkontrol berlangsung 24–48 jam."],[true,false,true],"Kafein robusta justru hampir dua kali lipat arabika."),
+Q("pg","Menginterpretasi",2,ST_BI_H,"Simpulan teks tersebut adalah …",["Arabika selalu lebih baik daripada robusta.","Pengolahan yang tepat dapat mengangkat kualitas dan peluang pasar robusta lokal.","Fermentasi menghilangkan seluruh kafein kopi.","Kopi spesialti hanya berasal dari dataran tinggi.","Rasa pahit adalah satu-satunya penentu harga kopi."],1,"Teks menekankan fermentasi terkontrol membuka peluang robusta lokal bersaing di pasar spesialti."),
+Q("pg","Kebahasaan",2,"","Kalimat yang paling efektif adalah …",["Para siswa-siswa diminta untuk mengumpulkan tugasnya masing-masing.","Siswa diminta mengumpulkan tugas tepat waktu.","Tugas itu harus dikumpulkan oleh para siswa-siswa sekalian.","Dikarenakan hujan, maka pertandingan ditunda.","Buku itu saya sudah baca kemarin hari."],1,"Kalimat B ringkas, tidak bertele-tele, dan strukturnya jelas; pilihan lain mengandung pemborosan kata atau kerancuan."),
+Q("mcma","Kebahasaan",2,"","Pilih semua kalimat yang menggunakan ejaan dan tanda baca secara tepat.",["“Besok kita berangkat pukul 06.30,” kata Dina.","Ibu membeli beras, gula, dan minyak di pasar.","Jadwal ujian diumumkan pada hari Senin, 12 Januari 2026.","Ayah bekerja di PT. Maju Bersama, Jakarta.","Kakak membaca novel “Laskar Pelangi” di perpustakaan."],[0,1,2,4],"Penulisan “PT.” dengan titik setelah singkatan nama perusahaan tidak tepat; seharusnya “PT Maju Bersama”."),
+Q("pg","Kebahasaan",1,"","Kata <i>rentan</i> dalam kalimat “Kawasan pesisir rentan terhadap abrasi” bermakna …",["kebal","mudah terkena","jauh dari","penyebab utama","terlindung"],1,"“Rentan” berarti mudah terkena atau terpengaruh sesuatu yang merugikan."),
+Q("bs","Kebahasaan",2,"","Tentukan Benar atau Salah untuk setiap pernyataan tentang kalimat berikut: “Meskipun hujan deras, pertandingan tetap dilanjutkan.”",["Konjungsi “meskipun” menyatakan pertentangan.","Kalimat tersebut adalah kalimat majemuk bertingkat.","Anak kalimatnya adalah “pertandingan tetap dilanjutkan”."],[true,true,false],"Anak kalimat adalah “Meskipun hujan deras”; induk kalimatnya “pertandingan tetap dilanjutkan”."),
+Q("pg","Mengevaluasi",3,"Stimulus untuk soal 30.<p>Sebuah artikel membahas cara siswa mengelola uang saku: mencatat pengeluaran, membedakan kebutuhan dan keinginan, serta menabung di awal bulan. Artikel itu juga memuat contoh tabel anggaran mingguan dan kiat menahan godaan diskon.</p>","Judul yang paling tepat untuk artikel tersebut adalah …",["Sejarah Uang dan Perbankan Modern","Cerdas Mengelola Uang Saku: Catat, Pilah, dan Tabung","Diskon Besar-besaran di Awal Bulan","Cara Cepat Menjadi Kaya untuk Pelajar","Pentingnya Memiliki Rekening Bank"],1,"Judul B mencakup ketiga gagasan pokok artikel: mencatat, memilah kebutuhan-keinginan, dan menabung.")
+]});
+/* ---------- 2. BAHASA INGGRIS (30 soal, 75 menit) ---------- */
+var ST_EN_A="Text for questions 1–4.<p>Cities are often several degrees hotter than the countryside around them, a phenomenon known as the urban heat island. Concrete and asphalt absorb heat during the day and release it slowly at night. Trees counteract this effect in two ways: their shade prevents surfaces from heating up, and water evaporating from their leaves cools the surrounding air. A study of one tropical city found that streets with mature tree canopies were up to 4°C cooler at midday than similar streets without trees. However, planting trees is not enough; young trees need water and protection during their first three years, or most will die before they can provide shade.</p>";
+var ST_EN_B="Text for questions 5–7.<p>When the school library turned its unused storage room into a makerspace, some teachers worried that students would stop reading. The opposite happened. Students who came to build robots or print prototypes often stayed to borrow books about engineering and design. Borrowing rose by 30 percent in one year. “Making things gives students questions,” the librarian said. “And questions send them to books.”</p>";
+var ST_EN_C="Text for questions 8–10.<p><b>Announcement — Regional Science Fair</b><br>Registration closes on Friday, 20 February at 4 p.m. Each team may consist of at most three students and must be accompanied by one supervising teacher. Projects that involve live animals require written approval from the committee at least two weeks before the fair. Late registrations will not be accepted, but teams may revise their project titles until 1 March.</p>";
+var ST_EN_D="Text for questions 11–13.<p>A survey asked 200 students how they travelled to school. Results: walking 25%, cycling 15%, bus 35%, motorcycle 20%, and car 5%. Among students who lived within two kilometres of school, 60% walked or cycled, while almost none of those living farther than five kilometres did.</p>";
+var ST_EN_E="Text for questions 14–16.<p>Floating barriers installed at river mouths can trap plastic waste before it reaches the sea. In one trial, a barrier collected 12 tonnes of plastic in six months. Critics, however, point out that barriers do nothing to stop plastic from being produced or thrown away, and that trapped waste must still be sorted and processed on land. Supporters reply that rivers carry a large share of ocean plastic, so intercepting it there is cheaper than collecting it from the open sea.</p>";
+var ST_EN_F="Text for questions 17–19.<p>Maya had trained for the national mathematics olympiad for two years, yet on the morning of the final she felt strangely calm. She remembered her coach's words: “You cannot control the problems, only your next step.” When she met a problem she could not solve, she marked it, moved on, and returned later with fresh eyes. She did not win gold, but her silver medal was the first her school had ever earned.</p>";
+var ST_EN_G="Text for questions 20–22.<p>A rain garden is a shallow depression planted with native grasses and flowers. Unlike a normal flower bed, it is designed to collect rainwater from roofs and driveways. The soil and plant roots filter pollutants and allow water to soak into the ground within 24 to 48 hours, so mosquitoes cannot breed in standing water. To build one, dig a basin about 15 centimetres deep, mix sand into the soil for drainage, and choose plants that tolerate both wet and dry conditions.</p>";
+var ST_EN_H="Text for questions 23–25.<p>Some schools have replaced daily homework with reading time and weekly problem sets. Teachers in these schools report that students arrive less tired and participate more in class. Parents, however, are divided: some welcome the free evenings, while others fear their children will fall behind students from schools with heavier workloads. Researchers note that the quality of assignments matters more than the quantity; an hour of thoughtful practice beats three hours of copying.</p>";
+SUBJECTS.push({id:"en",name:"Bahasa Inggris",short:"B. Inggris",minutes:75,qs:[
+Q("pg","Reading Comprehension",1,ST_EN_A,"According to the text, city streets with mature tree canopies were …",["4°C hotter at midday","up to 4°C cooler at midday","exactly the same temperature","cooler only at night","hotter in the morning"],1,"Teks menyebutkan jalan dengan kanopi pohon dewasa hingga 4°C lebih sejuk pada tengah hari."),
+Q("pg","Reading Comprehension",2,ST_EN_A,"Trees cool the air mainly by …",["releasing heat at night","shading surfaces and evaporating water from leaves","absorbing concrete dust","blocking the wind completely","producing oxygen"],1,"Dua cara yang disebutkan: naungan mencegah permukaan memanas dan penguapan air dari daun mendinginkan udara."),
+Q("mcma","Reading Comprehension",2,ST_EN_A,"Choose all statements that are true according to the text.",["Concrete and asphalt release stored heat slowly at night.","Young trees need care during their first three years.","Planting trees alone guarantees cooler streets.","The study was conducted in a tropical city.","Trees make cities hotter than the countryside."],[0,1,3],"Pernyataan 3 bertentangan dengan teks (menanam saja tidak cukup), dan pernyataan 5 membalik isi teks."),
+Q("pg","Inference & Evaluation",3,ST_EN_A,"The writer's main warning in the last sentence is that …",["trees should not be planted in cities","tree-planting programmes fail without aftercare for young trees","water is too expensive for cities","shade is harmful to buildings","studies of heat islands are unreliable"],1,"Penulis menekankan pohon muda butuh air dan perlindungan tiga tahun pertama atau sebagian besar akan mati."),
+Q("pg","Reading Comprehension",2,ST_EN_B,"What happened after the makerspace opened?",["Students stopped reading.","Book borrowing increased by 30 percent.","Teachers closed the library.","Only engineering students visited.","The storage room was locked again."],1,"Peminjaman buku naik 30 persen dalam setahun setelah makerspace dibuka."),
+Q("bs","Reading Comprehension",1,ST_EN_B,"Decide whether each statement is True or False.",["Some teachers initially worried about the makerspace.","Students borrowed books about engineering and design.","The librarian opposed the makerspace."],[true,true,false],"Pustakawan justru mendukung; kutipannya menunjukkan makerspace mendorong siswa membaca."),
+Q("pg","Inference & Evaluation",3,ST_EN_B,"The librarian's quotation implies that …",["books are no longer needed","hands-on activities can motivate reading","robots are more important than books","students dislike questions","libraries should sell prototypes"],1,"Membuat sesuatu menimbulkan pertanyaan, dan pertanyaan mengantar siswa ke buku — aktivitas praktik memotivasi membaca."),
+Q("pg","Reading Comprehension",1,ST_EN_C,"Registration for the science fair closes on …",["1 March","20 February at 4 p.m.","two weeks before the fair","Friday morning","20 March"],1,"Pengumuman menyebut pendaftaran ditutup Jumat, 20 Februari pukul 16.00."),
+Q("mcma","Reading Comprehension",2,ST_EN_C,"Choose all requirements mentioned in the announcement.",["A team has at most three students.","Each team needs a supervising teacher.","Projects with live animals need prior written approval.","Teams must pay a registration fee.","Project titles can never be changed."],[0,1,2],"Biaya pendaftaran tidak disebutkan, dan judul proyek justru boleh direvisi sampai 1 Maret."),
+Q("pg","Inference & Evaluation",3,ST_EN_C,"A team wants to present an experiment with live fish. What must they do?",["Register after 20 February.","Obtain written approval at least two weeks before the fair.","Add a fourth student.","Change their title before registering.","Bring the fish to registration."],1,"Proyek dengan hewan hidup memerlukan persetujuan tertulis komite minimal dua minggu sebelum pameran."),
+Q("pg","Reading Comprehension",1,ST_EN_D,"How many of the 200 students travelled by bus?",["35 students","50 students","70 students","100 students","20 students"],2,"35% dari 200 = 70 siswa."),
+Q("bs","Reading Comprehension",2,ST_EN_D,"Decide whether each statement is True or False.",["More students walked than cycled.","Cars were the most common transport.","Students living near school often walked or cycled."],[true,false,true],"Berjalan 25% > bersepeda 15%; moda terbanyak adalah bus (35%), bukan mobil."),
+Q("pg","Inference & Evaluation",3,ST_EN_D,"The survey suggests that distance to school …",["has no effect on transport choice","strongly influences whether students walk or cycle","makes students prefer cars","is the same for all students","only affects bus users"],1,"60% siswa dalam radius 2 km berjalan/bersepeda, sedangkan yang tinggal >5 km hampir tidak ada yang melakukannya."),
+Q("pg","Reading Comprehension",2,ST_EN_E,"In the trial mentioned, the barrier collected …",["12 tonnes of plastic in six months","6 tonnes of plastic in a year","plastic from the open sea","12 tonnes of fish","waste from factories only"],0,"Teks: penghalang mengumpulkan 12 ton plastik dalam enam bulan."),
+Q("mcma","Inference & Evaluation",3,ST_EN_E,"Choose all criticisms of floating barriers mentioned in the text.",["They do not stop plastic production.","They do not prevent people from throwing plastic away.","Trapped waste still needs sorting and processing.","They are more expensive than collecting plastic at sea.","They block all river traffic."],[0,1,2],"Kritik yang disebutkan adalah tiga hal pertama; soal biaya justru argumen pendukung, dan lalu lintas sungai tidak dibahas."),
+Q("pg","Inference & Evaluation",3,ST_EN_E,"Supporters argue that river barriers are worthwhile because …",["plastic disappears in rivers","intercepting plastic in rivers is cheaper than collecting it at sea","the sea contains no plastic","barriers produce new plastic","sorting waste is unnecessary"],1,"Pendukung berargumen mencegat plastik di sungai lebih murah daripada mengumpulkannya di laut lepas."),
+Q("pg","Reading Comprehension",2,ST_EN_F,"What strategy did Maya use during the final?",["She answered the hardest problem first.","She skipped a difficult problem and returned to it later.","She asked her coach for help.","She memorised all the answers.","She finished as fast as possible."],1,"Maya menandai soal sulit, melanjutkan ke soal lain, lalu kembali dengan pikiran segar."),
+Q("bs","Reading Comprehension",1,ST_EN_F,"Decide whether each statement is True or False.",["Maya trained for two years.","Maya won the gold medal.","Her medal was the first for her school."],[true,false,true],"Maya meraih perak, bukan emas, dan itu medali pertama sekolahnya."),
+Q("pg","Inference & Evaluation",3,ST_EN_F,"The coach's words mainly teach Maya to …",["control every problem","focus on what she can control","avoid difficult problems forever","train without resting","expect to win gold"],1,"“You cannot control the problems, only your next step” menekankan fokus pada hal yang dapat dikendalikan."),
+Q("pg","Reading Comprehension",1,ST_EN_G,"A rain garden is designed to …",["store water for a month","collect rainwater and let it soak into the ground","grow vegetables","replace all flower beds","breed mosquitoes"],1,"Taman hujan menampung air hujan dan meresapkannya ke tanah dalam 24–48 jam."),
+Q("mcma","Reading Comprehension",2,ST_EN_G,"Choose all steps or features of a rain garden mentioned in the text.",["A basin about 15 centimetres deep.","Sand mixed into the soil for drainage.","Plants that tolerate wet and dry conditions.","A concrete floor to hold water.","Daily watering with tap water."],[0,1,2],"Lantai beton dan penyiraman harian tidak disebutkan dan bertentangan dengan fungsi resapan."),
+Q("pg","Inference & Evaluation",3,ST_EN_G,"Why does a rain garden not become a mosquito breeding site?",["Mosquitoes dislike flowers.","Water soaks away within 24–48 hours, leaving no standing water.","The soil contains insecticide.","Rain gardens are built indoors.","Birds eat all the mosquitoes."],1,"Air meresap dalam 24–48 jam sehingga tidak ada genangan tempat nyamuk berkembang biak."),
+Q("pg","Reading Comprehension",2,ST_EN_H,"Teachers in schools without daily homework report that students …",["are more tired","participate more in class","read less","fall behind immediately","refuse weekly problem sets"],1,"Guru melaporkan siswa tidak terlalu lelah dan lebih aktif berpartisipasi."),
+Q("bs","Reading Comprehension",2,ST_EN_H,"Decide whether each statement is True or False.",["All parents support removing daily homework.","Researchers value assignment quality over quantity.","Some parents fear their children will fall behind."],[false,true,true],"Orang tua terbelah pendapatnya; dua pernyataan lain sesuai teks."),
+Q("pg","Inference & Evaluation",3,ST_EN_H,"The sentence “an hour of thoughtful practice beats three hours of copying” means …",["copying is the best practice","short, meaningful practice is more effective than long, mechanical work","homework should last three hours","students should never practise","reading time is useless"],1,"Kalimat itu menegaskan kualitas latihan lebih penting daripada lamanya waktu."),
+Q("pg","Vocabulary in Context",1,"","The word <i>reluctant</i> in “She was reluctant to speak in front of the class” is closest in meaning to …",["eager","unwilling","proud","ready","forced"],1,"“Reluctant” berarti enggan atau tidak bersedia."),
+Q("mcma","Grammar & Structure",2,"","Choose all grammatically correct sentences.",["The data were collected last week.","Neither of the answers is correct.","She has lived here since 2020.","The committee have reached its decision yesterday.","If it rains tomorrow, we will stay at home."],[0,1,2,4],"Kalimat 4 salah karena “yesterday” tidak cocok dengan present perfect; seharusnya “reached”."),
+Q("pg","Grammar & Structure",2,"","The report ___ by the team before the deadline yesterday.",["was submitted","submits","has submit","submitting","is submit"],0,"Kalimat pasif lampau dengan keterangan “yesterday” menggunakan “was submitted”."),
+Q("bs","Grammar & Structure",2,"","Decide whether each statement about the sentence “The students who passed the test received certificates” is True or False.",["“who passed the test” is a relative clause.","The main verb is “passed”.","The subject of the sentence is “The students”."],[true,false,true],"Kata kerja utama adalah “received”; “passed” berada dalam anak kalimat relatif."),
+Q("pg","Inference & Evaluation",3,"Text for question 30.<p>Bees pollinate many food crops, yet their populations are declining because of habitat loss, pesticides, and disease. Planting wildflowers and reducing pesticide use in gardens can help local bee populations recover.</p>","The best title for the text is …",["How to Make Honey at Home","Why Bees Matter and How Gardens Can Help","The History of Farming","Dangerous Insects to Avoid","Pesticides: A Complete Guide"],1,"Judul B mencakup peran lebah, ancaman terhadapnya, dan cara kebun membantu pemulihannya.")
+]});
+/* ---------- 3. MATEMATIKA DAN NUMERASI (25 soal, 75 menit) ---------- */
+var ST_MA_A="Stimulus untuk soal 14–15.<p>Nilai ulangan matematika 20 siswa: 5 siswa memperoleh 60, 7 siswa memperoleh 70, 5 siswa memperoleh 80, dan 3 siswa memperoleh 90.</p>";
+SUBJECTS.push({id:"ma",name:"Matematika dan Numerasi",short:"Matematika",minutes:75,qs:[
+Q("pg","Bilangan",1,"","Hasil dari 3/4 + 5/6 − 1/3 adalah …",["7/12","5/4","13/12","3/2","11/12"],1,"Samakan penyebut 12: 9/12 + 10/12 − 4/12 = 15/12 = 5/4."),
+Q("pg","Bilangan",2,"","Sebuah jaket seharga Rp400.000 didiskon 25%, lalu harga setelah diskon didiskon lagi 10% untuk anggota. Harga yang dibayar anggota adalah …",["Rp260.000","Rp270.000","Rp280.000","Rp300.000","Rp340.000"],1,"Setelah diskon 25% harga Rp300.000; diskon 10% berikutnya menjadi 0,9 × 300.000 = Rp270.000."),
+Q("mcma","Bilangan",2,"","Pilih semua pernyataan yang benar tentang bilangan 84.",["84 habis dibagi 12.","Faktorisasi prima 84 adalah 2² × 3 × 7.","84 adalah bilangan prima.","84 adalah kelipatan 14.","84 habis dibagi 9."],[0,1,3],"84 = 12×7 = 2²×3×7 = 14×6. Bilangan 84 bukan prima dan tidak habis dibagi 9 (8+4=12)."),
+Q("pg","Bilangan",2,"","Perbandingan uang Rani dan Sinta adalah 5 : 3. Jika selisih uang mereka Rp60.000, jumlah uang mereka adalah …",["Rp180.000","Rp200.000","Rp240.000","Rp300.000","Rp360.000"],2,"Selisih 2 bagian = 60.000, jadi 1 bagian = 30.000; jumlah 8 bagian = Rp240.000."),
+Q("pg","Aljabar",2,"","Tarif ojek daring adalah Rp7.000 untuk biaya awal ditambah Rp4.000 per kilometer. Jika seorang penumpang membayar Rp43.000, jarak perjalanannya adalah …",["7 km","8 km","9 km","10 km","11 km"],2,"7.000 + 4.000x = 43.000 → 4.000x = 36.000 → x = 9 km."),
+Q("bs","Aljabar",2,"","Diketahui x + y = 10 dan x − y = 4. Tentukan Benar atau Salah untuk setiap pernyataan.",["Nilai x adalah 7.","Nilai y adalah 3.","Nilai xy adalah 28."],[true,true,false],"Menjumlahkan kedua persamaan: 2x = 14 → x = 7, y = 3, sehingga xy = 21, bukan 28."),
+Q("pg","Aljabar",1,"","Jika f(x) = 2x² − 3x + 1, nilai f(−2) adalah …",["9","11","13","15","19"],3,"f(−2) = 2(4) − 3(−2) + 1 = 8 + 6 + 1 = 15."),
+Q("pg","Aljabar",2,"","Produksi sebuah pabrik pada bulan pertama 500 unit dan bertambah 40 unit setiap bulan. Produksi pada bulan ke-10 adalah …",["820 unit","840 unit","860 unit","900 unit","940 unit"],2,"Barisan aritmetika: U₁₀ = 500 + 9×40 = 860 unit."),
+Q("mcma","Aljabar",3,"","Suatu barisan geometri mempunyai suku pertama 3 dan rasio 2. Pilih semua pernyataan yang benar.",["Suku ke-5 adalah 48.","Jumlah 4 suku pertama adalah 45.","Suku ke-6 adalah 96.","Rasio barisan tersebut adalah 3.","Jumlah 5 suku pertama adalah 93."],[0,1,2,4],"Suku-sukunya 3, 6, 12, 24, 48, 96. Jumlah 4 suku pertama 45 dan 5 suku pertama 93."),
+Q("pg","Geometri dan Pengukuran",2,"","Sebuah tangga sepanjang 5 m disandarkan pada dinding. Kaki tangga berjarak 3 m dari dinding. Tinggi ujung tangga dari tanah adalah …",["3 m","3,5 m","4 m","4,5 m","6 m"],2,"Teorema Pythagoras: √(5² − 3²) = √16 = 4 m."),
+Q("bs","Geometri dan Pengukuran",2,"","Sebuah lingkaran berjari-jari 7 cm (π = 22/7). Tentukan Benar atau Salah untuk setiap pernyataan.",["Keliling lingkaran adalah 44 cm.","Luas lingkaran adalah 154 cm².","Diameter lingkaran adalah 21 cm."],[true,true,false],"Keliling = 2×22/7×7 = 44 cm; luas = 22/7×49 = 154 cm²; diameter = 14 cm."),
+Q("pg","Geometri dan Pengukuran",2,"","Sebuah tandon air berbentuk tabung berjari-jari 50 cm dan tinggi 120 cm. Volume tandon tersebut (π = 3,14) adalah …",["0,628 m³","0,942 m³","1,256 m³","1,884 m³","3,768 m³"],1,"V = πr²t = 3,14 × 0,5² × 1,2 = 0,942 m³."),
+Q("pg","Geometri dan Pengukuran",3,"","Sebuah tiang bendera menimbulkan bayangan 8 m. Pada saat yang sama, tongkat setinggi 1,5 m menimbulkan bayangan 2 m. Tinggi tiang bendera adalah …",["4 m","5 m","6 m","7 m","10 m"],2,"Kesebangunan: tinggi/8 = 1,5/2 → tinggi = 6 m."),
+Q("pg","Data dan Peluang",2,ST_MA_A,"Rata-rata nilai ulangan tersebut adalah …",["70","71","72","73","75"],2,"Jumlah nilai = 5×60 + 7×70 + 5×80 + 3×90 = 1.440; rata-rata = 1.440 ÷ 20 = 72."),
+Q("mcma","Data dan Peluang",2,ST_MA_A,"Pilih semua pernyataan yang benar berdasarkan data tersebut.",["Modus nilai adalah 70.","Median nilai adalah 70.","Siswa yang memperoleh nilai di atas rata-rata ada 8 orang.","Jangkauan nilai adalah 40.","Median nilai adalah 75."],[0,1,2],"Modus 70 (7 siswa). Data ke-10 dan ke-11 sama-sama 70 sehingga median 70. Nilai di atas 72 adalah 80 dan 90 sebanyak 8 siswa. Jangkauan = 90 − 60 = 30."),
+Q("bs","Data dan Peluang",1,"","Sebuah dadu seimbang dilempar satu kali. Tentukan Benar atau Salah untuk setiap pernyataan.",["Peluang muncul mata genap adalah 1/2.","Peluang muncul mata lebih dari 4 adalah 1/3.","Peluang muncul mata 7 adalah 1/6."],[true,true,false],"Mata genap ada 3 dari 6; mata > 4 ada 2 dari 6; mata 7 tidak mungkin muncul."),
+Q("pg","Data dan Peluang",3,"","Sebuah kantong berisi 4 kelereng merah dan 6 kelereng biru. Dua kelereng diambil satu per satu tanpa pengembalian. Peluang keduanya merah adalah …",["2/15","4/25","1/5","3/10","2/5"],0,"P = 4/10 × 3/9 = 12/90 = 2/15."),
+Q("pg","Data dan Peluang",3,"","Rata-rata nilai 30 siswa kelas A adalah 74 dan rata-rata 20 siswa kelas B adalah 79. Rata-rata gabungan kedua kelas adalah …",["75","76","76,5","77","77,5"],1,"Rata-rata gabungan = (30×74 + 20×79) ÷ 50 = (2.220 + 1.580) ÷ 50 = 76."),
+Q("pg","Aljabar",3,"","Harga sebuah buku Rp25.000 dan sebuah pensil Rp5.000. Dina mempunyai Rp110.000 dan ingin membeli tepat 6 barang (buku dan pensil) dengan uang tidak bersisa. Banyak buku yang dibeli Dina adalah …",["1","2","3","4","5"],3,"Misal b buku dan p pensil: b + p = 6 dan 25b + 5p = 110 (ribu rupiah). Substitusi p = 6 − b menghasilkan 20b = 80, jadi b = 4 buku dan 2 pensil."),
+Q("pg","Bilangan",3,"","Andi dapat menyelesaikan suatu pekerjaan dalam 6 hari, sedangkan Budi dalam 12 hari. Jika mereka bekerja bersama, pekerjaan selesai dalam …",["3 hari","4 hari","5 hari","6 hari","9 hari"],1,"Laju gabungan = 1/6 + 1/12 = 1/4 pekerjaan per hari, sehingga selesai dalam 4 hari."),
+Q("bs","Bilangan",2,"","Tentukan Benar atau Salah untuk setiap pernyataan berikut.",["2³ × 2⁴ = 2⁷","(3²)³ = 3⁵","√50 = 5√2"],[true,false,true],"(3²)³ = 3⁶, bukan 3⁵. Dua pernyataan lain benar."),
+Q("pg","Geometri dan Pengukuran",2,"","Dari titik yang berjarak 20 m dari kaki menara, sudut elevasi ke puncak menara adalah 45°. Tinggi menara adalah …",["10 m","10√2 m","20 m","20√2 m","40 m"],2,"tan 45° = tinggi/20 = 1, sehingga tinggi menara 20 m."),
+Q("mcma","Geometri dan Pengukuran",3,"","Pilih semua pernyataan yang benar.",["Jumlah sudut dalam segitiga adalah 180°.","Diagonal-diagonal belah ketupat saling tegak lurus.","Semua persegi panjang adalah persegi.","Luas trapesium adalah setengah jumlah sisi sejajar dikali tinggi.","Segitiga sama sisi mempunyai tiga sumbu simetri."],[0,1,3,4],"Persegi adalah persegi panjang khusus, tetapi tidak semua persegi panjang adalah persegi."),
+Q("pg","Data dan Peluang",3,"Stimulus untuk soal 24.<p>Tarif listrik: 100 kWh pertama Rp1.000/kWh, kWh berikutnya Rp1.500/kWh, ditambah biaya beban tetap Rp20.000 per bulan.</p>","Tagihan keluarga yang memakai 160 kWh adalah …",["Rp180.000","Rp190.000","Rp200.000","Rp210.000","Rp240.000"],3,"100×1.000 + 60×1.500 + 20.000 = 100.000 + 90.000 + 20.000 = Rp210.000."),
+Q("pg","Bilangan",3,"","Bus A berangkat dari terminal setiap 12 menit dan bus B setiap 18 menit. Keduanya berangkat bersama pukul 06.00. Keduanya akan berangkat bersama lagi pukul …",["06.24","06.30","06.36","06.48","07.00"],2,"KPK(12, 18) = 36 menit, sehingga bersama lagi pukul 06.36.")
+]});
+/* ---------- 4. PILIHAN 1: MATEMATIKA TINGKAT LANJUT (25 soal, 60 menit) ---------- */
+SUBJECTS.push({id:"mtl",name:"Pilihan 1 · Matematika Tingkat Lanjut",short:"Mat. Lanjut",minutes:60,qs:[
+Q("pg","Aljabar dan Fungsi",2,"","Sisa pembagian polinomial x³ − 2x² + 3x − 5 oleh (x − 2) adalah …",["−1","0","1","3","5"],2,"Teorema sisa: nilai polinomial di x = 2 adalah 8 − 8 + 6 − 5 = 1."),
+Q("pg","Aljabar dan Fungsi",2,"","Diketahui f(x) = 2x + 1 dan g(x) = x² − 3. Nilai (g ∘ f)(1) adalah …",["0","3","6","9","12"],2,"f(1) = 3, lalu g(3) = 9 − 3 = 6."),
+Q("mcma","Aljabar dan Fungsi",2,"","Diketahui f(x) = x² − 4x + 3. Pilih semua pernyataan yang benar.",["Akar-akar f adalah 1 dan 3.","Sumbu simetri grafik f adalah x = 2.","Nilai minimum f adalah −1.","Grafik f terbuka ke bawah.","f(0) = −3."],[0,1,2],"f(x) = (x−1)(x−3), titik puncak (2, −1), parabola terbuka ke atas, dan f(0) = 3."),
+Q("pg","Aljabar dan Fungsi",1,"","Nilai dari ²log 8 + ³log 27 − ⁵log 25 adalah …",["2","3","4","5","6"],2,"²log 8 = 3, ³log 27 = 3, ⁵log 25 = 2, sehingga hasilnya 3 + 3 − 2 = 4."),
+Q("pg","Aljabar dan Fungsi",2,"","Penyelesaian persamaan 9ˣ = 27ˣ⁻¹ adalah x = …",["1","2","3","4","6"],2,"Samakan basis 3: 3²ˣ = 3³⁽ˣ⁻¹⁾ → 2x = 3x − 3 → x = 3."),
+Q("bs","Trigonometri",1,"","Tentukan Benar atau Salah untuk setiap pernyataan berikut.",["sin 150° = 1/2","cos 120° = −1/2","tan 225° = −1"],[true,true,false],"tan 225° = tan(180° + 45°) = tan 45° = 1, bukan −1."),
+Q("pg","Trigonometri",2,"","Diketahui sin x = 3/5 dengan x sudut lancip. Nilai sin 2x adalah …",["6/25","12/25","18/25","24/25","1"],3,"cos x = 4/5, sehingga sin 2x = 2 sin x cos x = 2 × 3/5 × 4/5 = 24/25."),
+Q("pg","Trigonometri",3,"","Himpunan penyelesaian cos x = 1/2 untuk 0° ≤ x ≤ 360° adalah …",["{60°}","{60°, 120°}","{60°, 300°}","{120°, 240°}","{30°, 330°}"],2,"cos bernilai 1/2 di kuadran I (60°) dan kuadran IV (300°)."),
+Q("mcma","Geometri Analitik dan Vektor",2,"","Diketahui vektor a = (2, −1) dan b = (1, 3). Pilih semua pernyataan yang benar.",["a · b = −1","|a| = √5","a + b = (3, 2)","a tegak lurus b","|b| = 4"],[0,1,2],"a · b = 2 − 3 = −1 (tidak tegak lurus), |a| = √5, a + b = (3, 2), dan |b| = √10."),
+Q("pg","Geometri Analitik dan Vektor",3,"","Proyeksi skalar vektor a = (4, 2) pada vektor b = (1, 2) adalah …",["4/√5","8/√5","8/5","√5","2√5"],1,"Proyeksi skalar = (a · b)/|b| = (4 + 4)/√5 = 8/√5."),
+Q("bs","Aljabar dan Fungsi",2,"","Diketahui matriks A = [[2, 1], [1, 1]]. Tentukan Benar atau Salah untuk setiap pernyataan.",["Determinan A adalah 1.","Invers A adalah [[1, −1], [−1, 2]].","Matriks A tidak mempunyai invers."],[true,true,false],"det A = 2×1 − 1×1 = 1 ≠ 0, sehingga A mempunyai invers [[1, −1], [−1, 2]]."),
+Q("pg","Geometri Analitik dan Vektor",2,"","Pusat dan jari-jari lingkaran x² + y² − 6x + 4y − 12 = 0 berturut-turut adalah …",["(3, −2) dan 5","(−3, 2) dan 5","(3, −2) dan √12","(6, −4) dan 5","(−6, 4) dan 25"],0,"Pusat (−(−6)/2, −4/2) = (3, −2); r = √(3² + (−2)² + 12) = √25 = 5."),
+Q("pg","Kalkulus",1,"","Nilai lim (x→3) (x² − 9)/(x − 3) adalah …",["0","3","6","9","tidak ada"],2,"Faktorkan: (x − 3)(x + 3)/(x − 3) = x + 3 → 6 saat x → 3."),
+Q("pg","Kalkulus",2,"","Nilai lim (x→0) sin 3x / x adalah …",["0","1","1/3","3","tidak ada"],3,"lim sin 3x/x = 3 × lim sin 3x/(3x) = 3 × 1 = 3."),
+Q("mcma","Kalkulus",3,"","Diketahui f(x) = x³ − 3x. Pilih semua pernyataan yang benar.",["f′(x) = 3x² − 3.","Titik stasioner f adalah x = −1 dan x = 1.","f mencapai maksimum lokal di x = −1.","f mencapai minimum lokal di x = −1.","f naik pada interval x > 1."],[0,1,2,4],"f′(x) = 3(x−1)(x+1); tanda f′ berubah + ke − di x = −1 (maksimum lokal) dan − ke + di x = 1 (minimum lokal)."),
+Q("bs","Kalkulus",2,"","Tentukan Benar atau Salah untuk setiap pernyataan berikut.",["∫₀² 3x² dx = 8","∫₀¹ x dx = 1/2","Turunan dari x⁴ adalah 4x³, sehingga ∫4x³ dx = x⁴ + C"],[true,true,true],"Ketiganya benar: [x³]₀² = 8, [x²/2]₀¹ = 1/2, dan integral adalah antiturunan."),
+Q("pg","Kalkulus",3,"","Posisi partikel s(t) = t³ − 6t² + 9t (meter, t dalam detik). Kecepatan partikel saat t = 2 adalah …",["−3 m/s","0 m/s","3 m/s","9 m/s","−9 m/s"],0,"v(t) = s′(t) = 3t² − 12t + 9; v(2) = 12 − 24 + 9 = −3 m/s (bergerak berlawanan arah positif)."),
+Q("pg","Kalkulus",3,"","Luas daerah yang dibatasi kurva y = x² dan garis y = x adalah …",["1/12","1/6","1/4","1/3","1/2"],1,"Kedua kurva berpotongan di x = 0 dan x = 1. Luas = ∫₀¹ (x − x²) dx = 1/2 − 1/3 = 1/6 satuan luas."),
+Q("pg","Aljabar dan Fungsi",2,"","Jumlah deret geometri tak hingga 12 + 6 + 3 + 3/2 + … adalah …",["18","20","24","30","36"],2,"a = 12, r = 1/2, jumlah = a/(1 − r) = 12/(1/2) = 24."),
+Q("pg","Peluang dan Statistika",3,"","Sebuah mesin menghasilkan barang baik dengan peluang 0,8. Dari 3 barang yang diambil acak, peluang tepat 2 barang baik adalah …",["0,128","0,384","0,512","0,640","0,896"],1,"Distribusi binomial: C(3,2) × 0,8² × 0,2 = 3 × 0,64 × 0,2 = 0,384."),
+Q("bs","Peluang dan Statistika",2,"","Data: 4, 6, 6, 8, 11. Tentukan Benar atau Salah untuk setiap pernyataan.",["Rata-rata data adalah 7.","Median data adalah 6.","Modus data adalah 8."],[true,true,false],"Jumlah data 35, rata-rata 7; nilai tengah 6; modus 6 (muncul dua kali), bukan 8."),
+Q("pg","Peluang dan Statistika",3,"","Koefisien korelasi antara lama bermain gim dan nilai ujian sekelompok siswa adalah −0,82. Tafsir yang paling tepat adalah …",["bermain gim pasti menyebabkan nilai turun","terdapat hubungan negatif yang kuat antara kedua variabel","tidak ada hubungan antara kedua variabel","hubungan kedua variabel positif dan lemah","82% siswa bermain gim setiap hari"],1,"r = −0,82 menunjukkan hubungan linear negatif yang kuat; korelasi saja tidak membuktikan sebab-akibat."),
+Q("mcma","Geometri Analitik dan Vektor",3,"","Kubus ABCD.EFGH mempunyai rusuk 6 cm (E di atas A). Pilih semua pernyataan yang benar.",["Panjang diagonal ruang AG adalah 6√3 cm.","Jarak titik E ke bidang ABCD adalah 6 cm.","Panjang diagonal sisi AC adalah 6√2 cm.","Volume kubus adalah 36 cm³.","Sinus sudut antara AG dan bidang alas adalah 1/√3."],[0,1,2,4],"Diagonal ruang 6√3, diagonal sisi 6√2, jarak E ke alas 6, sin sudut = 6/(6√3) = 1/√3. Volume kubus 216 cm³, bukan 36."),
+Q("pg","Kalkulus",3,"","Keuntungan sebuah usaha (dalam ratus ribu rupiah) dimodelkan P(x) = −2x² + 80x − 300 dengan x banyak produk. Keuntungan maksimum tercapai saat x = …",["10","15","20","25","40"],2,"Titik puncak parabola di x = −80/(2×−2) = 20 produk."),
+Q("pg","Trigonometri",3,"","Nilai maksimum dari 3 sin x + 4 cos x adalah …",["3","4","5","7","25"],2,"Nilai maksimum a sin x + b cos x adalah √(a² + b²) = √(9 + 16) = 5.")
+]});
+/* ---------- 5. PILIHAN 2: FISIKA (25 soal, 60 menit) ---------- */
+SUBJECTS.push({id:"fis",name:"Pilihan 2 · Fisika",short:"Fisika",minutes:60,qs:[
+Q("pg","Pengukuran dan Fisika Modern",2,"","Skala utama jangka sorong menunjukkan 2,3 cm dan garis nonius yang berimpit adalah garis ke-7 (ketelitian 0,01 cm). Hasil pengukuran adalah …",["2,30 cm","2,37 cm","2,73 cm","3,07 cm","2,07 cm"],1,"Hasil = 2,3 + 7 × 0,01 = 2,37 cm."),
+Q("pg","Mekanika",1,"","Dua gaya 6 N dan 8 N bekerja tegak lurus pada sebuah benda. Resultan kedua gaya adalah …",["2 N","10 N","12 N","14 N","48 N"],1,"Resultan gaya tegak lurus = √(6² + 8²) = √100 = 10 N."),
+Q("mcma","Mekanika",2,"","Sebuah mobil bergerak dengan percepatan tetap 2 m/s² dari keadaan diam. Pilih semua pernyataan yang benar.",["Setelah 5 sekon kecepatannya 10 m/s.","Jarak yang ditempuh dalam 5 sekon pertama adalah 25 m.","Kecepatannya bertambah 2 m/s setiap sekon.","Jarak tempuhnya berbanding lurus dengan waktu.","Setelah 10 sekon jaraknya 50 m."],[0,1,2],"v = at = 10 m/s; s = ½at² = 25 m dalam 5 s dan 100 m dalam 10 s. Jarak berbanding dengan kuadrat waktu."),
+Q("pg","Mekanika",2,"","Balok bermassa 4 kg di lantai licin ditarik gaya horizontal 20 N. Percepatan balok adalah …",["0,2 m/s²","2 m/s²","5 m/s²","16 m/s²","80 m/s²"],2,"a = F/m = 20/4 = 5 m/s²."),
+Q("pg","Mekanika",3,"","Balok 2 kg ditarik gaya 30 N di lantai kasar dengan gaya gesek kinetik 10 N sejauh 5 m. Usaha total pada balok adalah …",["50 J","100 J","150 J","200 J","250 J"],1,"Gaya total = 30 − 10 = 20 N; usaha total = 20 × 5 = 100 J."),
+Q("bs","Mekanika",2,"","Sebuah bola jatuh bebas dari ketinggian tertentu (gesekan udara diabaikan). Tentukan Benar atau Salah untuk setiap pernyataan.",["Energi mekanik bola tetap.","Energi potensial berkurang dan energi kinetik bertambah.","Kecepatan bola tetap selama jatuh."],[true,true,false],"Energi mekanik kekal dan berubah dari potensial menjadi kinetik, sehingga kecepatan bertambah."),
+Q("pg","Mekanika",3,"","Benda A bermassa 2 kg bergerak 6 m/s menumbuk benda B bermassa 4 kg yang diam. Keduanya menempel dan bergerak bersama. Kecepatan bersama setelah tumbukan adalah …",["1 m/s","2 m/s","3 m/s","4 m/s","6 m/s"],1,"Kekekalan momentum: 2×6 = (2+4)v → v = 2 m/s."),
+Q("pg","Mekanika",2,"","Gaya 50 N bekerja pada benda selama 0,2 sekon. Impuls yang diterima benda adalah …",["5 N·s","10 N·s","25 N·s","100 N·s","250 N·s"],1,"Impuls = F × Δt = 50 × 0,2 = 10 N·s."),
+Q("mcma","Termodinamika dan Fluida",3,"","Pilih semua pernyataan yang benar tentang fluida.",["Tekanan hidrostatis bertambah dengan kedalaman.","Gaya apung sama dengan berat fluida yang dipindahkan benda.","Benda melayang jika massa jenisnya lebih besar daripada fluida.","Tekanan hidrostatis bergantung pada bentuk wadah.","Satuan tekanan dalam SI adalah pascal."],[0,1,4],"Benda melayang jika massa jenisnya sama dengan fluida; tekanan hidrostatis hanya bergantung pada massa jenis, gravitasi, dan kedalaman."),
+Q("pg","Termodinamika dan Fluida",2,"","Gas ideal dalam ruang tertutup dipanaskan pada volume tetap sehingga suhunya naik dari 300 K menjadi 600 K. Tekanan gas menjadi …",["setengah semula","tetap","dua kali semula","tiga kali semula","empat kali semula"],2,"Pada volume tetap P ∝ T; suhu mutlak menjadi dua kali, tekanan menjadi dua kali."),
+Q("bs","Termodinamika dan Fluida",2,"","Tentukan Benar atau Salah untuk setiap pernyataan berikut.",["Kalor berpindah dari benda bersuhu tinggi ke benda bersuhu rendah.","Besi memuai ketika dipanaskan.","Suhu 0°C sama dengan 0 K."],[true,true,false],"0°C = 273 K, bukan 0 K."),
+Q("pg","Gelombang dan Optik",2,"","Gelombang bunyi berfrekuensi 340 Hz merambat di udara dengan cepat rambat 340 m/s. Panjang gelombangnya adalah …",["0,5 m","1 m","2 m","10 m","340 m"],1,"λ = v/f = 340/340 = 1 m."),
+Q("pg","Gelombang dan Optik",3,"","Benda diletakkan 30 cm di depan lensa cembung berjarak fokus 10 cm. Jarak bayangan dari lensa adalah …",["7,5 cm","10 cm","15 cm","20 cm","30 cm"],2,"1/f = 1/s + 1/s′ → 1/s′ = 1/10 − 1/30 = 2/30 → s′ = 15 cm."),
+Q("pg","Gelombang dan Optik",2,"","Cahaya datang dari udara ke air dan dibiaskan mendekati garis normal. Hal ini terjadi karena …",["cepat rambat cahaya di air lebih besar","cepat rambat cahaya di air lebih kecil daripada di udara","air lebih panas daripada udara","frekuensi cahaya bertambah di air","panjang gelombang cahaya bertambah di air"],1,"Di medium lebih rapat cahaya merambat lebih lambat dan dibiaskan mendekati garis normal; frekuensinya tetap."),
+Q("mcma","Listrik dan Magnet",2,"","Dua resistor 6 Ω dan 3 Ω dirangkai paralel lalu dihubungkan ke baterai 12 V. Pilih semua pernyataan yang benar.",["Hambatan pengganti rangkaian adalah 2 Ω.","Arus total dari baterai adalah 6 A.","Tegangan pada resistor 6 Ω adalah 12 V.","Arus melalui resistor 3 Ω adalah 2 A.","Arus melalui resistor 6 Ω lebih besar daripada melalui resistor 3 Ω."],[0,1,2],"1/Rp = 1/6 + 1/3 = 1/2 → Rp = 2 Ω; arus total 6 A. Tegangan tiap cabang 12 V, sehingga arus 3 Ω adalah 4 A dan arus 6 Ω adalah 2 A."),
+Q("bs","Listrik dan Magnet",2,"","Tentukan Benar atau Salah untuk setiap pernyataan berikut.",["Muatan sejenis tolak-menolak.","Kapasitor menyimpan energi dalam medan listrik.","Arus listrik mengalir dari potensial rendah ke potensial tinggi di luar sumber."],[true,true,false],"Di luar sumber, arus mengalir dari potensial tinggi ke potensial rendah."),
+Q("pg","Listrik dan Magnet",2,"","Sebuah lampu bertuliskan 220 V, 100 W. Jika lampu dipasang pada tegangan 110 V (hambatan dianggap tetap), daya yang diserap lampu adalah …",["25 W","50 W","75 W","100 W","200 W"],0,"P ∝ V²; tegangan menjadi setengah, daya menjadi seperempat: 25 W."),
+Q("pg","Listrik dan Magnet",3,"","Partikel bermuatan 2 × 10⁻⁶ C bergerak 10⁵ m/s tegak lurus medan magnet 0,5 T. Gaya Lorentz pada partikel adalah …",["0,01 N","0,05 N","0,1 N","0,5 N","1 N"],2,"F = qvB = 2×10⁻⁶ × 10⁵ × 0,5 = 0,1 N."),
+Q("pg","Listrik dan Magnet",3,"","Fluks magnetik melalui kumparan 100 lilitan berubah dari 0,02 Wb menjadi 0,06 Wb dalam 0,4 sekon. GGL induksi yang timbul adalah …",["1 V","5 V","10 V","15 V","25 V"],2,"ε = N ΔΦ/Δt = 100 × 0,04/0,4 = 10 V."),
+Q("pg","Listrik dan Magnet",3,"","Rangkaian seri R-L mempunyai R = 3 Ω dan reaktansi induktif XL = 4 Ω. Impedansi rangkaian adalah …",["1 Ω","5 Ω","7 Ω","12 Ω","25 Ω"],1,"Z = √(R² + XL²) = √(9 + 16) = 5 Ω."),
+Q("bs","Pengukuran dan Fisika Modern",3,"","Tentukan Benar atau Salah untuk setiap pernyataan tentang efek fotolistrik.",["Elektron terlepas jika frekuensi cahaya melebihi frekuensi ambang.","Menaikkan intensitas cahaya di bawah frekuensi ambang tetap melepaskan elektron.","Energi kinetik maksimum elektron bertambah jika frekuensi cahaya bertambah."],[true,false,true],"Di bawah frekuensi ambang tidak ada elektron terlepas betapapun intensitasnya; energi kinetik maksimum bergantung pada frekuensi."),
+Q("pg","Pengukuran dan Fisika Modern",2,"","Suatu zat radioaktif mempunyai waktu paruh 5 hari. Setelah 20 hari, bagian zat yang tersisa adalah …",["1/2","1/4","1/8","1/16","1/32"],3,"20 hari = 4 waktu paruh, sehingga tersisa (1/2)⁴ = 1/16 bagian."),
+Q("mcma","Gelombang dan Optik",2,"","Pilih semua pernyataan yang benar tentang gelombang elektromagnetik.",["Gelombang elektromagnetik dapat merambat di ruang hampa.","Sinar-X mempunyai frekuensi lebih tinggi daripada cahaya tampak.","Gelombang radio merambat lebih cepat daripada cahaya di ruang hampa.","Sinar inframerah terasa sebagai panas.","Semua gelombang elektromagnetik mempunyai panjang gelombang yang sama."],[0,1,3],"Semua gelombang elektromagnetik merambat dengan cepat rambat yang sama di ruang hampa, tetapi frekuensi dan panjang gelombangnya berbeda."),
+Q("pg","Mekanika",3,"","Sebuah roda berjari-jari 0,5 m diberi gaya tangensial 20 N pada tepinya. Momen gaya (torsi) yang bekerja pada roda adalah …",["5 N·m","10 N·m","20 N·m","40 N·m","100 N·m"],1,"τ = F × r = 20 × 0,5 = 10 N·m."),
+Q("pg","Mekanika",3,"Stimulus untuk soal 25.<p>Grafik kecepatan–waktu sebuah benda: kecepatan naik lurus dari 0 menjadi 20 m/s dalam 4 sekon pertama, lalu tetap 20 m/s selama 6 sekon berikutnya.</p>","Jarak total yang ditempuh benda selama 10 sekon adalah …",["80 m","120 m","160 m","200 m","240 m"],2,"Jarak = luas di bawah grafik v–t = luas segitiga (½×4×20 = 40 m) + luas persegi panjang (6×20 = 120 m) = 160 m.")
+]});
+/* Seimbangkan posisi kunci: rotasi opsi secara deterministik agar kunci tidak menumpuk pada satu huruf. */
+(function(){
+  var pgTargets=[2,0,4,1,3,3,1,4,0,2],pgN=0,mcN=0,bsN=0;
+  function rot(arr,r){r=((r%arr.length)+arr.length)%arr.length;return arr.slice(r).concat(arr.slice(0,r));}
+  SUBJECTS.forEach(function(sub){sub.qs.forEach(function(q){
+    if(q.t==="pg"){var target=pgTargets[pgN++%pgTargets.length];
+      var r=q.k-target;q.o=rot(q.o,r);q.k=target;}
+    else if(q.t==="mcma"){var r2=(mcN++*2+1)%q.o.length;q.o=rot(q.o,r2);
+      q.k=q.k.map(function(k){return (k-r2+q.o.length)%q.o.length;}).sort(function(a,b){return a-b;});}
+    else{var r3=bsN++%q.o.length;q.o=rot(q.o,r3);q.k=rot(q.k,r3);}
+  });});
+})();
+/* ===== Mesin CBT ===== */
+var LETTERS=["A","B","C","D","E","F"];
+var TYPE_LABEL={pg:"Pilihan Ganda",mcma:"Pilihan Ganda Kompleks (MCMA)",bs:"Kategori Benar / Salah"};
+var LEVEL_LABEL={1:"Level 1 · Pemahaman",2:"Level 2 · Aplikasi",3:"Level 3 · Penalaran / HOTS"};
+var state=null;
+function freshState(){
+  var s={screen:"home",mode:"simulasi",participant:{name:"",school:"",klass:"",number:""},
+    subjIdx:0,qIdx:0,answers:{},flags:{},checked:{},remaining:{},submitted:{},
+    paused:false,autosavedAt:null,startedAt:null,finishedAt:null,reviewFilter:"all",reviewWrongOnly:false};
+  SUBJECTS.forEach(function(sub){
+    s.answers[sub.id]=sub.qs.map(function(q){
+      if(q.t==="mcma")return[];
+      if(q.t==="bs")return q.o.map(function(){return null;});
+      return null;
+    });
+    s.flags[sub.id]=sub.qs.map(function(){return false;});
+    s.checked[sub.id]=sub.qs.map(function(){return false;});
+    s.remaining[sub.id]=sub.minutes*60;
+    s.submitted[sub.id]=false;
+  });
+  return s;
+}
+state=freshState();
+function $(id){return document.getElementById(id);}
+function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function stripHtml(t){var d=document.createElement("div");d.innerHTML=t;return d.textContent||"";}
+function fmtTime(sec){sec=Math.max(0,sec);var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
+  function p(n){return (n<10?"0":"")+n;} return (h>0?p(h)+":":"")+p(m)+":"+p(s);}
+function nowClock(){var d=new Date();function p(n){return (n<10?"0":"")+n;}
+  return p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds());}
+function curSub(){return SUBJECTS[state.subjIdx];}
+function isAnswered(sub,i){var a=state.answers[sub.id][i],q=sub.qs[i];
+  if(q.t==="mcma")return a.length>0;
+  if(q.t==="bs")return a.every(function(v){return v!==null;});
+  return a!==null;}
+function counts(sub){var ans=0,flag=0;sub.qs.forEach(function(q,i){
+  if(isAnswered(sub,i))ans++; if(state.flags[sub.id][i])flag++;});
+  return{answered:ans,unanswered:sub.qs.length-ans,flagged:flag};}
+function scoreQ(q,a){
+  if(q.t==="pg")return a===q.k?1:0;
+  if(q.t==="mcma"){if(!a||!a.length)return 0;var hit=0,miss=0;
+    a.forEach(function(i){if(q.k.indexOf(i)>=0)hit++;else miss++;});
+    return Math.max(0,(hit-miss)/q.k.length);}
+  var ok=0;q.o.forEach(function(_,i){if(a&&a[i]===q.k[i])ok++;});
+  return ok/q.o.length;
+}
+function weight(q){return q.l===1?1:(q.l===2?1.25:1.5);}
+function subjectResult(sub){var num=0,den=0,full=0,partial=0,zero=0;
+  sub.qs.forEach(function(q,i){var sc=scoreQ(q,state.answers[sub.id][i]);
+    num+=sc*weight(q);den+=weight(q);
+    if(sc>=0.999)full++;else if(sc>0)partial++;else zero++;});
+  var prop=den?num/den:0;
+  return{prop:prop,estimate:Math.round(200+600*prop),full:full,partial:partial,zero:zero,total:sub.qs.length};}
+function answerText(q,a){
+  if(q.t==="pg")return a===null||a===undefined?"(kosong)":LETTERS[a]+". "+stripHtml(q.o[a]);
+  if(q.t==="mcma")return(!a||!a.length)?"(kosong)":a.slice().sort(function(x,y){return x-y;}).map(function(i){return LETTERS[i];}).join(", ");
+  return q.o.map(function(_,i){return (i+1)+":"+(a&&a[i]===true?"Benar":(a&&a[i]===false?"Salah":"-"));}).join("; ");
+}
+function keyText(q){
+  if(q.t==="pg")return LETTERS[q.k]+". "+stripHtml(q.o[q.k]);
+  if(q.t==="mcma")return q.k.map(function(i){return LETTERS[i];}).join(", ");
+  return q.o.map(function(_,i){return (i+1)+":"+(q.k[i]?"Benar":"Salah");}).join("; ");
+}
+function autosave(){state.autosavedAt=nowClock();var el=$("autosave-note");
+  if(el)el.textContent="Tersimpan otomatis "+state.autosavedAt;}
+function download(name,content,type){var blob=new Blob([content],{type:type||"text/plain;charset=utf-8"});
+  var url=URL.createObjectURL(blob);var a=document.createElement("a");
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(url);a.remove();},400);}
+function modal(html){$("modal-root").innerHTML='<div class="modal-back" role="dialog" aria-modal="true"><div class="modal">'+html+"</div></div>";}
+function closeModal(){$("modal-root").innerHTML="";}
+
+/* ----- Layar awal / check-in ----- */
+function renderHome(){
+  state.screen="home";
+  var rows=SUBJECTS.map(function(s,i){return "<tr><td>"+(i+1)+". "+esc(s.name)+"</td><td class='num'>"+s.qs.length+" soal</td><td class='num'>"+s.minutes+" menit</td></tr>";}).join("");
+  $("app").innerHTML='<div class="wrap">'
+  +'<div class="hero"><span class="tag">TKA SMA · IPA · Set 4</span><span class="tag">135 soal orisinal</span><span class="tag">Materi s.d. pertengahan semester 5</span>'
+  +"<h1>Simulasi TKA SMA IPA Set 4</h1>"
+  +"<p>Paket lengkap lima mata uji dengan timer per mata uji, tiga bentuk soal (pilihan ganda A–E, pilihan ganda kompleks/MCMA, dan kategori Benar/Salah), stimulus konteks termasuk soal grup, serta tiga level kognitif termasuk penalaran HOTS.</p></div>"
+  +'<div class="grid2" style="margin-top:16px"><section class="card"><h2 style="margin-top:0">Paket mata uji</h2>'
+  +"<table><tr><th>Mata uji</th><th>Soal</th><th>Waktu</th></tr>"+rows
+  +'<tr><th>Total</th><th class="num">135 soal</th><th class="num">345 menit</th></tr></table>'
+  +'<p class="small muted">Skor akhir berupa <b>estimasi internal skala 200–800 per mata uji</b> dan <b>bukan skor resmi</b> TKA.</p></section>'
+  +'<section class="card"><h2 style="margin-top:0">Check-in peserta</h2>'
+  +'<label class="f" for="in-name">Nama peserta *</label><input type="text" id="in-name" autocomplete="name" placeholder="Nama lengkap" value="'+esc(state.participant.name)+'">'
+  +'<label class="f" for="in-school">Sekolah</label><input type="text" id="in-school" placeholder="Nama sekolah" value="'+esc(state.participant.school)+'">'
+  +'<div class="grid2"><div><label class="f" for="in-class">Kelas</label><input type="text" id="in-class" placeholder="mis. XII IPA 2" value="'+esc(state.participant.klass)+'"></div>'
+  +'<div><label class="f" for="in-number">Nomor peserta</label><input type="text" id="in-number" placeholder="Opsional" value="'+esc(state.participant.number)+'"></div></div>'
+  +'<label class="f">Mode pengerjaan</label><div class="modegrid">'
+  +'<button type="button" class="mode" id="mode-simulasi" aria-pressed="'+(state.mode==="simulasi")+'" onclick="App.setMode(\'simulasi\')"><b>Mode Simulasi</b><span>Timer berjalan dan mata uji terkirim otomatis saat waktu habis. Pembahasan dibuka setelah semua mata uji selesai.</span></button>'
+  +'<button type="button" class="mode" id="mode-latihan" aria-pressed="'+(state.mode==="latihan")+'" onclick="App.setMode(\'latihan\')"><b>Mode Latihan</b><span>Timer dapat dijeda, urutan mata uji bebas, dan setiap soal dapat diperiksa langsung beserta pembahasannya.</span></button>'
+  +"</div>"
+  +'<div class="btnrow"><button class="btn primary" onclick="App.startExam()">Mulai simulasi</button>'
+  +'<label class="btn" for="restore-file" style="min-height:44px">Pulihkan cadangan progres</label>'
+  +'<input type="file" id="restore-file" accept=".json,application/json" class="hidden" onchange="App.restoreProgress(event)"></div>'
+  +'<p class="small muted">Jawaban tersimpan otomatis selama sesi ini. Gunakan tombol cadangan progres di dalam ujian bila ingin menyimpan berkas dan melanjutkannya nanti.</p>'
+  +"</section></div>"
+  +'<section class="card" style="margin-top:16px"><h2 style="margin-top:0">Tata cara CBT</h2><ul class="rules">'
+  +"<li>Setiap mata uji mempunyai timer sendiri. Pada mode Simulasi, mata uji <b>terkirim otomatis</b> ketika waktu habis dan tidak dapat dibuka kembali.</li>"
+  +"<li>Gunakan panel nomor untuk berpindah soal. Warna hijau berarti sudah dijawab, titik kuning berarti <b>ragu-ragu</b>, dan tombol khusus melompat ke soal yang <b>belum dijawab</b>.</li>"
+  +"<li>Soal MCMA dapat mempunyai lebih dari satu jawaban benar; soal Benar/Salah harus dijawab untuk setiap pernyataan.</li>"
+  +"<li>Sebelum mengirim mata uji akan muncul konfirmasi berisi jumlah terjawab, ragu-ragu, dan belum dijawab.</li>"
+  +"<li>Di akhir tersedia laporan skor estimasi, analisis per elemen dan level kognitif, pembahasan, serta unduhan <i>error log</i> CSV.</li>"
+  +"</ul></section>"
+  +"<footer>Simulasi TKA SMA IPA Set 4 · Soal orisinal untuk latihan · Skor estimasi bukan skor resmi</footer></div>";
+  window.scrollTo(0,0);
+}
+
+/* ----- Transisi antar mata uji ----- */
+function renderIntro(){
+  state.screen="intro";
+  var sub=curSub(),done=SUBJECTS.filter(function(s){return state.submitted[s.id];}).length;
+  var list=SUBJECTS.map(function(s,i){
+    var c=counts(s),status=state.submitted[s.id]?"Selesai":(c.answered>0?"Berlangsung · "+c.answered+"/"+s.qs.length+" terjawab":"Belum dimulai");
+    var btn="";
+    if(state.mode==="latihan"&&!state.submitted[s.id])
+      btn='<button class="btn" onclick="App.openSubject('+i+')">'+(c.answered>0?"Lanjutkan":"Kerjakan")+"</button>";
+    else if(state.submitted[s.id])btn='<span class="tag teal">Terkirim</span>';
+    return "<tr><td>"+(i+1)+". "+esc(s.name)+"<br><span class='small muted'>"+status+"</span></td><td class='num'>"+s.qs.length+" soal<br>"+s.minutes+" menit</td><td>"+btn+"</td></tr>";
+  }).join("");
+  var allDone=done===SUBJECTS.length;
+  var main="";
+  if(allDone){
+    main='<div class="btnrow"><button class="btn primary" onclick="App.showResults()">Lihat laporan hasil</button></div>';
+  }else if(state.mode==="simulasi"){
+    main="<p>Mata uji berikutnya: <b>"+esc(sub.name)+"</b> — "+sub.qs.length+" soal dalam "+sub.minutes+" menit. Timer mulai berjalan begitu Anda menekan tombol mulai, dan mata uji terkirim otomatis saat waktu habis.</p>"
+      +'<div class="btnrow"><button class="btn primary" onclick="App.openSubject('+state.subjIdx+')">Mulai '+esc(sub.short)+"</button></div>";
+  }else{
+    main="<p>Mode Latihan: pilih mata uji mana pun pada tabel di bawah. Timer dapat dijeda dan setiap soal dapat diperiksa langsung.</p>";
+  }
+  if(done>0&&!allDone)main+='<div class="btnrow"><button class="btn" onclick="App.showResults()">Lihat laporan sementara ('+done+" mata uji selesai)</button></div>";
+  $("app").innerHTML='<div class="wrap"><section class="card">'
+    +'<span class="tag teal">'+(state.mode==="simulasi"?"Mode Simulasi":"Mode Latihan")+'</span><span class="tag">'+esc(state.participant.name)+"</span>"
+    +"<h1>"+(allDone?"Semua mata uji selesai":"Persiapan mata uji")+"</h1>"
+    +'<div class="progress" aria-hidden="true"><i style="width:'+(done/SUBJECTS.length*100)+'%"></i></div>'
+    +'<p class="muted">'+done+" dari "+SUBJECTS.length+" mata uji telah terkirim.</p>"+main
+    +"<h2>Daftar mata uji</h2><table>"+list+"</table>"
+    +'<div class="btnrow"><button class="btn" onclick="App.backupProgress()">Unduh cadangan progres (JSON)</button></div>'
+    +"</section></div>";
+  window.scrollTo(0,0);
+}
+
+/* ----- Layar ujian ----- */
+function optionClass(q,i,sel,checked){
+  var cls="opt"+(sel?" sel":"");
+  if(checked){
+    var isKey=q.t==="pg"?i===q.k:q.k.indexOf(i)>=0;
+    if(isKey)cls+=" correct";else if(sel)cls+=" wrong";
+  }
+  return cls;
+}
+function renderExam(){
+  state.screen="exam";
+  var sub=curSub(),q=sub.qs[state.qIdx],i=state.qIdx,a=state.answers[sub.id][i];
+  var c=counts(sub),checked=state.checked[sub.id][i]&&state.mode==="latihan";
+  var flagged=state.flags[sub.id][i];
+  var opts="";
+  if(q.t==="bs"){
+    opts='<div class="opts">'+q.o.map(function(stmt,j){
+      var v=a[j];
+      return '<div class="bsrow"><div>'+(j+1)+". "+stmt+'</div><div class="bsbtns">'
+        +'<button class="bsbtn'+(v===true?" sel-b":"")+'" aria-pressed="'+(v===true)+'" onclick="App.answerBS('+j+',true)">Benar</button>'
+        +'<button class="bsbtn'+(v===false?" sel-s":"")+'" aria-pressed="'+(v===false)+'" onclick="App.answerBS('+j+',false)">Salah</button>'
+        +"</div></div>";
+    }).join("")+"</div>";
+  }else{
+    opts='<div class="opts">'+q.o.map(function(opt,j){
+      var sel=q.t==="pg"?a===j:a.indexOf(j)>=0;
+      return '<button class="'+optionClass(q,j,sel,checked)+'" aria-pressed="'+sel+'" onclick="App.answerOpt('+j+')">'
+        +'<span class="letter">'+LETTERS[j]+'</span><span>'+opt+"</span></button>";
+    }).join("")+"</div>"
+    +(q.t==="mcma"?'<p class="small muted">Pilih semua jawaban yang benar. Skor sebagian diberikan dengan pengurangan untuk pilihan yang keliru.</p>':"");
+  }
+  var feedback="";
+  if(checked){
+    var sc=scoreQ(q,a);
+    var cls=sc>=0.999?"ok":(sc>0?"part":"no");
+    var head=sc>=0.999?"Benar.":(sc>0?"Sebagian benar ("+Math.round(sc*100)+"% skor soal ini).":"Belum tepat.");
+    feedback='<div class="feedback '+cls+'"><b>'+head+'</b><p><b>Kunci:</b> '+esc(keyText(q))+"</p><p><b>Pembahasan:</b> "+q.p+"</p></div>";
+  }
+  var nav=sub.qs.map(function(qq,j){
+    var cls="navnum"+(isAnswered(sub,j)?" answered":"")+(j===i?" current":"")+(state.flags[sub.id][j]?" flagged":"");
+    return '<button class="'+cls+'" aria-label="Soal '+(j+1)+'" onclick="App.gotoQ('+j+')">'+(j+1)+"</button>";
+  }).join("");
+  $("app").innerHTML=
+    '<header class="examhead"><div><div class="subj">'+esc(sub.name)+'</div>'
+    +'<div class="autosave">'+esc(state.participant.name)+" · "+(state.mode==="simulasi"?"Mode Simulasi":"Mode Latihan")
+    +' · <span id="autosave-note">'+(state.autosavedAt?"Tersimpan otomatis "+state.autosavedAt:"Autosave aktif")+"</span></div></div>"
+    +'<div class="timer'+(state.remaining[sub.id]<=300?" warn":"")+'" id="timer" aria-label="Sisa waktu">'+fmtTime(state.remaining[sub.id])+"</div></header>"
+    +'<div class="wrap"><div class="examgrid"><main class="card">'
+    +'<div class="kv"><span class="tag teal">Soal '+(i+1)+" dari "+sub.qs.length+'</span><span class="tag">'+esc(q.e)+'</span><span class="tag">'+LEVEL_LABEL[q.l]+'</span><span class="tag amber">'+TYPE_LABEL[q.t]+"</span></div>"
+    +(q.s?'<div class="stimulus"><div class="slabel">Stimulus</div>'+q.s+"</div>":"")
+    +'<div class="stem">'+q.q+"</div>"+opts+feedback
+    +'<div class="btnrow">'
+    +'<button class="btn" '+(i===0?"disabled":"")+' onclick="App.gotoQ('+(i-1)+')">← Sebelumnya</button>'
+    +'<button class="btn" aria-pressed="'+flagged+'" onclick="App.toggleFlag()">'+(flagged?"★ Ragu-ragu (aktif)":"☆ Tandai ragu-ragu")+"</button>"
+    +(state.mode==="latihan"?'<button class="btn teal" onclick="App.checkAnswer()">Periksa jawaban</button>':"")
+    +'<button class="btn primary" '+(i===sub.qs.length-1?"disabled":"")+' onclick="App.gotoQ('+(i+1)+')">Berikutnya →</button>'
+    +"</div></main>"
+    +'<aside class="card navpanel"><h3 style="margin-top:0">Navigasi soal</h3>'
+    +'<div class="progress"><i style="width:'+(c.answered/sub.qs.length*100)+'%"></i></div>'
+    +'<p class="small muted">'+c.answered+" terjawab · "+c.unanswered+" belum dijawab · "+c.flagged+" ragu-ragu</p>"
+    +'<div class="navnums">'+nav+"</div>"
+    +'<div class="legend"><span><span class="dot" style="background:var(--teal)"></span>Terjawab</span>'
+    +'<span><span class="dot"></span>Belum dijawab</span><span><span class="dot" style="background:var(--amber);border-radius:50%"></span>Ragu-ragu</span></div>'
+    +'<div class="btnrow"><button class="btn" onclick="App.nextUnanswered()">Soal belum dijawab</button>'
+    +(state.mode==="latihan"?'<button class="btn" onclick="App.togglePause()">'+(state.paused?"▶ Lanjutkan timer":"⏸ Jeda timer")+"</button>":"")
+    +'<button class="btn" onclick="App.backupProgress()">Cadangan progres</button></div>'
+    +'<div class="btnrow"><button class="btn danger" style="width:100%" onclick="App.confirmSubmit()">Selesai mata uji ini</button></div>'
+    +"</aside></div></div>";
+}
+function confirmSubmit(auto){
+  var sub=curSub(),c=counts(sub);
+  var un=[],fl=[];
+  sub.qs.forEach(function(q,i){if(!isAnswered(sub,i))un.push(i);if(state.flags[sub.id][i])fl.push(i);});
+  function chips(list){return list.length?list.map(function(i){
+    return '<button class="navnum'+(state.flags[sub.id][i]?" flagged":"")+'" onclick="closeModal();App.gotoQ('+i+')">'+(i+1)+"</button>";}).join(" "):"<span class='muted'>tidak ada</span>";}
+  modal("<h2>Konfirmasi pengiriman</h2><p>Mata uji <b>"+esc(sub.name)+"</b> akan dikirim dan tidak dapat diubah lagi.</p>"
+    +"<table><tr><td>Terjawab</td><td class='num'><b>"+c.answered+"</b> dari "+sub.qs.length+"</td></tr>"
+    +"<tr><td>Belum dijawab</td><td class='num'><b>"+c.unanswered+"</b></td></tr>"
+    +"<tr><td>Ragu-ragu</td><td class='num'><b>"+c.flagged+"</b></td></tr>"
+    +"<tr><td>Sisa waktu</td><td class='num'><b>"+fmtTime(state.remaining[sub.id])+"</b></td></tr></table>"
+    +"<h3>Belum dijawab</h3><div class='navnums'>"+chips(un)+"</div>"
+    +"<h3>Ragu-ragu</h3><div class='navnums'>"+chips(fl)+"</div>"
+    +'<div class="btnrow"><button class="btn" onclick="closeModal()">Kembali mengerjakan</button>'
+    +'<button class="btn danger" onclick="App.submitSubject(false)">Ya, kirim mata uji</button></div>');
+}
+function submitSubject(auto){
+  closeModal();
+  var sub=curSub();
+  state.submitted[sub.id]=true;state.paused=false;autosave();
+  var next=SUBJECTS.findIndex(function(s){return !state.submitted[s.id];});
+  if(next>=0)state.subjIdx=next;
+  state.qIdx=0;
+  if(auto){
+    modal("<h2>Waktu habis</h2><p>Mata uji <b>"+esc(sub.name)+"</b> telah terkirim otomatis karena waktu habis.</p>"
+      +'<div class="btnrow"><button class="btn primary" onclick="closeModal();renderIntro()">Lanjut</button></div>');
+    state.screen="intro";
+  }else{
+    renderIntro();
+  }
+}
+
+/* ----- Laporan hasil ----- */
+function aggregate(keyFn){
+  var map={};
+  SUBJECTS.forEach(function(sub){if(!state.submitted[sub.id])return;
+    sub.qs.forEach(function(q,i){var k=keyFn(sub,q);if(!map[k])map[k]={num:0,den:0,n:0};
+      map[k].num+=scoreQ(q,state.answers[sub.id][i])*weight(q);map[k].den+=weight(q);map[k].n++;});});
+  return Object.keys(map).map(function(k){return{name:k,pct:map[k].den?map[k].num/map[k].den*100:0,n:map[k].n};});
+}
+function bars(rows){
+  return rows.map(function(r){return '<div class="bar-row"><span>'+esc(r.name)+' <span class="muted">('+r.n+' soal)</span></span>'
+    +'<span class="progress"><i style="width:'+r.pct.toFixed(1)+'%"></i></span><span class="num">'+r.pct.toFixed(1)+"%</span></div>";}).join("");
+}
+function renderResults(){
+  state.screen="results";
+  var doneSubs=SUBJECTS.filter(function(s){return state.submitted[s.id];});
+  var cards=SUBJECTS.map(function(s){
+    if(!state.submitted[s.id])return '<div class="scorecard"><div class="muted small">'+esc(s.name)+'</div><div class="big">—</div><div class="of">Belum dikerjakan</div></div>';
+    var r=subjectResult(s);
+    return '<div class="scorecard"><div class="muted small">'+esc(s.name)+'</div><div class="big">'+r.estimate+'</div>'
+      +'<div class="of">estimasi skala 200–800 · bukan resmi</div>'
+      +'<p class="small">'+r.full+" benar penuh · "+r.partial+" sebagian · "+r.zero+" belum tepat<br>dari "+r.total+" soal ("+(r.prop*100).toFixed(1)+"% skor berbobot)</p></div>";
+  }).join("");
+  var avg=doneSubs.length?Math.round(doneSubs.reduce(function(t,s){return t+subjectResult(s).estimate;},0)/doneSubs.length):0;
+  var byElement=aggregate(function(sub,q){return sub.short+" · "+q.e;});
+  var byLevel=[1,2,3].map(function(l){var rows=aggregate(function(sub,q){return q.l===l?"x":"y";})
+    .filter(function(r){return r.name==="x";});return{name:LEVEL_LABEL[l],pct:rows.length?rows[0].pct:0,n:rows.length?rows[0].n:0};});
+  var weakest=byElement.slice().sort(function(a,b){return a.pct-b.pct;}).slice(0,3);
+  var review=renderReview();
+  $("app").innerHTML='<div class="wrap"><section class="card">'
+    +'<span class="tag teal">Laporan hasil</span><span class="tag">'+(state.mode==="simulasi"?"Mode Simulasi":"Mode Latihan")+"</span>"
+    +"<h1>Hasil "+esc(state.participant.name)+"</h1>"
+    +'<p class="muted">'+esc(state.participant.school||"")+(state.participant.klass?" · Kelas "+esc(state.participant.klass):"")
+    +(state.participant.number?" · No. peserta "+esc(state.participant.number):"")+"</p>"
+    +'<p>Rata-rata estimasi mata uji yang selesai: <b class="num" style="font-size:1.4rem">'+avg+'</b> <span class="muted">(skala 200–800, estimasi internal — <b>bukan skor resmi TKA</b>; skor sebagian untuk MCMA dan Benar/Salah, dibobot menurut level kognitif)</span></p>'
+    +'<div class="scorecards">'+cards+"</div>"
+    +"<h2>Analisis per level kognitif</h2>"+bars(byLevel)
+    +"<h2>Analisis per elemen</h2>"+bars(byElement)
+    +"<h2>Prioritas perbaikan</h2><ul class='rules'>"
+    +weakest.map(function(r){return "<li><b>"+esc(r.name)+"</b> — capaian "+r.pct.toFixed(1)+"%. Pelajari kembali pembahasan soal elemen ini pada daftar di bawah.</li>";}).join("")
+    +"</ul>"
+    +'<div class="btnrow"><button class="btn primary" onclick="App.downloadErrorLog()">Unduh error log (CSV)</button>'
+    +'<button class="btn" onclick="App.downloadReport()">Unduh ringkasan hasil (CSV)</button>'
+    +'<button class="btn" onclick="App.backupProgress()">Unduh cadangan progres (JSON)</button>'
+    +(doneSubs.length<SUBJECTS.length?'<button class="btn teal" onclick="renderIntro()">Lanjutkan mata uji lain</button>':"")
+    +'<button class="btn" onclick="App.confirmRestart()">Ulangi dari awal</button></div>'
+    +"</section>"
+    +'<section class="card" style="margin-top:16px"><h2 style="margin-top:0">Pembahasan</h2>'
+    +'<div class="grid2"><div><label class="f" for="rev-subj">Mata uji</label><select id="rev-subj" onchange="App.setReviewFilter(this.value)">'
+    +'<option value="all"'+(state.reviewFilter==="all"?" selected":"")+">Semua mata uji selesai</option>"
+    +doneSubs.map(function(s){return '<option value="'+s.id+'"'+(state.reviewFilter===s.id?" selected":"")+">"+esc(s.name)+"</option>";}).join("")
+    +'</select></div><div><label class="f">Tampilan</label><button class="btn" aria-pressed="'+state.reviewWrongOnly+'" onclick="App.toggleReviewWrong()">'
+    +(state.reviewWrongOnly?"Menampilkan: hanya yang belum sempurna":"Menampilkan: semua soal")+"</button></div></div>"
+    +'<div id="review-list">'+review+"</div></section>"
+    +"<footer>Skor pada laporan ini adalah estimasi latihan berskala 200–800 dan bukan skor resmi TKA.</footer></div>";
+  window.scrollTo(0,0);
+}
+function renderReview(){
+  var html="",shown=0;
+  SUBJECTS.forEach(function(sub){
+    if(!state.submitted[sub.id])return;
+    if(state.reviewFilter!=="all"&&state.reviewFilter!==sub.id)return;
+    sub.qs.forEach(function(q,i){
+      var a=state.answers[sub.id][i],sc=scoreQ(q,a);
+      if(state.reviewWrongOnly&&sc>=0.999)return;
+      shown++;
+      var status=sc>=0.999?'<span class="tag teal">Benar</span>':(sc>0?'<span class="tag amber">Sebagian · '+Math.round(sc*100)+'%</span>':'<span class="tag" style="background:var(--red-soft);color:var(--red)">Belum tepat</span>');
+      html+='<article class="review-item"><div class="kv"><span class="tag">'+esc(sub.short)+" · Soal "+(i+1)+'</span><span class="tag">'+esc(q.e)+'</span><span class="tag">'+LEVEL_LABEL[q.l]+'</span><span class="tag amber">'+TYPE_LABEL[q.t]+"</span>"+status+"</div>"
+        +(q.s?'<div class="stimulus"><div class="slabel">Stimulus</div>'+q.s+"</div>":"")
+        +'<div class="stem">'+q.q+"</div>"
+        +(q.t==="bs"?'<ul class="rules">'+q.o.map(function(o,j){return "<li>"+o+" — <b>"+(q.k[j]?"Benar":"Salah")+"</b></li>";}).join("")+"</ul>"
+          :'<ol type="A" class="rules">'+q.o.map(function(o){return "<li>"+o+"</li>";}).join("")+"</ol>")
+        +"<p><b>Jawaban Anda:</b> "+esc(answerText(q,a))+"<br><b>Kunci:</b> "+esc(keyText(q))+"</p>"
+        +"<p><b>Pembahasan:</b> "+q.p+"</p></article>";
+    });
+  });
+  return shown?html:'<p class="muted">Tidak ada soal pada tampilan ini.</p>';
+}
+function csvCell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';}
+
+/* ----- Timer ----- */
+setInterval(function(){
+  if(state.screen!=="exam"||state.paused)return;
+  var sub=curSub();
+  if(state.remaining[sub.id]>0)state.remaining[sub.id]--;
+  var el=$("timer");
+  if(el){el.textContent=fmtTime(state.remaining[sub.id]);
+    el.classList.toggle("warn",state.remaining[sub.id]<=300);}
+  if(state.remaining[sub.id]<=0){
+    if(state.mode==="simulasi"){submitSubject(true);}
+    else if(!state._timeWarned){state._timeWarned=true;
+      modal("<h2>Waktu latihan habis</h2><p>Waktu mata uji <b>"+esc(sub.name)+"</b> sudah habis. Pada mode Latihan Anda boleh tetap melanjutkan atau mengirim mata uji ini.</p>"
+      +'<div class="btnrow"><button class="btn" onclick="closeModal()">Tetap melanjutkan</button>'
+      +'<button class="btn danger" onclick="App.submitSubject(false)">Kirim mata uji</button></div>');}
+  }
+},1000);
+window.addEventListener("beforeunload",function(e){
+  if(state.screen==="exam"){e.preventDefault();e.returnValue="";}
+});
+
+/* ----- Aksi publik ----- */
+var App={
+  setMode:function(m){state.mode=m;
+    $("mode-simulasi").setAttribute("aria-pressed",m==="simulasi");
+    $("mode-latihan").setAttribute("aria-pressed",m==="latihan");},
+  startExam:function(){
+    var name=$("in-name").value.trim();
+    if(!name){modal("<h2>Check-in belum lengkap</h2><p>Isi nama peserta terlebih dahulu untuk memulai.</p>"
+      +'<div class="btnrow"><button class="btn primary" onclick="closeModal()">Kembali</button></div>');return;}
+    state.participant={name:name,school:$("in-school").value.trim(),
+      klass:$("in-class").value.trim(),number:$("in-number").value.trim()};
+    if(!state.startedAt)state.startedAt=new Date().toISOString();
+    autosave();renderIntro();
+  },
+  openSubject:function(i){state.subjIdx=i;state.qIdx=0;state.paused=false;state._timeWarned=false;renderExam();window.scrollTo(0,0);},
+  gotoQ:function(i){var sub=curSub();state.qIdx=Math.max(0,Math.min(sub.qs.length-1,i));autosave();renderExam();window.scrollTo(0,0);},
+  answerOpt:function(j){var sub=curSub(),q=sub.qs[state.qIdx];
+    if(q.t==="pg")state.answers[sub.id][state.qIdx]=j;
+    else{var a=state.answers[sub.id][state.qIdx],p=a.indexOf(j);
+      if(p>=0)a.splice(p,1);else a.push(j);}
+    state.checked[sub.id][state.qIdx]=false;autosave();renderExam();},
+  answerBS:function(j,v){var sub=curSub();
+    state.answers[sub.id][state.qIdx][j]=v;
+    state.checked[sub.id][state.qIdx]=false;autosave();renderExam();},
+  toggleFlag:function(){var sub=curSub();
+    state.flags[sub.id][state.qIdx]=!state.flags[sub.id][state.qIdx];
+    autosave();renderExam();},
+  checkAnswer:function(){var sub=curSub();
+    if(!isAnswered(sub,state.qIdx)){
+      modal("<h2>Belum dijawab</h2><p>Jawab soal ini terlebih dahulu, lalu tekan Periksa jawaban.</p>"
+      +'<div class="btnrow"><button class="btn primary" onclick="closeModal()">Kembali</button></div>');return;}
+    state.checked[sub.id][state.qIdx]=true;renderExam();},
+  nextUnanswered:function(){var sub=curSub();
+    for(var k=1;k<=sub.qs.length;k++){var i=(state.qIdx+k)%sub.qs.length;
+      if(!isAnswered(sub,i)){App.gotoQ(i);return;}}
+    modal("<h2>Semua soal terjawab</h2><p>Tidak ada soal yang belum dijawab pada mata uji ini.</p>"
+      +'<div class="btnrow"><button class="btn primary" onclick="closeModal()">Kembali</button></div>');},
+  togglePause:function(){state.paused=!state.paused;renderExam();},
+  confirmSubmit:function(){confirmSubmit(false);},
+  submitSubject:function(auto){submitSubject(auto);},
+  showResults:function(){renderResults();},
+  setReviewFilter:function(v){state.reviewFilter=v;$("review-list").innerHTML=renderReview();},
+  toggleReviewWrong:function(){state.reviewWrongOnly=!state.reviewWrongOnly;renderResults();},
+  downloadErrorLog:function(){
+    var rows=[["Mata Uji","Nomor Soal","Elemen","Level Kognitif","Bentuk Soal","Skor Soal (%)","Jawaban Peserta","Kunci","Pembahasan"]];
+    SUBJECTS.forEach(function(sub){if(!state.submitted[sub.id])return;
+      sub.qs.forEach(function(q,i){var sc=scoreQ(q,state.answers[sub.id][i]);
+        if(sc>=0.999)return;
+        rows.push([sub.name,i+1,q.e,LEVEL_LABEL[q.l],TYPE_LABEL[q.t],Math.round(sc*100),
+          answerText(q,state.answers[sub.id][i]),keyText(q),stripHtml(q.p)]);});});
+    if(rows.length===1)rows.push(["-","-","Tidak ada soal yang belum sempurna","-","-","100","-","-","Semua soal benar penuh."]);
+    download("error-log-tka-ipa-set-4.csv","\ufeff"+rows.map(function(r){return r.map(csvCell).join(",");}).join("\r\n"),"text/csv;charset=utf-8");
+  },
+  downloadReport:function(){
+    var rows=[["Nama",state.participant.name],["Sekolah",state.participant.school],
+      ["Kelas",state.participant.klass],["Nomor Peserta",state.participant.number],
+      ["Mode",state.mode],["Catatan","Skor estimasi internal 200-800, bukan skor resmi TKA"],[],
+      ["Mata Uji","Skor Estimasi (200-800)","Benar Penuh","Sebagian","Belum Tepat","Total Soal","Skor Berbobot (%)"]];
+    SUBJECTS.forEach(function(s){if(!state.submitted[s.id]){rows.push([s.name,"belum dikerjakan","","","",s.qs.length,""]);return;}
+      var r=subjectResult(s);rows.push([s.name,r.estimate,r.full,r.partial,r.zero,r.total,(r.prop*100).toFixed(1)]);});
+    download("laporan-tka-ipa-set-4.csv","\ufeff"+rows.map(function(r){return r.map(csvCell).join(",");}).join("\r\n"),"text/csv;charset=utf-8");
+  },
+  backupProgress:function(){
+    var data={app:"simulasi-tka-sma-ipa-set-4",version:1,savedAt:new Date().toISOString(),
+      mode:state.mode,participant:state.participant,subjIdx:state.subjIdx,
+      answers:state.answers,flags:state.flags,remaining:state.remaining,submitted:state.submitted};
+    download("cadangan-progres-tka-ipa-set-4.json",JSON.stringify(data,null,2),"application/json");
+  },
+  restoreProgress:function(ev){
+    var file=ev.target.files&&ev.target.files[0];if(!file)return;
+    var reader=new FileReader();
+    reader.onload=function(){
+      try{
+        var data=JSON.parse(reader.result);
+        if(data.app!=="simulasi-tka-sma-ipa-set-4")throw new Error("format");
+        var s=freshState();
+        s.mode=data.mode==="latihan"?"latihan":"simulasi";
+        s.participant=data.participant||s.participant;
+        SUBJECTS.forEach(function(sub){
+          if(data.answers&&data.answers[sub.id]&&data.answers[sub.id].length===sub.qs.length)s.answers[sub.id]=data.answers[sub.id];
+          if(data.flags&&data.flags[sub.id])s.flags[sub.id]=data.flags[sub.id];
+          if(data.remaining&&typeof data.remaining[sub.id]==="number")s.remaining[sub.id]=data.remaining[sub.id];
+          if(data.submitted)s.submitted[sub.id]=!!data.submitted[sub.id];
+        });
+        var next=SUBJECTS.findIndex(function(x){return !s.submitted[x.id];});
+        s.subjIdx=next>=0?next:0;s.startedAt=new Date().toISOString();
+        state=s;autosave();
+        if(state.participant.name)renderIntro();else renderHome();
+      }catch(e){
+        modal("<h2>Cadangan tidak terbaca</h2><p>Berkas tersebut bukan cadangan progres Simulasi TKA SMA IPA Set 4 yang valid.</p>"
+        +'<div class="btnrow"><button class="btn primary" onclick="closeModal()">Kembali</button></div>');
+      }
+    };
+    reader.readAsText(file);
+  },
+  confirmRestart:function(){
+    modal("<h2>Ulangi dari awal?</h2><p>Seluruh jawaban dan hasil pada sesi ini akan dihapus. Unduh error log atau cadangan progres terlebih dahulu bila masih diperlukan.</p>"
+    +'<div class="btnrow"><button class="btn" onclick="closeModal()">Batal</button>'
+    +'<button class="btn danger" onclick="App.restart()">Ya, ulangi</button></div>');
+  },
+  restart:function(){closeModal();state=freshState();renderHome();}
+};
+renderHome();
+</script>
+</body>
+</html>

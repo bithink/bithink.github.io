@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Simulasi TKA SMA IPS Set 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f4;--panel:#fff;--panel2:#f6f8fa;--ink:#16222e;--mut:#5b6b7a;--line:#d8e0e8;--navy:#123a5c;--navy2:#0d2c46;--teal:#0e7c86;--amber:#c47b12;--amberbg:#fdf3e0;--green:#177245;--greenbg:#e6f4ec;--red:#b3261e;--redbg:#fdecea;--sel:#e3eefb;--selbd:#2f6fb4;--shadow:0 10px 30px rgba(18,45,70,.10)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d141b;--panel:#16212c;--panel2:#1b2836;--ink:#e8eff6;--mut:#9db0c2;--line:#2b3d4f;--navy:#1d4e79;--navy2:#143754;--teal:#2aa7b5;--amber:#e8a63d;--amberbg:#33270f;--green:#4cc38a;--greenbg:#123324;--red:#ff8a80;--redbg:#3a1714;--sel:#1d3a5c;--selbd:#6aa9e0;--shadow:0 10px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{font:inherit}button{cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 64px}
+.hero{background:linear-gradient(135deg,var(--navy2),var(--navy) 55%,var(--teal));color:#fff;border-radius:20px;padding:28px;box-shadow:var(--shadow)}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:700;letter-spacing:.04em}
+.hero h1{margin:12px 0 8px;font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.15}
+.hero p{margin:0;max-width:760px;color:#dcebf7}
+.hero .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hero .stats span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 14px;font-weight:600;font-size:.92rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-top:18px}
+.card h2{margin:0 0 6px;font-size:1.25rem}.sub{color:var(--mut);margin:0 0 16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label.f{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+input[type=text]{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--ink);min-height:48px}
+input[type=text]:focus{outline:2px solid var(--selbd);border-color:var(--selbd)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.mode{border:2px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:14px;padding:16px;text-align:left;min-height:44px}
+.mode b{display:block;font-size:1.05rem}.mode span{color:var(--mut);font-size:.9rem}
+.mode.on{border-color:var(--teal);background:var(--sel)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-weight:800;min-height:48px}
+.btn:hover{background:var(--teal)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:var(--panel2);color:var(--ink);border:1.5px solid var(--line)}
+.btn.warn{background:var(--amber);color:#fff}.btn.danger{background:var(--red);color:#fff}
+.btn.small{padding:8px 14px;min-height:40px;font-size:.92rem}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:800;background:var(--sel);color:var(--ink)}
+.pill.done{background:var(--greenbg);color:var(--green)}.pill.time{background:var(--amberbg);color:var(--amber)}
+.note{background:var(--amberbg);border-radius:12px;padding:14px 16px;font-size:.93rem}
+ul.tight{margin:8px 0;padding-left:20px}ul.tight li{margin:5px 0}
+.hidden{display:none!important}
+/* Exam */
+.examtop{position:sticky;top:0;z-index:20;background:var(--navy2);color:#fff;border-radius:0 0 16px 16px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:var(--shadow)}
+.examtop .who{font-size:.88rem;color:#c9dcee}
+.timer{font-variant-numeric:tabular-nums;font-size:1.45rem;font-weight:800;background:rgba(255,255,255,.12);padding:4px 16px;border-radius:12px}
+.timer.low{background:var(--red);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.65}}
+@media(prefers-reduced-motion:reduce){.timer.low{animation:none}html{scroll-behavior:auto}}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:14px 0 4px}
+.prog i{display:block;height:100%;background:var(--teal);transition:width .3s}
+.examgrid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:start;margin-top:14px}
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.stim{font-family:"Source Serif 4",Georgia,serif;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px;white-space:pre-line;font-size:1.02rem}
+.stim b{font-family:"Plus Jakarta Sans",sans-serif}
+.qtext{font-size:1.08rem;font-weight:600;white-space:pre-line;margin:0 0 16px}
+.opt{display:flex;gap:12px;width:100%;text-align:left;align-items:flex-start;background:var(--panel2);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:13px 15px;margin:9px 0;min-height:48px}
+.opt .let{flex:0 0 30px;height:30px;border-radius:50%;border:2px solid var(--mut);display:grid;place-items:center;font-weight:800;font-size:.9rem}
+.opt.on{border-color:var(--selbd);background:var(--sel)}.opt.on .let{background:var(--selbd);color:#fff;border-color:var(--selbd)}
+.opt.right{border-color:var(--green);background:var(--greenbg)}.opt.wrongpick{border-color:var(--red);background:var(--redbg)}
+.bsrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;background:var(--panel2);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:9px 0}
+.bsbtn{border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:9px 14px;font-weight:800;min-height:44px;min-width:76px}
+.bsbtn.on-b{background:var(--green);color:#fff;border-color:var(--green)}
+.bsbtn.on-s{background:var(--red);color:#fff;border-color:var(--red)}
+.qnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:20px}
+.feedback{border-radius:14px;padding:16px;margin-top:16px}
+.feedback.ok{background:var(--greenbg)}.feedback.no{background:var(--redbg)}
+.navgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.navbtn{position:relative;border:2px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:10px;min-height:44px;font-weight:700}
+.navbtn.answered{background:var(--teal);color:#fff;border-color:var(--teal)}
+.navbtn.cur{outline:3px solid var(--amber);outline-offset:1px}
+.navbtn .flag{position:absolute;top:-7px;right:-4px;background:var(--amber);color:#fff;font-size:.62rem;border-radius:99px;padding:1px 6px}
+.legend{font-size:.85rem;color:var(--mut);margin-top:12px;line-height:1.9}
+.dot{display:inline-block;width:13px;height:13px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1.5px solid var(--line)}
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(8,20,32,.62);z-index:50;display:grid;place-items:center;padding:16px}
+.modal{background:var(--panel);color:var(--ink);border-radius:18px;max-width:520px;width:100%;padding:24px;box-shadow:var(--shadow);max-height:88vh;overflow:auto}
+.modal h3{margin:0 0 10px;font-size:1.2rem}
+.modal .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+/* report */
+.scoregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.scorebox{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px}
+.scorebox .big{font-size:2.1rem;font-weight:800;color:var(--navy)}
+@media(prefers-color-scheme:dark){.scorebox .big{color:#8fc3ee}}
+.bar{height:9px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+.rev{border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;background:var(--panel2)}
+.rev .ansline{font-size:.95rem}.rev details{margin-top:8px}.rev summary{cursor:pointer;font-weight:700;min-height:32px;padding:4px 0}
+.kv{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:860px){.examgrid{grid-template-columns:1fr}.grid2,.modes{grid-template-columns:1fr}.hero{padding:22px}.card{padding:18px}
+table.resp thead{display:none}table.resp tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}table.resp td{display:block;border:0;padding:3px 2px}
+.bsrow{grid-template-columns:1fr auto auto}.bsbtn{min-width:64px;padding:9px 8px}}
+@media print{.examtop,.qnav,.no-print{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div id="modalroot"></div>
+<script>
+"use strict";
+const SUBJECTS=[
+ {id:"bi",name:"Bahasa Indonesia dan Literasi",short:"B. Indonesia",time:75,desc:"Memahami, menganalisis, dan mengevaluasi teks informasi, teks sastra, serta kebahasaan."},
+ {id:"en",name:"Bahasa Inggris",short:"B. Inggris",time:75,desc:"Reading comprehension, vocabulary in context, grammar, and inference."},
+ {id:"mtk",name:"Matematika dan Numerasi",short:"Matematika",time:75,desc:"Bilangan, aljabar, geometri, fungsi, serta data dan peluang dalam konteks."},
+ {id:"eko",name:"Pilihan 1 — Ekonomi",short:"Ekonomi",time:60,desc:"Mikro dan makroekonomi, pasar, kebijakan ekonomi, dan literasi keuangan."},
+ {id:"sej",name:"Pilihan 2 — Sejarah",short:"Sejarah",time:60,desc:"Sejarah Indonesia dan dunia: menganalisis sumber, sebab-akibat, dan kesinambungan."}
+];
+const Q=[];
+function add(sub,el,lv,type,stim,stem,opts,ans,exp){Q.push({sub:sub,el:el,lv:lv,type:type,stim:stim||"",stem:stem,opts:opts,ans:ans,exp:exp});}
+const LV={1:"Level 1 · Pemahaman",2:"Level 2 · Aplikasi",3:"Level 3 · Penalaran (HOTS)"};
+const TYPE={pg:"Pilihan Ganda",mcma:"Pilihan Ganda Kompleks (pilih semua yang benar)",bs:"Kategori — tentukan Benar/Salah tiap pernyataan"};
+
+/* ============ BAHASA INDONESIA DAN LITERASI (30) ============ */
+const ST_MANGROVE="TEKS 1 — Bacalah teks berikut untuk soal nomor 1–4.\n\nDi pesisir Desa Karanganyar, warga menanam kembali mangrove yang sempat gundul akibat tambak. Dalam lima tahun, luas tutupan mangrove bertambah dari 18 menjadi 46 hektare. Penelitian tim universitas setempat mencatat abrasi berkurang 60 persen, dan hasil tangkapan kepiting bakau nelayan naik hampir dua kali lipat. Namun, keberhasilan itu tidak datang seketika. Bibit yang ditanam pada musim kemarau pertama sebagian besar mati karena salinitas air terlalu tinggi. Warga kemudian mengubah jadwal tanam mengikuti pasang surut dan memilih jenis Rhizophora yang lebih tahan garam. Kepala desa menegaskan, \"Mangrove bukan sekadar pohon; ia adalah tabungan yang menjaga kampung dari ombak sekaligus memberi makan keluarga.\" Kini, kelompok pemuda desa mengelola wisata edukasi mangrove yang menyumbang pendapatan tambahan, meski pengelolaannya masih perlu ditata agar tidak merusak akar tanaman muda.";
+add("bi","Teks Informasi",1,"pg",ST_MANGROVE,"Gagasan utama teks tersebut adalah …",["Wisata edukasi mangrove menjadi sumber pendapatan utama warga Karanganyar.","Penanaman kembali mangrove memberi manfaat ekologis dan ekonomis bagi warga pesisir.","Jenis Rhizophora adalah satu-satunya mangrove yang tahan terhadap salinitas tinggi.","Abrasi di Desa Karanganyar berhenti sepenuhnya setelah mangrove ditanam.","Tambak merupakan penyebab utama kemiskinan nelayan pesisir."],1,"Seluruh paragraf menguraikan keberhasilan rehabilitasi mangrove beserta manfaatnya bagi lingkungan (abrasi berkurang) dan ekonomi (tangkapan dan wisata).");
+add("bi","Teks Informasi",2,"pg",ST_MANGROVE,"Penyebab kegagalan penanaman bibit pada musim kemarau pertama adalah …",["Jadwal tanam tidak mengikuti pasang surut air laut.","Jenis bibit yang ditanam tidak sesuai dengan kondisi air yang sangat asin.","Warga belum membentuk kelompok pengelola wisata edukasi.","Akar tanaman muda rusak oleh pengunjung wisata.","Luas tutupan mangrove masih terlalu sempit."],1,"Teks menyebut bibit mati karena salinitas terlalu tinggi; solusinya memilih Rhizophora yang lebih tahan garam.");
+add("bi","Teks Informasi",3,"mcma",ST_MANGROVE,"Simpulan yang dapat ditarik dari teks tersebut adalah … (pilih semua yang benar)",["Keberhasilan rehabilitasi mangrove memerlukan penyesuaian terhadap kondisi alam setempat.","Manfaat mangrove bagi warga hanya bersifat ekonomis, bukan ekologis.","Data penelitian menunjukkan hubungan antara tutupan mangrove dan berkurangnya abrasi.","Wisata edukasi mangrove tidak menimbulkan risiko apa pun bagi tanaman.","Pernyataan kepala desa menunjukkan mangrove dipandang sebagai aset jangka panjang."],[0,2,4],"A benar (jadwal dan jenis disesuaikan), C benar (data abrasi), E benar (metafora tabungan). B salah karena manfaat ekologis jelas; D salah karena teks menyebut risiko kerusakan akar.");
+add("bi","Kebahasaan",2,"pg",ST_MANGROVE,"Kata \"tabungan\" dalam pernyataan kepala desa bermakna …",["Uang yang disimpan di bank untuk keperluan desa.","Sesuatu yang dijaga karena memberi manfaat berkelanjutan di masa depan.","Hasil tangkapan kepiting yang dijual ke pasar.","Dana bantuan pemerintah untuk penanaman mangrove.","Pohon yang ditanam untuk ditebang kemudian."],1,"\"Tabungan\" dipakai secara kiasan: mangrove dijaga karena manfaatnya terus dirasakan dalam jangka panjang.");
+const ST_AI="TEKS 2 — Bacalah teks berikut untuk soal nomor 5–8.\n\nPerpustakaan sekolah yang dulu sepi kini ramai oleh siswa yang mengerjakan tugas dengan bantuan kecerdasan buatan (AI). Alat ini dapat merangkum artikel, menyusun kerangka esai, bahkan memberi contoh soal latihan dalam hitungan detik. Di satu sisi, AI membantu siswa yang kesulitan memulai tulisan dan mempercepat pencarian referensi awal. Di sisi lain, guru menemukan sejumlah tugas yang isinya seragam dan memuat kutipan yang tidak pernah ada. \"Masalahnya bukan pada teknologinya, melainkan pada cara menggunakannya,\" ujar seorang guru bahasa. Ia kini mewajibkan siswa melampirkan daftar sumber asli dan menulis refleksi tentang bagian mana yang dibantu AI. Sekolah juga menyusun panduan etika: AI boleh dipakai untuk bertukar gagasan dan memeriksa tata bahasa, tetapi dilarang menggantikan proses berpikir dan menulis siswa.";
+add("bi","Teks Informasi",2,"pg",ST_AI,"Sikap penulis teks terhadap penggunaan AI oleh siswa adalah …",["Menolak sepenuhnya karena AI membuat siswa malas.","Mendukung tanpa syarat karena AI mempercepat pengerjaan tugas.","Melihat AI bermanfaat asalkan digunakan secara etis dan tidak menggantikan proses berpikir.","Meragukan kemampuan AI merangkum artikel dengan benar.","Menganggap panduan etika sekolah tidak diperlukan."],2,"Teks menyajikan manfaat dan risiko secara berimbang, lalu menekankan penggunaan yang etis melalui panduan sekolah.");
+add("bi","Literasi Kritis",3,"pg",ST_AI,"Tindakan guru yang paling tepat untuk menanggapi kutipan fiktif dalam tugas siswa adalah …",["Melarang siswa menggunakan internet di sekolah.","Meminta siswa memverifikasi setiap kutipan ke sumber aslinya sebelum mengumpulkan tugas.","Memberi nilai nol kepada seluruh kelas.","Mengganti semua tugas tulis dengan ujian lisan.","Membiarkan karena kutipan fiktif sulit dibuktikan."],1,"Verifikasi ke sumber asli melatih literasi kritis dan langsung mengatasi masalah kutipan yang tidak ada.");
+add("bi","Teks Informasi",3,"bs",ST_AI,"Tentukan Benar atau Salah pernyataan berikut berdasarkan teks.",["AI dapat membantu siswa menyusun kerangka esai dengan cepat.","Panduan etika sekolah melarang AI untuk memeriksa tata bahasa.","Siswa wajib melampirkan daftar sumber asli pada tugasnya.","Semua guru di sekolah tersebut menolak penggunaan AI."],[true,false,true,false],"Pernyataan 1 dan 3 sesuai teks. Pernyataan 2 salah (memeriksa tata bahasa diperbolehkan); pernyataan 4 salah (guru justru mengatur cara pakainya).");
+add("bi","Kebahasaan",1,"pg",ST_AI,"Kata \"seragam\" pada kalimat \"tugas yang isinya seragam\" bersinonim dengan …",["Beragam","Sama persis","Rapi","Lengkap","Sederhana"],1,"\"Seragam\" berarti sama; dalam konteks itu isi tugas siswa sama satu sama lain.");
+const ST_CERPEN="TEKS 3 — Bacalah kutipan cerpen berikut untuk soal nomor 9–12.\n\nSudah tiga musim Laras menunggu surat dari kakaknya yang merantau ke kota. Setiap sore ia duduk di beranda, memandangi jalan tanah yang berdebu, seolah dari ujung jalan itu akan muncul sosok yang dirindukannya. Ibu selalu berkata, \"Kakakmu sedang berjuang; doakan saja.\" Laras mengangguk, tetapi di dalam hati ia menyimpan tanya yang tak pernah terucap: masih ingatkah Kakak pada rumah ini? Suatu senja, kurir berhenti di depan pagar membawa paket kecil. Di dalamnya ada sepasang sepatu sekolah dan secarik kertas: \"Untuk Laras yang sebentar lagi masuk SMP. Maaf, Kakak belum bisa pulang. Belajar yang rajin, ya.\" Laras memeluk sepatu itu erat-erat. Jalan tanah di depan rumah tampak sama seperti kemarin, tetapi sore itu, untuk pertama kalinya, ia tidak lagi merasa menunggu sendirian.";
+add("bi","Teks Sastra",1,"pg",ST_CERPEN,"Tema kutipan cerpen tersebut adalah …",["Perjuangan meraih pendidikan di kota.","Kerinduan dan kasih sayang dalam keluarga yang terpisah jarak.","Kehidupan kurir di pedesaan.","Persaingan antarsaudara dalam keluarga.","Kemiskinan masyarakat desa."],1,"Cerita berpusat pada kerinduan Laras kepada kakaknya dan kasih sayang yang terwujud lewat kiriman sepatu.");
+add("bi","Teks Sastra",2,"pg",ST_CERPEN,"Perubahan perasaan Laras pada akhir kutipan ditunjukkan oleh …",["Ia berhenti duduk di beranda setiap sore.","Ia merasa tidak lagi menunggu sendirian setelah menerima kiriman kakaknya.","Ia memutuskan menyusul kakaknya ke kota.","Ia berhenti bertanya kepada ibunya.","Ia menolak sepatu kiriman kakaknya."],1,"Kalimat penutup menegaskan perubahan batin Laras: kerinduannya terjawab oleh perhatian kakaknya.");
+add("bi","Teks Sastra",3,"mcma",ST_CERPEN,"Unsur intrinsik yang tampak dalam kutipan tersebut adalah … (pilih semua yang benar)",["Latar tempat di beranda rumah dan jalan tanah desa.","Sudut pandang orang ketiga yang mengetahui isi hati tokoh.","Alur mundur yang menceritakan masa kecil Laras secara panjang.","Konflik batin Laras antara kerinduan dan keraguan.","Amanat agar anak tidak merantau ke kota."],[0,1,3],"Latar, sudut pandang orang ketiga serba tahu, dan konflik batin tampak jelas. Alur berjalan maju dan amanatnya bukan melarang merantau.");
+add("bi","Kebahasaan",2,"pg",ST_CERPEN,"Kalimat \"Jalan tanah di depan rumah tampak sama seperti kemarin\" berfungsi untuk …",["Menunjukkan latar waktu cerita.","Menegaskan bahwa yang berubah adalah perasaan Laras, bukan keadaan di sekitarnya.","Menggambarkan kemiskinan desa Laras.","Menandai awal konflik cerita.","Menjelaskan pekerjaan kakak Laras."],1,"Kontras antara jalan yang sama dan perasaan yang berubah menonjolkan perubahan batin tokoh.");
+const ST_DATA="TEKS 4 — Perhatikan data berikut untuk soal nomor 13–15.\n\nHasil survei kebiasaan membaca 200 siswa kelas XII di sebuah sekolah:\n• Membaca buku cetak ≥30 menit/hari: 46 siswa\n• Membaca artikel/berita daring ≥30 menit/hari: 118 siswa\n• Membaca keduanya ≥30 menit/hari: 30 siswa\n• Tidak membaca keduanya secara rutin: 66 siswa\n\nRata-rata nilai literasi kelompok pembaca rutin (salah satu atau keduanya) adalah 78, sedangkan kelompok yang tidak membaca rutin adalah 64.";
+add("bi","Literasi Kritis",2,"pg",ST_DATA,"Jumlah siswa yang hanya membaca artikel/berita daring secara rutin adalah …",["72 siswa","88 siswa","118 siswa","148 siswa","36 siswa"],1,"118 − 30 (yang membaca keduanya) = 88 siswa.");
+add("bi","Literasi Kritis",3,"pg",ST_DATA,"Simpulan yang paling tepat dan hati-hati dari data tersebut adalah …",["Membaca daring pasti menyebabkan nilai literasi siswa meningkat.","Siswa yang membaca rutin cenderung memiliki rata-rata nilai literasi lebih tinggi, meski data ini belum membuktikan sebab-akibat.","Membaca buku cetak lebih baik daripada membaca daring.","Sebagian besar siswa tidak suka membaca.","Nilai literasi 64 menunjukkan siswa gagal dalam pelajaran bahasa."],1,"Data menunjukkan kecenderungan (korelasi), bukan bukti sebab-akibat; pilihan lain melampaui data.");
+add("bi","Literasi Kritis",3,"bs",ST_DATA,"Tentukan Benar atau Salah pernyataan berikut berdasarkan data.",["Lebih dari separuh siswa membaca artikel daring secara rutin.","Siswa yang membaca rutin salah satu atau keduanya berjumlah 134 orang.","Seluruh pembaca buku cetak juga membaca artikel daring.","Rata-rata nilai literasi pembaca rutin 14 poin lebih tinggi daripada yang tidak rutin."],[true,true,false,true],"118 dari 200 > separuh (benar); 200−66=134 (benar); hanya 30 dari 46 pembaca cetak yang juga membaca daring (salah); 78−64=14 (benar).");
+const ST_PUISI="TEKS 5 — Bacalah puisi berikut untuk soal nomor 16–18.\n\nDi Pelabuhan Senja\n\nPerahu-perahu pulang membawa garam di lambungnya,\nnelayan menambatkan lelah pada tiang dermaga.\nDi kejauhan, mercusuar menyalakan matanya,\nmenjaga laut yang mulai gelap dan rahasia.\n\nAnak-anak berlari menyambut keranjang ikan,\ntawa mereka pecah seperti ombak di karang.\nEsok, sebelum fajar membuka jendela,\nlaut kembali memanggil nama-nama mereka.";
+add("bi","Teks Sastra",2,"pg",ST_PUISI,"Majas yang terdapat pada larik \"tawa mereka pecah seperti ombak di karang\" adalah …",["Metafora","Personifikasi","Simile (perumpamaan)","Hiperbola","Ironis"],2,"Penggunaan kata \"seperti\" untuk membandingkan tawa dengan ombak adalah simile.");
+add("bi","Teks Sastra",2,"pg",ST_PUISI,"Suasana yang dominan dalam puisi tersebut adalah …",["Tegang dan mencekam","Hangat dan penuh kehidupan","Sepi dan putus asa","Marah dan memberontak","Sombong dan meremehkan"],1,"Gambaran nelayan pulang, anak-anak menyambut dengan tawa, dan mercusuar menjaga menunjukkan suasana hangat.");
+add("bi","Teks Sastra",3,"pg",ST_PUISI,"Makna larik \"laut kembali memanggil nama-nama mereka\" adalah …",["Nelayan akan tenggelam di laut.","Kehidupan nelayan terikat erat dan berulang mengikuti panggilan laut untuk melaut lagi.","Anak-anak dilarang bermain di dermaga.","Mercusuar memanggil kapal yang tersesat.","Laut menjadi berbahaya pada malam hari."],1,"Larik itu melambangkan siklus hidup nelayan yang selalu kembali melaut setiap fajar.");
+const ST_TRANSPORT="TEKS 6 — Bacalah teks editorial berikut untuk soal nomor 19–21.\n\nKemacetan bukan sekadar soal jumlah kendaraan; ia adalah cermin pilihan kebijakan. Selama trotoar dibiarkan rusak dan angkutan umum tidak terjadwal pasti, warga akan terus memilih kendaraan pribadi. Pemerintah kota memang telah menambah jalur bus, tetapi integrasi antarmoda masih lemah: penumpang harus berjalan jauh dan membayar berkali-kali untuk satu perjalanan. Tanpa perbaikan pengalaman penumpang secara menyeluruh, imbauan \"beralih ke transportasi publik\" hanya akan menjadi slogan. Kota yang manusiawi bukanlah kota tanpa mobil, melainkan kota yang memberi pilihan yang masuk akal bagi warganya untuk tidak selalu bergantung pada mobil.";
+add("bi","Teks Informasi",2,"pg",ST_TRANSPORT,"Tesis (pendapat utama) penulis editorial tersebut adalah …",["Jumlah kendaraan pribadi harus dibatasi dengan larangan total.","Kemacetan hanya dapat diatasi bila transportasi publik diperbaiki secara menyeluruh sehingga menjadi pilihan yang masuk akal.","Trotoar yang rusak adalah satu-satunya penyebab kemacetan.","Warga kota tidak mau menggunakan angkutan umum.","Pemerintah kota belum melakukan apa pun untuk mengatasi kemacetan."],1,"Penulis menekankan perbaikan menyeluruh pengalaman penumpang dan integrasi antarmoda, bukan larangan mobil.");
+add("bi","Literasi Kritis",3,"mcma",ST_TRANSPORT,"Argumen pendukung yang dikemukakan penulis adalah … (pilih semua yang benar)",["Trotoar rusak dan jadwal angkutan tidak pasti mendorong warga memakai kendaraan pribadi.","Integrasi antarmoda yang lemah membuat penumpang membayar berkali-kali.","Penambahan jalur bus saja sudah cukup mengatasi kemacetan.","Imbauan beralih ke transportasi publik tidak efektif tanpa perbaikan layanan.","Mobil harus dilarang masuk ke seluruh wilayah kota."],[0,1,3],"A, B, dan D adalah argumen dalam teks. C dan E bertentangan dengan isi editorial.");
+add("bi","Kebahasaan",1,"pg",ST_TRANSPORT,"Kata \"integrasi\" dalam teks bermakna …",["Pemisahan","Penggabungan menjadi satu kesatuan yang saling terhubung","Penambahan jumlah","Pengawasan ketat","Pembayaran elektronik"],1,"Integrasi antarmoda berarti berbagai moda transportasi terhubung sebagai satu sistem.");
+add("bi","Kebahasaan",2,"pg","","Kalimat yang menggunakan ejaan dan tanda baca yang tepat adalah …",["\"Kapan kita berangkat?\" tanya Dina kepada Rudi.","\"Kapan kita berangkat\"? tanya Dina kepada Rudi.","Kapan kita berangkat? tanya Dina kepada Rudi.","\"Kapan kita berangkat?\", tanya Dina kepada Rudi.","\"Kapan kita berangkat,\" tanya Dina kepada Rudi?"],0,"Kalimat tanya langsung diakhiri tanda tanya di dalam tanda petik, lalu diikuti keterangan pengiring tanpa koma tambahan.");
+add("bi","Kebahasaan",2,"pg","","Perbaikan yang tepat untuk kalimat \"Para siswa-siswa diminta mengumpulkan tugasnya masing-masing.\" adalah …",["Para siswa diminta mengumpulkan tugasnya masing-masing.","Siswa-siswa diminta mengumpulkan tugas-tugasnya masing-masing.","Para siswa-siswa diminta mengumpulkan tugas masing-masing.","Para siswa diminta mengumpulkan tugasnya masing-masing-masing.","Siswa diminta mengumpulkan tugasnya masing-masing para."],0,"\"Para\" dan pengulangan \"siswa-siswa\" sama-sama penanda jamak sehingga salah satu harus dihilangkan.");
+add("bi","Kebahasaan",3,"bs","","Tentukan Benar atau Salah pernyataan kebahasaan berikut.",["Kata \"menganalisis\" merupakan kata kerja turunan dari kata dasar \"analisis\".","Kalimat \"Buku itu dibaca oleh saya\" adalah kalimat pasif yang baku.","Kata \"di mana\" pada kalimat \"Di mana kamu tinggal?\" ditulis terpisah.","Imbuhan \"pe-...-an\" pada kata \"pembelajaran\" membentuk kata benda."],[true,false,true,true],"Kalimat pasif dengan pelaku kata ganti orang pertama yang baku adalah \"Buku itu saya baca\"; pernyataan lain benar.");
+add("bi","Teks Informasi",3,"pg","","Sebuah iklan suplemen berbunyi: \"9 dari 10 dokter merekomendasikan produk kami!\" Informasi tambahan yang paling penting untuk menilai klaim tersebut adalah …",["Warna kemasan produk.","Jumlah dokter yang disurvei dan cara survei dilakukan.","Harga produk di apotek.","Nama perusahaan pembuat iklan.","Jumlah toko yang menjual produk."],1,"Klaim \"9 dari 10\" bisa berasal dari survei hanya 10 dokter pilihan; ukuran dan metode sampel menentukan kredibilitasnya.");
+add("bi","Teks Sastra",2,"pg","","Dalam sebuah novel, tokoh utama yang semula penakut berangsur berani mengambil keputusan penting. Perubahan tersebut menunjukkan …",["Latar cerita yang berubah-ubah.","Perkembangan karakter (character development) tokoh.","Sudut pandang pengarang yang tidak konsisten.","Alur cerita yang tidak logis.","Tema cerita yang berganti."],1,"Perubahan sifat tokoh sepanjang cerita adalah perkembangan karakter.");
+add("bi","Literasi Kritis",3,"pg","","Dua artikel membahas kenaikan harga beras. Artikel A mengutip data Badan Pusat Statistik dan wawancara petani serta pedagang. Artikel B hanya mengutip unggahan anonim di media sosial. Penilaian yang tepat adalah …",["Artikel B lebih dapat dipercaya karena berasal dari masyarakat langsung.","Artikel A lebih kredibel karena sumbernya jelas dan beragam.","Keduanya sama kredibel karena sama-sama diterbitkan.","Artikel A tidak kredibel karena memuat terlalu banyak sumber.","Kredibilitas tidak dapat dinilai dari sumber kutipan."],1,"Sumber resmi dan keberagaman narasumber membuat artikel A lebih dapat diverifikasi.");
+add("bi","Kebahasaan",1,"pg","","Makna imbuhan \"ber-\" pada kata \"berlayar\" adalah …",["Melakukan pekerjaan seperti kata dasarnya","Menggunakan atau menaiki alat yang disebut kata dasar","Menjadi seperti kata dasar","Memiliki sifat kata dasar","Dilakukan berulang-ulang"],1,"\"Berlayar\" berarti menggunakan layar/perahu untuk mengarungi laut; imbuhan ber- bermakna memakai alat.");
+add("bi","Teks Informasi",2,"mcma","","Ciri-ciri teks prosedur yang baik adalah … (pilih semua yang benar)",["Langkah-langkah disusun berurutan dan logis.","Menggunakan kata kerja imperatif (perintah).","Memuat konflik dan klimaks cerita.","Menyebutkan tujuan atau hasil akhir yang dicapai.","Menggunakan majas sebanyak mungkin."],[0,1,3],"Teks prosedur berisi tujuan, langkah berurutan, dan kata kerja imperatif; konflik/klimaks adalah ciri narasi.");
+add("bi","Teks Informasi",3,"pg","","Penulis artikel opini menyimpulkan \"Karena penjualan sepeda naik saat harga BBM naik, maka kenaikan harga BBM adalah hal yang baik bagi kesehatan masyarakat.\" Kelemahan penalaran tersebut adalah …",["Menggunakan data penjualan sepeda.","Melompat ke kesimpulan umum tentang kebaikan kebijakan hanya dari satu dampak sampingan, mengabaikan dampak lain.","Menyebutkan harga BBM dalam artikel opini.","Tidak menggunakan bahasa yang baku.","Kesimpulannya terlalu singkat."],1,"Kesimpulan mengabaikan dampak negatif lain kenaikan harga BBM; satu dampak positif tidak cukup membuktikan kebijakan itu baik secara keseluruhan.");
+
+/* ============ BAHASA INGGRIS (30) ============ */
+const ST_LIB="TEXT 1 — Read the text to answer questions 1–4.\n\nWhen the city library in Riverton reopened after renovation, residents found more than new shelves. The ground floor now hosts a repair café where volunteers fix broken lamps, bicycles, and clothes free of charge every Saturday. Upstairs, a small recording studio can be booked by local podcasters and school bands. \"Libraries used to be only about lending books,\" says head librarian Maya Chen. \"Now they lend tools, space, and skills.\" The change has paid off: monthly visits have doubled, and teenagers—once the hardest group to attract—now make up a third of all visitors. Some older readers initially complained about the noise, so the library kept one floor as a quiet reading room. Chen believes the balance is the key: \"A library should be a living room for the whole town, but everyone needs a quiet corner too.\"";
+add("en","Reading Comprehension",1,"pg",ST_LIB,"What is the main idea of the text?",["The Riverton library has become a multi-purpose community space while keeping a quiet area for readers.","Teenagers no longer visit libraries.","Repair cafés are replacing book lending in all libraries.","Older readers dislike the renovated library.","Recording studios are the most popular library facility."],0,"The text describes new services, doubled visits, and the balance with a quiet floor.");
+add("en","Reading Comprehension",2,"pg",ST_LIB,"According to the text, the repair café …",["charges a small fee for every item repaired.","is run by volunteers on Saturdays.","only repairs bicycles.","is located on the top floor.","was opposed by Maya Chen."],1,"The text says volunteers fix items free of charge every Saturday on the ground floor.");
+add("en","Inference",3,"mcma",ST_LIB,"Which conclusions can be drawn from the text? Choose all correct answers.",["The renovation succeeded in attracting younger visitors.","Keeping a quiet floor was a response to some readers' concerns.","Book lending has been completely stopped at the library.","The library's new role goes beyond providing books.","Monthly visits doubled because of the recording studio alone."],[0,1,3],"Teenagers now form a third of visitors; the quiet floor answered noise complaints; tools/space/skills show the wider role. Lending continues and no single cause is stated.");
+add("en","Vocabulary in Context",2,"pg",ST_LIB,"The phrase \"has paid off\" in paragraph 2 is closest in meaning to …",["has cost a lot of money","has produced good results","has been postponed","has caused complaints","has been completed"],1,"\"Paid off\" means the change produced successful results (visits doubled).");
+const ST_CLIMATE="TEXT 2 — Read the text to answer questions 5–8.\n\nCoastal cities are increasingly turning to \"sponge city\" designs to deal with heavy rain. Instead of rushing rainwater into drains, sponge cities absorb it where it falls: parks are built slightly lower than streets so they can temporarily hold floodwater, pavements are made of porous materials, and rooftops are covered with gardens. In one pilot district, these measures reduced street flooding by 70 percent during the heaviest storm of the decade. Critics note that sponge infrastructure is expensive to retrofit into dense old neighborhoods and requires regular maintenance; a clogged porous pavement works no better than concrete. Supporters reply that the cost of repeated flood damage is higher still. The debate, then, is less about whether sponge cities work than about where and how quickly they can be built.";
+add("en","Reading Comprehension",2,"pg",ST_CLIMATE,"The main purpose of sponge city design is to …",["move rainwater to the sea as fast as possible.","absorb rainwater where it falls to reduce flooding.","build taller buildings in coastal cities.","replace all parks with parking areas.","prevent rain from falling on streets."],1,"The design absorbs rain on site through parks, porous pavements, and roof gardens.");
+add("en","Inference",3,"pg",ST_CLIMATE,"The author's attitude toward sponge cities is best described as …",["completely opposed","balanced, presenting both benefits and limitations","uninterested","certain they will fail","focused only on their cost"],1,"The text gives evidence of success and also critics' points about cost and maintenance.");
+add("en","Reading Comprehension",3,"bs",ST_CLIMATE,"Decide whether each statement is True or False based on the text.",["Parks in sponge cities may be designed to hold floodwater temporarily.","Porous pavements never need maintenance.","In the pilot district, street flooding fell significantly during a major storm.","Critics argue sponge cities do not work at all."],[true,false,true,false],"Statements 1 and 3 are stated. Porous pavements need maintenance, and critics question cost/retrofitting, not total effectiveness.");
+add("en","Vocabulary in Context",2,"pg",ST_CLIMATE,"The word \"retrofit\" in the text means …",["to demolish completely","to add new features to something already built","to paint again","to sell to another city","to measure carefully"],1,"Retrofitting means installing new systems into existing dense neighborhoods.");
+const ST_EMAIL="TEXT 3 — Read the email to answer questions 9–11.\n\nSubject: School Science Fair — Booth Registration\n\nDear Students,\n\nRegistration for the annual Science Fair booths closes this Friday at 3 p.m. Each team (2–4 members) must submit a one-page project summary through the school portal. Teams that need electrical outlets must indicate this on the form, as only twelve booths have power access and they will be assigned on a first-come, first-served basis. Late submissions will be placed on a waiting list.\n\nThe fair itself will be held on Saturday, 14 June, in the main hall. Judging begins at 9 a.m., so please set up your booths by 8.30 a.m.\n\nGood luck!\nMs. Hartono, Science Department";
+add("en","Reading Comprehension",1,"pg",ST_EMAIL,"What must each team submit to register?",["A poster and a video","A one-page project summary through the school portal","A list of electrical equipment only","A registration fee","Four project reports"],1,"The email states each team must submit a one-page summary via the portal.");
+add("en","Inference",2,"pg",ST_EMAIL,"A team that registers late and needs electricity will most likely …",["be guaranteed a booth with power.","be placed on a waiting list and may not get power access.","be disqualified from the fair.","receive two booths.","judge other teams instead."],1,"Late submissions go on a waiting list, and powered booths are limited and first-come, first-served.");
+add("en","Grammar",2,"pg",ST_EMAIL,"\"They will be assigned on a first-come, first-served basis.\" The underlined structure \"will be assigned\" is …",["active voice, past tense","passive voice, future tense","present continuous tense","a conditional sentence","an imperative sentence"],1,"\"Will be + past participle\" is the future passive.");
+const ST_BIO="TEXT 4 — Read the text to answer questions 12–15.\n\nSiti Rahayu grew up in a fishing village where girls rarely continued beyond junior high school. Determined to become a marine biologist, she studied by kerosene lamp after helping her parents mend nets. A scholarship took her to university in the capital, where she initially struggled with academic English. Rather than give up, she joined a study group and volunteered in a coastal research station every holiday. Today, Dr. Rahayu leads a team restoring seagrass meadows, which shelter young fish and store carbon. She also runs a Saturday science club for girls in her home village. \"The sea gave my family a living,\" she says. \"Now I want to give something back—and to show the girls here that the door is open.\"";
+add("en","Reading Comprehension",1,"pg",ST_BIO,"What was Siti Rahayu's ambition as a girl?",["To become a teacher in the capital","To become a marine biologist","To own a fishing boat","To write novels about the sea","To work in a bank"],1,"The text states she was determined to become a marine biologist.");
+add("en","Inference",3,"pg",ST_BIO,"The phrase \"the door is open\" in the last sentence suggests that …",["the science club building has no door.","girls from her village now have real opportunities in science.","the university accepts everyone without selection.","she wants the girls to leave the village forever.","fishing is no longer allowed in the village."],1,"It is a metaphor for opportunity being accessible to village girls.");
+add("en","Reading Comprehension",2,"mcma",ST_BIO,"Which of the following are true about Dr. Rahayu? Choose all correct answers.",["She received a scholarship to study in the capital.","She found academic English easy from the start.","She leads seagrass restoration work.","She runs a science club for girls in her village.","She stopped helping her parents as a child."],[0,2,3],"Scholarship, seagrass team, and Saturday club are stated; English was a struggle and she helped mend nets.");
+add("en","Vocabulary in Context",2,"pg",ST_BIO,"The word \"shelter\" in \"seagrass meadows, which shelter young fish\" means …",["hide from scientists","provide protection and a home for","catch and sell","feed with carbon","move to deeper water"],1,"Seagrass shelters young fish by giving them protection and habitat.");
+add("en","Grammar",2,"pg","","Choose the correct sentence.",["If I had known about the traffic, I would have left earlier.","If I would have known about the traffic, I had left earlier.","If I know about the traffic, I would have left earlier.","If I had knew about the traffic, I would left earlier.","If I knew about the traffic yesterday, I will leave earlier."],0,"Third conditional: If + past perfect, would have + past participle.");
+add("en","Grammar",2,"pg","","The report ___ by the committee before the meeting started.",["has finished","was finished","finishes","is finish","finish"],1,"Past passive \"was finished\" fits \"before the meeting started\".");
+add("en","Grammar",1,"pg","","She has lived in Surabaya ___ 2019.",["for","since","from","until","during"],1,"\"Since\" is used with a specific point in time (2019) in the present perfect.");
+add("en","Grammar",3,"bs","","Decide whether each sentence is grammatically correct (True) or incorrect (False).",["The students, as well as their teacher, were excited about the trip.","Neither the manager nor the employees was informed.","Each of the participants has received a certificate.","The data shows that sales increased last year."],[true,false,true,true],"\"Neither…nor\" agrees with the nearer subject \"employees\" → \"were\", so sentence 2 is incorrect. The others are acceptable.");
+add("en","Vocabulary in Context",2,"pg","","The new policy was designed to ___ traffic congestion in the city center.",["alleviate","aggravate","ignore","celebrate","imitate"],0,"\"Alleviate\" means to reduce or relieve congestion.");
+add("en","Reading Comprehension",3,"pg","","A headline reads: \"Local Bakery Wins National Award for Third Year Running.\" It can be inferred that the bakery …",["won the award in three consecutive years.","employs three runners.","opened three years ago.","won its first award this year.","will close after three years."],0,"\"Third year running\" means for the third consecutive year.");
+const ST_CHART="TEXT 5 — Study the data to answer questions 23–25.\n\nA survey asked 400 senior high school students how they mainly travel to school:\n• Motorcycle: 46%\n• Public bus: 22%\n• Walking: 14%\n• Bicycle: 10%\n• Car: 8%\n\nAmong bus users, 65% said they would cycle if safe bike lanes existed.";
+add("en","Reading Comprehension",2,"pg",ST_CHART,"How many students mainly travel by public bus?",["22 students","65 students","88 students","184 students","400 students"],2,"22% of 400 = 88 students.");
+add("en","Inference",3,"pg",ST_CHART,"The data suggests that providing safe bike lanes could …",["eliminate motorcycle use entirely.","encourage a substantial share of bus users to cycle.","make students stop walking.","reduce the number of students surveyed.","have no effect on travel choices."],1,"65% of bus users said they would cycle if safe lanes existed.");
+add("en","Reading Comprehension",3,"bs",ST_CHART,"Decide whether each statement is True or False based on the data.",["Motorcycles are the most common way students travel to school.","More students walk than ride bicycles.","Exactly half of the students use a bus or a car.","184 students mainly travel by motorcycle."],[true,true,false,true],"46% is the largest share; 14% > 10%; bus+car = 30%, not half; 46% of 400 = 184.");
+add("en","Grammar",2,"pg","","Choose the sentence with the correct reported speech: She said, \"I will submit the assignment tomorrow.\"",["She said that she will submit the assignment tomorrow.","She said that she would submit the assignment the next day.","She said that she would submits the assignment tomorrow.","She said that I would submit the assignment the next day.","She said that she submitted the assignment tomorrow."],1,"\"Will\" backshifts to \"would\" and \"tomorrow\" becomes \"the next day\".");
+add("en","Vocabulary in Context",3,"mcma","","Which sentences use the word \"charge\" with the meaning \"to ask for payment\"? Choose all correct answers.",["The hotel charges extra for late checkout.","The soldier led the charge against the enemy.","They charge 50,000 rupiah for delivery.","Please charge your phone before the trip.","The museum does not charge admission on Sundays."],[0,2,4],"A, C, and E mean asking for payment; B is an attack and D is charging a battery.");
+add("en","Inference",3,"pg","","\"The committee postponed the decision, citing the need for further consultation with residents.\" This implies that the committee …",["has already made a final decision.","wants more input before deciding.","disagrees with all residents.","will never discuss the issue again.","has cancelled the project."],1,"Postponing for further consultation means seeking more input first.");
+add("en","Grammar",2,"pg","","___ the rain, the outdoor ceremony continued as planned.",["Despite","Although","Because","Unless","Whereas"],0,"\"Despite\" is followed by a noun phrase (\"the rain\"); \"although\" needs a clause.");
+add("en","Reading Comprehension",2,"pg","","A notice at a museum reads: \"Photography is permitted without flash. Tripods are not allowed.\" Visitors may …",["use a flash if they ask permission.","take photos but not with a tripod.","bring tripods on weekends.","take photos only outside.","use flash and tripods together."],1,"Photos without flash are allowed; tripods are prohibited.");
+
+
+add("en","Inference",3,"pg","","A review says: \"The film's plot is predictable, but its stunning cinematography and heartfelt performances make it well worth watching.\" The reviewer's overall opinion is …",["entirely negative","positive despite a weakness in the plot","neutral and undecided","focused only on the actors' appearance","that the film should not be watched"],1,"\"Well worth watching\" shows a positive overall judgment despite the predictable plot.");
+/* ============ MATEMATIKA DAN NUMERASI (25) ============ */
+add("mtk","Bilangan",1,"pg","","Nilai dari (3² × 3⁴) ÷ 3³ adalah …",["9","18","27","81","243"],2,"3²⁺⁴⁻³ = 3³ = 27.");
+add("mtk","Bilangan",1,"pg","","Nilai dari ²log 32 + ³log 27 adalah …",["6","7","8","9","12"],2,"²log 32 = 5 dan ³log 27 = 3, jumlahnya 8.");
+add("mtk","Aljabar",2,"mcma","","Barisan aritmetika memiliki suku pertama 5 dan beda 4. Pernyataan yang benar adalah … (pilih semua yang benar)",["Suku ke-10 adalah 41.","Suku ke-20 adalah 81.","Jumlah 10 suku pertama adalah 230.","Suku ke-5 adalah 25.","Beda barisan berubah setiap suku."],[0,1,2],"Un = 5+(n−1)4 sehingga U10=41, U20=81; S10 = 10/2×(5+41)=230. U5=21, dan beda tetap.");
+add("mtk","Aljabar",2,"pg","","Sebuah bola memantul dengan ketinggian 3/5 dari pantulan sebelumnya. Jika pantulan pertama setinggi 125 cm, ketinggian pantulan ketiga adalah …",["27 cm","45 cm","75 cm","90 cm","100 cm"],1,"125 × (3/5)² = 125 × 9/25 = 45 cm.");
+add("mtk","Fungsi",2,"pg","","Titik puncak grafik fungsi f(x) = x² − 6x + 5 adalah …",["(3, −4)","(−3, 32)","(3, 4)","(6, 5)","(−6, 5)"],0,"Sumbu simetri x = 6/2 = 3; f(3)=9−18+5=−4.");
+add("mtk","Aljabar",2,"pg","KONTEKS — Harga tiket pertunjukan sekolah: 3 tiket dewasa dan 2 tiket anak berharga Rp190.000, sedangkan 2 tiket dewasa dan 4 tiket anak berharga Rp180.000.","Harga satu tiket dewasa adalah …",["Rp30.000","Rp40.000","Rp50.000","Rp60.000","Rp70.000"],2,"Misal d dan a: 3d+2a=190.000 dan 2d+4a=180.000 → d+2a=90.000, sehingga 2d=100.000 dan d=Rp50.000.");
+add("mtk","Aljabar",1,"pg","","Himpunan penyelesaian pertidaksamaan 2x − 5 < 7 adalah …",["x < 1","x < 6","x > 6","x < 12","x > 1"],1,"2x < 12 sehingga x < 6.");
+add("mtk","Data dan Peluang",2,"bs","","Dua dadu dilempar bersamaan. Tentukan Benar atau Salah pernyataan berikut.",["Peluang muncul jumlah mata 7 adalah 6/36.","Peluang muncul kedua mata sama adalah 6/36.","Peluang muncul jumlah mata 13 adalah 1/36.","Jumlah seluruh kemungkinan hasil adalah 36."],[true,true,false,true],"Jumlah 7 memiliki 6 pasangan, mata kembar 6 pasangan, jumlah 13 mustahil, dan total ruang sampel 6×6=36.");
+const ST_STAT="DATA — Nilai ulangan 10 siswa: 60, 65, 70, 70, 75, 80, 80, 80, 85, 95. Gunakan data ini untuk soal nomor 9–10.";
+add("mtk","Data dan Peluang",1,"pg",ST_STAT,"Rata-rata (mean) nilai ulangan tersebut adalah …",["74","75","76","77","80"],2,"Jumlah nilai = 760; 760 ÷ 10 = 76.");
+add("mtk","Data dan Peluang",2,"pg",ST_STAT,"Median dan modus data tersebut berturut-turut adalah …",["75 dan 80","77,5 dan 80","80 dan 75","75 dan 70","77,5 dan 70"],1,"Median = (75+80)/2 = 77,5; nilai tersering adalah 80 (tiga kali).");
+add("mtk","Geometri dan Trigonometri",2,"pg","","Sebuah tangga sepanjang 5 m disandarkan pada dinding. Jarak kaki tangga ke dinding 3 m. Tinggi ujung tangga dari tanah adalah …",["2 m","3 m","4 m","4,5 m","6 m"],2,"Teorema Pythagoras: √(5²−3²)=√16=4 m.");
+add("mtk","Geometri dan Trigonometri",2,"pg","","Segitiga siku-siku memiliki sisi miring 13 cm dan sisi di depan sudut θ sepanjang 5 cm. Nilai sin θ adalah …",["5/13","12/13","5/12","13/5","12/5"],0,"sin θ = sisi depan / sisi miring = 5/13.");
+add("mtk","Bilangan",3,"mcma","KONTEKS — Sebuah toko memberi diskon 20% untuk tas seharga Rp500.000, lalu pembeli membayar dengan kupon potongan tambahan 10% dari harga setelah diskon pertama.","Pernyataan yang benar adalah … (pilih semua yang benar)",["Harga setelah diskon pertama adalah Rp400.000.","Harga akhir yang dibayar adalah Rp360.000.","Total potongan setara diskon tunggal 30%.","Total potongan setara diskon tunggal 28%.","Pembeli menghemat Rp140.000."],[0,1,3,4],"500.000×0,8=400.000; 400.000×0,9=360.000. Hemat 140.000 = 28% dari harga awal, bukan 30%.");
+add("mtk","Bilangan",3,"pg","KONTEKS — Populasi bakteri berlipat dua setiap 3 jam. Mula-mula terdapat 200 bakteri.","Banyak bakteri setelah 12 jam adalah …",["800","1.600","3.200","6.400","12.800"],2,"12 jam = 4 kali pelipatan: 200 × 2⁴ = 200 × 16 = 3.200.");
+add("mtk","Fungsi",2,"pg","","Jika f(x) = 2x + 3 dan g(x) = x² − 1, nilai (g∘f)(1) adalah …",["8","15","24","25","35"],2,"f(1)=5; g(5)=25−1=24.");
+add("mtk","Fungsi",2,"pg","","Invers fungsi f(x) = (x − 4)/2 adalah f⁻¹(x) = …",["2x + 4","2x − 4","(x + 4)/2","x/2 + 4","4 − 2x"],0,"y=(x−4)/2 → x=2y+4, sehingga f⁻¹(x)=2x+4.");
+add("mtk","Aljabar",1,"pg","","Determinan matriks [[4, 2], [1, 3]] adalah …",["5","10","12","14","2"],1,"Determinan = 4×3 − 2×1 = 10.");
+add("mtk","Data dan Peluang",2,"bs","","Dari 5 siswa akan dipilih 2 orang sebagai perwakilan kelas. Tentukan Benar atau Salah pernyataan berikut.",["Banyak cara memilih adalah 10 cara.","Pemilihan ini adalah kombinasi karena urutan tidak diperhatikan.","Banyak cara memilih adalah 20 cara.","Jika urutan jabatan (ketua dan wakil) diperhatikan, banyak cara menjadi 20."],[true,true,false,true],"C(5,2)=10 dan urutan tidak penting; dengan jabatan menjadi P(5,2)=20.");
+add("mtk","Geometri dan Trigonometri",2,"pg","","Volume tabung berjari-jari 7 cm dan tinggi 10 cm (π = 22/7) adalah …",["1.100 cm³","1.320 cm³","1.540 cm³","2.200 cm³","3.080 cm³"],2,"V = πr²t = 22/7 × 49 × 10 = 1.540 cm³.");
+add("mtk","Fungsi",2,"pg","","Nilai limit x→2 dari (x² − 4)/(x − 2) adalah …",["0","2","4","Tak hingga","Tidak ada"],2,"(x²−4)/(x−2) = x+2 untuk x≠2, sehingga limitnya 2+2=4.");
+add("mtk","Fungsi",3,"mcma","KONTEKS — Keuntungan sebuah usaha (dalam juta rupiah) dimodelkan P(x) = −x² + 20x − 36, dengan x banyak produk (dalam ratusan) yang terjual.","Pernyataan yang benar adalah … (pilih semua yang benar)",["Keuntungan maksimum tercapai saat x = 10.","Keuntungan maksimum adalah Rp64 juta.","Usaha impas (P=0) saat x = 2 atau x = 18.","Keuntungan selalu naik untuk semua x.","Titik puncak grafik P berada di (10, 64)."],[0,1,2,4],"Puncak di x=20/2=10, P(10)=−100+200−36=64; P(x)=−(x−2)(x−18) sehingga impas di x=2 dan 18. Setelah x=10 keuntungan menurun.");
+add("mtk","Fungsi",2,"pg","","Nilai ∫₀² 3x² dx adalah …",["4","6","8","12","24"],2,"Antiturunan 3x² adalah x³; dari 0 sampai 2 hasilnya 8−0=8.");
+add("mtk","Bilangan",3,"bs","","Tentukan Benar atau Salah pernyataan berikut.",["Jika 2ˣ = 32 maka x = 5.","Penyelesaian ³log(x) = 2 adalah x = 9.","√50 dapat disederhanakan menjadi 5√2.","(−3)² = −9."],[true,true,true,false],"2⁵=32; 3²=9; √50=5√2. Pernyataan terakhir salah karena (−3)²=9.");
+add("mtk","Aljabar",3,"pg","KONTEKS — Sebuah koperasi memproduksi x kerajinan jenis A (untung Rp40.000/unit) dan y jenis B (untung Rp30.000/unit) dengan kendala x + y ≤ 50, x ≤ 30, y ≤ 40, x,y ≥ 0.","Keuntungan maksimum koperasi adalah …",["Rp1.500.000","Rp1.700.000","Rp1.800.000","Rp2.000.000","Rp2.100.000"],2,"Karena untung A lebih besar, buat A semaksimal mungkin: x=30, y=20 → 30×40.000+20×30.000=Rp1.800.000.");
+add("mtk","Data dan Peluang",3,"pg","KONTEKS — Kotak berisi 4 bola merah dan 6 bola biru. Dua bola diambil satu per satu tanpa pengembalian.","Peluang kedua bola yang terambil berwarna merah adalah …",["2/15","4/25","1/5","3/10","1/3"],0,"P = 4/10 × 3/9 = 12/90 = 2/15.");
+
+
+/* ============ EKONOMI (25) ============ */
+add("eko","Konsep Dasar Ekonomi",1,"pg","","Kelangkaan (scarcity) dalam ilmu ekonomi berarti …",["Barang yang tersedia selalu habis di pasar.","Kebutuhan manusia tidak terbatas sedangkan sumber daya untuk memenuhinya terbatas.","Harga barang selalu naik setiap tahun.","Pemerintah tidak mampu menyediakan barang publik.","Uang yang beredar jumlahnya terbatas."],1,"Inti masalah ekonomi adalah kebutuhan tak terbatas berhadapan dengan sumber daya terbatas.");
+add("eko","Konsep Dasar Ekonomi",2,"pg","KONTEKS — Rani memiliki Rp200.000. Ia memilih membeli buku persiapan ujian seharga Rp200.000 daripada menonton konser bersama teman-temannya yang juga berharga Rp200.000.","Biaya peluang (opportunity cost) keputusan Rani adalah …",["Uang Rp200.000 yang ia keluarkan.","Kesempatan menonton konser yang ia korbankan.","Harga buku persiapan ujian.","Waktu belajar yang ia gunakan.","Teman-teman yang menonton konser."],1,"Biaya peluang adalah alternatif terbaik yang dikorbankan, yaitu menonton konser.");
+add("eko","Pasar dan Harga",2,"pg","","Jika harga cabai naik tajam, jumlah cabai yang diminta konsumen cenderung … (faktor lain tetap)",["Bertambah karena konsumen takut kehabisan.","Berkurang sesuai hukum permintaan.","Tetap karena cabai kebutuhan pokok.","Bertambah karena penawaran meningkat.","Tidak dapat diprediksi sama sekali."],1,"Hukum permintaan: harga naik, jumlah yang diminta turun, ceteris paribus.");
+add("eko","Pasar dan Harga",3,"mcma","KONTEKS — Menjelang hari raya, permintaan daging sapi meningkat, sementara pasokan dari peternak tetap.","Akibat yang paling mungkin terjadi adalah … (pilih semua yang benar)",["Harga daging sapi cenderung naik.","Terjadi kelangkaan (excess demand) pada harga lama.","Harga daging sapi cenderung turun.","Penjual memiliki insentif menambah pasokan dari daerah lain.","Keseimbangan pasar bergeser ke harga yang lebih tinggi."],[0,1,3,4],"Permintaan naik dengan pasokan tetap menimbulkan excess demand dan menekan harga naik hingga keseimbangan baru.");
+add("eko","Pasar dan Harga",2,"pg","","Pasar dengan banyak penjual menjual produk yang terdiferensiasi (berbeda merek/kualitas) dan bebas keluar-masuk disebut …",["Pasar persaingan sempurna","Pasar monopoli","Pasar persaingan monopolistik","Pasar oligopoli","Pasar monopsoni"],2,"Ciri persaingan monopolistik: banyak penjual, produk terdiferensiasi, bebas keluar-masuk.");
+add("eko","Pasar dan Harga",2,"bs","","Tentukan Benar atau Salah pernyataan tentang elastisitas harga permintaan.",["Barang dengan banyak substitusi cenderung permintaannya elastis.","Permintaan beras pokok umumnya relatif inelastis.","Elastisitas bernilai lebih dari 1 berarti permintaan inelastis.","Jika permintaan elastis, kenaikan harga menurunkan penerimaan total penjual."],[true,true,false,true],"Elastis berarti koefisien >1; pada permintaan elastis kenaikan harga menurunkan penerimaan total.");
+add("eko","Mikroekonomi",2,"pg","KONTEKS — Sebuah kedai kopi menjual 200 gelas per hari pada harga Rp15.000. Biaya tetap harian Rp1.000.000 dan biaya variabel Rp8.000 per gelas.","Keuntungan harian kedai tersebut adalah …",["Rp200.000","Rp400.000","Rp600.000","Rp1.400.000","Rp3.000.000"],1,"Penerimaan 200×15.000=3.000.000; biaya 1.000.000+200×8.000=2.600.000; untung Rp400.000.");
+add("eko","Mikroekonomi",3,"pg","","Pemerintah menetapkan harga maksimum (ceiling price) beras di bawah harga keseimbangan. Dampak yang paling mungkin adalah …",["Surplus beras di pasar.","Kekurangan pasokan (shortage) dan antrean pembeli.","Harga beras naik di atas keseimbangan.","Produsen menambah produksi besar-besaran.","Permintaan beras hilang."],1,"Harga di bawah keseimbangan membuat permintaan melebihi penawaran sehingga terjadi shortage.");
+add("eko","Makroekonomi",1,"pg","","Produk Domestik Bruto (PDB) mengukur …",["Jumlah uang yang beredar di masyarakat.","Nilai total barang dan jasa akhir yang dihasilkan dalam suatu negara dalam periode tertentu.","Pendapatan seluruh warga negara termasuk yang bekerja di luar negeri.","Jumlah ekspor dikurangi impor.","Total utang pemerintah."],1,"PDB adalah nilai barang/jasa akhir yang diproduksi di dalam wilayah negara dalam satu periode.");
+add("eko","Makroekonomi",2,"pg","","Jika PDB nominal naik 8% sedangkan inflasi 5%, pertumbuhan ekonomi riil kira-kira …",["13%","8%","5%","3%","−3%"],3,"Pertumbuhan riil ≈ pertumbuhan nominal − inflasi = 8% − 5% = 3%.");
+add("eko","Makroekonomi",2,"pg","","Pengangguran yang terjadi karena pekerja sedang berpindah pekerjaan atau baru lulus dan mencari kerja disebut pengangguran …",["Struktural","Friksional","Siklis","Musiman","Terselubung"],1,"Pengangguran friksional bersifat sementara selama proses berpindah/mencari pekerjaan.");
+add("eko","Kebijakan Ekonomi",2,"pg","","Ketika inflasi tinggi, kebijakan moneter yang tepat dilakukan bank sentral adalah …",["Menurunkan suku bunga acuan.","Menaikkan suku bunga acuan untuk mengurangi jumlah uang beredar dan kredit.","Mencetak uang lebih banyak.","Menurunkan giro wajib minimum secara besar-besaran.","Membeli surat berharga dari masyarakat dalam jumlah besar."],1,"Suku bunga naik membuat kredit mahal dan permintaan agregat menurun sehingga inflasi terkendali.");
+add("eko","Kebijakan Ekonomi",3,"mcma","","Kebijakan fiskal ekspansif yang dapat dilakukan pemerintah saat resesi adalah … (pilih semua yang benar)",["Menambah belanja infrastruktur.","Menurunkan tarif pajak penghasilan.","Menaikkan suku bunga acuan.","Memberi bantuan sosial kepada rumah tangga miskin.","Menjual surat berharga untuk menyerap uang beredar."],[0,1,3],"Belanja naik, pajak turun, dan bansos adalah fiskal ekspansif; suku bunga dan penjualan surat berharga adalah kebijakan moneter.");
+add("eko","Kebijakan Ekonomi",2,"bs","","Tentukan Benar atau Salah pernyataan berikut.",["APBN disusun pemerintah dan disetujui DPR.","Defisit APBN terjadi bila belanja negara lebih besar daripada penerimaan negara.","Kebijakan moneter dilaksanakan oleh Kementerian Keuangan.","Pajak merupakan sumber penerimaan negara terbesar di Indonesia."],[true,true,false,true],"Kebijakan moneter adalah kewenangan Bank Indonesia, bukan Kementerian Keuangan.");
+add("eko","Ekonomi Internasional",2,"pg","","Jika nilai tukar rupiah melemah terhadap dolar AS (depresiasi), dampak yang paling mungkin adalah …",["Harga barang impor menjadi lebih murah.","Produk ekspor Indonesia menjadi relatif lebih murah bagi pembeli luar negeri.","Wisatawan Indonesia ke luar negeri semakin murah biayanya.","Utang luar negeri dalam dolar menjadi lebih ringan dibayar.","Impor meningkat tajam."],1,"Depresiasi membuat harga ekspor dalam mata uang asing lebih murah sehingga daya saing ekspor naik.");
+add("eko","Ekonomi Internasional",3,"pg","KONTEKS — Indonesia mengekspor kopi senilai US$2 miliar dan mengimpor mesin senilai US$2,6 miliar dalam satu tahun (hanya dua pos ini).","Kondisi neraca perdagangan tersebut adalah …",["Surplus US$0,6 miliar","Defisit US$0,6 miliar","Seimbang","Surplus US$4,6 miliar","Tidak dapat ditentukan"],1,"Ekspor − impor = 2 − 2,6 = −0,6 miliar dolar, berarti defisit.");
+add("eko","Lembaga Keuangan",1,"pg","","Fungsi utama Bank Indonesia sebagai bank sentral adalah …",["Memberi kredit langsung kepada UMKM.","Menjaga kestabilan nilai rupiah dan sistem pembayaran.","Mengelola tabungan masyarakat.","Menjual asuransi kepada nasabah.","Mengatur harga barang di pasar."],1,"Bank sentral menjaga stabilitas moneter dan sistem pembayaran, bukan melayani nasabah ritel.");
+add("eko","Lembaga Keuangan",2,"pg","","Instrumen pasar modal yang menunjukkan kepemilikan atas suatu perusahaan adalah …",["Obligasi","Saham","Deposito","Cek","Wesel"],1,"Saham adalah bukti kepemilikan; obligasi adalah surat utang.");
+add("eko","Literasi Keuangan",3,"mcma","KONTEKS — Dimas baru bekerja dengan gaji Rp5.000.000/bulan. Ia ingin menyiapkan dana darurat dan berinvestasi.","Langkah yang bijak adalah … (pilih semua yang benar)",["Menyisihkan dana darurat di tabungan yang mudah dicairkan.","Berinvestasi seluruh gaji pada aset berisiko tinggi yang dijanjikan untung besar.","Membuat anggaran dan membedakan kebutuhan dari keinginan.","Menggunakan pinjaman online berbunga tinggi untuk gaya hidup.","Mempelajari risiko sebelum membeli produk investasi."],[0,2,4],"Dana darurat likuid, anggaran, dan memahami risiko adalah langkah bijak; janji untung besar dan utang konsumtif berbunga tinggi berbahaya.");
+add("eko","Literasi Keuangan",2,"pg","","Bunga majemuk berbeda dari bunga tunggal karena …",["Bunga majemuk dihitung dari pokok ditambah bunga yang telah terakumulasi.","Bunga majemuk selalu lebih kecil.","Bunga tunggal dihitung setiap hari.","Bunga majemuk hanya berlaku untuk pinjaman.","Bunga tunggal berubah mengikuti inflasi."],0,"Pada bunga majemuk, bunga periode sebelumnya ikut menghasilkan bunga.");
+add("eko","Mikroekonomi",3,"bs","KONTEKS — Sebuah perusahaan monopoli air bersih di sebuah kota menaikkan tarif 30%.","Tentukan Benar atau Salah pernyataan berikut.",["Konsumen sulit beralih ke penyedia lain karena tidak ada substitusi dekat.","Perusahaan monopoli adalah penentu harga (price maker).","Kenaikan tarif pasti membuat seluruh konsumen berhenti berlangganan.","Pemerintah dapat mengatur tarif monopoli untuk melindungi konsumen."],[true,true,false,true],"Air bersih adalah kebutuhan pokok tanpa substitusi dekat sehingga konsumen tidak serta-merta berhenti; regulasi tarif dimungkinkan.");
+add("eko","Makroekonomi",3,"pg","","Indeks harga konsumen naik dari 120 menjadi 126 dalam setahun. Laju inflasi tahun tersebut adalah …",["4%","5%","6%","10%","26%"],1,"Inflasi = (126−120)/120 × 100% = 5%.");
+add("eko","Konsep Dasar Ekonomi",2,"pg","","Sistem ekonomi yang mengandalkan mekanisme pasar tetapi pemerintah tetap mengatur sektor penting dan melindungi masyarakat disebut sistem ekonomi …",["Liberal murni","Komando/terpusat","Campuran","Tradisional","Barter"],2,"Ekonomi campuran menggabungkan mekanisme pasar dengan peran pemerintah.");
+add("eko","Ekonomi Pembangunan",2,"pg","","Indikator yang paling tepat untuk melihat ketimpangan distribusi pendapatan adalah …",["PDB per kapita","Koefisien Gini","Laju inflasi","Nilai tukar","Cadangan devisa"],1,"Koefisien Gini (0–1) mengukur ketimpangan distribusi pendapatan.");
+add("eko","Ekonomi Pembangunan",3,"pg","","Sebuah daerah memiliki PDB per kapita tinggi tetapi angka stunting dan putus sekolah juga tinggi. Kesimpulan yang tepat adalah …",["Pembangunan daerah tersebut sudah merata.","Pertumbuhan ekonomi tinggi belum tentu berarti pembangunan manusia merata dan berkualitas.","PDB per kapita tidak berguna sama sekali.","Stunting tidak berhubungan dengan pembangunan.","Daerah tersebut pasti mengalami resesi."],1,"PDB per kapita adalah rata-rata; indikator kesehatan dan pendidikan menunjukkan kualitas serta pemerataan pembangunan.");
+
+
+/* ============ SEJARAH (25) ============ */
+add("sej","Indonesia Kuno",1,"pg","","Prasasti Yupa di Kutai merupakan bukti awal …",["Pengaruh Islam di Kalimantan.","Keberadaan kerajaan bercorak Hindu tertua di Indonesia.","Perdagangan dengan bangsa Eropa.","Sistem demokrasi desa.","Pembangunan candi Buddha terbesar."],1,"Yupa dari Kerajaan Kutai (abad ke-5) adalah bukti tertulis awal kerajaan Hindu di Nusantara.");
+add("sej","Indonesia Kuno",2,"pg","","Candi Borobudur dan Prambanan menunjukkan bahwa pada masa Mataram Kuno …",["Hanya agama Buddha yang berkembang.","Hindu dan Buddha hidup berdampingan dan mendapat dukungan kerajaan.","Masyarakat menolak agama dari India.","Kerajaan hanya fokus pada perdagangan laut.","Tidak ada karya arsitektur monumental."],1,"Borobudur (Buddha) dan Prambanan (Hindu) dibangun pada era yang berdekatan di Jawa Tengah.");
+add("sej","Indonesia Kuno",2,"mcma","","Faktor yang mendukung Sriwijaya menjadi kerajaan maritim besar adalah … (pilih semua yang benar)",["Letaknya strategis di jalur perdagangan Selat Malaka.","Memiliki armada laut yang kuat.","Menjadi pusat pembelajaran agama Buddha.","Menguasai seluruh daratan Asia Tenggara.","Memiliki tambang emas terbesar di dunia."],[0,1,2],"Posisi di Selat Malaka, armada kuat, dan pusat studi Buddha adalah faktor kejayaan Sriwijaya.");
+add("sej","Indonesia Kuno",3,"pg","","Sumpah Palapa yang diucapkan Gajah Mada menunjukkan cita-cita Majapahit untuk …",["Menaklukkan Tiongkok.","Menyatukan wilayah Nusantara di bawah Majapahit.","Mengusir pedagang asing dari Jawa.","Menjadikan Majapahit kerajaan agraris tertutup.","Menghapus sistem kasta."],1,"Sumpah Palapa berisi tekad menyatukan Nusantara sebelum Gajah Mada menikmati kesenangan.");
+add("sej","Islam dan Kolonial",2,"pg","","Penyebaran Islam di Nusantara pada awalnya banyak dilakukan melalui …",["Penaklukan militer besar-besaran.","Perdagangan dan dakwah para ulama, termasuk Wali Songo di Jawa.","Perintah raja-raja Eropa.","Migrasi paksa penduduk Arab.","Kolonisasi Belanda."],1,"Islam menyebar damai lewat jalur dagang dan dakwah, antara lain oleh Wali Songo.");
+add("sej","Islam dan Kolonial",2,"pg","","VOC didirikan Belanda pada 1602 dengan tujuan utama …",["Menyebarkan agama Kristen.","Menguasai perdagangan rempah dan memonopoli perdagangan di Nusantara.","Membantu kerajaan-kerajaan lokal.","Membangun sekolah untuk pribumi.","Menghapus perbudakan."],1,"VOC adalah kongsi dagang untuk memonopoli rempah dan mengalahkan pesaing Eropa.");
+add("sej","Islam dan Kolonial",3,"bs","","Tentukan Benar atau Salah pernyataan tentang masa kolonial.",["Sistem tanam paksa (cultuurstelsel) diterapkan pada masa Gubernur Jenderal Van den Bosch.","Perang Diponegoro (1825–1830) membuat keuangan Belanda terbebani besar.","Politik etis menekankan irigasi, emigrasi, dan edukasi.","Rakyat Indonesia diuntungkan secara merata oleh tanam paksa."],[true,true,true,false],"Tiga pernyataan pertama benar; tanam paksa justru menyengsarakan petani Jawa.");
+add("sej","Pergerakan Nasional",1,"pg","","Organisasi Budi Utomo yang berdiri 20 Mei 1908 dipandang sebagai awal Kebangkitan Nasional karena …",["Berhasil mengusir Belanda.","Menjadi organisasi modern pertama yang memperjuangkan kemajuan bangsa melalui pendidikan.","Menyatakan kemerdekaan Indonesia.","Membentuk tentara nasional.","Menguasai parlemen Belanda."],1,"Budi Utomo adalah organisasi modern awal; tanggal berdirinya diperingati sebagai Hari Kebangkitan Nasional.");
+add("sej","Pergerakan Nasional",2,"pg","","Sumpah Pemuda 28 Oktober 1928 bermakna penting karena …",["Mengakhiri penjajahan Belanda.","Menegaskan persatuan bangsa: satu tanah air, satu bangsa, satu bahasa Indonesia.","Membentuk negara Republik Indonesia.","Menghapus semua bahasa daerah.","Menyatakan perang terhadap Jepang."],1,"Sumpah Pemuda mengikat pemuda dari berbagai daerah dalam identitas kebangsaan Indonesia.");
+add("sej","Pergerakan Nasional",3,"mcma","","Faktor yang mendorong lahirnya pergerakan nasional Indonesia adalah … (pilih semua yang benar)",["Pengaruh pendidikan Barat yang melahirkan kaum terpelajar.","Kemenangan Jepang atas Rusia (1905) yang membangkitkan semangat Asia.","Penderitaan akibat penjajahan dan diskriminasi.","Dukungan penuh pemerintah kolonial terhadap kemerdekaan.","Pengaruh gerakan nasionalisme di negara lain."],[0,1,2,4],"Pendidikan, kemenangan Jepang 1905, penderitaan rakyat, dan pengaruh luar mendorong pergerakan; pemerintah kolonial justru menekan.");
+add("sej","Kemerdekaan",2,"pg","","Perbedaan pendapat antara golongan tua dan golongan muda menjelang Proklamasi 17 Agustus 1945 terutama mengenai …",["Isi teks proklamasi.","Waktu dan cara pelaksanaan proklamasi kemerdekaan.","Bendera yang akan dikibarkan.","Nama negara yang akan dibentuk.","Bahasa resmi negara."],1,"Golongan muda mendesak proklamasi segera oleh bangsa sendiri, golongan tua lebih berhati-hati menunggu janji PPKI/Jepang.");
+add("sej","Kemerdekaan",2,"pg","","Sidang PPKI pada 18 Agustus 1945 menghasilkan keputusan penting, yaitu …",["Membubarkan Republik Indonesia.","Mengesahkan UUD 1945 serta memilih Soekarno-Hatta sebagai presiden dan wakil presiden.","Menyerahkan kekuasaan kepada Sekutu.","Menghapus Pancasila.","Membentuk kabinet parlementer."],1,"PPKI mengesahkan UUD 1945 dan memilih presiden/wakil presiden pertama.");
+add("sej","Kemerdekaan",3,"bs","","Tentukan Benar atau Salah pernyataan berikut.",["Agresi Militer Belanda I terjadi pada tahun 1947.","Perjanjian Linggarjati mengakui kekuasaan de facto RI atas Jawa, Madura, dan Sumatra.","Konferensi Meja Bundar (1949) menghasilkan pengakuan kedaulatan Indonesia oleh Belanda.","Belanda mengakui kemerdekaan Indonesia sejak 17 Agustus 1945 tanpa konflik."],[true,true,true,false],"Belanda berusaha kembali berkuasa sehingga terjadi konflik bersenjata dan diplomasi hingga KMB 1949.");
+add("sej","Orde Lama dan Orde Baru",2,"pg","","Demokrasi Terpimpin yang diterapkan Presiden Soekarno ditandai oleh …",["Dominasi parlemen atas presiden.","Penguatan peran presiden dan pembubaran Konstituante melalui Dekrit 5 Juli 1959.","Pemilu bebas setiap lima tahun.","Kebebasan pers yang luas.","Sistem multipartai yang sangat liberal."],1,"Dekrit Presiden 1959 kembali ke UUD 1945 dan membuka era Demokrasi Terpimpin dengan peran presiden yang kuat.");
+add("sej","Orde Lama dan Orde Baru",2,"pg","","Salah satu ciri pemerintahan Orde Baru adalah …",["Stabilitas politik dan pembangunan ekonomi dengan peran dominan negara dan ABRI.","Kebebasan mendirikan partai tanpa batas.","Pers yang sepenuhnya bebas dari sensor.","Presiden berganti setiap dua tahun.","Tidak ada pembangunan infrastruktur."],0,"Orde Baru menekankan stabilitas dan pembangunan, dengan dwifungsi ABRI dan pembatasan politik.");
+add("sej","Orde Lama dan Orde Baru",3,"pg","","Krisis moneter 1997/1998 berkontribusi pada jatuhnya Orde Baru karena …",["Rupiah menguat tajam.","Harga kebutuhan pokok melonjak dan kepercayaan publik terhadap pemerintah runtuh, memicu demonstrasi besar.","Utang luar negeri lunas seketika.","Ekonomi tumbuh sangat tinggi.","Mahasiswa mendukung kenaikan harga BBM."],1,"Krisis ekonomi memicu inflasi, PHK, dan protes mahasiswa yang berujung pengunduran diri Soeharto pada Mei 1998.");
+add("sej","Reformasi",2,"mcma","","Agenda reformasi 1998 antara lain … (pilih semua yang benar)",["Pemberantasan korupsi, kolusi, dan nepotisme (KKN).","Amandemen UUD 1945 dan pembatasan masa jabatan presiden.","Penghapusan dwifungsi ABRI.","Kembali ke sistem kerajaan.","Kebebasan pers dan pemilu yang demokratis."],[0,1,2,4],"Agenda reformasi meliputi pemberantasan KKN, amandemen konstitusi, penghapusan dwifungsi ABRI, dan demokratisasi.");
+add("sej","Reformasi",2,"pg","","Otonomi daerah yang diperluas sejak era reformasi bertujuan …",["Memusatkan seluruh kekuasaan di Jakarta.","Memberi kewenangan lebih besar kepada daerah mengatur urusannya sesuai kebutuhan lokal.","Menghapus pemerintah provinsi.","Menyerahkan daerah kepada negara asing.","Menghentikan pembangunan daerah."],1,"Otonomi daerah mendekatkan pengambilan keputusan ke masyarakat daerah.");
+add("sej","Sejarah Dunia",1,"pg","","Perang Dunia I (1914–1918) dipicu secara langsung oleh …",["Serangan Jepang ke Pearl Harbor.","Pembunuhan Putra Mahkota Austria-Hongaria, Franz Ferdinand, di Sarajevo.","Revolusi Rusia.","Invasi Jerman ke Polandia.","Krisis rudal Kuba."],1,"Pembunuhan Franz Ferdinand pada 1914 memicu rangkaian deklarasi perang antarblok.");
+add("sej","Sejarah Dunia",2,"pg","","Akibat penting Perang Dunia II bagi Asia adalah …",["Semua negara Asia dijajah kembali lebih kuat.","Melemahnya kekuasaan kolonial Eropa dan menguatnya gerakan kemerdekaan, termasuk Indonesia.","Jepang menjadi negara adidaya tunggal.","Tidak ada perubahan politik.","PBB dibubarkan."],1,"Kekalahan Jepang dan melemahnya Eropa membuka peluang kemerdekaan negara-negara Asia.");
+add("sej","Sejarah Dunia",2,"bs","","Tentukan Benar atau Salah pernyataan tentang Perang Dingin.",["Perang Dingin adalah persaingan AS dan Uni Soviet tanpa perang terbuka langsung di antara keduanya.","Tembok Berlin runtuh pada tahun 1989.","Uni Soviet bubar pada tahun 1991.","Indonesia adalah anggota pakta militer NATO."],[true,true,true,false],"Indonesia menganut politik bebas aktif dan tidak bergabung dengan NATO.");
+add("sej","Sejarah Dunia",3,"pg","","Revolusi Industri di Inggris abad ke-18 mengubah masyarakat terutama karena …",["Pertanian ditinggalkan sepenuhnya di seluruh dunia.","Produksi beralih ke mesin dan pabrik, memicu urbanisasi dan kelas pekerja industri.","Perdagangan internasional berhenti.","Semua orang menjadi petani.","Teknologi tidak berkembang lagi sesudahnya."],1,"Mekanisasi produksi melahirkan pabrik, kota industri, dan kelas buruh.");
+add("sej","Berpikir Sejarah",3,"pg","SUMBER — Seorang sejarawan menemukan dua catatan tentang satu pertempuran: laporan resmi kolonial menyebut pasukan pribumi \"kacau dan melarikan diri\", sedangkan babad lokal menyebut mereka \"mundur teratur untuk menyusun serangan balik\".","Langkah paling tepat bagi sejarawan adalah …",["Memilih laporan kolonial karena resmi.","Memilih babad karena karya bangsa sendiri.","Membandingkan kedua sumber dengan sumber lain dan memeriksa latar serta kepentingan penulisnya (kritik sumber).","Membuang kedua sumber.","Menggabungkan keduanya tanpa pemeriksaan."],2,"Kritik ekstern dan intern serta koroborasi antar-sumber diperlukan karena tiap sumber memiliki sudut pandang dan kepentingan.");
+add("sej","Berpikir Sejarah",3,"mcma","","Konsep diakronik dalam sejarah berarti … (pilih semua yang benar)",["Mempelajari peristiwa secara memanjang dalam waktu (kronologis).","Menekankan proses dan perubahan dari waktu ke waktu.","Mempelajari satu peristiwa secara mendalam pada satu masa saja (sinkronik).","Mengabaikan urutan waktu peristiwa.","Melihat kesinambungan dan perubahan dalam perjalanan sejarah."],[0,1,4],"Diakronik bersifat memanjang dalam waktu dan menekankan proses/perubahan; pilihan C adalah sinkronik.");
+add("sej","Berpikir Sejarah",2,"pg","","Periodisasi dalam penulisan sejarah bertujuan …",["Membuat sejarah menjadi sulit dipahami.","Memudahkan pemahaman dengan membagi rentang waktu berdasarkan ciri khas tiap masa.","Menghapus peristiwa yang tidak penting.","Menentukan pemenang dalam perang.","Mengganti sumber primer dengan dongeng."],1,"Periodisasi membagi waktu menjadi babak-babak berciri khas agar perkembangan sejarah mudah dipahami.");
+
+
+/* ============ APLIKASI CBT ============ */
+const app=document.getElementById("app"), modalroot=document.getElementById("modalroot");
+const LET="ABCDE";
+let participant={name:"",school:"",kelas:""};
+let mode="simulasi";
+let results={};           /* subId -> {answers,flags,usedSec,auto} */
+let exam=null;            /* sesi berjalan */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function qsOf(sub){return Q.filter(function(q){return q.sub===sub;});}
+function subOf(id){return SUBJECTS.filter(function(s){return s.id===id;})[0];}
+function emptyAns(q){return q.type==="pg"?null:(q.type==="mcma"?[]:q.opts.map(function(){return null;}));}
+function isAnswered(q,a){
+  if(q.type==="pg")return a!==null&&a!==undefined;
+  if(q.type==="mcma")return Array.isArray(a)&&a.length>0;
+  return Array.isArray(a)&&a.every(function(v){return v!==null;});
+}
+function scoreQ(q,a){
+  if(!isAnswered(q,a)&&q.type!=="bs")return 0;
+  if(q.type==="pg")return a===q.ans?1:0;
+  if(q.type==="mcma"){
+    let hit=0,miss=0;
+    (a||[]).forEach(function(i){if(q.ans.indexOf(i)>=0)hit++;else miss++;});
+    return Math.max(0,(hit-miss)/q.ans.length);
+  }
+  let c=0; q.ans.forEach(function(v,i){if(a&&a[i]===v)c++;});
+  return c/q.ans.length;
+}
+function analyze(sub,answers){
+  const qs=qsOf(sub);let wsum=0,wgot=0,full=0,raw=0;
+  const byEl={},byLv={};
+  qs.forEach(function(q,i){
+    const w=q.lv===1?1:(q.lv===2?1.2:1.45),s=scoreQ(q,answers[i]);
+    wsum+=w;wgot+=w*s;raw+=s;if(s===1)full++;
+    [byEl,byLv].forEach(function(m,k){const key=k===0?q.el:LV[q.lv];if(!m[key])m[key]={n:0,got:0};m[key].n++;m[key].got+=s;});
+  });
+  const pct=wsum?wgot/wsum:0;
+  return {n:qs.length,full:full,raw:raw,pct:pct,estimate:Math.round(200+600*pct),byEl:byEl,byLv:byLv};
+}
+function fmtTime(sec){sec=Math.max(0,Math.round(sec));const m=Math.floor(sec/60),s=sec%60;return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;}
+function fmtDur(sec){const m=Math.floor(sec/60);return m+" menit "+(sec%60)+" detik";}
+
+/* ---------- Beranda / Check-in ---------- */
+function renderHome(){
+  if(exam&&exam.timer)clearInterval(exam.timer); exam=null;
+  const doneCount=Object.keys(results).length;
+  let rows=SUBJECTS.map(function(s,i){
+    const n=qsOf(s.id).length, done=results[s.id];
+    const st=done?'<span class="pill done">Selesai · Estimasi '+analyze(s.id,done.answers).estimate+'</span>':'<span class="pill">Belum dikerjakan</span>';
+    return "<tr><td><b>"+(i+1)+". "+esc(s.name)+"</b><br><span style='color:var(--mut);font-size:.9rem'>"+esc(s.desc)+"</span></td>"+
+      "<td>"+n+" soal</td><td><span class='pill time'>"+s.time+" menit</span></td><td>"+st+"</td>"+
+      "<td><button class='btn small "+(done?"ghost":"")+"' onclick=\"startExam('"+s.id+"')\">"+(done?"Kerjakan Ulang":"Mulai")+"</button></td></tr>";
+  }).join("");
+  app.innerHTML=
+  '<section class="hero"><span class="tag">TES KEMAMPUAN AKADEMIK · SMA · PAKET IPS</span>'+
+  '<h1>Simulasi TKA SMA IPS — Set 5</h1>'+
+  '<p>135 soal orisinal setara kesulitan aslinya: tiga mata uji wajib plus Pilihan Ekonomi dan Sejarah. Materi sampai pertengahan semester 5, dengan stimulus konteks, soal grup, dan level penalaran (HOTS).</p>'+
+  '<div class="stats"><span>135 soal</span><span>5 mata uji</span><span>Total 345 menit</span><span>PG A–E · MCMA · Benar/Salah</span></div></section>'+
+
+  '<section class="card"><h2>Check-in Peserta</h2><p class="sub">Isi identitas, pilih mode, lalu mulai paket lengkap secara berurutan atau kerjakan mata uji tertentu.</p>'+
+  '<div class="grid2"><div><label class="f" for="f-name">Nama peserta *</label><input type="text" id="f-name" placeholder="Nama lengkap" value="'+esc(participant.name)+'"></div>'+
+  '<div><label class="f" for="f-school">Asal sekolah</label><input type="text" id="f-school" placeholder="Nama sekolah" value="'+esc(participant.school)+'"></div>'+
+  '<div><label class="f" for="f-kelas">Kelas</label><input type="text" id="f-kelas" placeholder="mis. XII IPS 1" value="'+esc(participant.kelas)+'"></div>'+
+  '<div><label class="f">Mode pengerjaan</label><div class="modes" style="margin:0">'+
+  '<button type="button" class="mode'+(mode==="simulasi"?" on":"")+'" onclick="setMode(\'simulasi\')"><b>Simulasi</b><span>Timer mundur, auto-submit saat waktu habis, pembahasan setelah selesai.</span></button>'+
+  '<button type="button" class="mode'+(mode==="latihan"?" on":"")+'" onclick="setMode(\'latihan\')"><b>Latihan</b><span>Tanpa batas waktu, periksa jawaban &amp; pembahasan per soal.</span></button>'+
+  '</div></div></div>'+
+  '<p id="checkin-err" class="hidden" style="color:var(--red);font-weight:700;margin:12px 0 0">Nama peserta wajib diisi untuk check-in.</p>'+
+  '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">'+
+  '<button class="btn" onclick="startPackage()">Mulai Paket Lengkap (berurutan)</button>'+
+  (doneCount?'<button class="btn ghost" onclick="renderReport()">Lihat Laporan ('+doneCount+'/5 mata uji)</button>':"")+
+  (doneCount?'<button class="btn ghost" onclick="resetAll()">Reset Semua Hasil</button>':"")+
+  '</div></section>'+
+
+  '<section class="card"><h2>Paket Mata Uji</h2><p class="sub">Urutan paket lengkap mengikuti tabel ini. Setiap mata uji memiliki timer sendiri pada mode Simulasi.</p>'+
+  '<div style="overflow-x:auto"><table class="resp"><thead><tr><th>Mata Uji</th><th>Soal</th><th>Waktu</th><th>Status</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div></section>'+
+
+  '<section class="card"><h2>Ketentuan Pengerjaan</h2><ul class="tight">'+
+  '<li><b>Bentuk soal:</b> Pilihan Ganda A–E (satu jawaban), Pilihan Ganda Kompleks/MCMA (pilih semua yang benar, nilai parsial: pilihan benar dikurangi pilihan salah), dan Kategori Benar/Salah per pernyataan (nilai proporsional).</li>'+
+  '<li><b>Level kognitif:</b> Level 1 Pemahaman, Level 2 Aplikasi, Level 3 Penalaran (HOTS) — ditandai pada setiap soal.</li>'+
+  '<li><b>Navigasi:</b> lompat ke nomor mana pun, tandai <b>ragu-ragu</b>, dan lihat daftar soal yang <b>belum dijawab</b> sebelum konfirmasi pengumpulan.</li>'+
+  '<li><b>Autosave:</b> setiap jawaban tersimpan otomatis selama sesi berlangsung; indikator waktu simpan tampil di panel navigasi.</li>'+
+  '<li><b>Mode Simulasi:</b> saat timer mencapai 00:00, jawaban terkumpul otomatis (auto-submit).</li>'+
+  '<li><b>Laporan:</b> skor estimasi skala 200–800 per mata uji, analisis per elemen materi dan level kognitif, pembahasan semua soal, serta unduhan <i>error log</i> (CSV) untuk soal yang belum tuntas.</li></ul>'+
+  '<div class="note"><b>Catatan skor:</b> angka 200–800 di halaman ini adalah <b>estimasi latihan</b> berdasarkan proporsi jawaban benar berbobot level kognitif. Ini <b>bukan skor resmi</b> TKA dan tidak menggunakan penskalaan/IRT penyelenggara.</div></section>';
+  window.scrollTo(0,0);
+}
+function readCheckin(){
+  const n=document.getElementById("f-name");
+  if(n){participant.name=n.value.trim();participant.school=document.getElementById("f-school").value.trim();participant.kelas=document.getElementById("f-kelas").value.trim();}
+  if(!participant.name){const e=document.getElementById("checkin-err");if(e){e.classList.remove("hidden");document.getElementById("f-name").focus();}return false;}
+  return true;
+}
+function setMode(m){const n=document.getElementById("f-name");if(n){participant.name=n.value;participant.school=document.getElementById("f-school").value;participant.kelas=document.getElementById("f-kelas").value;}mode=m;renderHome();}
+function resetAll(){showModal("<h3>Reset semua hasil?</h3><p>Seluruh jawaban dan laporan pada sesi ini akan dihapus.</p>",
+  '<button class="btn danger" onclick="results={};closeModal();renderHome()">Ya, reset</button><button class="btn ghost" onclick="closeModal()">Batal</button>');}
+function startPackage(){
+  if(!readCheckin())return;
+  const next=SUBJECTS.filter(function(s){return !results[s.id];})[0];
+  if(!next){renderReport();return;}
+  startExam(next.id,true);
+}
+
+/* ---------- Modal ---------- */
+function showModal(html,buttons){
+  modalroot.innerHTML='<div class="overlay" role="dialog" aria-modal="true"><div class="modal">'+html+'<div class="row">'+buttons+'</div></div></div>';
+}
+function closeModal(){modalroot.innerHTML="";}
+
+/* ---------- Ujian ---------- */
+function startExam(subId,fromPackage){
+  if(document.getElementById("f-name")&&!readCheckin())return;
+  if(!participant.name)participant.name="Peserta";
+  const s=subOf(subId),qs=qsOf(subId);
+  exam={sub:subId,qs:qs,idx:0,answers:qs.map(emptyAns),flags:qs.map(function(){return false;}),
+    checked:qs.map(function(){return false;}),startedAt:Date.now(),remain:s.time*60,elapsed:0,
+    fromPackage:!!fromPackage,savedAt:null,timer:null,submitted:false};
+  renderExamShell();
+  exam.timer=setInterval(tick,1000); tick();
+}
+function tick(){
+  if(!exam||exam.submitted)return;
+  const el=document.getElementById("timer");
+  if(mode==="simulasi"){
+    exam.remain--; exam.elapsed++;
+    if(el){el.textContent=fmtTime(exam.remain);el.classList.toggle("low",exam.remain<=300);}
+    if(exam.remain<=0){submitExam(true);}
+  }else{
+    exam.elapsed++;
+    if(el)el.textContent="+"+fmtTime(exam.elapsed);
+  }
+}
+function renderExamShell(){
+  const s=subOf(exam.sub);
+  app.innerHTML=
+  '<div class="examtop"><div><b>'+esc(s.name)+'</b><div class="who">'+esc(participant.name)+(participant.kelas?" · "+esc(participant.kelas):"")+' · Mode '+(mode==="simulasi"?"Simulasi":"Latihan")+'</div></div>'+
+  '<div style="text-align:right"><div class="timer" id="timer">'+(mode==="simulasi"?fmtTime(exam.remain):"+00:00")+'</div>'+
+  '<div class="who">'+(mode==="simulasi"?"sisa waktu":"waktu berjalan")+'</div></div></div>'+
+  '<div class="prog"><i id="progbar" style="width:0%"></i></div><div id="progtext" style="color:var(--mut);font-size:.9rem"></div>'+
+  '<div class="examgrid"><section class="card" style="margin:0" id="qpanel"></section>'+
+  '<aside class="card" style="margin:0"><h2 style="font-size:1.05rem">Navigasi Soal</h2>'+
+  '<div class="navgrid" id="navgrid"></div>'+
+  '<div class="legend"><span class="dot" style="background:var(--teal)"></span>Sudah dijawab<br>'+
+  '<span class="dot"></span>Belum dijawab<br><span class="dot" style="background:var(--amber)"></span>Ragu-ragu (tanda !)</div>'+
+  '<p id="autosave" style="color:var(--mut);font-size:.88rem;margin:12px 0">Autosave aktif — jawaban tersimpan otomatis.</p>'+
+  '<button class="btn warn" style="width:100%" onclick="confirmSubmit()">Selesai &amp; Kumpulkan</button>'+
+  '<button class="btn ghost" style="width:100%;margin-top:8px" onclick="quitExam()">Keluar ke Beranda</button>'+
+  '</aside></div>';
+  renderQuestion(); window.scrollTo(0,0);
+}
+function counts(){
+  let ans=0,flag=0,un=[];
+  exam.qs.forEach(function(q,i){if(isAnswered(q,exam.answers[i]))ans++;else un.push(i+1);if(exam.flags[i])flag++;});
+  return {ans:ans,flag:flag,un:un};
+}
+function renderNav(){
+  const c=counts();
+  document.getElementById("navgrid").innerHTML=exam.qs.map(function(q,i){
+    return '<button class="navbtn'+(isAnswered(q,exam.answers[i])?" answered":"")+(i===exam.idx?" cur":"")+'" onclick="goTo('+i+')" aria-label="Soal '+(i+1)+'">'+(i+1)+(exam.flags[i]?'<span class="flag">!</span>':"")+"</button>";
+  }).join("");
+  document.getElementById("progbar").style.width=(c.ans/exam.qs.length*100)+"%";
+  document.getElementById("progtext").textContent=c.ans+" dari "+exam.qs.length+" soal terjawab · "+c.un.length+" belum dijawab · "+c.flag+" ragu-ragu";
+}
+function renderQuestion(){
+  const q=exam.qs[exam.idx],a=exam.answers[exam.idx],i=exam.idx;
+  const locked=mode==="latihan"&&exam.checked[i];
+  let body="";
+  if(q.stim)body+='<div class="stim">'+esc(q.stim)+"</div>";
+  body+='<p class="qtext">'+esc(q.stem)+"</p>";
+  if(q.type==="bs"){
+    body+=q.opts.map(function(o,j){
+      return '<div class="bsrow"><div>'+esc(o)+'</div>'+
+      '<button class="bsbtn'+(a[j]===true?" on-b":"")+'" '+(locked?"disabled":"")+' onclick="setBS('+j+',true)">Benar</button>'+
+      '<button class="bsbtn'+(a[j]===false?" on-s":"")+'" '+(locked?"disabled":"")+' onclick="setBS('+j+',false)">Salah</button></div>';
+    }).join("");
+  }else{
+    body+=q.opts.map(function(o,j){
+      const on=q.type==="pg"?a===j:(a.indexOf(j)>=0);
+      let cls="opt"+(on?" on":"");
+      if(locked){const right=q.type==="pg"?q.ans===j:q.ans.indexOf(j)>=0;if(right)cls+=" right";else if(on)cls+=" wrongpick";}
+      return '<button class="'+cls+'" '+(locked?"disabled":"")+' onclick="pick('+j+')"><span class="let">'+LET[j]+'</span><span>'+esc(o)+"</span></button>";
+    }).join("");
+  }
+  if(locked){
+    const sc=scoreQ(q,a);
+    body+='<div class="feedback '+(sc===1?"ok":"no")+'"><b>'+(sc===1?"Benar.":(sc>0?"Sebagian benar ("+Math.round(sc*100)+"%).":"Belum tepat."))+'</b> Jawaban benar: <b>'+esc(answerText(q))+'</b><br>'+esc(q.exp)+"</div>";
+  }
+  document.getElementById("qpanel").innerHTML=
+    '<div class="qmeta"><span class="pill">Soal '+(i+1)+" / "+exam.qs.length+'</span><span class="pill">'+esc(q.el)+'</span><span class="pill time">'+LV[q.lv]+'</span></div>'+
+    '<p style="color:var(--mut);margin:0 0 12px;font-size:.92rem">'+TYPE[q.type]+"</p>"+body+
+    '<div class="qnav"><button class="btn ghost" '+(i===0?"disabled":"")+' onclick="goTo('+(i-1)+')">← Sebelumnya</button>'+
+    '<button class="btn '+(exam.flags[i]?"warn":"ghost")+'" onclick="toggleFlag()">'+(exam.flags[i]?"★ Ragu-ragu":"☆ Tandai Ragu-ragu")+"</button>"+
+    (mode==="latihan"&&!locked?'<button class="btn" onclick="checkAnswer()">Periksa Jawaban</button>':"")+
+    '<button class="btn" '+(i===exam.qs.length-1?"disabled":"")+' onclick="goTo('+(i+1)+')">Berikutnya →</button></div>';
+  renderNav();
+}
+function autosave(){
+  exam.savedAt=new Date();
+  const el=document.getElementById("autosave");
+  if(el)el.textContent="Tersimpan otomatis pukul "+exam.savedAt.toLocaleTimeString("id-ID")+" (sesi ini).";
+}
+function pick(j){
+  const q=exam.qs[exam.idx];
+  if(q.type==="pg")exam.answers[exam.idx]=j;
+  else{const a=exam.answers[exam.idx],k=a.indexOf(j);if(k>=0)a.splice(k,1);else a.push(j);}
+  autosave();renderQuestion();
+}
+function setBS(j,v){exam.answers[exam.idx][j]=v;autosave();renderQuestion();}
+function toggleFlag(){exam.flags[exam.idx]=!exam.flags[exam.idx];autosave();renderQuestion();}
+function goTo(i){if(i<0||i>=exam.qs.length)return;exam.idx=i;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});}
+function checkAnswer(){
+  const q=exam.qs[exam.idx];
+  if(!isAnswered(q,exam.answers[exam.idx])){
+    showModal("<h3>Belum dijawab</h3><p>Jawab soal ini terlebih dahulu sebelum memeriksa.</p>",'<button class="btn" onclick="closeModal()">Mengerti</button>');return;
+  }
+  exam.checked[exam.idx]=true;renderQuestion();
+}
+function quitExam(){
+  showModal("<h3>Keluar dari mata uji ini?</h3><p>Jawaban pada mata uji yang sedang berjalan tidak akan disimpan ke laporan.</p>",
+   '<button class="btn danger" onclick="closeModal();renderHome()">Ya, keluar</button><button class="btn ghost" onclick="closeModal()">Tetap mengerjakan</button>');
+}
+function confirmSubmit(){
+  const c=counts(),s=subOf(exam.sub);
+  showModal("<h3>Konfirmasi Pengumpulan</h3><p><b>"+esc(s.name)+"</b></p><ul class='tight'>"+
+   "<li>Terjawab: <b>"+c.ans+" dari "+exam.qs.length+"</b> soal</li>"+
+   "<li>Belum dijawab: <b>"+c.un.length+"</b>"+(c.un.length?" (nomor "+c.un.join(", ")+")":"")+"</li>"+
+   "<li>Ragu-ragu: <b>"+c.flag+"</b> soal</li></ul>"+
+   (c.un.length?"<p>Soal yang belum dijawab akan dinilai 0. Anda masih dapat kembali untuk melengkapinya.</p>":"<p>Semua soal sudah terjawab.</p>"),
+   '<button class="btn" onclick="closeModal();submitExam(false)">Ya, kumpulkan</button>'+
+   (c.un.length?'<button class="btn warn" onclick="closeModal();goTo('+(c.un[0]-1)+')">Ke soal belum dijawab</button>':"")+
+   '<button class="btn ghost" onclick="closeModal()">Batal</button>');
+}
+function submitExam(auto){
+  if(!exam||exam.submitted)return;
+  exam.submitted=true;clearInterval(exam.timer);
+  const sub=exam.sub,fromPackage=exam.fromPackage;
+  results[sub]={answers:exam.answers,flags:exam.flags,usedSec:exam.elapsed,auto:auto,mode:mode};
+  const a=analyze(sub,exam.answers),s=subOf(sub);
+  const next=SUBJECTS.filter(function(x){return !results[x.id];})[0];
+  exam=null;
+  app.innerHTML='<section class="card" style="text-align:center;padding:36px 22px">'+
+   '<span class="pill '+(auto?"time":"done")+'">'+(auto?"Waktu habis — terkumpul otomatis":"Terkumpul")+"</span>"+
+   "<h2 style='margin-top:14px'>"+esc(s.name)+" selesai</h2>"+
+   '<div class="scorebox" style="max-width:340px;margin:16px auto"><div>Skor estimasi (bukan resmi)</div><div class="big">'+a.estimate+'</div>'+
+   "<div>"+a.full+" dari "+a.n+" soal tuntas benar · "+Math.round(a.pct*100)+"% berbobot</div></div>"+
+   '<p style="color:var(--mut)">Waktu pengerjaan: '+fmtDur(results[sub].usedSec)+"</p>"+
+   '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">'+
+   (fromPackage&&next?'<button class="btn" onclick="startExam(\''+next.id+'\',true)">Lanjut: '+esc(next.name)+"</button>":"")+
+   '<button class="btn '+(fromPackage&&next?"ghost":"")+'" onclick="renderReport()">Lihat Laporan &amp; Pembahasan</button>'+
+   '<button class="btn ghost" onclick="renderHome()">Ke Beranda</button></div></section>';
+  window.scrollTo(0,0);
+}
+function answerText(q){
+  if(q.type==="pg")return LET[q.ans]+". "+q.opts[q.ans];
+  if(q.type==="mcma")return q.ans.map(function(i){return LET[i];}).join(", ");
+  return q.opts.map(function(o,i){return (i+1)+") "+(q.ans[i]?"Benar":"Salah");}).join(" · ");
+}
+function userText(q,a){
+  if(!isAnswered(q,a)&&q.type!=="bs")return "(tidak dijawab)";
+  if(q.type==="pg")return LET[a]+". "+q.opts[a];
+  if(q.type==="mcma")return a.length?a.slice().sort().map(function(i){return LET[i];}).join(", "):"(tidak dijawab)";
+  return q.opts.map(function(o,i){return (i+1)+") "+(a[i]===null?"—":a[i]?"Benar":"Salah");}).join(" · ");
+}
+
+
+/* ---------- Laporan ---------- */
+let reviewFilter="all";
+function setFilter(f){reviewFilter=f;renderReport();}
+function breakdownTable(map){
+  return '<table class="resp"><thead><tr><th>Aspek</th><th>Soal</th><th>Ketuntasan</th><th style="min-width:130px"></th></tr></thead><tbody>'+
+   Object.keys(map).map(function(k){const v=map[k],p=Math.round(v.got/v.n*100);
+     return "<tr><td>"+esc(k)+"</td><td>"+v.n+"</td><td><b>"+p+"%</b></td><td><div class='bar'><i style='width:"+p+"%'></i></div></td></tr>";}).join("")+
+   "</tbody></table>";
+}
+function renderReport(){
+  if(exam&&exam.timer)clearInterval(exam.timer); exam=null;
+  const done=SUBJECTS.filter(function(s){return results[s.id];});
+  if(!done.length){renderHome();return;}
+  const analyses=done.map(function(s){return analyze(s.id,results[s.id].answers);});
+  const avg=Math.round(analyses.reduce(function(t,a){return t+a.estimate;},0)/analyses.length);
+  let html='<section class="hero"><span class="tag">LAPORAN HASIL · SET 5 IPS</span><h1>Laporan '+(participant.name?esc(participant.name):"Peserta")+"</h1>"+
+   "<p>"+(participant.school?esc(participant.school):"")+(participant.kelas?" · "+esc(participant.kelas):"")+
+   " · "+done.length+" dari 5 mata uji selesai · Rata-rata skor estimasi <b>"+avg+"</b> (skala 200–800, bukan skor resmi).</p></section>";
+
+  html+='<section class="card"><h2>Skor Estimasi per Mata Uji</h2><p class="sub">Estimasi latihan dari proporsi benar berbobot level kognitif (L1=1, L2=1,2, L3=1,45). Bukan penskalaan resmi TKA.</p><div class="scoregrid">'+
+   done.map(function(s,i){const a=analyses[i];
+     return '<div class="scorebox"><b>'+esc(s.short)+'</b><div class="big">'+a.estimate+'</div>'+
+     "<div>"+a.full+"/"+a.n+" soal tuntas · "+Math.round(a.pct*100)+"% berbobot</div>"+
+     '<div style="color:var(--mut);font-size:.9rem">Waktu: '+fmtDur(results[s.id].usedSec)+(results[s.id].auto?" · auto-submit":"")+"</div>"+
+     '<div class="bar" style="margin-top:10px"><i style="width:'+Math.round(a.pct*100)+'%"></i></div></div>';}).join("")+
+   "</div>"+
+   '<div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">'+
+   '<button class="btn" onclick="downloadErrorLog()">Unduh Error Log (CSV)</button>'+
+   '<button class="btn ghost" onclick="downloadReport()">Unduh Ringkasan Laporan (CSV)</button>'+
+   '<button class="btn ghost" onclick="renderHome()">Ke Beranda</button></div></section>';
+
+  done.forEach(function(s,i){
+    const a=analyses[i];
+    /* rekomendasi elemen terlemah */
+    let weakest=null,wp=2;
+    Object.keys(a.byEl).forEach(function(k){const p=a.byEl[k].got/a.byEl[k].n;if(p<wp){wp=p;weakest=k;}});
+    html+='<section class="card"><h2>Analisis — '+esc(s.name)+'</h2>'+
+     '<p class="sub">Fokus perbaikan berikutnya: <b>'+esc(weakest)+'</b> (ketuntasan '+Math.round(wp*100)+'%).</p>'+
+     '<div class="grid2"><div><h3>Per Elemen Materi</h3>'+breakdownTable(a.byEl)+'</div>'+
+     '<div><h3>Per Level Kognitif</h3>'+breakdownTable(a.byLv)+'</div></div></section>';
+  });
+
+  html+='<section class="card"><h2>Pembahasan Soal</h2><p class="sub">Tinjau jawaban, kunci, dan penjelasan tiap soal.</p>'+
+   '<div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">'+
+   '<button class="btn small '+(reviewFilter==="all"?"":"ghost")+'" onclick="setFilter(\'all\')">Semua soal</button>'+
+   '<button class="btn small '+(reviewFilter==="wrong"?"":"ghost")+'" onclick="setFilter(\'wrong\')">Hanya yang belum tuntas</button></div>';
+  done.forEach(function(s){
+    const qs=qsOf(s.id),ans=results[s.id].answers;
+    html+="<h3 style='margin-top:22px'>"+esc(s.name)+"</h3>";
+    let shown=0;
+    qs.forEach(function(q,i){
+      const sc=scoreQ(q,ans[i]);
+      if(reviewFilter==="wrong"&&sc===1)return;
+      shown++;
+      html+='<div class="rev"><div class="qmeta"><span class="pill">No. '+(i+1)+'</span><span class="pill">'+esc(q.el)+'</span><span class="pill time">'+LV[q.lv]+'</span>'+
+       '<span class="pill '+(sc===1?"done":"")+'">'+(sc===1?"Benar":sc>0?"Sebagian ("+Math.round(sc*100)+"%)":"Belum tepat")+"</span>"+
+       (results[s.id].flags[i]?'<span class="pill time">Ragu-ragu</span>':"")+"</div>"+
+       (q.stim?'<div class="stim">'+esc(q.stim)+"</div>":"")+
+       '<p class="qtext" style="font-size:1rem">'+esc(q.stem)+"</p>"+
+       (q.type==="bs"?'<p class="ansline">'+q.opts.map(function(o,j){return (j+1)+". "+esc(o);}).join("<br>")+"</p>"
+         :'<p class="ansline">'+q.opts.map(function(o,j){return LET[j]+". "+esc(o);}).join("<br>")+"</p>")+
+       '<p class="ansline">Jawaban Anda: <b>'+esc(userText(q,ans[i]))+'</b><br>Kunci: <b>'+esc(answerText(q))+"</b></p>"+
+       "<details "+(sc<1?"open":"")+"><summary>Pembahasan</summary><p>"+esc(q.exp)+"</p></details></div>";
+    });
+    if(!shown)html+='<p style="color:var(--mut)">Semua soal mata uji ini tuntas benar. Kerja bagus!</p>';
+  });
+  html+="</section>";
+  app.innerHTML=html; window.scrollTo(0,0);
+}
+function csvCell(v){return '"'+String(v).replace(/"/g,'""')+'"';}
+function downloadCSV(filename,rows){
+  const blob=new Blob(["\ufeff"+rows.map(function(r){return r.map(csvCell).join(",");}).join("\r\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+}
+function downloadErrorLog(){
+  const rows=[["Mata Uji","Nomor","Elemen","Level Kognitif","Bentuk Soal","Soal","Jawaban Anda","Kunci","Skor Soal (0-1)","Pembahasan","Ragu-ragu"]];
+  SUBJECTS.forEach(function(s){
+    if(!results[s.id])return;
+    qsOf(s.id).forEach(function(q,i){
+      const sc=scoreQ(q,results[s.id].answers[i]);
+      if(sc<1)rows.push([s.name,i+1,q.el,LV[q.lv],TYPE[q.type],(q.stim?q.stim+" ":"")+q.stem,
+        userText(q,results[s.id].answers[i]),answerText(q),sc.toFixed(2),q.exp,results[s.id].flags[i]?"Ya":"Tidak"]);
+    });
+  });
+  if(rows.length===1)rows.push(["-","-","-","-","-","Tidak ada soal yang belum tuntas.","","","","",""]);
+  downloadCSV("error-log-tka-ips-set-5.csv",rows);
+}
+function downloadReport(){
+  const rows=[["Nama",participant.name],["Sekolah",participant.school],["Kelas",participant.kelas],[],
+    ["Mata Uji","Soal","Tuntas Benar","Ketuntasan Berbobot (%)","Skor Estimasi (200-800, bukan resmi)","Waktu (detik)","Auto-submit"]];
+  SUBJECTS.forEach(function(s){
+    if(!results[s.id])return;
+    const a=analyze(s.id,results[s.id].answers);
+    rows.push([s.name,a.n,a.full,Math.round(a.pct*100),a.estimate,results[s.id].usedSec,results[s.id].auto?"Ya":"Tidak"]);
+  });
+  downloadCSV("laporan-tka-ips-set-5.csv",rows);
+}
+renderHome();
+</script>
+</body>
+</html>
