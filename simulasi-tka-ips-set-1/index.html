@@ -191,8 +191,12 @@ input[type=text]:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   z-index:70;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;
   box-shadow:var(--shadow);max-width:calc(100vw - 32px);text-align:center}
+.studio-status{margin-top:14px;padding:10px 14px;border-radius:10px;background:var(--surface2);
+  border:1px solid var(--line);font-size:.88rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.studio-status.ok{background:var(--good-soft);border-color:var(--good)}
+.studio-status.warn{background:var(--warn-soft);border-color:var(--warn)}
 [hidden]{display:none!important}
-@media print{.examtop,.toolbar,.filters,.qnav,.side{display:none!important}body{background:#fff}.card{box-shadow:none}}
+@media print{.examtop,.toolbar,.filters,.qnav,.side,.studio-status{display:none!important}body{background:#fff}.card{box-shadow:none}}
 </style>
 </head>
 <body>
@@ -1075,8 +1079,9 @@ var LEVEL_LABEL={1:"Pengetahuan–Pemahaman",2:"Aplikasi",3:"Penalaran (HOTS)"};
 var LEVEL_WEIGHT={1:1,2:1.15,3:1.3};
 var TYPE_LABEL={pg:"Pilihan ganda",mcma:"Pilihan ganda kompleks (MCMA)",bs:"Kategori Benar/Salah"};
 var LETTERS=["A","B","C","D","E","F"];
-var state={name:"",school:"",kelas:"",mode:"simulasi",view:"home",subjectId:null,qIndex:0,
-  filter:"all",sessions:{},packageMode:false,lastSaved:null};
+var state={name:"",contact:"",school:"",kelas:"",mode:"simulasi",view:"home",subjectId:null,qIndex:0,
+  filter:"all",sessions:{},packageMode:false,lastSaved:null,
+  studio:{full:null,practice:{}}};
 var modal=null, toastMsg=null, toastTimer=null;
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
@@ -1143,7 +1148,7 @@ function requireName(){
 function startSubject(id,mode){
   if(!requireName())return;
   var s=subj(id),session=state.sessions[id];
-  if(session&&session.submitted){state.subjectId=id;state.view="report";state.filter="all";render();window.scrollTo(0,0);return;}
+  if(session&&session.submitted){viewReport(id);return;}
   if(session&&session.mode!==mode){
     showModal("Ganti mode pengerjaan?",
       "<p>"+esc(s.name)+" sedang dikerjakan dalam mode <strong>"+esc(session.mode)+"</strong> dan belum selesai. Memulai mode <strong>"+esc(mode)+"</strong> akan menghapus jawaban yang sudah tersimpan pada mata uji ini.</p>",
@@ -1160,10 +1165,12 @@ function startPackage(){
   for(var i=0;i<SUBJECTS.length;i++){
     var s=SUBJECTS[i],session=state.sessions[s.id];
     if(!session||!session.submitted){startSubject(s.id,"simulasi");return;}}
-  state.view="overall";render();window.scrollTo(0,0);}
+  viewOverall();}
 function goHome(){state.view="home";state.packageMode=false;render();window.scrollTo(0,0);}
-function viewOverall(){state.view="overall";render();window.scrollTo(0,0);}
-function viewReport(id){state.subjectId=id;state.view="report";state.filter="all";render();window.scrollTo(0,0);}
+function viewOverall(){state.view="overall";render();window.scrollTo(0,0);maybeSendFull();}
+function viewReport(id){state.subjectId=id;state.view="report";state.filter="all";render();window.scrollTo(0,0);
+  var session=state.sessions[id];
+  if(session&&session.submitted&&session.mode==="latihan")maybeSendPractice(id);}
 function resetSubject(id){
   var s=subj(id);
   showModal("Ulangi "+s.name+"?",
@@ -1177,7 +1184,8 @@ function submitSubject(id,auto){
   session.submitted=true;session.auto=!!auto;session.submittedAt=Date.now();
   session.result=computeResult(s,session);
   modal=null;state.subjectId=id;state.view="report";state.filter="all";render();window.scrollTo(0,0);
-  toast(auto?"Waktu habis — "+s.name+" terkirim otomatis.":s.name+" selesai. Laporan hasil sudah siap.");}
+  toast(auto?"Waktu habis — "+s.name+" terkirim otomatis.":s.name+" selesai. Laporan hasil sudah siap.");
+  if(session.mode==="latihan")maybeSendPractice(id);}
 function confirmFinish(){
   var s=subj(state.subjectId),session=state.sessions[s.id];
   var un=[],fl=[];
@@ -1294,6 +1302,283 @@ function downloadCSV(onlyId){
   setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
   toast("Error log CSV diunduh ("+count+" soal untuk diulang).");}
 
+/* ---------- pengiriman hasil ke Studio TKA (Supabase) ----------
+   Konfigurasi bersama dimuat dari https://bithink.github.io/tka/config.js
+   (window.TKA_STUDIO_CONFIG = {supabaseUrl, supabaseAnonKey}); bila gagal
+   dimuat/kosong, dipakai nilai cadangan di bawah (anon key yang sama
+   seperti konfigurasi TOEFL; keamanan dijaga RLS: anon hanya INSERT).
+   Satu record mode "full" dikirim saat laporan keseluruhan tampil setelah
+   kelima mata uji mode Simulasi selesai; satu record mode "practice"
+   dikirim saat laporan Latihan satu mata uji tampil. attempt_id UUID
+   stabil per pengerjaan: kirim ulang memakai attempt_id yang sama dan
+   respons 409 (sudah tercatat) dianggap terkirim. Gagal kirim tidak
+   mengganggu laporan; status + tombol kirim ulang tampil di laporan. */
+var STUDIO_FALLBACK={url:"https://yddjsjflzlvjshnmumvh.supabase.co",
+  key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlkZGpzamZsemx2anNobm11bXZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNzQ1MDEsImV4cCI6MjExMjc1MDUwMX0.u559jamYt5pdG3EZAUkvA5GQ7w4xJN8T66vu6X9zRto"};
+var STUDIO_TARGET=650;
+var studioConfigPromise=null;
+function studioConfigFromWindow(){
+  try{
+    var c=window.TKA_STUDIO_CONFIG||{};
+    var url=String(c.supabaseUrl||"").trim().replace(/\/+$/,"");
+    var key=String(c.supabaseAnonKey||"").trim();
+    if(!url||!key||!/^https?:\/\//i.test(url))return null;
+    return{url:url,key:key};
+  }catch(e){return null;}}
+function loadStudioConfig(){
+  if(studioConfigPromise)return studioConfigPromise;
+  studioConfigPromise=new Promise(function(resolve){
+    var done=false;
+    function finish(){if(done)return;done=true;
+      resolve(studioConfigFromWindow()||STUDIO_FALLBACK);}
+    try{
+      var s=document.createElement("script");
+      s.src="https://bithink.github.io/tka/config.js";
+      s.onload=finish;s.onerror=finish;
+      document.head.appendChild(s);
+      setTimeout(finish,4000);
+    }catch(e){finish();}
+  });
+  return studioConfigPromise;}
+function makeUUID(){
+  try{if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();}catch(e){}
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(ch){
+    var r=Math.random()*16|0,v=ch==="x"?r:(r&0x3|0x8);return v.toString(16);});}
+function round2(n){return Math.round(n*100)/100;}
+function pctOf(correct,total){return total?Math.round(correct/total*100):0;}
+function fullEligible(){
+  return SUBJECTS.every(function(s){var ss=state.sessions[s.id];
+    return ss&&ss.submitted&&ss.mode==="simulasi";});}
+function simulasiDoneCount(){
+  return SUBJECTS.filter(function(s){var ss=state.sessions[s.id];
+    return ss&&ss.submitted&&ss.mode==="simulasi";}).length;}
+function studioRecord(kind,id){
+  /* Buat/ambil record pengiriman; pengerjaan baru (tanda tangan berubah,
+     mis. mata uji diulang) mendapat attempt_id baru, pengerjaan yang sama
+     selalu memakai attempt_id yang sama. */
+  var signature,rec;
+  if(kind==="full"){
+    if(!fullEligible())return null;
+    signature=SUBJECTS.map(function(s){
+      return state.sessions[s.id].submittedAt;}).join("|");
+    rec=state.studio.full;
+    if(!rec||rec.signature!==signature){
+      rec={attemptId:makeUUID(),signature:signature,status:"idle",autoTried:false,payload:null};
+      state.studio.full=rec;}
+    return rec;
+  }
+  var session=state.sessions[id];
+  if(!session||!session.submitted||session.mode!=="latihan")return null;
+  signature=String(session.submittedAt);
+  rec=state.studio.practice[id];
+  if(!rec||rec.signature!==signature){
+    rec={attemptId:makeUUID(),signature:signature,status:"idle",autoTried:false,payload:null};
+    state.studio.practice[id]=rec;}
+  return rec;}
+function answerValue(q,a){
+  if(q.t==="pg")return typeof a==="number"?LETTERS[a]:null;
+  if(q.t==="mcma")return Array.isArray(a)&&a.length?
+    a.map(function(i){return LETTERS[i];}):null;
+  return Array.isArray(a)?a.map(function(v){
+    return v===true?"Benar":v===false?"Salah":null;}):null;}
+function keyValue(q){
+  if(q.t==="pg")return LETTERS[q.key];
+  if(q.t==="mcma")return q.key.map(function(i){return LETTERS[i];});
+  return q.key.map(function(v){return v?"Benar":"Salah";});}
+function buildStudioPayload(kind,id,attemptId){
+  var entries=kind==="full"?
+    SUBJECTS.map(function(s){return{s:s,session:state.sessions[s.id]};}):
+    [{s:subj(id),session:state.sessions[id]}];
+  var subjectScores={},categoryStats={},answers=[];
+  var correct=0,wrong=0,blank=0,partial=0,duration=0,allocated=0,finishedAt=0;
+  var elementAgg={},levelAgg={},subjectList=[],autoSubjects=[];
+  entries.forEach(function(en){
+    var s=en.s,session=en.session,r=session.result;
+    subjectScores[s.name]=r.score;
+    subjectList.push({name:s.name,score:r.score});
+    duration+=r.durationSec;allocated+=s.minutes*60;
+    finishedAt=Math.max(finishedAt,session.submittedAt||0);
+    if(session.auto)autoSubjects.push(s.name);
+    var elements={},levels={};
+    Object.keys(r.elements).forEach(function(k){
+      var e=r.elements[k];
+      elements[k]={correct:round2(e.earned),total:e.max,percent:pctOf(e.earned,e.max)};
+      var aggKey=s.name+"|"+k;
+      elementAgg[aggKey]={subject:s.name,element:k,correct:e.earned,total:e.max};});
+    Object.keys(r.levels).forEach(function(k){
+      var e=r.levels[k];
+      levels[LEVEL_LABEL[k]]={correct:round2(e.earned),total:e.max,percent:pctOf(e.earned,e.max)};
+      if(!levelAgg[k])levelAgg[k]={level:Number(k),label:LEVEL_LABEL[k],correct:0,total:0};
+      levelAgg[k].correct+=e.earned;levelAgg[k].total+=e.max;});
+    categoryStats[s.name]={elements:elements,levels:levels};
+    s.questions.forEach(function(q,i){
+      var a=session.answers[i],sc=scoreQuestion(q,a),status;
+      if(!isAnswered(q,a)){status="blank";blank++;}
+      else if(sc===1){status="correct";correct+=1;}
+      else if(sc>0){status="partial";correct+=sc;partial++;}
+      else{status="wrong";wrong++;}
+      answers.push({subject:s.name,no:i+1,type:q.t,
+        answer:answerValue(q,a),answer_text:answerText(q,a),
+        key:keyValue(q),key_text:keyText(q),status:status,score:round2(sc),
+        element:q.e,level:q.l,level_label:LEVEL_LABEL[q.l]});});
+  });
+  var totalScore=Math.round(subjectList.reduce(function(a,x){
+    return a+x.score;},0)/subjectList.length);
+  function extreme(list,weakest){
+    return list.slice().sort(function(a,b){
+      var pa=a.total?a.correct/a.total:0,pb=b.total?b.correct/b.total:0;
+      if(pa!==pb)return weakest?pa-pb:pb-pa;
+      return b.total-a.total;})[0]||null;}
+  function elementView(e){return e?{subject:e.subject,element:e.element,
+    correct:round2(e.correct),total:e.total,percent:pctOf(e.correct,e.total)}:null;}
+  function levelView(e){return e?{level:e.level,label:e.label,
+    correct:round2(e.correct),total:e.total,percent:pctOf(e.correct,e.total)}:null;}
+  var elementList=Object.keys(elementAgg).map(function(k){return elementAgg[k];});
+  var levelList=Object.keys(levelAgg).map(function(k){return levelAgg[k];});
+  var weakestSubject=subjectList.slice().sort(function(a,b){return a.score-b.score;})[0];
+  var strongestSubject=subjectList.slice().sort(function(a,b){return b.score-a.score;})[0];
+  var weakestElement=elementView(extreme(elementList,true));
+  var strongestElement=elementView(extreme(elementList,false));
+  var weakestLevel=levelView(extreme(levelList,true));
+  var strongestLevel=levelView(extreme(levelList,false));
+  var gap=STUDIO_TARGET-totalScore;
+  var timePercent=allocated?Math.round(duration/allocated*100):0;
+  var timeNote;
+  if(autoSubjects.length)
+    timeNote="Waktu habis dan terkirim otomatis pada "+autoSubjects.join(", ")+
+      "; latih ritme pengerjaan agar semua soal sempat ditinjau sebelum waktu berakhir.";
+  else if(timePercent>=90)
+    timeNote="Waktu terpakai "+timePercent+"% dari alokasi; pengerjaan sudah memanfaatkan waktu, fokus berikutnya adalah ketepatan pada soal yang ditandai ragu-ragu.";
+  else if(timePercent<=55&&gap>0)
+    timeNote="Waktu baru terpakai "+timePercent+"% dari alokasi padahal skor masih di bawah target; gunakan sisa waktu untuk memeriksa ulang soal ragu-ragu dan soal yang kosong.";
+  else
+    timeNote="Waktu terpakai "+timePercent+"% dari alokasi; ritme pengerjaan tergolong seimbang, pertahankan sambil menaikkan ketepatan.";
+  var review={
+    weakest_subject:weakestSubject,strongest_subject:strongestSubject,
+    weakest_element:weakestElement,strongest_element:strongestElement,
+    weakest_level:weakestLevel,strongest_level:strongestLevel,
+    target_score:STUDIO_TARGET,gap_to_target:gap,
+    partial_count:partial,auto_submit_subjects:autoSubjects,
+    school:state.school.trim()||null,class:state.kelas.trim()||null,
+    time_management:{duration_seconds:duration,allocated_seconds:allocated,
+      percent_used:timePercent,note:timeNote},
+    summary:"Skor estimasi "+totalScore+" ("+category(totalScore)+"), "+
+      (gap>0?gap+" poin di bawah target "+STUDIO_TARGET:
+        "sudah mencapai/melewati target "+STUDIO_TARGET)+
+      ". Terlemah: "+weakestSubject.name+" ("+weakestSubject.score+"), elemen "+
+      weakestElement.element+" ("+weakestElement.percent+"%), level "+
+      weakestLevel.label+" ("+weakestLevel.percent+"%). Terkuat: "+
+      strongestSubject.name+" ("+strongestSubject.score+"), elemen "+
+      strongestElement.element+" ("+strongestElement.percent+"%)."};
+  var suggestions=[];
+  if(gap>0)suggestions.push("Target berikutnya: naikkan skor estimasi dari "+
+    totalScore+" ke "+STUDIO_TARGET+" (selisih "+gap+" poin) dengan memprioritaskan "+
+    weakestSubject.name+" ("+weakestSubject.score+"), mata uji terlemah pada pengerjaan ini.");
+  else suggestions.push("Skor estimasi "+totalScore+" sudah mencapai target "+
+    STUDIO_TARGET+"; pertahankan dengan set berikutnya dan jaga konsistensi di "+
+    strongestSubject.name+" ("+strongestSubject.score+") sambil menutup celah terkecil.");
+  suggestions.push("Pelajari ulang elemen "+weakestElement.element+" pada "+
+    weakestElement.subject+" (baru "+weakestElement.percent+"% benar): baca pembahasan soal yang salah di elemen ini pada error log CSV, lalu kerjakan ulang soal-soalnya beberapa hari lagi tanpa melihat kunci.");
+  suggestions.push("Perkuat level "+weakestLevel.label+" ("+weakestLevel.percent+
+    "% benar)"+(weakestLevel.level===3?
+      ": latih soal penalaran berbasis stimulus dengan menuliskan alasan memilih jawaban sebelum melihat pembahasan.":
+      weakestLevel.level===2?
+      ": perbanyak latihan penerapan konsep pada konteks baru, bukan hanya menghafal rumus/definisi.":
+      ": rapikan penguasaan konsep dasar lewat ringkasan materi, karena level ini menjadi fondasi soal aplikasi dan penalaran."));
+  if(blank>0)suggestions.push("Ada "+blank+" soal kosong; pada pengerjaan berikutnya tandai soal sulit sebagai ragu-ragu, lanjutkan dulu, lalu kembali mengisi tebakan terbaik sebelum waktu habis agar tidak ada soal kosong.");
+  if(partial>0)suggestions.push("Ada "+partial+" soal sebagian benar (MCMA/Benar-Salah); periksa kembali setiap pernyataan/pilihan satu per satu sebelum mengirim, karena skor parsial menunjukkan pemahaman yang belum tuntas.");
+  suggestions.push(timeNote);
+  suggestions.push("Jaga kekuatan di elemen "+strongestElement.element+" ("+
+    strongestElement.subject+", "+strongestElement.percent+"% benar) dengan pengulangan berkala singkat, dan jadwalkan pengerjaan set berikutnya untuk mengukur kemajuan terhadap target "+STUDIO_TARGET+".");
+  return{
+    attempt_id:attemptId,
+    finished_at:new Date(finishedAt||Date.now()).toISOString(),
+    participant_name:(state.name.trim()||"Peserta").slice(0,120),
+    participant_contact:state.contact.trim()?state.contact.trim().slice(0,160):null,
+    stream:"IPS",
+    set_name:"IPS Set 1",
+    mode:kind,
+    subject:kind==="practice"?subj(id).name:null,
+    total_score:totalScore,
+    subject_scores:subjectScores,
+    correct_count:round2(correct),
+    wrong_count:wrong,
+    blank_count:blank,
+    duration_seconds:duration,
+    warnings:{},
+    category_stats:categoryStats,
+    answers:answers,
+    review:review,
+    suggestions:suggestions,
+    target_score:STUDIO_TARGET,
+    user_agent:String(navigator.userAgent||"").slice(0,300)
+  };}
+function studioStatusInner(kind,id){
+  var rec=studioRecord(kind,id);
+  if(!rec)return "";
+  if(rec.status==="sent")
+    return "<span><strong>Hasil terkirim ke Studio</strong> ✓ Review dan saran belajar Anda sudah tercatat untuk pengelola.</span>";
+  if(rec.status==="failed")
+    return "<span><strong>Gagal mengirim, coba lagi</strong> — laporan tetap dapat dibaca dan diunduh.</span>"+
+      '<button type="button" class="btn sm" onclick="retryStudioSend(\''+kind+"','"+(id||"")+
+      '\')">Kirim ulang</button>';
+  return "<span>Mengirim hasil ke Studio…</span>";}
+function studioStatusHtml(kind,id){
+  var rec=studioRecord(kind,id);
+  if(!rec)return "";
+  if(rec.status==="idle"&&!rec.autoTried)
+    setTimeout(function(){
+      if(kind==="full")maybeSendFull();else maybeSendPractice(id);},0);
+  var cls=rec.status==="sent"?" ok":rec.status==="failed"?" warn":"";
+  return '<div class="studio-status'+cls+'" id="studio-status-'+kind+
+    (id?"-"+id:"")+'" role="status">'+studioStatusInner(kind,id)+"</div>";}
+function updateStudioStatusDom(kind,id){
+  var el=document.getElementById("studio-status-"+kind+(id?"-"+id:""));
+  if(!el)return;
+  var rec=studioRecord(kind,id);
+  el.className="studio-status"+(rec&&rec.status==="sent"?" ok":
+    rec&&rec.status==="failed"?" warn":"");
+  el.innerHTML=studioStatusInner(kind,id);}
+function sendStudioRecord(kind,id){
+  var rec=studioRecord(kind,id);
+  if(!rec||rec.status==="sending"||rec.status==="sent")return;
+  rec.status="sending";updateStudioStatusDom(kind,id);
+  rec.payload=buildStudioPayload(kind,id,rec.attemptId);
+  loadStudioConfig().then(function(cfg){
+    var timer=null,signal=undefined;
+    if(window.AbortController){
+      var ctl=new AbortController();signal=ctl.signal;
+      timer=setTimeout(function(){ctl.abort();},15000);}
+    return fetch(cfg.url+"/rest/v1/tka_results",{
+      method:"POST",
+      headers:{
+        "apikey":cfg.key,
+        "Authorization":"Bearer "+cfg.key,
+        "Content-Type":"application/json",
+        "Prefer":"return=minimal"
+      },
+      body:JSON.stringify(rec.payload),
+      signal:signal
+    }).then(function(resp){
+      if(timer)clearTimeout(timer);
+      rec.status=(resp.ok||resp.status===409)?"sent":"failed";
+      updateStudioStatusDom(kind,id);
+    },function(){
+      if(timer)clearTimeout(timer);
+      rec.status="failed";updateStudioStatusDom(kind,id);});
+  }).catch(function(){
+    rec.status="failed";updateStudioStatusDom(kind,id);});}
+function maybeSendFull(){
+  var rec=studioRecord("full",null);
+  if(!rec||rec.status==="sent"||rec.status==="sending"||rec.autoTried)return;
+  rec.autoTried=true;sendStudioRecord("full",null);}
+function maybeSendPractice(id){
+  var rec=studioRecord("practice",id);
+  if(!rec||rec.status==="sent"||rec.status==="sending"||rec.autoTried)return;
+  rec.autoTried=true;sendStudioRecord("practice",id);}
+function retryStudioSend(kind,id){
+  sendStudioRecord(kind,id||null);}
+
 /* ---------- render: beranda ---------- */
 function subjectCard(s){
   var session=state.sessions[s.id],status,actions;
@@ -1335,6 +1620,9 @@ function renderHome(){
   '<div class="field"><label class="f" for="in-name">Nama peserta *</label>'+
   '<input type="text" id="in-name" autocomplete="name" placeholder="Nama lengkap" value="'+esc(state.name)+
   '" oninput="onCheckin(\'name\',this.value)"></div>'+
+  '<div class="field"><label class="f" for="in-contact">Kontak WA/email (opsional)</label>'+
+  '<input type="text" id="in-contact" autocomplete="email" placeholder="Untuk rekap hasil per siswa di Studio" value="'+esc(state.contact)+
+  '" oninput="onCheckin(\'contact\',this.value)"></div>'+
   '<div class="field"><label class="f" for="in-school">Sekolah (opsional)</label>'+
   '<input type="text" id="in-school" placeholder="Nama sekolah" value="'+esc(state.school)+
   '" oninput="onCheckin(\'school\',this.value)"></div>'+
@@ -1356,7 +1644,8 @@ function renderHome(){
   '<div class="card"><h2>Penilaian &amp; laporan</h2><ul>'+
   '<li>Skor estimasi per mata uji pada skala <strong>200–800</strong> dengan kategori <strong>Kurang</strong> (&lt;400), <strong>Memadai</strong> (400–549), <strong>Baik</strong> (550–699), dan <strong>Istimewa</strong> (≥700). Skor ini estimasi latihan, <strong>bukan skor resmi</strong> TKA.</li>'+
   '<li>Soal level aplikasi dan penalaran diberi bobot sedikit lebih besar daripada level pengetahuan–pemahaman.</li>'+
-  '<li>Laporan memuat analisis per elemen materi dan per level kognitif, pembahasan berbahasa Indonesia untuk semua soal, serta <strong>error log CSV</strong> berisi soal yang salah atau belum sempurna untuk bahan pengulangan.</li></ul></div></section></main>';}
+  '<li>Laporan memuat analisis per elemen materi dan per level kognitif, pembahasan berbahasa Indonesia untuk semua soal, serta <strong>error log CSV</strong> berisi soal yang salah atau belum sempurna untuk bahan pengulangan.</li>'+
+  '<li>Saat laporan keseluruhan mode <strong>Simulasi</strong> (kelima mata uji selesai) atau laporan <strong>Latihan</strong> satu mata uji tampil, hasil, review, dan saran belajar terkirim otomatis ke <strong>Studio TKA</strong> pengelola untuk rekap per siswa. Tidak ada data yang dikirim sebelum laporan tampil.</li></ul></div></section></main>';}
 
 /* ---------- render: ujian ---------- */
 function optionClass(q,idx,a,checked){
@@ -1516,6 +1805,7 @@ function renderReport(){
     '</strong> · salah <strong>'+r.wrong+'</strong> · tidak dijawab <strong>'+r.unanswered+
     '</strong> dari '+s.questions.length+' soal. Waktu pengerjaan '+fmtTime(r.durationSec)+'.</p>'+
     '<p class="small muted">Skor ini adalah estimasi latihan pada skala 200–800, bukan skor resmi TKA dan tidak dikeluarkan oleh penyelenggara TKA.</p>'+
+    (session.mode==="latihan"?studioStatusHtml("practice",s.id):"")+
     '</div></div></section>'+
     '<section class="rules" style="margin-top:16px"><div class="card"><h2>Analisis elemen materi</h2>'+
     barsHtml(r.elements,function(k){return k;})+'</div>'+
@@ -1549,6 +1839,9 @@ function renderOverall(){
      avg+'</strong> <span class="chip amber">'+category(avg)+'</span></p>':
      '<p>Belum ada mata uji yang selesai.</p>')+
    '<p class="small muted">Seluruh skor adalah estimasi latihan pada skala 200–800, bukan skor resmi TKA.</p>'+
+   (fullEligible()?studioStatusHtml("full",null):
+     '<div class="studio-status" role="status"><span>Hasil keseluruhan terkirim otomatis ke Studio setelah kelima mata uji selesai dalam mode Simulasi ('+
+     simulasiDoneCount()+'/5 selesai).</span></div>')+
    '<div style="overflow-x:auto"><table class="rtable"><tr><th>Mata uji</th><th>Mode</th>'+
    '<th>Skor estimasi</th><th>Kategori</th><th></th></tr>'+rows+'</table></div>'+
    '<div class="toolbar"><button class="btn primary" onclick="downloadCSV(null)">Unduh error log CSV semua mata uji</button>'+
@@ -1570,6 +1863,7 @@ function render(){
   html+='<div class="toast" id="toast" hidden></div>';
   app.innerHTML=html;renderToast();}
 function modalAction(i){if(modal&&modal.actions[i])modal.actions[i].fn();}
+loadStudioConfig();
 render();
 </script>
 </body>

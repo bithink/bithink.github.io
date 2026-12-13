@@ -90,6 +90,7 @@ ul.tight{margin:8px 0;padding-left:20px}ul.tight li{margin:5px 0}
 .rev{border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;background:var(--panel2)}
 .rev .ansline{font-size:.95rem}.rev details{margin-top:8px}.rev summary{cursor:pointer;font-weight:700;min-height:32px;padding:4px 0}
 .kv{display:flex;flex-wrap:wrap;gap:8px}
+.studio-status{font-size:.9rem;margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 @media(max-width:860px){.examgrid{grid-template-columns:1fr}.grid2,.modes{grid-template-columns:1fr}.hero{padding:22px}.card{padding:18px}
 table.resp thead{display:none}table.resp tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}table.resp td{display:block;border:0;padding:3px 2px}
 .bsrow{grid-template-columns:1fr auto auto}.bsbtn{min-width:64px;padding:9px 8px}}
@@ -277,7 +278,7 @@ add("sej","Berpikir Sejarah",2,"pg","","Periodisasi dalam penulisan sejarah bert
 /* ============ APLIKASI CBT ============ */
 const app=document.getElementById("app"), modalroot=document.getElementById("modalroot");
 const LET="ABCDE";
-let participant={name:"",school:"",kelas:""};
+let participant={name:"",school:"",kelas:"",contact:""};
 let mode="simulasi";
 let results={};           /* subId -> {answers,flags,usedSec,auto} */
 let exam=null;            /* sesi berjalan */
@@ -314,6 +315,237 @@ function analyze(sub,answers){
 }
 function fmtTime(sec){sec=Math.max(0,Math.round(sec));const m=Math.floor(sec/60),s=sec%60;return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;}
 function fmtDur(sec){const m=Math.floor(sec/60);return m+" menit "+(sec%60)+" detik";}
+/* ---------- Studio TKA (pengiriman hasil otomatis) ---------- */
+const STUDIO_FALLBACK={supabaseUrl:"https://yddjsjflzlvjshnmumvh.supabase.co",
+  supabaseAnonKey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlkZGpzamZsemx2anNobm11bXZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNzQ1MDEsImV4cCI6MjExMjc1MDUwMX0.u559jamYt5pdG3EZAUkvA5GQ7w4xJN8T66vu6X9zRto"};
+let studioConfigPromise=null;
+let fullStudio=null; /* record mode full: {key,signature,status,payload,label,retryCall} */
+function loadStudioConfig(){
+  if(!studioConfigPromise){
+    studioConfigPromise=new Promise(function(resolve){
+      let done=false;
+      function finish(cfg){if(done)return;done=true;resolve(cfg);}
+      const timer=setTimeout(function(){finish(STUDIO_FALLBACK);},4000);
+      const sc=document.createElement("script");
+      sc.src="https://bithink.github.io/tka/config.js";
+      sc.onload=function(){
+        clearTimeout(timer);
+        const c=window.TKA_STUDIO_CONFIG;
+        if(c&&c.supabaseUrl&&c.supabaseAnonKey)
+          finish({supabaseUrl:String(c.supabaseUrl).replace(/\/+$/,""),supabaseAnonKey:String(c.supabaseAnonKey)});
+        else finish(STUDIO_FALLBACK);
+      };
+      sc.onerror=function(){clearTimeout(timer);finish(STUDIO_FALLBACK);};
+      document.head.appendChild(sc);
+    });
+  }
+  return studioConfigPromise;
+}
+function newUuid(){
+  if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){
+    const r=Math.random()*16|0,v=c==="x"?r:(r&0x3|0x8);return v.toString(16);});
+}
+function questionStatus(q,a){
+  const blank=q.type==="pg"?(a===null||a===undefined)
+    :q.type==="mcma"?(!a||!a.length)
+    :(!a||a.every(function(v){return v===null||v===undefined;}));
+  if(blank)return "blank";
+  const sc=scoreQ(q,a);
+  return sc===1?"correct":(sc>0?"partial":"wrong");
+}
+function round2(v){return Math.round(v*100)/100;}
+function buildStudioPayload(modeRec,subjectName,subIds,attemptId,finishedAt){
+  const subjectScores={},categoryStats={},answersArr=[];
+  let correct=0,wrong=0,blank=0,partial=0,duration=0,allocated=0,totalQ=0;
+  const subjectEntries=[],elementEntries=[],levelAgg={};
+  subIds.forEach(function(id){
+    const s=subOf(id),res=results[id],a=analyze(id,res.answers);
+    subjectScores[s.name]=a.estimate;
+    subjectEntries.push({subject:s.name,score:a.estimate});
+    duration+=res.usedSec;allocated+=s.time*60;
+    const els={},lvs={};
+    Object.keys(a.byEl).forEach(function(k){
+      els[k]={correct:round2(a.byEl[k].got),total:a.byEl[k].n};
+      elementEntries.push({subject:s.name,element:k,percent:Math.round(a.byEl[k].got/a.byEl[k].n*100)});
+    });
+    Object.keys(a.byLv).forEach(function(k){
+      lvs[k]={correct:round2(a.byLv[k].got),total:a.byLv[k].n};
+      if(!levelAgg[k])levelAgg[k]={got:0,n:0};
+      levelAgg[k].got+=a.byLv[k].got;levelAgg[k].n+=a.byLv[k].n;
+    });
+    categoryStats[s.name]={elements:els,levels:lvs};
+    qsOf(id).forEach(function(q,i){
+      const st=questionStatus(q,res.answers[i]);totalQ++;
+      if(st==="correct")correct++;else if(st==="blank")blank++;
+      else{wrong++;if(st==="partial")partial++;}
+      answersArr.push({subject:s.name,number:i+1,answer:userText(q,res.answers[i]),
+        key:answerText(q),status:st,element:q.el,level:q.lv});
+    });
+  });
+  const totalScore=Math.round(subjectEntries.reduce(function(t,e){return t+e.score;},0)/subjectEntries.length);
+  const byScore=subjectEntries.slice().sort(function(x,y){return x.score-y.score;});
+  const byElPct=elementEntries.slice().sort(function(x,y){return x.percent-y.percent;});
+  const levelEntries=Object.keys(levelAgg).map(function(k){
+    return {level:k,percent:Math.round(levelAgg[k].got/levelAgg[k].n*100)};})
+    .sort(function(x,y){return x.percent-y.percent;});
+  const weakestSubject=byScore[0],strongestSubject=byScore[byScore.length-1];
+  const weakestElement=byElPct[0],strongestElement=byElPct[byElPct.length-1];
+  const weakestLevel=levelEntries[0],strongestLevel=levelEntries[levelEntries.length-1];
+  const gap=650-totalScore;
+  const pctAllocated=allocated?Math.round(duration/allocated*100):0;
+  const autoSubjects=subIds.filter(function(id){return results[id].auto;})
+    .map(function(id){return subOf(id).name;});
+  let timeNote;
+  if(autoSubjects.length)
+    timeNote="Waktu habis (auto-submit) pada "+autoSubjects.join(", ")+
+      ". Latih ritme: tandai soal sulit, kerjakan yang mudah dulu, dan sisakan 5 menit terakhir untuk memeriksa soal ragu-ragu.";
+  else if(modeRec==="full"&&pctAllocated>=90)
+    timeNote="Penggunaan waktu "+pctAllocated+"% dari alokasi — cukup mepet. Beri batas waktu per kelompok soal agar masih ada ruang memeriksa jawaban.";
+  else if(pctAllocated>0&&pctAllocated<=50&&totalScore<650)
+    timeNote="Selesai hanya dalam "+pctAllocated+"% alokasi waktu, tetapi skor belum mencapai target. Manfaatkan sisa waktu untuk memeriksa soal ragu-ragu dan soal yang belum tuntas.";
+  else
+    timeNote="Penggunaan waktu "+pctAllocated+"% dari alokasi ("+fmtDur(duration)+
+      "). Ritme ini terjaga; pertahankan sambil menaikkan ketelitian pada elemen terlemah.";
+  const review={
+    weakest_subject:weakestSubject,strongest_subject:strongestSubject,
+    weakest_element:weakestElement,strongest_element:strongestElement,
+    weakest_level:weakestLevel,strongest_level:strongestLevel,
+    target_score:650,gap_to_target:gap,
+    counts:{correct:correct,wrong:wrong-partial,partial:partial,blank:blank,total:totalQ},
+    time_management:{duration_seconds:duration,allocated_seconds:allocated,
+      percent_of_allocated:pctAllocated,
+      average_seconds_per_question:totalQ?Math.round(duration/totalQ):0,
+      auto_submit_subjects:autoSubjects,note:timeNote}
+  };
+  const suggestions=[];
+  if(gap>0)
+    suggestions.push((participant.name?participant.name+", skor":"Skor")+
+      (modeRec==="full"?" rata-rata":"")+" Anda "+totalScore+", masih "+gap+
+      " poin di bawah target 650. Kenaikan paling cepat biasanya datang dari memperbaiki elemen terlemah, bukan mengulang semua materi.");
+  else
+    suggestions.push("Skor Anda "+totalScore+" sudah mencapai target 650"+
+      (gap<0?" (+"+(-gap)+" poin)":"")+
+      ". Pertahankan ritme ini dan gunakan set berikutnya untuk menaikkan konsistensi, terutama pada soal Level 3.");
+  suggestions.push("Fokus utama: elemen "+weakestElement.element+" pada "+weakestElement.subject+
+    " (ketuntasan "+weakestElement.percent+"%). Baca ulang pembahasan soal elemen ini pada laporan/error log, catat pola kesalahannya, lalu kerjakan 10–15 soal sejenis secara terarah sebelum set berikutnya.");
+  const lvAdvice={
+    "Level 1 · Pemahaman":"Perkuat konsep dasar dan ketelitian membaca stimulus: garis bawahi kata kunci soal sebelum melihat pilihan jawaban.",
+    "Level 2 · Aplikasi":"Latih penerapan prosedur pada konteks baru dengan soal bertahap; tuliskan langkah pengerjaan agar kesalahan hitung/langkah mudah dilacak.",
+    "Level 3 · Penalaran (HOTS)":"Latih soal penalaran multi-langkah: pecah stimulus menjadi informasi kunci, gunakan eliminasi pilihan, dan jangan terpaku terlalu lama pada satu soal sulit."};
+  suggestions.push("Level terlemah Anda adalah "+weakestLevel.level+" ("+weakestLevel.percent+"%). "+
+    (lvAdvice[weakestLevel.level]||"Latih level ini secara terarah."));
+  if(blank>0)
+    suggestions.push("Ada "+blank+" soal kosong dari "+totalQ+
+      " soal. Soal kosong pasti bernilai 0 — biasakan menandai soal sulit, lanjut ke soal berikutnya, lalu kembali mengisi tebakan terbaik di akhir waktu.");
+  else if(partial>0)
+    suggestions.push("Ada "+partial+" soal bernilai sebagian (MCMA/Benar-Salah belum tuntas). Pada soal seperti ini, periksa setiap pernyataan/pilihan satu per satu sebelum mengumpulkan; satu pilihan keliru mengurangi nilai.");
+  else if(wrong>0)
+    suggestions.push("Semua soal terisi dan tidak ada yang kosong — bagus. Berikutnya naikkan ketelitian: "+wrong+
+      " soal masih keliru, tinjau pembahasannya dan kelompokkan penyebabnya (konsep, ketelitian membaca, atau hitungan).");
+  suggestions.push(timeNote);
+  suggestions.push("Kekuatan Anda saat ini: "+strongestElement.element+" pada "+strongestElement.subject+
+    " ("+strongestElement.percent+"%)"+
+    (modeRec==="full"?", dan mata uji terkuat "+strongestSubject.subject+" ("+strongestSubject.score+")":"")+
+    ". Jaga dengan latihan singkat berkala agar tidak turun saat fokus berpindah ke elemen terlemah.");
+  return {
+    attempt_id:attemptId,
+    finished_at:finishedAt,
+    participant_name:participant.name,
+    participant_contact:participant.contact?participant.contact:null,
+    stream:"IPS",
+    set_name:"IPS Set 5",
+    mode:modeRec,
+    subject:subjectName,
+    total_score:totalScore,
+    subject_scores:subjectScores,
+    correct_count:correct,
+    wrong_count:wrong,
+    blank_count:blank,
+    duration_seconds:duration,
+    warnings:{},
+    category_stats:categoryStats,
+    answers:answersArr,
+    review:review,
+    suggestions:suggestions.slice(0,6),
+    target_score:650,
+    user_agent:navigator.userAgent
+  };
+}
+function studioStatusInner(record){
+  if(!record||record.status==="pending"||record.status==="sending")
+    return "<span>Mengirim hasil ke Studio…</span>";
+  if(record.status==="sent")
+    return '<span style="color:var(--green);font-weight:700">✓ Hasil terkirim ke Studio</span>'+
+      (record.label?' <span style="color:var(--mut)">('+esc(record.label)+")</span>":"");
+  return '<span style="color:var(--red);font-weight:700">Gagal mengirim, coba lagi</span>'+
+    ' <button type="button" class="btn small ghost no-print" onclick="'+record.retryCall+'">Kirim ulang</button>';
+}
+function studioStatusHtml(record){
+  return '<div class="studio-status" data-studio-status="'+record.key+'">'+studioStatusInner(record)+"</div>";
+}
+function updateStudioDom(record){
+  document.querySelectorAll('[data-studio-status="'+record.key+'"]').forEach(function(el){
+    el.innerHTML=studioStatusInner(record);
+  });
+}
+async function sendStudioRecord(record){
+  if(!record||record.status==="sending"||record.status==="sent")return;
+  record.status="sending";updateStudioDom(record);
+  try{
+    const cfg=await loadStudioConfig();
+    const resp=await fetch(cfg.supabaseUrl+"/rest/v1/tka_results",{
+      method:"POST",
+      headers:{apikey:cfg.supabaseAnonKey,Authorization:"Bearer "+cfg.supabaseAnonKey,
+        "Content-Type":"application/json",Prefer:"return=minimal"},
+      body:JSON.stringify(record.payload)
+    });
+    record.status=(resp.ok||resp.status===409)?"sent":"failed";
+  }catch(e){record.status="failed";}
+  updateStudioDom(record);
+}
+function ensurePracticeStudio(subId){
+  const res=results[subId];if(!res)return;
+  if(!res.studio){
+    res.studio={key:"practice-"+subId,status:"pending",label:subOf(subId).name,
+      retryCall:"retryPracticeStudio('"+subId+"')",
+      payload:buildStudioPayload("practice",subOf(subId).name,[subId],res.attemptId,res.finishedAt)};
+  }
+  sendStudioRecord(res.studio);
+}
+function retryPracticeStudio(subId){
+  const res=results[subId];
+  if(res&&res.studio)sendStudioRecord(res.studio);
+}
+function fullStudioReady(done){
+  return done.length===SUBJECTS.length&&
+    done.every(function(s){return results[s.id].mode==="simulasi";});
+}
+function prepareFullStudio(done){
+  if(!fullStudioReady(done))return null;
+  const signature=SUBJECTS.map(function(s){return results[s.id].attemptId;}).join("|");
+  if(!fullStudio||fullStudio.signature!==signature){
+    const finishedAt=SUBJECTS.map(function(s){return results[s.id].finishedAt;}).sort().pop();
+    fullStudio={key:"full",signature:signature,status:"pending",label:"Simulasi lengkap",
+      retryCall:"retryFullStudio()",
+      payload:buildStudioPayload("full",null,SUBJECTS.map(function(s){return s.id;}),
+        newUuid(),finishedAt)};
+  }
+  return fullStudio;
+}
+function retryFullStudio(){if(fullStudio)sendStudioRecord(fullStudio);}
+function studioReportStatusHtml(done){
+  let html="";
+  const full=prepareFullStudio(done);
+  if(full)html+=studioStatusHtml(full);
+  done.forEach(function(s){
+    const res=results[s.id];
+    if(res.mode==="latihan"&&res.studio)html+=studioStatusHtml(res.studio);
+  });
+  return html;
+}
+
+
 
 /* ---------- Beranda / Check-in ---------- */
 function renderHome(){
@@ -336,7 +568,8 @@ function renderHome(){
   '<div class="grid2"><div><label class="f" for="f-name">Nama peserta *</label><input type="text" id="f-name" placeholder="Nama lengkap" value="'+esc(participant.name)+'"></div>'+
   '<div><label class="f" for="f-school">Asal sekolah</label><input type="text" id="f-school" placeholder="Nama sekolah" value="'+esc(participant.school)+'"></div>'+
   '<div><label class="f" for="f-kelas">Kelas</label><input type="text" id="f-kelas" placeholder="mis. XII IPS 1" value="'+esc(participant.kelas)+'"></div>'+
-  '<div><label class="f">Mode pengerjaan</label><div class="modes" style="margin:0">'+
+  '<div><label class="f" for="f-contact">Email / WhatsApp (opsional)</label><input type="text" id="f-contact" placeholder="untuk rekap hasil per siswa" value="'+esc(participant.contact)+'"></div>'+
+  '<div style="grid-column:1/-1"><label class="f">Mode pengerjaan</label><div class="modes" style="margin:0">'+
   '<button type="button" class="mode'+(mode==="simulasi"?" on":"")+'" onclick="setMode(\'simulasi\')"><b>Simulasi</b><span>Timer mundur, auto-submit saat waktu habis, pembahasan setelah selesai.</span></button>'+
   '<button type="button" class="mode'+(mode==="latihan"?" on":"")+'" onclick="setMode(\'latihan\')"><b>Latihan</b><span>Tanpa batas waktu, periksa jawaban &amp; pembahasan per soal.</span></button>'+
   '</div></div></div>'+
@@ -356,19 +589,20 @@ function renderHome(){
   '<li><b>Navigasi:</b> lompat ke nomor mana pun, tandai <b>ragu-ragu</b>, dan lihat daftar soal yang <b>belum dijawab</b> sebelum konfirmasi pengumpulan.</li>'+
   '<li><b>Autosave:</b> setiap jawaban tersimpan otomatis selama sesi berlangsung; indikator waktu simpan tampil di panel navigasi.</li>'+
   '<li><b>Mode Simulasi:</b> saat timer mencapai 00:00, jawaban terkumpul otomatis (auto-submit).</li>'+
+  '<li><b>Studio TKA:</b> hasil Simulasi lengkap dan tiap mata uji Latihan terkirim otomatis ke Studio untuk direkap per siswa, lengkap dengan review dan saran perbaikan.</li>'+
   '<li><b>Laporan:</b> skor estimasi skala 200–800 per mata uji, analisis per elemen materi dan level kognitif, pembahasan semua soal, serta unduhan <i>error log</i> (CSV) untuk soal yang belum tuntas.</li></ul>'+
   '<div class="note"><b>Catatan skor:</b> angka 200–800 di halaman ini adalah <b>estimasi latihan</b> berdasarkan proporsi jawaban benar berbobot level kognitif. Ini <b>bukan skor resmi</b> TKA dan tidak menggunakan penskalaan/IRT penyelenggara.</div></section>';
   window.scrollTo(0,0);
 }
 function readCheckin(){
   const n=document.getElementById("f-name");
-  if(n){participant.name=n.value.trim();participant.school=document.getElementById("f-school").value.trim();participant.kelas=document.getElementById("f-kelas").value.trim();}
+  if(n){participant.name=n.value.trim();participant.school=document.getElementById("f-school").value.trim();participant.kelas=document.getElementById("f-kelas").value.trim();participant.contact=document.getElementById("f-contact").value.trim();}
   if(!participant.name){const e=document.getElementById("checkin-err");if(e){e.classList.remove("hidden");document.getElementById("f-name").focus();}return false;}
   return true;
 }
-function setMode(m){const n=document.getElementById("f-name");if(n){participant.name=n.value;participant.school=document.getElementById("f-school").value;participant.kelas=document.getElementById("f-kelas").value;}mode=m;renderHome();}
+function setMode(m){const n=document.getElementById("f-name");if(n){participant.name=n.value;participant.school=document.getElementById("f-school").value;participant.kelas=document.getElementById("f-kelas").value;participant.contact=document.getElementById("f-contact").value;}mode=m;renderHome();}
 function resetAll(){showModal("<h3>Reset semua hasil?</h3><p>Seluruh jawaban dan laporan pada sesi ini akan dihapus.</p>",
-  '<button class="btn danger" onclick="results={};closeModal();renderHome()">Ya, reset</button><button class="btn ghost" onclick="closeModal()">Batal</button>');}
+  '<button class="btn danger" onclick="results={};fullStudio=null;closeModal();renderHome()">Ya, reset</button><button class="btn ghost" onclick="closeModal()">Batal</button>');}
 function startPackage(){
   if(!readCheckin())return;
   const next=SUBJECTS.filter(function(s){return !results[s.id];})[0];
@@ -509,7 +743,7 @@ function submitExam(auto){
   if(!exam||exam.submitted)return;
   exam.submitted=true;clearInterval(exam.timer);
   const sub=exam.sub,fromPackage=exam.fromPackage;
-  results[sub]={answers:exam.answers,flags:exam.flags,usedSec:exam.elapsed,auto:auto,mode:mode};
+  results[sub]={answers:exam.answers,flags:exam.flags,usedSec:exam.elapsed,auto:auto,mode:mode,attemptId:newUuid(),finishedAt:new Date().toISOString(),studio:null};
   const a=analyze(sub,exam.answers),s=subOf(sub);
   const next=SUBJECTS.filter(function(x){return !results[x.id];})[0];
   exam=null;
@@ -519,11 +753,13 @@ function submitExam(auto){
    '<div class="scorebox" style="max-width:340px;margin:16px auto"><div>Skor estimasi (bukan resmi)</div><div class="big">'+a.estimate+'</div>'+
    "<div>"+a.full+" dari "+a.n+" soal tuntas benar · "+Math.round(a.pct*100)+"% berbobot</div></div>"+
    '<p style="color:var(--mut)">Waktu pengerjaan: '+fmtDur(results[sub].usedSec)+"</p>"+
+   (results[sub].mode==="latihan"?'<div style="display:flex;justify-content:center"><div class="studio-status" data-studio-status="practice-'+sub+'"><span>Mengirim hasil ke Studio…</span></div></div>':"")+
    '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">'+
    (fromPackage&&next?'<button class="btn" onclick="startExam(\''+next.id+'\',true)">Lanjut: '+esc(next.name)+"</button>":"")+
    '<button class="btn '+(fromPackage&&next?"ghost":"")+'" onclick="renderReport()">Lihat Laporan &amp; Pembahasan</button>'+
    '<button class="btn ghost" onclick="renderHome()">Ke Beranda</button></div></section>';
   window.scrollTo(0,0);
+  if(results[sub].mode==="latihan")ensurePracticeStudio(sub);
 }
 function answerText(q){
   if(q.type==="pg")return LET[q.ans]+". "+q.opts[q.ans];
@@ -564,6 +800,7 @@ function renderReport(){
      '<div style="color:var(--mut);font-size:.9rem">Waktu: '+fmtDur(results[s.id].usedSec)+(results[s.id].auto?" · auto-submit":"")+"</div>"+
      '<div class="bar" style="margin-top:10px"><i style="width:'+Math.round(a.pct*100)+'%"></i></div></div>';}).join("")+
    "</div>"+
+   studioReportStatusHtml(done)+
    '<div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">'+
    '<button class="btn" onclick="downloadErrorLog()">Unduh Error Log (CSV)</button>'+
    '<button class="btn ghost" onclick="downloadReport()">Unduh Ringkasan Laporan (CSV)</button>'+
@@ -606,6 +843,7 @@ function renderReport(){
   });
   html+="</section>";
   app.innerHTML=html; window.scrollTo(0,0);
+  if(fullStudio&&fullStudio.status==="pending")sendStudioRecord(fullStudio);
 }
 function csvCell(v){return '"'+String(v).replace(/"/g,'""')+'"';}
 function downloadCSV(filename,rows){
@@ -627,7 +865,7 @@ function downloadErrorLog(){
   downloadCSV("error-log-tka-ips-set-5.csv",rows);
 }
 function downloadReport(){
-  const rows=[["Nama",participant.name],["Sekolah",participant.school],["Kelas",participant.kelas],[],
+  const rows=[["Nama",participant.name],["Sekolah",participant.school],["Kelas",participant.kelas],["Kontak",participant.contact],[],
     ["Mata Uji","Soal","Tuntas Benar","Ketuntasan Berbobot (%)","Skor Estimasi (200-800, bukan resmi)","Waktu (detik)","Auto-submit"]];
   SUBJECTS.forEach(function(s){
     if(!results[s.id])return;

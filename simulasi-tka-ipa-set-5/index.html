@@ -196,6 +196,13 @@ input[type=text]:focus,select:focus{border-color:var(--teal);outline:none}
 .expl{background:var(--surface2);border-radius:10px;padding:13px 16px;font-size:.93rem;margin-top:10px}
 .expl b{color:var(--teal)}
 .foot-note{color:var(--muted);font-size:.82rem;text-align:center;margin-top:28px}
+.studio-status{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;
+  padding:12px 16px;font-size:.9rem;margin:14px 0;display:grid;gap:8px}
+.studio-status .row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.studio-status .ok{color:var(--ok);font-weight:800}
+.studio-status .bad{color:var(--bad);font-weight:800}
+.studio-status .wait{color:var(--muted);font-weight:700}
+.studio-status .retry{padding:7px 14px;font-size:.85rem;min-height:36px}
 @media (max-width:860px){
   .home-grid,.two-col{grid-template-columns:1fr}
   .exam-grid{grid-template-columns:1fr}
@@ -261,6 +268,7 @@ input[type=text]:focus,select:focus{border-color:var(--teal);outline:none}
         <li><b>Fasilitas CBT:</b> navigasi nomor, tanda ragu-ragu, penanda belum dijawab, konfirmasi sebelum kirim, dan simpan otomatis setiap jawaban.</li>
         <li><b>Laporan akhir:</b> skor estimasi 200–800 per mata uji (bukan skor resmi), analisis per elemen materi dan level kognitif, pembahasan lengkap, serta unduhan error log CSV.</li>
         <li>Jawaban tersimpan otomatis selama sesi ini berlangsung — jangan tutup atau muat ulang halaman di tengah pengerjaan.</li>
+        <li>Hasil simulasi penuh dan latihan per mata uji terkirim otomatis ke Studio TKA untuk direkap dan direview pengajar per siswa.</li>
       </ul>
     </div>
 
@@ -311,6 +319,7 @@ input[type=text]:focus,select:focus{border-color:var(--teal);outline:none}
   <div class="progress" aria-hidden="true"><i id="hub-progress" style="width:0%"></i></div>
   <div class="subj-grid" id="subj-grid"></div>
   <div class="note" id="hub-note"></div>
+  <div class="studio-status hidden" id="hub-studio-status" role="status"></div>
 </section>
 
 <!-- ============ EXAM ============ -->
@@ -366,6 +375,7 @@ input[type=text]:focus,select:focus{border-color:var(--teal);outline:none}
     dihitung dari proporsi jawaban benar berbobot level kognitif (pemahaman ×1, aplikasi ×1,2, penalaran ×1,5),
     dengan kredit parsial untuk MCMA dan Benar/Salah. Skor TKA resmi ditentukan Kemendikdasmen dengan pemodelan IRT,
     sehingga angka ini hanya untuk memantau perkembangan belajarmu.</div>
+  <div class="studio-status no-print" id="studio-status" role="status"></div>
   <div class="score-grid" id="score-grid"></div>
   <div class="two-col">
     <div class="card">
@@ -1069,7 +1079,8 @@ let S = null;
 function freshState(){
   return {mode:"simulasi", user:{}, answers:{}, flags:{}, checked:{},
     started:{}, done:{}, remaining:{}, current:null, idx:0,
-    endAt:0, timer:null, paused:false, pauseRemaining:0};
+    endAt:0, timer:null, paused:false, pauseRemaining:0,
+    studio:{full:null, practice:{}}};
 }
 S = freshState();
 const key = (sid,i) => sid + ":" + i;
@@ -1157,6 +1168,7 @@ $("checkin-form").addEventListener("submit", e => {
 
 /* ---------- hub ---------- */
 function renderHub(){
+  renderStudioStatus();
   $("hub-title").textContent = "Ruang ujian — " + S.user.nama;
   $("hub-sub").textContent = "Kelas " + S.user.kelas + (S.user.sekolah ? " · " + S.user.sekolah : "") +
     " · Mode " + (S.mode === "simulasi" ? "Simulasi (berurutan, seperti ujian asli)" : "Latihan (bebas memilih, bisa periksa jawaban)");
@@ -1206,6 +1218,7 @@ function resetSubject(sid){
   const s = subjById(sid);
   s.qs.forEach((q,i) => { delete S.answers[key(sid,i)]; delete S.flags[key(sid,i)]; delete S.checked[key(sid,i)]; });
   delete S.done[sid]; delete S.started[sid]; delete S.remaining[sid];
+  if (S.studio) delete S.studio.practice[sid];
 }
 $("btn-restart").onclick = () => confirmModal("Ulang dari awal?",
   "Seluruh jawaban dan hasil pada sesi ini akan dihapus, lalu kamu kembali ke halaman check-in.",
@@ -1402,6 +1415,7 @@ function finishSubject(auto){
   stopTimer();
   S.done[sid] = true;
   S.remaining[sid] = Math.max(0, S.remaining[sid] || 0);
+  triggerStudioSends();
   const s = subjById(sid);
   if (auto) toast("⏰ Waktu " + s.name + " habis — jawaban terkirim otomatis.");
   else toast("✓ " + s.name + " terkirim.");
@@ -1428,6 +1442,262 @@ document.addEventListener("keydown", e => {
 window.addEventListener("beforeunload", e => {
   if (DATA.some(s => S.started[s.id] && !S.done[s.id])){ e.preventDefault(); e.returnValue = ""; }
 });
+
+/* ---------- kirim hasil ke Studio TKA (Supabase) ---------- */
+const STUDIO_CONFIG_URL = "https://bithink.github.io/tka/config.js";
+const STUDIO_FALLBACK = {
+  supabaseUrl: "https://yddjsjflzlvjshnmumvh.supabase.co",
+  supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlkZGpzamZsemx2anNobm11bXZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNzQ1MDEsImV4cCI6MjExMjc1MDUwMX0.u559jamYt5pdG3EZAUkvA5GQ7w4xJN8T66vu6X9zRto"
+};
+const STUDIO_TARGET = 650;
+let studioConfigPromise = null;
+function studioConfig(){
+  if (studioConfigPromise) return studioConfigPromise;
+  studioConfigPromise = new Promise(resolve => {
+    let settled = false;
+    const done = cfg => {
+      if (settled) return; settled = true;
+      const c = cfg && typeof cfg.supabaseUrl === "string" && typeof cfg.supabaseAnonKey === "string"
+        && /^https:\/\//.test(cfg.supabaseUrl) && cfg.supabaseAnonKey.length > 20 ? cfg : STUDIO_FALLBACK;
+      resolve({supabaseUrl:c.supabaseUrl.replace(/\/+$/,""), supabaseAnonKey:c.supabaseAnonKey});
+    };
+    try {
+      const sc = document.createElement("script");
+      sc.src = STUDIO_CONFIG_URL;
+      sc.async = true;
+      sc.onload = () => done(window.TKA_STUDIO_CONFIG);
+      sc.onerror = () => done(null);
+      document.head.appendChild(sc);
+      setTimeout(() => done(window.TKA_STUDIO_CONFIG), 4000);
+    } catch (e){ done(null); }
+  });
+  return studioConfigPromise;
+}
+function studioUuid(){
+  if (window.crypto && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  const b = new Uint8Array(16);
+  if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(b);
+  else for (let i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
+  b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80;
+  const h = Array.from(b, x => x.toString(16).padStart(2,"0")).join("");
+  return h.slice(0,8) + "-" + h.slice(8,12) + "-" + h.slice(12,16) + "-" + h.slice(16,20) + "-" + h.slice(20);
+}
+const LEVEL_LABEL = {1:"Level 1 · Pemahaman", 2:"Level 2 · Aplikasi", 3:"Level 3 · Penalaran (HOTS)"};
+function analyzeForStudio(subjects){
+  const results = subjects.map(s => ({subject:s, result:subjectResult(s)}));
+  const subjectScores = {};
+  results.forEach(r => { subjectScores[r.subject.name] = r.result.est; });
+  const totalScore = Math.round(results.reduce((a,r) => a + r.result.est, 0) / results.length);
+  let correct = 0, wrong = 0, blank = 0, duration = 0, allotted = 0;
+  const categoryStats = {}, answers = [], elemAgg = [], levelAgg = {1:{got:0,total:0},2:{got:0,total:0},3:{got:0,total:0}};
+  subjects.forEach(s => {
+    const elements = {}, levels = {};
+    duration += Math.max(0, s.time * 60 - Math.max(0, S.remaining[s.id] || 0));
+    allotted += s.time * 60;
+    s.qs.forEach((q,i) => {
+      const a = S.answers[key(s.id,i)], sc = scoreQ(q,a), answered = isAnswered(s.id,i);
+      const status = sc === 1 ? "benar" : sc > 0 ? "sebagian" : answered ? "salah" : "kosong";
+      if (sc === 1) correct++; else if (answered) wrong++; else blank++;
+      if (!elements[q[2]]) elements[q[2]] = {correct:0, full_correct:0, total:0};
+      elements[q[2]].correct += sc; elements[q[2]].total++;
+      if (sc === 1) elements[q[2]].full_correct++;
+      const lk = LEVEL_LABEL[q[1]];
+      if (!levels[lk]) levels[lk] = {correct:0, full_correct:0, total:0};
+      levels[lk].correct += sc; levels[lk].total++;
+      if (sc === 1) levels[lk].full_correct++;
+      levelAgg[q[1]].got += sc; levelAgg[q[1]].total++;
+      answers.push({subject:s.name, number:i+1, type:TYPE_NAME[q[0]],
+        student_answer:answerText(q,a,false), key:answerText(q,q[6],true),
+        status:status, is_correct:sc === 1, credit:Math.round(sc*100)/100,
+        element:q[2], level:q[1]});
+    });
+    Object.keys(elements).forEach(k => {
+      elements[k].correct = Math.round(elements[k].correct*100)/100;
+      elemAgg.push({subject:s.name, element:k, pct:elements[k].total ? elements[k].correct/elements[k].total*100 : 0,
+        correct:elements[k].correct, total:elements[k].total});
+    });
+    Object.keys(levels).forEach(k => { levels[k].correct = Math.round(levels[k].correct*100)/100; });
+    categoryStats[s.name] = {score:subjectScores[s.name], elements:elements, levels:levels};
+  });
+  const byScore = results.slice().sort((a,b) => a.result.est - b.result.est);
+  const weakestSubject = byScore[0], strongestSubject = byScore[byScore.length-1];
+  const weakestElement = elemAgg.slice().sort((a,b) => a.pct - b.pct || b.total - a.total)[0] || null;
+  const levelRows = [1,2,3].filter(l => levelAgg[l].total > 0)
+    .map(l => ({level:l, label:LEVEL_LABEL[l], pct:levelAgg[l].got/levelAgg[l].total*100,
+      correct:Math.round(levelAgg[l].got*100)/100, total:levelAgg[l].total}));
+  const weakestLevel = levelRows.slice().sort((a,b) => a.pct - b.pct)[0] || null;
+  const totalQ = correct + wrong + blank;
+  const blankPct = totalQ ? blank/totalQ*100 : 0;
+  const usedPct = allotted ? duration/allotted*100 : 0;
+  let timeNote;
+  if (blankPct >= 10 && usedPct >= 90)
+    timeNote = "Banyak soal kosong (" + blank + " dari " + totalQ + ") dan waktu hampir habis terpakai (" +
+      Math.round(usedPct) + "%): latih strategi melewati soal sulit, tandai ragu-ragu, lalu kembali bila masih ada waktu.";
+  else if (blankPct >= 10)
+    timeNote = "Masih ada " + blank + " soal kosong padahal waktu terpakai baru " + Math.round(usedPct) +
+      "%: biasakan menandai soal ragu dan kembali mengerjakannya sebelum mata uji dikirim.";
+  else if (usedPct <= 55 && wrong >= Math.max(3, totalQ*0.2))
+    timeNote = "Pengerjaan selesai sangat cepat (waktu terpakai " + Math.round(usedPct) +
+      "%) tetapi soal salah/sebagian cukup banyak (" + wrong + "): gunakan sisa waktu untuk memeriksa ulang, terutama soal MCMA dan Benar/Salah.";
+  else
+    timeNote = "Manajemen waktu cukup baik: waktu terpakai " + Math.round(usedPct) + "% dengan " +
+      blank + " soal kosong dari " + totalQ + " soal. Pertahankan ritme ini dan sisihkan menit terakhir untuk memeriksa soal bertanda ragu-ragu.";
+  const gap = Math.max(0, STUDIO_TARGET - totalScore);
+  const suggestions = [];
+  if (subjects.length > 1)
+    suggestions.push("Prioritaskan " + weakestSubject.subject.name + " (skor estimasi " + weakestSubject.result.est +
+      "), mata uji terlemahmu, sebelum mengulang set berikutnya; targetkan naik bertahap menuju " + STUDIO_TARGET + ".");
+  else
+    suggestions.push("Skor estimasi " + subjects[0].name + " kamu " + totalScore + (gap > 0
+      ? ", masih " + gap + " poin dari target " + STUDIO_TARGET + "; fokuskan latihan berikutnya pada elemen terlemah di bawah ini."
+      : ", sudah mencapai target " + STUDIO_TARGET + "; pertahankan dengan latihan berwaktu dan soal penalaran yang lebih sulit."));
+  if (weakestElement)
+    suggestions.push("Perkuat elemen “" + weakestElement.element + "” pada " + weakestElement.subject +
+      " (capaian " + Math.round(weakestElement.pct) + "% dari " + weakestElement.total +
+      " soal): ulangi konsep dasarnya, kerjakan soal sejenis dari level pemahaman ke penalaran, dan catat pola kesalahanmu.");
+  if (weakestLevel)
+    suggestions.push("Level kognitif terlemahmu adalah " + weakestLevel.label + " (" + Math.round(weakestLevel.pct) + "%). " +
+      (weakestLevel.level === 1 ? "Perbanyak latihan memahami konsep dan informasi eksplisit dari stimulus sebelum masuk ke soal hitungan/analisis."
+        : weakestLevel.level === 2 ? "Latih penerapan konsep pada konteks baru: kerjakan soal aplikasi berwaktu dan periksa langkah pengerjaanmu, bukan hanya jawaban akhir."
+        : "Latih soal HOTS dengan membiasakan diri menganalisis stimulus, membandingkan pilihan, dan mengeliminasi pengecoh sebelum menjawab."));
+  if (blank > 0)
+    suggestions.push("Kurangi soal kosong (" + blank + " soal): pada MCMA dan Benar/Salah kredit parsial berlaku, jadi jawaban teredukasi lebih baik daripada kosong; tandai ragu-ragu lalu kembali.");
+  if (wrong > 0)
+    suggestions.push("Unduh error log CSV, pelajari pembahasan " + wrong +
+      " soal yang salah/sebagian, lalu kerjakan ulang soal-soal itu tanpa melihat pembahasan setelah 2–3 hari.");
+  if (subjects.length > 1 && strongestSubject.subject.id !== weakestSubject.subject.id)
+    suggestions.push("Pertahankan kekuatanmu di " + strongestSubject.subject.name + " (skor estimasi " +
+      strongestSubject.result.est + ") dengan latihan singkat berkala agar tidak turun saat fokus ke mata uji lain.");
+  if (gap > 0 && subjects.length > 1)
+    suggestions.push("Jarak rata-ratamu ke target " + STUDIO_TARGET + " adalah " + gap +
+      " poin; kenaikan terbesar biasanya datang dari elemen terlemah, jadi jadwalkan 2–3 sesi latihan terarah minggu ini lalu ulangi satu mata uji sebagai latihan.");
+  const review = {
+    weakest_subject:weakestSubject.subject.name,
+    weakest_subject_score:weakestSubject.result.est,
+    strongest_subject:strongestSubject.subject.name,
+    strongest_subject_score:strongestSubject.result.est,
+    weakest_element:weakestElement ? {subject:weakestElement.subject, element:weakestElement.element,
+      percent:Math.round(weakestElement.pct), correct:weakestElement.correct, total:weakestElement.total} : null,
+    weakest_level:weakestLevel ? {level:weakestLevel.level, label:weakestLevel.label,
+      percent:Math.round(weakestLevel.pct), correct:weakestLevel.correct, total:weakestLevel.total} : null,
+    target_score:STUDIO_TARGET,
+    distance_to_target:gap,
+    score_vs_target:totalScore - STUDIO_TARGET,
+    time_management_note:timeNote,
+    participant_class:S.user.kelas || null,
+    participant_school:S.user.sekolah || null
+  };
+  return {subjectScores:subjectScores, totalScore:totalScore, correct:correct, wrong:wrong,
+    blank:blank, duration:Math.round(duration), categoryStats:categoryStats,
+    answers:answers, review:review, suggestions:suggestions};
+}
+function buildStudioPayload(mode, subjects, subjectName){
+  const a = analyzeForStudio(subjects);
+  return {
+    attempt_id:studioUuid(),
+    finished_at:new Date().toISOString(),
+    participant_name:String(S.user.nama || "").slice(0,120),
+    participant_contact:null,
+    stream:"IPA",
+    set_name:"IPA Set 5",
+    mode:mode,
+    subject:subjectName || null,
+    total_score:a.totalScore,
+    subject_scores:a.subjectScores,
+    correct_count:a.correct,
+    wrong_count:a.wrong,
+    blank_count:a.blank,
+    duration_seconds:a.duration,
+    warnings:{},
+    category_stats:a.categoryStats,
+    answers:a.answers,
+    review:a.review,
+    suggestions:a.suggestions,
+    target_score:STUDIO_TARGET,
+    user_agent:String(navigator.userAgent || "").slice(0,300)
+  };
+}
+function studioRecords(){
+  const recs = [];
+  if (S.studio && S.studio.full) recs.push(S.studio.full);
+  if (S.studio) Object.keys(S.studio.practice).forEach(k => recs.push(S.studio.practice[k]));
+  return recs;
+}
+function renderStudioStatus(){
+  const recs = studioRecords();
+  let html = "";
+  if (recs.length){
+    html = recs.map(r => {
+      const label = r.payload.mode === "full" ? "Simulasi penuh" : "Latihan " + r.payload.subject;
+      if (r.status === "sent")
+        return '<div class="row"><span class="ok">✓ Hasil terkirim ke Studio</span><span>(' + esc(label) + ")</span></div>";
+      if (r.status === "sending")
+        return '<div class="row"><span class="wait">Mengirim hasil ke Studio…</span><span>(' + esc(label) + ")</span></div>";
+      return '<div class="row"><span class="bad">Gagal mengirim, coba lagi</span><span>(' + esc(label) + ')</span>' +
+        '<button class="btn btn-ghost retry" type="button" data-studio-retry="' + esc(r.key) + '">Kirim ulang</button></div>';
+    }).join("");
+  } else if (S.mode === "simulasi"){
+    html = '<div class="row"><span class="wait">Hasil terkirim otomatis ke Studio setelah semua mata uji selesai.</span></div>';
+  } else {
+    html = '<div class="row"><span class="wait">Hasil latihan terkirim otomatis ke Studio setelah mata uji selesai.</span></div>';
+  }
+  ["studio-status","hub-studio-status"].forEach(id => {
+    const el = $(id); if (!el) return;
+    el.innerHTML = html;
+    el.classList.toggle("hidden", id === "hub-studio-status" && !recs.length);
+  });
+  document.querySelectorAll("[data-studio-retry]").forEach(b => {
+    b.onclick = () => {
+      const rec = studioRecords().find(r => r.key === b.getAttribute("data-studio-retry"));
+      if (rec) sendStudioRecord(rec);
+    };
+  });
+}
+function sendStudioRecord(rec){
+  if (!rec || rec.status === "sent" || rec.status === "sending") return;
+  rec.status = "sending";
+  renderStudioStatus();
+  studioConfig().then(cfg =>
+    fetch(cfg.supabaseUrl + "/rest/v1/tka_results", {
+      method:"POST",
+      headers:{
+        "apikey":cfg.supabaseAnonKey,
+        "Authorization":"Bearer " + cfg.supabaseAnonKey,
+        "Content-Type":"application/json",
+        "Prefer":"return=minimal"
+      },
+      body:JSON.stringify(rec.payload)
+    })
+  ).then(res => {
+    rec.status = (res.ok || res.status === 409) ? "sent" : "failed";
+    renderStudioStatus();
+  }).catch(() => {
+    rec.status = "failed";
+    renderStudioStatus();
+  });
+}
+function ensureStudioRecord(keyName, mode, subjects, subjectName){
+  let rec = mode === "full" ? S.studio.full : S.studio.practice[keyName];
+  if (!rec){
+    rec = {key:keyName, status:"pending", payload:buildStudioPayload(mode, subjects, subjectName)};
+    if (mode === "full") S.studio.full = rec; else S.studio.practice[keyName] = rec;
+  }
+  sendStudioRecord(rec);
+  return rec;
+}
+function triggerStudioSends(){
+  try {
+    if (!S.user || !S.user.nama) return;
+    if (S.mode === "simulasi"){
+      if (DATA.every(s => S.done[s.id])) ensureStudioRecord("full", "full", DATA, null);
+    } else {
+      DATA.forEach(s => {
+        if (S.done[s.id]) ensureStudioRecord(s.id, "practice", [s], s.name);
+      });
+    }
+  } catch (e){ /* kegagalan kirim tidak boleh mengganggu laporan/pembahasan */ }
+  renderStudioStatus();
+}
 
 /* ---------- report ---------- */
 function answerText(q, a, isKey){
@@ -1463,6 +1733,7 @@ function predikat(est){
 }
 function barClass(pct){ return pct >= 70 ? "" : pct >= 45 ? "mid" : "low"; }
 function renderReport(){
+  triggerStudioSends();
   $("report-sub").textContent = S.user.nama + " · Kelas " + S.user.kelas +
     (S.user.sekolah ? " · " + S.user.sekolah : "") + " · Mode " +
     (S.mode === "simulasi" ? "Simulasi" : "Latihan") + " · Set 5 IPA";
