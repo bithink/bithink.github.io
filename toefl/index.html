@@ -4,21 +4,21 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Menu multi-simulasi TOEFL ITP dan iBT, silabus interaktif, dan buku silabus & pelatihan PDF dalam satu repository GitHub Pages." />
+<meta name="description" content="Menu multi-simulasi TOEFL: 4 set ITP dan 3 set iBT format 2026 yang semuanya aktif, silabus interaktif, dan buku silabus &amp; pelatihan PDF dalam satu repository GitHub Pages." />
 <link rel="icon" href="data:," />
 <title>Menu Multi-Simulasi TOEFL</title>
 <style>
   :root{
     --bg:#eef2f5; --surface:#ffffff; --surface-2:#e6edf2; --ink:#12212e; --muted:#4c6172;
     --line:#c9d6df; --navy:#0d2f45; --teal:#0b6e6a; --teal-ink:#ffffff; --amber:#b45309;
-    --amber-bg:#fdf3e3; --ok:#0b6e6a; --ok-bg:#e2f2f0; --soon:#6b5a1e; --soon-bg:#f7efcf;
+    --amber-bg:#fdf3e3; --ok:#0b6e6a; --ok-bg:#e2f2f0;
     --focus:#c2410c; --shadow:0 10px 30px rgba(13,47,69,.10);
   }
   @media (prefers-color-scheme: dark){
     :root{
       --bg:#0b141c; --surface:#13222f; --surface-2:#1a2e3f; --ink:#e8f0f5; --muted:#a9bfcd;
       --line:#2b4356; --navy:#dcebf5; --teal:#2bb3a8; --teal-ink:#06231f; --amber:#f2b25c;
-      --amber-bg:#2c2110; --ok:#5fd3c7; --ok-bg:#0f2e2b; --soon:#ecd27a; --soon-bg:#2e2a12;
+      --amber-bg:#2c2110; --ok:#5fd3c7; --ok-bg:#0f2e2b;
       --focus:#fda27a; --shadow:0 10px 30px rgba(0,0,0,.35);
     }
   }
@@ -87,7 +87,6 @@
   .badge{font-size:.78rem; font-weight:700; letter-spacing:.04em; padding:.22rem .65rem; border-radius:999px}
   .badge.type{background:var(--surface-2); color:var(--navy); border:1px solid var(--line)}
   .badge.ready{background:var(--ok-bg); color:var(--ok); border:1px solid var(--ok)}
-  .badge.soon{background:var(--soon-bg); color:var(--soon); border:1px solid var(--soon)}
   .card h3{margin:0; font-size:1.22rem; line-height:1.3; color:var(--navy)}
   .card p{margin:0; color:var(--muted); font-size:.96rem}
   .meta{display:flex; flex-wrap:wrap; gap:.5rem 1.2rem; font-size:.94rem}
@@ -96,6 +95,13 @@
   table.sections caption{text-align:left; font-weight:700; padding-bottom:.35rem; color:var(--ink)}
   table.sections th, table.sections td{border-top:1px solid var(--line); padding:.42rem .3rem; text-align:left}
   table.sections td.num, table.sections th.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+
+  .card p.topics{color:var(--ink); font-size:.94rem}
+  .card p.topics b{color:var(--navy)}
+  .features{list-style:none; margin:0; padding:0; display:grid; gap:.45rem; font-size:.92rem; color:var(--muted)}
+  .features li{display:flex; gap:.55rem; align-items:flex-start}
+  .features li::before{content:"\2713"; color:var(--ok); font-weight:800; flex:none}
+  .features strong{color:var(--ink)}
   .modes{display:grid; gap:.55rem}
   .mode{background:var(--surface-2); border-radius:10px; padding:.65rem .85rem; font-size:.92rem}
   .mode b{display:block}
@@ -115,7 +121,6 @@
   .btn.primary:hover{filter:brightness(1.08)}
   .btn.secondary{background:var(--surface); color:var(--teal); border-color:var(--teal)}
   .btn.secondary:hover{background:var(--ok-bg)}
-  .btn.disabled{background:var(--surface-2); color:var(--muted); border-color:var(--line); cursor:not-allowed}
   .btn-note{font-size:.85rem; color:var(--muted); text-align:center; margin:0}
 
   .steps{list-style:none; margin:0; padding:0; display:grid; gap:.8rem; counter-reset:step}
@@ -160,18 +165,18 @@
   <div class="wrap">
     <p class="kicker">Pusat Latihan TOEFL</p>
     <h1>Menu Multi-Simulasi TOEFL</h1>
-    <p class="lead">Satu pintu untuk semua set simulasi, buku silabus, dan bahan pelatihan dalam repository ini. Pilih set yang sesuai dengan targetmu, kerjakan dalam kondisi semirip mungkin dengan ujian sebenarnya, lalu catat setiap kesalahan di <em>error log</em> sebelum pindah ke set berikutnya.</p>
+    <p class="lead">Satu pintu untuk <strong>7 set simulasi yang semuanya aktif</strong> — 4 set TOEFL ITP dan 3 set TOEFL iBT format 2026 — ditambah buku silabus dan bahan pelatihan dalam repository ini. Pilih set yang sesuai dengan targetmu, kerjakan dalam kondisi semirip mungkin dengan ujian sebenarnya, lalu catat setiap kesalahan di <em>error log</em> sebelum pindah ke set berikutnya.</p>
     <div class="hero-grid">
       <div class="hero-card">
         <h2>TOEFL ITP — kebutuhan institusi dalam negeri</h2>
-        <p>Untuk <strong>placement, syarat kelulusan kampus, dan beasiswa tertentu di Indonesia</strong>. Format Level 1: Listening, Structure, dan Reading — 140 soal dalam 115 menit, skor skala 310–677.</p>
+        <p>Untuk <strong>placement, syarat kelulusan kampus, dan beasiswa tertentu di Indonesia</strong>. Format Level 1: Listening, Structure, dan Reading — 140 soal dalam ±115 menit, skor estimasi skala 310–677. Tersedia <strong>Set 1 sampai Set 4</strong>.</p>
       </div>
       <div class="hero-card">
         <h2>TOEFL iBT — studi luar negeri</h2>
-        <p>Untuk <strong>pendaftaran universitas dan visa di luar negeri</strong>. Format 2026: Reading, Listening, Writing, dan Speaking — skor <strong>band 1–6</strong> per section dan overall.</p>
+        <p>Untuk <strong>pendaftaran universitas dan visa di luar negeri</strong>. Format 2026: Reading, Listening, Writing, dan Speaking dalam ±90 menit — skor <strong>band estimasi 1–6</strong> per section dan overall. Tersedia <strong>Set 1 sampai Set 3</strong>.</p>
       </div>
     </div>
-    <p class="disclaimer"><strong>Catatan penting:</strong> skor dari simulasi di halaman ini adalah <strong>estimasi latihan</strong> untuk mengukur kesiapan, bukan skor resmi ETS dan tidak dapat dipakai sebagai sertifikat. Syarat skor tiap institusi dapat berubah — selalu cek ketentuan resmi terbaru dari kampus atau pemberi beasiswa tujuanmu.</p>
+    <p class="disclaimer"><strong>Catatan penting:</strong> semua soal di halaman ini <strong>orisinal, disusun untuk latihan, dan bukan salinan soal ETS</strong>. Skor dari simulasi adalah <strong>estimasi latihan</strong> untuk mengukur kesiapan, bukan skor resmi ETS dan tidak dapat dipakai sebagai sertifikat. Syarat skor tiap institusi dapat berubah — selalu cek ketentuan resmi terbaru dari kampus atau pemberi beasiswa tujuanmu.</p>
   </div>
 </header>
 
@@ -181,28 +186,28 @@
 
   <section id="daftar-simulasi" aria-labelledby="judul-daftar">
     <h2 class="section-title" id="judul-daftar">Pilih simulasi</h2>
-    <p class="section-sub">Set yang sudah aktif dapat langsung dikerjakan. Set bertanda “Segera” sedang disiapkan dan akan muncul di menu ini begitu bank soalnya selesai divalidasi.</p>
+    <p class="section-sub">Ketujuh set di bawah ini sudah aktif dan dapat langsung dikerjakan. Setiap set berisi soal orisinal yang berbeda, audio Listening MP3 dengan cadangan suara TTS perangkat, dan hasil yang terkirim otomatis ke Studio begitu laporan skor tampil — jadi jangan mengulang set yang sama untuk mengukur kemajuan, naiklah ke set berikutnya.</p>
 
     <ul class="filters" aria-label="Filter daftar simulasi">
       <li><button type="button" data-filter="semua" aria-pressed="true">Semua</button></li>
       <li><button type="button" data-filter="itp" aria-pressed="false">ITP</button></li>
       <li><button type="button" data-filter="ibt" aria-pressed="false">iBT</button></li>
-      <li><button type="button" data-filter="tersedia" aria-pressed="false">Tersedia</button></li>
     </ul>
     <p id="filter-status" aria-live="polite"></p>
 
     <div class="cards" id="cards">
 
-      <article class="card active" data-type="itp" data-available="true" data-set-id="itp-set-1" data-set-name="TOEFL ITP Level 1 — Set 1 (Simulasi Asli)">
+      <article class="card active" data-type="itp" data-set-id="itp-set-1" data-set-name="TOEFL ITP Level 1 — Set 1 (Simulasi Asli)">
         <div class="card-top">
           <span class="badge type">TOEFL ITP Level 1</span>
-          <span class="badge ready">Sudah aktif</span>
+          <span class="badge ready">Aktif</span>
         </div>
         <h3>TOEFL ITP Level 1 — Set 1 (Simulasi Asli)</h3>
-        <p>Simulasi penuh 140 soal dengan alur meniru ujian ITP sungguhan: directions berbahasa Inggris, Listening mengalir otomatis sekali putar, timer per section, dan laporan skor gaya <em>score report</em> di akhir.</p>
+        <p>Simulasi penuh dengan alur meniru ujian ITP sungguhan: directions berbahasa Inggris, Listening mengalir otomatis sekali putar, timer per section, dan laporan skor gaya <em>score report</em> di akhir. Cocok sebagai <strong>diagnostic</strong> untuk memetakan level awalmu.</p>
+        <p class="topics"><b>Topik ringkas:</b> kehidupan kampus, percakapan sehari-hari, sains populer, sejarah, dan budaya.</p>
         <div class="meta">
           <span><b>140</b> soal</span>
-          <span><b>115</b> menit</span>
+          <span><b>±115</b> menit</span>
           <span>Skor estimasi <b>310–677</b></span>
         </div>
         <table class="sections">
@@ -216,26 +221,28 @@
             <tr><td>Reading Comprehension</td><td class="num">50</td><td class="num">55 menit</td></tr>
           </tbody>
         </table>
-        <div class="modes">
-          <div class="mode"><b>Mode Simulasi Asli</b><span>Section berurutan, audio sekali putar tanpa jeda/ulang, pertanyaan Listening hanya terdengar, tanpa feedback sampai ujian selesai.</span></div>
-          <div class="mode"><b>Mode Latihan</b><span>Lebih longgar untuk belajar per section, cocok setelah diagnostic atau saat mengulang materi yang masih lemah.</span></div>
-        </div>
-        <p class="warn"><strong>Perhatian:</strong> pada mode Simulasi Asli, audio Listening hanya diputar <strong>satu kali</strong> dan tidak bisa dijeda atau diulang — sama seperti ujian sebenarnya. Siapkan headphone dan waktu 115 menit tanpa gangguan sebelum mulai.</p>
+        <ul class="features">
+          <li><span><strong>Audio MP3/TTS:</strong> Listening memakai file MP3, otomatis beralih ke suara TTS perangkat bila MP3 tidak termuat.</span></li>
+          <li><span><strong>Hasil masuk otomatis ke Studio:</strong> skor estimasi, review, dan saran terkirim begitu laporan tampil.</span></li>
+          <li><span><strong>Dua mode:</strong> Simulasi Asli (sekali putar, tanpa feedback) dan Latihan (lebih longgar per section).</span></li>
+        </ul>
+        <p class="warn"><strong>Perhatian:</strong> pada mode Simulasi Asli, audio Listening hanya diputar <strong>satu kali</strong> dan tidak bisa dijeda atau diulang — sama seperti ujian sebenarnya. Siapkan headphone dan waktu ±115 menit tanpa gangguan sebelum mulai.</p>
         <div class="spacer"></div>
         <a class="btn primary" href="../simulasi-toefl-itp/" data-open-set>Mulai Simulasi</a>
         <p class="btn-note">Terbuka di halaman simulasi dalam repository yang sama.</p>
       </article>
 
-      <article class="card" data-type="itp" data-available="false">
+      <article class="card active" data-type="itp" data-set-id="itp-set-2" data-set-name="TOEFL ITP Level 1 — Set 2">
         <div class="card-top">
           <span class="badge type">TOEFL ITP Level 1</span>
-          <span class="badge soon">Segera</span>
+          <span class="badge ready">Aktif</span>
         </div>
         <h3>TOEFL ITP Level 1 — Set 2</h3>
-        <p>Set kedua dengan 140 soal baru untuk mengukur kemajuan setelah Set 1 dan error log-nya dibahas. Format, durasi, dan mode pengerjaan sama dengan Set 1.</p>
+        <p>140 soal orisinal baru untuk mengukur kemajuan setelah Set 1 dan <em>error log</em>-nya dibahas. Format, durasi, dan mode pengerjaan sama dengan Set 1, jadi perbandingan skornya adil.</p>
+        <p class="topics"><b>Topik ringkas:</b> layanan kampus, lingkungan, teknologi, biografi tokoh, dan seni.</p>
         <div class="meta">
           <span><b>140</b> soal</span>
-          <span><b>115</b> menit</span>
+          <span><b>±115</b> menit</span>
           <span>Skor estimasi <b>310–677</b></span>
         </div>
         <table class="sections">
@@ -249,21 +256,27 @@
             <tr><td>Reading Comprehension</td><td class="num">50</td><td class="num">55 menit</td></tr>
           </tbody>
         </table>
+        <ul class="features">
+          <li><span><strong>Audio MP3/TTS:</strong> Listening memakai file MP3, otomatis beralih ke suara TTS perangkat bila MP3 tidak termuat.</span></li>
+          <li><span><strong>Hasil masuk otomatis ke Studio:</strong> skor estimasi, review, dan saran terkirim begitu laporan tampil.</span></li>
+          <li><span><strong>Dua mode:</strong> Simulasi Asli (sekali putar, tanpa feedback) dan Latihan (lebih longgar per section).</span></li>
+        </ul>
         <div class="spacer"></div>
-        <button class="btn disabled" type="button" disabled aria-disabled="true">Segera hadir</button>
-        <p class="btn-note">Bank soal sedang disusun dan divalidasi.</p>
+        <a class="btn primary" href="../simulasi-toefl-itp-set-2/" data-open-set>Mulai Simulasi</a>
+        <p class="btn-note">Terbuka di halaman simulasi dalam repository yang sama.</p>
       </article>
 
-      <article class="card" data-type="itp" data-available="false">
+      <article class="card active" data-type="itp" data-set-id="itp-set-3" data-set-name="TOEFL ITP Level 1 — Set 3">
         <div class="card-top">
           <span class="badge type">TOEFL ITP Level 1</span>
-          <span class="badge soon">Segera</span>
+          <span class="badge ready">Aktif</span>
         </div>
         <h3>TOEFL ITP Level 1 — Set 3</h3>
-        <p>Set ketiga sebagai simulasi final sebelum ujian resmi: targetkan skor targetmu <strong>plus margin aman 20–30 poin</strong> di set ini agar siap menghadapi variasi soal dan tekanan hari-H.</p>
+        <p>Set ketiga untuk membuktikan hasil latihan per section: targetkan skor targetmu mulai tercapai di set ini, lalu perkuat sisa kelemahan dari <em>error log</em> sebelum simulasi final.</p>
+        <p class="topics"><b>Topik ringkas:</b> kuliah pengantar, kesehatan, geografi, ekonomi dasar, dan sastra.</p>
         <div class="meta">
           <span><b>140</b> soal</span>
-          <span><b>115</b> menit</span>
+          <span><b>±115</b> menit</span>
           <span>Skor estimasi <b>310–677</b></span>
         </div>
         <table class="sections">
@@ -277,22 +290,62 @@
             <tr><td>Reading Comprehension</td><td class="num">50</td><td class="num">55 menit</td></tr>
           </tbody>
         </table>
+        <ul class="features">
+          <li><span><strong>Audio MP3/TTS:</strong> Listening memakai file MP3, otomatis beralih ke suara TTS perangkat bila MP3 tidak termuat.</span></li>
+          <li><span><strong>Hasil masuk otomatis ke Studio:</strong> skor estimasi, review, dan saran terkirim begitu laporan tampil.</span></li>
+          <li><span><strong>Dua mode:</strong> Simulasi Asli (sekali putar, tanpa feedback) dan Latihan (lebih longgar per section).</span></li>
+        </ul>
         <div class="spacer"></div>
-        <button class="btn disabled" type="button" disabled aria-disabled="true">Segera hadir</button>
-        <p class="btn-note">Bank soal sedang disusun dan divalidasi.</p>
+        <a class="btn primary" href="../simulasi-toefl-itp-set-3/" data-open-set>Mulai Simulasi</a>
+        <p class="btn-note">Terbuka di halaman simulasi dalam repository yang sama.</p>
       </article>
 
-      <article class="card" data-type="ibt" data-available="false">
+      <article class="card active" data-type="itp" data-set-id="itp-set-4" data-set-name="TOEFL ITP Level 1 — Set 4">
+        <div class="card-top">
+          <span class="badge type">TOEFL ITP Level 1</span>
+          <span class="badge ready">Aktif</span>
+        </div>
+        <h3>TOEFL ITP Level 1 — Set 4</h3>
+        <p>Simulasi final sebelum ujian resmi: kerjakan utuh dalam kondisi hari-H dan targetkan skor targetmu <strong>plus margin aman 20–30 poin</strong> agar siap menghadapi variasi soal dan tekanan ujian sebenarnya.</p>
+        <p class="topics"><b>Topik ringkas:</b> diskusi akademik, penemuan ilmiah, sejarah dunia, psikologi, dan budaya populer.</p>
+        <div class="meta">
+          <span><b>140</b> soal</span>
+          <span><b>±115</b> menit</span>
+          <span>Skor estimasi <b>310–677</b></span>
+        </div>
+        <table class="sections">
+          <caption>Rincian section</caption>
+          <thead>
+            <tr><th scope="col">Section</th><th scope="col" class="num">Soal</th><th scope="col" class="num">Waktu</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Listening Comprehension</td><td class="num">50</td><td class="num">35 menit</td></tr>
+            <tr><td>Structure &amp; Written Expression</td><td class="num">40</td><td class="num">25 menit</td></tr>
+            <tr><td>Reading Comprehension</td><td class="num">50</td><td class="num">55 menit</td></tr>
+          </tbody>
+        </table>
+        <ul class="features">
+          <li><span><strong>Audio MP3/TTS:</strong> Listening memakai file MP3, otomatis beralih ke suara TTS perangkat bila MP3 tidak termuat.</span></li>
+          <li><span><strong>Hasil masuk otomatis ke Studio:</strong> skor estimasi, review, dan saran terkirim begitu laporan tampil.</span></li>
+          <li><span><strong>Dua mode:</strong> Simulasi Asli (sekali putar, tanpa feedback) dan Latihan (lebih longgar per section).</span></li>
+        </ul>
+        <div class="spacer"></div>
+        <a class="btn primary" href="../simulasi-toefl-itp-set-4/" data-open-set>Mulai Simulasi</a>
+        <p class="btn-note">Terbuka di halaman simulasi dalam repository yang sama.</p>
+      </article>
+
+      <article class="card active" data-type="ibt" data-set-id="ibt-set-1" data-set-name="TOEFL iBT — Set 1 (Format 2026)">
         <div class="card-top">
           <span class="badge type">TOEFL iBT format 2026</span>
-          <span class="badge soon">Segera</span>
+          <span class="badge ready">Aktif</span>
         </div>
         <h3>TOEFL iBT — Set 1 (Format 2026)</h3>
-        <p>Simulasi mengikuti format iBT terbaru sejak 21 Januari 2026, dengan urutan Reading → Listening → Writing → Speaking dan penilaian <strong>band 1–6</strong> per section.</p>
+        <p>Simulasi mengikuti format iBT terbaru sejak 21 Januari 2026, dengan urutan Reading → Listening → Writing → Speaking, Reading dan Listening adaptif dua tahap, dan laporan <strong>band estimasi 1–6</strong> per section. Cocok sebagai diagnostic iBT pertamamu.</p>
+        <p class="topics"><b>Topik ringkas:</b> kehidupan kampus, teks akademik, pengumuman, email, dan diskusi kelas.</p>
         <div class="meta">
+          <span><b>±120</b> item &amp; tugas</span>
           <span><b>±90</b> menit</span>
-          <span>4 section</span>
-          <span>Skor <b>band 1–6</b></span>
+          <span>Band estimasi <b>1–6</b></span>
         </div>
         <table class="sections">
           <caption>Rincian section</caption>
@@ -306,9 +359,84 @@
             <tr><td>Speaking</td><td>Listen and Repeat, Take an Interview</td><td class="num">±8 menit</td></tr>
           </tbody>
         </table>
+        <ul class="features">
+          <li><span><strong>Audio MP3/TTS:</strong> Listening dan Speaking memakai file MP3, otomatis beralih ke suara TTS perangkat bila MP3 tidak termuat.</span></li>
+          <li><span><strong>Hasil masuk otomatis ke Studio:</strong> band estimasi, teks Writing, review, dan saran terkirim begitu laporan tampil; rekaman Speaking tetap di perangkatmu.</span></li>
+          <li><span><strong>Speaking direkam</strong> lewat mikrofon perangkat — uji dulu sebelum mulai.</span></li>
+        </ul>
         <div class="spacer"></div>
-        <button class="btn disabled" type="button" disabled aria-disabled="true">Segera hadir</button>
-        <p class="btn-note">Mesin ujian iBT sedang disiapkan; format lama tidak dipakai sebagai simulasi utama.</p>
+        <a class="btn primary" href="../simulasi-toefl-ibt-set-1/" data-open-set>Mulai Simulasi</a>
+        <p class="btn-note">Terbuka di halaman simulasi dalam repository yang sama.</p>
+      </article>
+
+      <article class="card active" data-type="ibt" data-set-id="ibt-set-2" data-set-name="TOEFL iBT — Set 2 (Format 2026)">
+        <div class="card-top">
+          <span class="badge type">TOEFL iBT format 2026</span>
+          <span class="badge ready">Aktif</span>
+        </div>
+        <h3>TOEFL iBT — Set 2 (Format 2026)</h3>
+        <p>Set kedua dengan item dan tugas orisinal baru untuk mengukur kemajuan band estimasimu setelah Set 1 dibahas. Urutan section, adaptivitas, dan penilaian band 1–6 sama dengan Set 1.</p>
+        <p class="topics"><b>Topik ringkas:</b> layanan mahasiswa, sains dan lingkungan, kuliah singkat, dan isu kampus.</p>
+        <div class="meta">
+          <span><b>±120</b> item &amp; tugas</span>
+          <span><b>±90</b> menit</span>
+          <span>Band estimasi <b>1–6</b></span>
+        </div>
+        <table class="sections">
+          <caption>Rincian section</caption>
+          <thead>
+            <tr><th scope="col">Section</th><th scope="col">Tipe tugas</th><th scope="col" class="num">Waktu</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Reading</td><td>Complete the Words, Read in Daily Life, Academic Passage</td><td class="num">±30 menit</td></tr>
+            <tr><td>Listening</td><td>Choose a Response, Conversation, Announcement, Academic Talk</td><td class="num">±29 menit</td></tr>
+            <tr><td>Writing</td><td>Build a Sentence, Write an Email, Academic Discussion</td><td class="num">±23 menit</td></tr>
+            <tr><td>Speaking</td><td>Listen and Repeat, Take an Interview</td><td class="num">±8 menit</td></tr>
+          </tbody>
+        </table>
+        <ul class="features">
+          <li><span><strong>Audio MP3/TTS:</strong> Listening dan Speaking memakai file MP3, otomatis beralih ke suara TTS perangkat bila MP3 tidak termuat.</span></li>
+          <li><span><strong>Hasil masuk otomatis ke Studio:</strong> band estimasi, teks Writing, review, dan saran terkirim begitu laporan tampil; rekaman Speaking tetap di perangkatmu.</span></li>
+          <li><span><strong>Speaking direkam</strong> lewat mikrofon perangkat — uji dulu sebelum mulai.</span></li>
+        </ul>
+        <div class="spacer"></div>
+        <a class="btn primary" href="../simulasi-toefl-ibt-set-2/" data-open-set>Mulai Simulasi</a>
+        <p class="btn-note">Terbuka di halaman simulasi dalam repository yang sama.</p>
+      </article>
+
+      <article class="card active" data-type="ibt" data-set-id="ibt-set-3" data-set-name="TOEFL iBT — Set 3 (Format 2026)">
+        <div class="card-top">
+          <span class="badge type">TOEFL iBT format 2026</span>
+          <span class="badge ready">Aktif</span>
+        </div>
+        <h3>TOEFL iBT — Set 3 (Format 2026)</h3>
+        <p>Simulasi final iBT sebelum ujian resmi: kerjakan utuh ±90 menit tanpa jeda panjang dan targetkan band estimasi <strong>satu tingkat di atas syarat minimal</strong> kampus tujuanmu sebagai margin aman.</p>
+        <p class="topics"><b>Topik ringkas:</b> teks akademik lintas bidang, percakapan kampus, pengumuman resmi, dan wawancara.</p>
+        <div class="meta">
+          <span><b>±120</b> item &amp; tugas</span>
+          <span><b>±90</b> menit</span>
+          <span>Band estimasi <b>1–6</b></span>
+        </div>
+        <table class="sections">
+          <caption>Rincian section</caption>
+          <thead>
+            <tr><th scope="col">Section</th><th scope="col">Tipe tugas</th><th scope="col" class="num">Waktu</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Reading</td><td>Complete the Words, Read in Daily Life, Academic Passage</td><td class="num">±30 menit</td></tr>
+            <tr><td>Listening</td><td>Choose a Response, Conversation, Announcement, Academic Talk</td><td class="num">±29 menit</td></tr>
+            <tr><td>Writing</td><td>Build a Sentence, Write an Email, Academic Discussion</td><td class="num">±23 menit</td></tr>
+            <tr><td>Speaking</td><td>Listen and Repeat, Take an Interview</td><td class="num">±8 menit</td></tr>
+          </tbody>
+        </table>
+        <ul class="features">
+          <li><span><strong>Audio MP3/TTS:</strong> Listening dan Speaking memakai file MP3, otomatis beralih ke suara TTS perangkat bila MP3 tidak termuat.</span></li>
+          <li><span><strong>Hasil masuk otomatis ke Studio:</strong> band estimasi, teks Writing, review, dan saran terkirim begitu laporan tampil; rekaman Speaking tetap di perangkatmu.</span></li>
+          <li><span><strong>Speaking direkam</strong> lewat mikrofon perangkat — uji dulu sebelum mulai.</span></li>
+        </ul>
+        <div class="spacer"></div>
+        <a class="btn primary" href="../simulasi-toefl-ibt-set-3/" data-open-set>Mulai Simulasi</a>
+        <p class="btn-note">Terbuka di halaman simulasi dalam repository yang sama.</p>
       </article>
 
     </div>
@@ -322,7 +450,7 @@
       <article class="card active">
         <div class="card-top">
           <span class="badge type">Versi web interaktif</span>
-          <span class="badge ready">Sudah aktif</span>
+          <span class="badge ready">Aktif</span>
         </div>
         <h3>Silabus Pelatihan TOEFL (Interaktif)</h3>
         <p>Silabus lengkap ITP dan iBT format 2026, materi per section, cara penyampaian tiap pertemuan, dan latihan yang bisa langsung dikerjakan — termasuk audio Listening, latihan Writing ber-timer, dan praktik Speaking.</p>
@@ -341,7 +469,7 @@
       <article class="card active">
         <div class="card-top">
           <span class="badge type">PDF siap cetak</span>
-          <span class="badge ready">Sudah aktif</span>
+          <span class="badge ready">Aktif</span>
         </div>
         <h3>Buku Silabus &amp; Pelatihan TOEFL</h3>
         <p>Buku 32 halaman siap cetak berisi silabus program reguler 16 pertemuan dan intensif 10 hari, diagnostic test, latihan semua section, strategi per tipe soal, rubrik penilaian Speaking/Writing, serta kunci jawaban dan pembahasan terpisah di bagian akhir.</p>
@@ -362,13 +490,13 @@
 
   <section aria-labelledby="judul-urutan">
     <h2 class="section-title" id="judul-urutan">Urutan pengerjaan yang disarankan</h2>
-    <p class="section-sub">Jangan menghabiskan set simulasi penuh hanya untuk “mencoba-coba”. Setiap set punya peran: ukur, latih kelemahan, lalu buktikan kemajuan di set berikutnya.</p>
+    <p class="section-sub">Jangan menghabiskan set simulasi penuh hanya untuk “mencoba-coba”. Dengan 4 set ITP dan 3 set iBT, setiap set punya peran: ukur, latih kelemahan, lalu buktikan kemajuan di set berikutnya.</p>
     <ol class="steps">
-      <li><b>Diagnostic</b><span>Kerjakan satu set penuh (atau tes penempatan) untuk memetakan level awal dan section terlemah.</span></li>
+      <li><b>Diagnostic</b><span>Kerjakan Set 1 (ITP atau iBT, sesuai targetmu) untuk memetakan level awal dan section terlemah.</span></li>
       <li><b>Latihan per section</b><span>Fokus pada tipe soal yang paling sering salah, memakai mode Latihan dan drill ber-timer pendek.</span></li>
-      <li><b>Simulasi penuh</b><span>Kerjakan mode Simulasi Asli utuh 115 menit, tanpa jeda, tanpa kamus, seperti ujian sebenarnya.</span></li>
+      <li><b>Simulasi penuh</b><span>Naik ke set berikutnya dan kerjakan utuh tanpa jeda, tanpa kamus, seperti ujian sebenarnya.</span></li>
       <li><b>Error log</b><span>Catat tiap kesalahan: tipe soal, penyebab (vocabulary / grammar / fokus / waktu), dan aturan yang harus diingat.</span></li>
-      <li><b>Set berikutnya</b><span>Naik ke set selanjutnya hanya setelah error log dibahas; targetkan skor target plus margin aman.</span></li>
+      <li><b>Set final</b><span>Simpan set terakhir (ITP Set 4 / iBT Set 3) untuk simulasi akhir; targetkan skor target plus margin aman.</span></li>
     </ol>
   </section>
 
@@ -379,8 +507,8 @@
       <div class="panel">
         <h3>Memilih ITP atau iBT</h3>
         <ul>
-          <li><strong>Syarat kampus/beasiswa dalam negeri</strong> yang menyebut “TOEFL ITP” atau skor skala 310–677 → ambil set <strong>ITP</strong>.</li>
-          <li><strong>Studi atau kerja di luar negeri</strong> yang mensyaratkan TOEFL iBT → ambil set <strong>iBT format 2026</strong> (band 1–6).</li>
+          <li><strong>Syarat kampus/beasiswa dalam negeri</strong> yang menyebut “TOEFL ITP” atau skor skala 310–677 → ambil set <strong>ITP Set 1–4</strong>.</li>
+          <li><strong>Studi atau kerja di luar negeri</strong> yang mensyaratkan TOEFL iBT → ambil set <strong>iBT format 2026 Set 1–3</strong> (band estimasi 1–6).</li>
           <li><strong>Belum tahu targetnya?</strong> Cek dulu booklet resmi institusi tujuan; syarat skor berubah per periode, jangan menebak.</li>
           <li><strong>Sudah pernah simulasi?</strong> Lanjutkan ke set berikutnya yang belum pernah dikerjakan agar skornya tidak naik hanya karena hafal soal.</li>
         </ul>
@@ -389,9 +517,10 @@
         <h3>Syarat perangkat</h3>
         <ul>
           <li><strong>Headphone/earphone</strong> yang berfungsi baik — uji dulu sebelum mulai, audio Listening tidak diulang.</li>
+          <li><strong>Mikrofon</strong> yang berfungsi untuk Speaking iBT, dan izinkan akses mikrofon di browser.</li>
           <li><strong>Browser terbaru</strong> (Chrome, Edge, Firefox, atau Safari versi terkini) di laptop atau HP.</li>
-          <li><strong>Koneksi internet stabil</strong> selama pengerjaan; hindari berpindah tab/aplikasi saat simulasi berjalan.</li>
-          <li><strong>Waktu dan tempat tenang</strong> selama 115 menit penuh untuk ITP, tanpa gangguan.</li>
+          <li><strong>Koneksi internet stabil</strong> selama pengerjaan agar audio MP3 termuat dan hasil terkirim otomatis ke Studio; hindari berpindah tab/aplikasi saat simulasi berjalan.</li>
+          <li><strong>Waktu dan tempat tenang</strong> selama ±115 menit penuh untuk ITP atau ±90 menit untuk iBT, tanpa gangguan.</li>
           <li><strong>Kertas dan pensil</strong> untuk coretan dan note-taking Listening, seperti di ujian asli.</li>
         </ul>
       </div>
@@ -400,8 +529,8 @@
   </section>
 
   <section aria-labelledby="judul-repo">
-    <h2 class="section-title" id="judul-repo">Satu repository, banyak simulasi</h2>
-    <p class="section-sub">Menu ini, semua simulasinya, silabus interaktif, dan buku PDF-nya tinggal dalam satu repository GitHub Pages. Menambah set baru cukup menambah satu folder halaman simulasi, lalu satu kartu di menu ini — tanpa mengubah alamat yang sudah dibagikan ke peserta.</p>
+    <h2 class="section-title" id="judul-repo">Satu repository, tujuh simulasi</h2>
+    <p class="section-sub">Menu ini, ketujuh simulasinya, silabus interaktif, dan buku PDF-nya tinggal dalam satu repository GitHub Pages. Hasil tiap set masuk otomatis ke Studio, sehingga pengajar dapat memantau skor estimasi, review, dan saran peserta dari satu tempat.</p>
     <div class="two-col">
       <div class="panel">
         <h3>Struktur alamat saat ini</h3>
@@ -411,13 +540,18 @@
 │   │   ← silabus interaktif
 │   └── buku-silabus-dan-pelatihan-toefl.pdf
 │       ← buku 32 halaman
-└── simulasi-toefl-itp/
-    ← ITP Set 1 (aktif)</pre>
+├── simulasi-toefl-itp/        ← ITP Set 1
+├── simulasi-toefl-itp-set-2/  ← ITP Set 2
+├── simulasi-toefl-itp-set-3/  ← ITP Set 3
+├── simulasi-toefl-itp-set-4/  ← ITP Set 4
+├── simulasi-toefl-ibt-set-1/  ← iBT Set 1
+├── simulasi-toefl-ibt-set-2/  ← iBT Set 2
+└── simulasi-toefl-ibt-set-3/  ← iBT Set 3</pre>
       </div>
       <div class="panel">
-        <h3>Rencana penambahan</h3>
-        <p>Set berikutnya akan ditambahkan sebagai folder baru di repository yang sama, misalnya <code>simulasi-toefl-itp-set-2/</code> dan <code>simulasi-toefl-ibt/</code>, kemudian kartunya di menu ini diubah dari “Segera” menjadi aktif dengan tautan relatif.</p>
-        <p>Karena audio Listening memakai suara bawaan perangkat (bukan file MP3), ukuran tiap set sangat kecil — satu repository sanggup menampung belasan set dengan mudah.</p>
+        <h3>Audio dan hasil</h3>
+        <p>Audio Listening dan Speaking memakai file <strong>MP3</strong> dengan cadangan suara <strong>TTS</strong> perangkat, jadi simulasi tetap berjalan penuh walau satu file audio gagal termuat.</p>
+        <p>Begitu laporan skor tampil, <strong>hasil masuk otomatis ke Studio</strong> — skor estimasi, review, dan sarannya — dengan antrean kirim ulang bila koneksi sempat terputus. Rekaman Speaking peserta tidak diunggah; ia tetap di perangkat peserta.</p>
       </div>
     </div>
   </section>
@@ -426,7 +560,7 @@
 
 <footer>
   <div class="wrap">
-    <p><strong>Menu Multi-Simulasi TOEFL</strong> — bahan latihan mandiri. TOEFL® adalah merek dagang ETS; halaman ini bukan produk resmi ETS dan skor simulasi di dalamnya adalah estimasi latihan.</p>
+    <p><strong>Menu Multi-Simulasi TOEFL</strong> — bahan latihan mandiri dengan soal orisinal, bukan salinan ETS. TOEFL® adalah merek dagang ETS; halaman ini bukan produk resmi ETS dan skor simulasi di dalamnya adalah estimasi latihan.</p>
     <p>Untuk simulasi akhir sebelum ujian resmi, gunakan juga tes latihan resmi dari ETS agar prediksi skormu paling mendekati hasil sebenarnya.</p>
   </div>
 </footer>
@@ -440,15 +574,12 @@
   var buttons = Array.prototype.slice.call(document.querySelectorAll(".filters button[data-filter]"));
   var cards = Array.prototype.slice.call(document.querySelectorAll("#cards .card"));
   var status = document.getElementById("filter-status");
-  var labels = { semua: "semua simulasi", itp: "simulasi ITP", ibt: "simulasi iBT", tersedia: "simulasi yang tersedia" };
+  var labels = { semua: "semua simulasi", itp: "simulasi ITP", ibt: "simulasi iBT" };
 
   function applyFilter(filter) {
     var visible = 0;
     cards.forEach(function (card) {
-      var show =
-        filter === "semua" ||
-        (filter === "tersedia" && card.getAttribute("data-available") === "true") ||
-        card.getAttribute("data-type") === filter;
+      var show = filter === "semua" || card.getAttribute("data-type") === filter;
       card.hidden = !show;
       if (show) visible += 1;
     });

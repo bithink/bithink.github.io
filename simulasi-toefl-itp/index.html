@@ -223,6 +223,14 @@ input[type=text]{width:100%;padding:12px 14px;border:1px solid var(--line);borde
 .passage .lno{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--muted);text-align:right;padding-top:4px;user-select:none}
 .passage .pbreak{height:14px}
 @media (max-width:900px){.dir-card{padding:24px 20px}.listen-card{padding:22px 20px}}
+.studio-status{margin-top:16px;border:1px solid var(--line);background:var(--surface2);border-radius:12px;padding:12px 16px;font-weight:600;text-align:left}
+.studio-status.ok{border-color:var(--teal);background:var(--teal-soft)}
+.studio-status.warn{border-color:var(--accent);background:var(--accent-soft)}
+.studio-status .row{margin-top:10px}
+.review-card{padding:24px;text-align:left}
+.review-card h2{font-size:1.15rem;margin-bottom:10px}
+.sugg-list{margin:0;padding-left:22px;color:var(--ink)}
+.sugg-list li{margin:8px 0}
 @media print{
   body{background:#fff}
   .exam-bar,.progress-track,.no-print,#toast{display:none !important}
@@ -709,7 +717,8 @@ let S=null;
 function freshState(){return {name:"",mode:"full",audioSource:"mp3",phase:"start",sectionIdx:0,qPos:0,
   answers:{},flags:{},played:{},timeLeft:[0,0,0],timeUsed:[0,0,0],warned:{},reviewSection:0,filter:"all",
   dirStage:null,lStep:0,answerEndsAt:0,timerOn:false,timerEndsAt:0,
-  warnings:{fullscreen:0,tab:0},startedAt:null,enteredFullscreen:false};}
+  warnings:{fullscreen:0,tab:0},startedAt:null,enteredFullscreen:false,
+  contact:"",attemptId:null,finishedAt:null,studioSentAttemptId:null};}
 function save(){ try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){} }
 function load(){ try{const raw=localStorage.getItem(LS_KEY); if(raw){S=Object.assign(freshState(),JSON.parse(raw)); return;}}catch(e){} S=freshState(); }
 function clearSave(){ try{localStorage.removeItem(LS_KEY);}catch(e){} }
@@ -1309,6 +1318,9 @@ function renderStart(){
         <h2>Check-in peserta</h2>
         <label class="field" for="inp-name">Nama peserta</label>
         <input type="text" id="inp-name" placeholder="Tulis nama Anda" value="${esc(S.name||"")}" autocomplete="name">
+        <label class="field" style="margin-top:14px" for="inp-contact">Kontak peserta (opsional)</label>
+        <input type="text" id="inp-contact" placeholder="Nomor WhatsApp / email (opsional)" value="${esc(S.contact||"")}" autocomplete="email">
+        <p class="small muted" style="margin:6px 0 0">Dipakai pengelola studio untuk mengirim review dan saran hasil simulasi Anda.</p>
         <label class="mode-opt"><input type="radio" name="mode" value="full" aria-label="Mode Simulasi Asli" ${S.mode!=="practice"?"checked":""}>
           <span><b>Simulasi Asli (utama)</b><span>Seperti ujian sesungguhnya: layar penuh, directions berbahasa Inggris, Listening mengalir otomatis sekali putar tanpa jeda/ulang/navigasi, timer resmi, tanpa pembahasan sampai seluruh ujian selesai.</span></span></label>
         <label class="mode-opt"><input type="radio" name="mode" value="practice" aria-label="Mode Latihan" ${S.mode==="practice"?"checked":""}>
@@ -1324,6 +1336,7 @@ function renderStart(){
         </div>
         <p class="audio-fallback-note" id="audio-fallback-note" hidden></p>
         <p class="small muted mt"><b>MP3</b> memberi suara yang sama di semua perangkat, sedangkan <b>TTS</b> bergantung pada perangkat Anda dan bisa dipakai luring setelah halaman termuat. Bila file MP3 gagal dimuat, ujian otomatis memakai cadangan TTS untuk bagian itu. Apa pun pilihannya, <b>gunakan headphone</b> dan uji suara sebelum mulai.${hasTTS?"":" <b>Perangkat ini tidak mendukung TTS</b>, jadi gunakan MP3; bila file MP3 juga gagal dimuat, naskah Listening ditampilkan sebagai cadangan terakhir."}</p>
+        ${studioConfig()?'<div class="notice" id="studio-notice">📩 <b>Pengiriman ke studio aktif.</b> Setelah seluruh ujian selesai, hasil, review, dan saran belajar Anda akan terkirim otomatis ke studio pengelola. Tidak ada data yang dikirim sebelum ujian selesai.</div>':'<div class="notice" id="studio-notice">Setelah seluruh ujian selesai, hasil, review, dan saran belajar akan terkirim otomatis ke studio pengelola bila konfigurasi studio aktif. Bila belum aktif, hasil hanya tersimpan di perangkat ini dan dapat diunduh sebagai CSV. Tidak ada data yang dikirim sebelum ujian selesai.</div>'}
       </div>
       <div class="card panel">
         <h2>Peraturan ujian (Simulasi Asli)</h2>
@@ -1363,11 +1376,13 @@ function renderStart(){
 function startExam(){
   const name=$("#inp-name").value.trim();
   if(!name){toast("Isi nama peserta terlebih dahulu.");$("#inp-name").focus();return;}
+  const contactEl=$("#inp-contact");
+  const contact=contactEl?contactEl.value.trim():"";
   const mode=document.querySelector('input[name=mode]:checked').value;
   const srcEl=document.querySelector('input[name="audio-source"]:checked');
   const audioSrc=srcEl?srcEl.value:audioSource();
   stopAudio();
-  S=freshState(); S.name=name; S.mode=mode; S.audioSource=audioSrc; S.sectionIdx=0; S.qPos=0;
+  S=freshState(); S.name=name; S.contact=contact; S.attemptId=makeUUID(); S.mode=mode; S.audioSource=audioSrc; S.sectionIdx=0; S.qPos=0;
   S.startedAt=new Date().toISOString();
   S.timeLeft=SECTIONS.map(s=>(mode==="full"?s.minutes:s.practiceMinutes)*60);
   if(mode==="full"){
@@ -1382,7 +1397,7 @@ function startExam(){
 }
 function confirmRestart(){
   showModal("Mulai ulang dari awal?","Seluruh jawaban, tanda flag, dan sisa waktu yang tersimpan akan dihapus. Tindakan ini tidak dapat dibatalkan.",
-   [{label:"Batal"},{label:"Ya, hapus & mulai ulang",cls:"danger",fn:()=>{const src=audioSource();stopAudio();clearFlowTimeout();setTimerOn(false);clearSave();S=freshState();S.audioSource=src;save();if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});renderStart();}}]);
+   [{label:"Batal"},{label:"Ya, hapus & mulai ulang",cls:"danger",fn:()=>{const src=audioSource(),nm=S.name,ct=S.contact;stopAudio();clearFlowTimeout();setTimerOn(false);clearSave();S=freshState();S.audioSource=src;S.name=nm;S.contact=ct;save();if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});renderStart();}}]);
 }
 
 /* ---------- layar ujian ---------- */
@@ -1655,8 +1670,292 @@ function scaledScore(sec,raw,total){
 function cefrLevel(total){
   if(total>=620)return"C1"; if(total>=543)return"B2"; if(total>=433)return"B1"; if(total>=343)return"A2"; return"di bawah A2";
 }
+/* ---------- pengiriman hasil ke Studio (Supabase) ----------
+   Konfigurasi bersama dimuat dari ../toefl/config.js (simulasi di
+   /simulasi-toefl-itp/, konfigurasi di /toefl/config.js) yang
+   mendefinisikan window.TOEFL_STUDIO_CONFIG = {supabaseUrl, supabaseAnonKey}.
+   File/nilai kosong = pengiriman nonaktif, simulasi tetap berjalan normal
+   dan hasil hanya tersimpan di perangkat + CSV. Tidak ada data yang
+   dikirim sebelum seluruh ujian selesai dan laporan skor tampil. */
+const STUDIO_QUEUE_KEY="toefl-studio-queue-v1";
+let studioFlushInFlight=false, studioAutoTriedFor=null, currentStudioPayload=null;
+let studioConfigPromise=null, studioConfigSettled=false;
+function studioConfig(){
+  try{
+    const c=window.TOEFL_STUDIO_CONFIG||{};
+    const url=String(c.supabaseUrl||"").trim().replace(/\/+$/,"");
+    const key=String(c.supabaseAnonKey||"").trim();
+    if(!url||!key||!/^https?:\/\//i.test(url))return null;
+    return {url:url,key:key};
+  }catch(e){return null;}
+}
+function loadStudioConfig(){
+  if(studioConfigPromise)return studioConfigPromise;
+  studioConfigPromise=new Promise(resolve=>{
+    let done=false;
+    const finish=()=>{if(done)return;done=true;studioConfigSettled=true;resolve(studioConfig());};
+    try{
+      const s=document.createElement("script");
+      s.src="../toefl/config.js";
+      s.onload=finish; s.onerror=finish;
+      document.head.appendChild(s);
+      setTimeout(finish,4000);
+    }catch(e){finish();}
+  });
+  studioConfigPromise.then(cfg=>{
+    const note=document.querySelector("#studio-notice");
+    if(note&&cfg)note.innerHTML="📩 <b>Pengiriman ke studio aktif.</b> Setelah seluruh ujian selesai, hasil, review, dan saran belajar Anda akan terkirim otomatis ke studio pengelola. Tidak ada data yang dikirim sebelum ujian selesai.";
+    flushStudioQueue();
+  });
+  return studioConfigPromise;
+}
+function makeUUID(){
+  try{if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();}catch(e){}
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,ch=>{
+    const r=Math.random()*16|0, v=ch==="x"?r:(r&0x3|0x8); return v.toString(16);});
+}
+const CATEGORY_LABELS={
+  listening_part_a:"Listening Part A — percakapan pendek",
+  listening_part_b:"Listening Part B — percakapan panjang",
+  listening_part_c:"Listening Part C — talk/lecture",
+  structure_completion:"Structure — melengkapi kalimat",
+  written_expression:"Written Expression — menemukan kesalahan",
+  reading_main_idea:"Reading — ide pokok",
+  reading_detail:"Reading — detail tersurat",
+  reading_inference:"Reading — inferensi",
+  reading_vocabulary:"Reading — kosakata dalam konteks",
+  reading_reference:"Reading — rujukan kata ganti",
+  reading_purpose:"Reading — tujuan penulis/paragraf"
+};
+function categoryOf(q){
+  if(q.section==="listening"){
+    if(q.part.indexOf("Part A")===0)return "listening_part_a";
+    if(q.part.indexOf("Part B")===0)return "listening_part_b";
+    return "listening_part_c";
+  }
+  if(q.section==="structure")return q.errorId?"written_expression":"structure_completion";
+  const stem=q.stem;
+  if(/main idea/i.test(stem))return "reading_main_idea";
+  if(/purpose/i.test(stem))return "reading_purpose";
+  if(/closest in meaning/i.test(stem))return "reading_vocabulary";
+  const ref=stem.match(/word '([^']+)'[^?]*refers to/i);
+  if(ref)return /^(they|them|their|it|its|he|she|his|her|him|this|that|these|those|one|ones)$/i.test(ref[1].trim())
+    ?"reading_reference":"reading_vocabulary";
+  if(/infer|imply|implies|suggest/i.test(stem))return "reading_inference";
+  return "reading_detail";
+}
+function buildCategoryStats(){
+  const stats={};
+  Object.keys(CATEGORY_LABELS).forEach(k=>{stats[k]={correct:0,total:0,blank:0};});
+  QUESTIONS.forEach(q=>{
+    const st=stats[categoryOf(q)]; st.total++;
+    if(S.answers[q.id]===q.ans)st.correct++;
+    else if(S.answers[q.id]===undefined)st.blank++;
+  });
+  return stats;
+}
+function buildReview(rows,total){
+  const secPct={}; rows.forEach(r=>{secPct[r.sec.id]=Math.round(r.raw/r.qs.length*100);});
+  const sorted=rows.slice().sort((a,b)=>(a.raw/a.qs.length)-(b.raw/b.qs.length));
+  const weakest=sorted[0], strongest=sorted[sorted.length-1];
+  const stats=buildCategoryStats();
+  const catEntries=Object.keys(stats).filter(k=>stats[k].total>=3).map(k=>({
+    key:k,correct:stats[k].correct,total:stats[k].total,blank:stats[k].blank,
+    pct:stats[k].total?stats[k].correct/stats[k].total:0
+  })).sort((a,b)=>(a.pct-b.pct)||((b.total-b.correct)-(a.total-a.correct)));
+  const weakCat=catEntries[0]||null, strongCat=catEntries[catEntries.length-1]||null;
+  const totalBlank=rows.reduce((a,r)=>a+r.blank,0);
+  const blankBy={}; rows.forEach(r=>{blankBy[r.sec.id]=r.blank;});
+  const gap500=Math.max(0,500-total), gap550=Math.max(0,550-total);
+  const blankText="Listening "+blankBy.listening+", Structure "+blankBy.structure+", Reading "+blankBy.reading;
+  const timeNote=totalBlank===0
+    ?"Tidak ada soal kosong — manajemen waktu sudah disiplin. Pertahankan kebiasaan menjawab semua soal, termasuk menebak setelah eliminasi, karena tidak ada pengurangan nilai."
+    :totalBlank<=5
+    ?"Ada "+totalBlank+" soal kosong ("+blankText+"). Jumlahnya kecil, tetapi soal kosong adalah poin yang hilang tanpa perlawanan: sisihkan 1–2 menit terakhir tiap section untuk mengisi tebakan teredukasi pada soal yang ditandai."
+    :"Ada "+totalBlank+" soal kosong ("+blankText+") — ini tanda pacing perlu diperbaiki. Patokan: Structure ±35 detik per soal dan Reading ±11 menit per passage; bila satu soal melewati patokan, tandai, tebak, lalu lanjut. Di Listening, putuskan jawaban dalam jendela 12 detik dan jangan terpaku pada soal yang sudah lewat.";
+  const summary="Estimasi skor "+total+" (perkiraan CEFR "+cefrLevel(total)+"). Section terkuat: "
+    +strongest.sec.name+" ("+secPct[strongest.sec.id]+"% benar); terlemah: "+weakest.sec.name
+    +" ("+secPct[weakest.sec.id]+"% benar)."
+    +(weakCat?" Kategori terlemah: "+CATEGORY_LABELS[weakCat.key]+" ("+weakCat.correct+"/"+weakCat.total+" benar).":"")
+    +" Jarak ke target 500: "+(gap500?gap500+" poin":"sudah tercapai")
+    +"; ke target 550: "+(gap550?gap550+" poin":"sudah tercapai")+".";
+  const review={
+    summary:summary,
+    cefr_estimate:cefrLevel(total),
+    weakest_section:weakest.sec.id,
+    strongest_section:strongest.sec.id,
+    section_percent:secPct,
+    weakest_category:weakCat?weakCat.key:null,
+    weakest_category_detail:weakCat?{category:weakCat.key,label:CATEGORY_LABELS[weakCat.key],
+      correct:weakCat.correct,total:weakCat.total,blank:weakCat.blank,
+      percent:Math.round(weakCat.pct*100)}:null,
+    strongest_category:strongCat?strongCat.key:null,
+    gap_to_500:gap500, gap_to_550:gap550,
+    target_500_reached:total>=500, target_550_reached:total>=550,
+    blank_by_section:blankBy,
+    time_management:timeNote
+  };
+  const sectionAdvice={
+    listening:"Prioritas utama Listening ("+secPct.listening+"% benar): latih 20–30 menit per hari dengan percakapan pendek sekali putar — catat siapa, di mana, masalahnya, dan keputusannya — lalu cek transkrip dan kumpulkan idiom serta negasi yang terlewat. Latih juga memutuskan jawaban dalam jendela 12 detik seperti di simulasi.",
+    structure:"Prioritas utama Structure ("+secPct.structure+"% benar): drill 15 soal per hari dengan timer ±35 detik per soal, fokus pola subjek–verb, klausa relatif, paralelisme, dan bentuk kata (word form). Untuk setiap kesalahan, tulis aturan yang dilanggar di error log, bukan hanya kunci jawabannya.",
+    reading:"Prioritas utama Reading ("+secPct.reading+"% benar): latih satu passage per hari dengan batas 11 menit — baca pertanyaan dulu, tandai kata kuncinya, lalu scan passage untuk detailnya. Jangan menerjemahkan seluruh passage; latih membedakan soal ide pokok, detail, inferensi, dan kosakata konteks."
+  };
+  const categoryAdvice={
+    listening_part_a:"Kategori terlemah Listening Part A: dengarkan percakapan pendek dan latih menangkap maksud tersirat (saran, penolakan halus, rencana yang berubah), bukan hanya kata yang terdengar sama dengan opsi — opsi pengecoh biasanya memakai kata dari percakapan dengan makna berbeda.",
+    listening_part_b:"Kategori terlemah Listening Part B: pada percakapan panjang, catat masalah utama, solusi yang ditawarkan, dan keputusan akhir sejak awal; soal detail biasanya menanyakan urutan dan alasan di balik keputusan itu.",
+    listening_part_c:"Kategori terlemah Listening Part C: pada talk/lecture, ikuti penanda struktur (first, however, for example, in short) untuk memetakan ide pokok dan contoh pendukungnya sambil mencatat kata kunci tiap bagian.",
+    structure_completion:"Kategori terlemah melengkapi kalimat: sebelum melihat opsi, tentukan dulu unsur yang hilang (subjek, verb, konektor, atau klausa) dari struktur kalimatnya, baru cocokkan opsi yang mengisi unsur itu.",
+    written_expression:"Kategori terlemah Written Expression: periksa empat bagian bergaris bawah satu per satu terhadap daftar cek — kesesuaian subjek–verb, bentuk kata, paralelisme, dan preposisi — karena kesalahan hampir selalu salah satu dari pola itu.",
+    reading_main_idea:"Kategori terlemah ide pokok Reading: setelah membaca passage, rumuskan topik + komentar penulis dalam satu kalimat sebelum melihat opsi; opsi yang hanya menyebut satu detail atau terlalu luas hampir selalu salah.",
+    reading_detail:"Kategori terlemah detail Reading: gunakan kata kunci pertanyaan untuk menemukan kalimat sumbernya di passage, lalu cocokkan parafrasenya — jawaban benar memparafrase teks, pengecoh menyalin kata teks dengan makna yang diubah.",
+    reading_inference:"Kategori terlemah inferensi Reading: simpulkan hanya dari bukti di teks, bukan pengetahuan luar; opsi yang benar adalah yang paling didukung passage, dan waspadai opsi ekstrem (always, never, completely).",
+    reading_vocabulary:"Kategori terlemah kosakata konteks Reading: latih menebak makna kata dari kalimat sekitarnya (sinonim, antonim, contoh), lalu ganti kata itu dengan tiap opsi dan pilih yang membuat kalimat tetap masuk akal. Kumpulkan kata akademik yang sering muncul di error log.",
+    reading_reference:"Kategori terlemah rujukan kata ganti Reading: untuk soal 'refers to', baca kalimat sebelumnya dan cari kata benda yang secara tata bahasa dan makna bisa digantikan kata ganti itu.",
+    reading_purpose:"Kategori terlemah tujuan penulis Reading: tanyakan fungsi paragraf itu dalam keseluruhan passage (memberi contoh, menjelaskan sebab, menyanggah, menyimpulkan) sebelum memilih opsi."
+  };
+  const suggestions=[sectionAdvice[weakest.sec.id]];
+  if(weakCat&&categoryAdvice[weakCat.key])suggestions.push(categoryAdvice[weakCat.key]);
+  if(totalBlank>0)suggestions.push("Perbaiki pacing: "+totalBlank+" soal kosong ("+blankText+") berarti poin hilang tanpa perlawanan. Gunakan patokan Structure ±35 detik/soal dan Reading ±11 menit/passage; soal yang melewati patokan ditandai, ditebak setelah eliminasi, lalu ditinggalkan — tidak ada pengurangan nilai untuk jawaban salah.");
+  else suggestions.push("Tidak ada soal kosong — pertahankan disiplin menjawab semua soal. Langkah berikutnya adalah menaikkan akurasi: tinjau soal yang dijawab dengan tebakan dan ubah jadi penguasaan lewat pembahasannya.");
+  if(total<500)suggestions.push("Jarak ke target 500 masih "+gap500+" poin (ke 550: "+gap550+" poin). Kejar 500 dulu dengan menaikkan section terlemah ("+weakest.sec.name+"), karena kenaikan di section terlemah memberi lonjakan skor total paling besar; jadwalkan simulasi penuh berikutnya setelah 2–3 minggu latihan terarah.");
+  else if(total<550)suggestions.push("Target 500 sudah tercapai; jarak ke 550 tinggal "+gap550+" poin. Kenaikan berikutnya biasanya datang dari konsistensi: kurangi kesalahan kategori terlemah ("+(weakCat?CATEGORY_LABELS[weakCat.key]:"-")+") dan jaga tidak ada soal kosong pada simulasi berikutnya 1–2 minggu lagi.");
+  else suggestions.push("Target 550 sudah tercapai (estimasi "+total+"). Untuk menjaga dan menaikkan ke kisaran 600, pertahankan ritme simulasi penuh tiap 1–2 minggu dengan set berbeda dan fokus pada kategori terlemah agar tidak ada section yang tertinggal.");
+  suggestions.push("Dalam 48 jam, tinjau semua soal salah/kosong lewat pembahasan dan error log CSV: kelompokkan penyebabnya (tidak tahu materi, salah dengar/baca, atau kehabisan waktu), lalu jadikan kelompok terbesar sebagai materi latihan minggu ini.");
+  return {review:review,suggestions:suggestions,categoryStats:stats,weakest:weakest,strongest:strongest,
+    weakCat:weakCat,strongCat:strongCat,secPct:secPct,gap500:gap500,gap550:gap550,
+    timeNote:timeNote,totalBlank:totalBlank};
+}
+function buildStudioPayload(rows,total,reviewData){
+  const byIdSec={}; rows.forEach(r=>{byIdSec[r.sec.id]=r;});
+  const totalRaw=rows.reduce((a,r)=>a+r.raw,0);
+  const totalBlank=rows.reduce((a,r)=>a+r.blank,0);
+  return {
+    attempt_id:S.attemptId,
+    finished_at:S.finishedAt||new Date().toISOString(),
+    participant_name:S.name,
+    participant_contact:S.contact?S.contact:null,
+    test_type:"ITP",
+    set_name:"ITP Set 1",
+    mode:S.mode==="practice"?"practice":"full",
+    audio_source:audioSource(),
+    total_score:total,
+    section_scores:{listening:byIdSec.listening.scaled,structure:byIdSec.structure.scaled,reading:byIdSec.reading.scaled},
+    correct_count:totalRaw,
+    wrong_count:140-totalRaw-totalBlank,
+    blank_count:totalBlank,
+    duration_seconds:Math.round(S.timeUsed.reduce((a,b)=>a+b,0)),
+    warnings:{fullscreen:(S.warnings||{}).fullscreen||0,tab:(S.warnings||{}).tab||0},
+    category_stats:reviewData.categoryStats,
+    answers:QUESTIONS.map(q=>{
+      const mine=S.answers[q.id];
+      return {no:q.no,section:q.section,category:categoryOf(q),
+        answer:mine===undefined?null:LETTERS[mine],
+        answer_text:mine===undefined?null:q.opts[mine],
+        key:LETTERS[q.ans],key_text:q.opts[q.ans],
+        status:mine===q.ans?"correct":mine===undefined?"blank":"wrong"};
+    }),
+    review:reviewData.review,
+    suggestions:reviewData.suggestions,
+    target_score:550,
+    user_agent:navigator.userAgent
+  };
+}
+function loadStudioQueue(){
+  try{const raw=localStorage.getItem(STUDIO_QUEUE_KEY);const q=raw?JSON.parse(raw):[];
+    return Array.isArray(q)?q:[];}catch(e){return [];}
+}
+function saveStudioQueue(q){
+  try{if(q.length)localStorage.setItem(STUDIO_QUEUE_KEY,JSON.stringify(q));
+    else localStorage.removeItem(STUDIO_QUEUE_KEY);}catch(e){}
+}
+function queueStudioPayload(payload){
+  const q=loadStudioQueue().filter(p=>p.attempt_id!==payload.attempt_id);
+  q.push(payload); saveStudioQueue(q);
+}
+function setStudioStatus(state){
+  const el=document.querySelector("#studio-status");
+  if(!el)return;
+  el.className="studio-status no-print"+(state==="sent"?" ok":state==="failed"||state==="unconfigured"?" warn":"");
+  if(state==="sending")el.innerHTML="Mengirim hasil ke studio…";
+  else if(state==="sent")el.innerHTML="Hasil terkirim ke studio ✓ <span class=\"small muted\">Review dan saran belajar Anda sudah tercatat untuk pengelola.</span>";
+  else if(state==="unconfigured")el.innerHTML="Hasil hanya tersimpan di perangkat ini + CSV. <span class=\"small muted\">Pengiriman otomatis ke studio belum aktif (konfigurasi kosong), jadi unduh CSV hasil/error log di bawah untuk diserahkan ke pengelola.</span>";
+  else el.innerHTML="Belum terkirim — akan dicoba lagi. <span class=\"small muted\">Hasil, review, dan saran tersimpan di antrean perangkat ini dan dikirim otomatis saat halaman dibuka kembali atau koneksi kembali online.</span>"
+    +'<div class="row"><button class="btn" id="btn-studio-retry">Kirim ulang</button></div>';
+  const rb=document.querySelector("#btn-studio-retry");
+  if(rb)rb.onclick=()=>{setStudioStatus("sending");flushStudioQueue();};
+}
+async function postStudioPayload(cfg,payload){
+  let timer=null, signal=undefined;
+  try{
+    if(window.AbortController){
+      const ctl=new AbortController(); signal=ctl.signal;
+      timer=setTimeout(()=>ctl.abort(),15000);
+    }
+    const resp=await fetch(cfg.url+"/rest/v1/simulation_results",{
+      method:"POST",
+      headers:{
+        "apikey":cfg.key,
+        "Authorization":"Bearer "+cfg.key,
+        "Content-Type":"application/json",
+        "Prefer":"return=minimal"
+      },
+      body:JSON.stringify(payload),
+      signal:signal
+    });
+    return resp.ok||resp.status===409;
+  }finally{if(timer)clearTimeout(timer);}
+}
+async function flushStudioQueue(){
+  const cfg=studioConfig();
+  if(!cfg||studioFlushInFlight)return;
+  let queue=loadStudioQueue();
+  if(!queue.length)return;
+  studioFlushInFlight=true;
+  if(S&&queue.some(p=>p.attempt_id===S.attemptId))setStudioStatus("sending");
+  try{
+    for(const payload of queue.slice()){
+      let ok=false;
+      try{ok=await postStudioPayload(cfg,payload);}catch(e){ok=false;}
+      if(ok){
+        queue=queue.filter(p=>p.attempt_id!==payload.attempt_id);
+        saveStudioQueue(queue);
+        if(S&&payload.attempt_id===S.attemptId){
+          S.studioSentAttemptId=payload.attempt_id; save(); setStudioStatus("sent");
+        }
+      }
+    }
+  }finally{studioFlushInFlight=false;}
+  if(S&&S.studioSentAttemptId!==S.attemptId
+     &&loadStudioQueue().some(p=>p.attempt_id===S.attemptId))setStudioStatus("failed");
+}
+function initStudioSend(rows,total,reviewData){
+  if(!S.attemptId){S.attemptId=makeUUID();save();}
+  if(S.studioSentAttemptId===S.attemptId){setStudioStatus("sent");return;}
+  const proceed=()=>{
+    if(S.studioSentAttemptId===S.attemptId){setStudioStatus("sent");return;}
+    if(!studioConfig()){setStudioStatus("unconfigured");return;}
+    const queued=loadStudioQueue().find(p=>p.attempt_id===S.attemptId);
+    if(queued)currentStudioPayload=queued;
+    else{
+      currentStudioPayload=buildStudioPayload(rows,total,reviewData);
+      queueStudioPayload(currentStudioPayload);
+    }
+    if(studioFlushInFlight){setStudioStatus("sending");return;}
+    if(studioAutoTriedFor===S.attemptId){setStudioStatus("failed");return;}
+    studioAutoTriedFor=S.attemptId;
+    setStudioStatus("sending");
+    flushStudioQueue();
+  };
+  if(studioConfigSettled)proceed();
+  else{setStudioStatus("sending");loadStudioConfig().then(proceed);}
+}
+window.addEventListener("online",()=>{flushStudioQueue();});
+
 function renderResult(){
-  S.phase="result"; stopAudio(); clearFlowTimeout(); setTimerOn(false); save();
+  S.phase="result"; stopAudio(); clearFlowTimeout(); setTimerOn(false);
+  if(!S.attemptId)S.attemptId=makeUUID();
+  if(!S.finishedAt)S.finishedAt=new Date().toISOString();
+  save();
   if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
   const rows=SECTIONS.map((sec,i)=>{
     const qs=secQuestions(sec.id);
@@ -1670,6 +1969,7 @@ function renderResult(){
   const warn=S.warnings||{fullscreen:0,tab:0};
   const examDate=S.startedAt?new Date(S.startedAt).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}):"—";
   const totalTime=S.timeUsed.reduce((a,b)=>a+b,0);
+  const reviewData=buildReview(rows,total);
   const convRows=(()=>{
     const steps=[0,5,10,15,20,25,30,35,40,45,50];
     return steps.map(raw=>`<tr><td>${raw}/50</td><td>${scaledScore(SECTIONS[0],raw,50)}</td><td>${raw<=40?scaledScore(SECTIONS[1],raw,40):"—"}</td><td>${scaledScore(SECTIONS[2],raw,50)}</td></tr>`).join("");
@@ -1697,6 +1997,7 @@ function renderResult(){
         <div class="report-cell"><div class="rc-label">Peringatan pindah tab</div><div class="rc-val">${warn.tab} kali</div></div>
       </div>
       <p class="small muted" style="text-align:left;margin-top:12px">Peringatan adalah catatan sederhana selama simulasi (keluar layar penuh / berpindah tab), bukan proctoring resmi dan tidak memengaruhi skor.</p>
+      <div id="studio-status" class="studio-status no-print" role="status" aria-live="polite">Menyiapkan pengiriman hasil ke studio…</div>
       <div class="row no-print" style="justify-content:center;margin-top:14px">
         <button class="btn primary" id="btn-csv">⬇ Unduh Hasil / Error Log (CSV)</button>
         <button class="btn danger" id="btn-restart2">Mulai Ulang</button>
@@ -1707,6 +2008,21 @@ function renderResult(){
       ${rows.map(r=>`<div class="bar-row"><div><b>${esc(r.sec.name)}</b><div class="small muted">Waktu: ${fmtDur(S.timeUsed[r.i])}</div></div>
         <div class="bar-track"><div class="bar-fill" style="width:${r.raw/r.qs.length*100}%"></div></div>
         <div class="bar-val">${r.raw}/${r.qs.length} benar · ${r.blank} kosong · skala ≈ ${r.scaled} (${r.sec.scaleMin}–${r.sec.scaleMax})</div></div>`).join("")}
+    </div>
+
+    <div class="card review-card mt">
+      <h2>Review &amp; Saran Belajar</h2>
+      <p style="margin:0">${esc(reviewData.review.summary)}</p>
+      <div class="report-grid">
+        <div class="report-cell"><div class="rc-label">Section terkuat</div><div class="rc-val">${esc(reviewData.strongest.sec.name)} · ${reviewData.secPct[reviewData.strongest.sec.id]}%</div></div>
+        <div class="report-cell"><div class="rc-label">Section terlemah</div><div class="rc-val">${esc(reviewData.weakest.sec.name)} · ${reviewData.secPct[reviewData.weakest.sec.id]}%</div></div>
+        <div class="report-cell"><div class="rc-label">Kategori terlemah</div><div class="rc-val">${reviewData.weakCat?esc(CATEGORY_LABELS[reviewData.weakCat.key])+" · "+reviewData.weakCat.correct+"/"+reviewData.weakCat.total:"—"}</div></div>
+        <div class="report-cell"><div class="rc-label">Jarak ke target 500</div><div class="rc-val">${reviewData.gap500?reviewData.gap500+" poin":"Tercapai ✓"}</div></div>
+        <div class="report-cell"><div class="rc-label">Jarak ke target 550</div><div class="rc-val">${reviewData.gap550?reviewData.gap550+" poin":"Tercapai ✓"}</div></div>
+      </div>
+      <p class="small muted" style="margin-top:12px"><b>Manajemen waktu:</b> ${esc(reviewData.timeNote)}</p>
+      <h3 style="margin:16px 0 8px;font-size:1rem">Saran tindak lanjut</h3>
+      <ol class="sugg-list">${reviewData.suggestions.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
     </div>
 
     <div class="card conv mt">
@@ -1731,6 +2047,7 @@ function renderResult(){
   const csv=()=>downloadCSV(rows,total);
   $("#btn-csv").onclick=csv; $("#btn-csv2").onclick=csv;
   $("#btn-restart2").onclick=confirmRestart; $("#btn-restart3").onclick=confirmRestart;
+  initStudioSend(rows,total,reviewData);
 }
 function downloadCSV(rows,total){
   const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
@@ -1765,6 +2082,7 @@ function downloadCSV(rows,total){
 load();
 if(hasTTS){speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();}
 renderStart();
+loadStudioConfig();
 </script>
 </body>
 </html>

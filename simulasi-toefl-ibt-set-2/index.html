@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulasi TOEFL iBT Set 2 — Format 2026</title>
+<meta name="description" content="Simulasi TOEFL iBT format 2026 Set 2: Reading, Listening, Writing, Speaking dengan audio MP3/TTS, adaptif dua tahap, dan laporan band estimasi 1–6.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#eef1f6; --card:#ffffff; --ink:#16233a; --muted:#5b6b84; --line:#d7dee9;
+  --navy:#123a6d; --navy2:#0d2c54; --accent:#0e7c86; --accent-ink:#ffffff;
+  --good:#177245; --bad:#b3261e; --warn:#9a6700; --warnbg:#fff4d6;
+  --chip:#e8eef7; --opt:#f6f8fc; --opt-sel:#dceaff; --shadow:0 10px 30px rgba(18,42,84,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0d1420;--card:#16202f;--ink:#e8eef7;--muted:#9db0c9;--line:#2a3a52;
+    --navy:#7fb0e8;--navy2:#a9cbf5;--accent:#2bb3bf;--accent-ink:#06222a;
+    --good:#4cc38a;--bad:#ff8a80;--warn:#ffcf6b;--warnbg:#3a2f10;
+    --chip:#223350;--opt:#1b2940;--opt-sel:#274a7d;--shadow:0 10px 30px rgba(0,0,0,.4);}
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+button{font:inherit;cursor:pointer}
+input,textarea,select{font:inherit;color:var(--ink)}
+.wrap{max-width:1020px;margin:0 auto;padding:16px 16px 150px}
+.topbar{position:sticky;top:0;z-index:20;background:var(--navy2);color:#fff}
+@media (prefers-color-scheme: dark){.topbar{background:#0a1526}}
+.topbar-in{max-width:1020px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.topbar .sec{font-weight:800;letter-spacing:.02em}
+.topbar .prog{opacity:.85;font-size:.92rem}
+.topbar .sp{flex:1}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;background:rgba(255,255,255,.14);padding:4px 12px;border-radius:999px}
+.timer.low{background:#b3261e}
+.modebadge{font-size:.8rem;font-weight:700;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:999px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px;margin-top:18px}
+h1{font-size:1.65rem;margin:.1em 0 .35em;line-height:1.2}
+h2{font-size:1.25rem;margin:.2em 0 .5em}
+h3{font-size:1.05rem;margin:1em 0 .4em}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;text-decoration:none}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+@media (prefers-color-scheme: dark){.btn.primary{background:#2f5ea3;border-color:#2f5ea3}}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+.field label{display:block;font-weight:700;margin-bottom:6px}
+.field input,.field select{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.choice{display:flex;gap:10px;flex-wrap:wrap}
+.choice button{min-height:44px;padding:10px 16px;border-radius:10px;border:2px solid var(--line);background:var(--opt);font-weight:700;color:var(--ink)}
+.choice button.sel{border-color:var(--accent);background:var(--opt-sel)}
+.notice{background:var(--warnbg);border:1px solid var(--warn);border-radius:12px;padding:12px 14px;margin-top:14px}
+.info{background:var(--chip);border-radius:12px;padding:12px 14px;margin-top:14px}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th,td{overflow-wrap:break-word}
+th:nth-child(1),td:nth-child(1){width:22%}th:nth-child(2),td:nth-child(2){width:11%}th:nth-child(3),td:nth-child(3){width:18%}
+@media(max-width:560px){th,td{padding:7px 6px;font-size:.88rem}}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.passage{font-family:"Source Serif 4",Georgia,serif;font-size:1.06rem;white-space:pre-wrap}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:22px}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;min-height:48px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--opt);color:var(--ink)}
+.opt .letter{font-weight:800;color:var(--navy);flex:none}
+.opt.sel{border-color:var(--accent);background:var(--opt-sel)}
+.opt.correct{border-color:var(--good)}
+.opt.wrong{border-color:var(--bad)}
+.ctw input{width:6.2em;min-height:38px;padding:4px 8px;border:1.5px solid var(--accent);border-radius:8px;background:var(--opt);font-weight:700;text-align:left}
+.palette{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.palette button{min-width:40px;min-height:40px;border-radius:9px;border:1.5px solid var(--line);background:var(--opt);font-weight:700;color:var(--ink);padding:4px 8px}
+.palette button.cur{border-color:var(--navy);background:var(--opt-sel)}
+.palette button.done{background:var(--chip)}
+.progressbar{height:10px;background:var(--chip);border-radius:99px;overflow:hidden}
+.progressbar>div{height:100%;background:var(--accent);transition:width .3s}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;min-height:48px}
+.chip{min-height:44px;padding:9px 14px;border-radius:10px;border:2px solid var(--line);background:var(--opt);font-weight:600;color:var(--ink)}
+.chip.placed{background:var(--opt-sel);border-color:var(--accent)}
+.answerline{min-height:56px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+textarea{width:100%;min-height:230px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);line-height:1.6;resize:vertical}
+.wordcount{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.92rem}
+.recdot{width:14px;height:14px;border-radius:50%;background:var(--bad);display:inline-block;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media (prefers-reduced-motion: reduce){.recdot{animation:none}.progressbar>div{transition:none}}
+.levelmeter{height:12px;background:var(--chip);border-radius:99px;overflow:hidden;max-width:340px}
+.levelmeter>div{height:100%;width:0;background:var(--good)}
+.bandgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.bandbox{background:var(--opt);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.bandbox .b{font-size:2rem;font-weight:800;color:var(--navy)}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:12px;background:var(--card)}
+summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
+.reviewitem{border-top:1px solid var(--line);padding:12px 0}
+.tag{display:inline-block;font-size:.78rem;font-weight:800;padding:2px 9px;border-radius:99px;background:var(--chip)}
+.tag.ok{background:var(--good);color:#fff}.tag.no{background:var(--bad);color:#fff}.tag.blank{background:var(--warn);color:#fff}
+.rubric{display:grid;gap:12px;margin-top:10px}
+.rubric .row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.rubric select{min-height:44px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.bottombar-in{max-width:1020px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bottombar .sp{flex:1}
+@media(max-width:640px){.bottombar .sp{display:none}.bottombar .small{display:none}.bottombar .btn{flex:1 1 0;justify-content:center;padding:10px 8px}}
+audio{width:100%;max-width:420px}
+.kbd{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <span class="sec" id="tb-sec">TOEFL iBT Set 2</span>
+  <span class="prog" id="tb-prog">Format 2026 · Reading → Listening → Writing → Speaking</span>
+  <span class="sp"></span>
+  <span class="modebadge" id="tb-mode" hidden></span>
+  <span class="timer" id="tb-timer" hidden>00:00</span>
+</div></div>
+<main class="wrap" id="app" aria-live="polite"></main>
+<div class="bottombar" id="bottombar" hidden><div class="bottombar-in" id="bottombar-in"></div></div>
+<script>
+"use strict";
+var DATA = {"directions": {"reading": "Reading section. In this section, you will complete three kinds of tasks. First, you will complete missing words in short academic paragraphs. Next, you will read short texts from daily life and answer questions about them. Finally, you will read academic passages and answer questions. You will have about thirty minutes for this section. Manage your time carefully, because the clock will keep running.", "listening": "Listening section. In this section, you will listen to short statements and questions, conversations, announcements, and short academic talks. Each recording will be played only one time, so listen carefully. You may take notes while you listen. After each recording, answer the questions based on what you heard. You will have about twenty-nine minutes for this section.", "writing": "Writing section. In this section, you will complete three kinds of tasks. First, you will build sentences by arranging words and phrases in the correct order. Next, you will write an email. Finally, you will write a response in an academic discussion. You will have about twenty-three minutes for this section.", "speaking": "Speaking section. In this section, you will complete two kinds of tasks. First, you will listen to sentences and repeat each sentence exactly as you hear it. Next, you will answer interview questions. Speak clearly into the microphone. You will have about eight minutes for this section.", "test": "This is a headphone check. You should hear this sentence clearly in both ears. If the sound is too soft or too loud, adjust the volume on your device now."}, "reading": {"stage1": [{"type": "ctw", "title": "Complete the Words — City Streets", "text": "Many modern cities are redesigning their streets to reduce traffic and improve public health. Wide sidewalks, prot[ected] bicycle lanes, and freq[uent] bus service enco[urage] resi[dents] to leave their cars at home. Trees planted along avenues provide shade, lower summer temper[atures], and absorb some of the poll[ution] produced by veh[icles]. When neigh[borhoods] become easier and safer to walk through, local shops often gain more customers, and people report feeling more conn[ected] to their comm[unity].", "why": ["protected bicycle lanes = jalur sepeda terlindung", "frequent bus service = layanan bus yang sering", "encourage residents = mendorong warga", "residents = penduduk/warga", "temperatures = suhu", "pollution = polusi", "vehicles = kendaraan", "neighborhoods = lingkungan tempat tinggal", "connected = merasa terhubung", "community = komunitas"]}, {"type": "daily", "title": "Read in Daily Life — Email from a Building Manager", "text": "Subject: New recycling bins starting Monday\n\nDear residents,\n\nStarting Monday, the gray bins behind Building C will be replaced by three color-coded containers: blue for paper and cardboard, green for glass and metal, and brown for food waste. Please rinse containers before placing them in the green bin, and do not leave plastic bags in any bin, as bags jam the sorting machines at the recycling center.\n\nIf you are unsure where an item belongs, check the chart posted above the bins or ask at the front desk.\n\nThank you for helping keep our building clean.\n— Ms. Alvarez, Building Manager", "qs": [{"q": "What is the main purpose of the email?", "opts": ["To announce a change in the recycling system", "To complain about dirty bins behind Building C", "To ask residents to buy new containers", "To invite residents to visit a recycling center"], "a": 0, "why": "Email mengumumkan penggantian bin lama dengan tiga wadah berwarna mulai Senin."}, {"q": "According to the email, why should plastic bags not be placed in the bins?", "opts": ["They attract insects to the building", "They damage the sorting machines", "They cannot be recycled anywhere in the city", "They make the bins too heavy to move"], "a": 1, "why": "Teks menyebut kantong plastik menyumbat (jam) mesin penyortir."}, {"q": "What should a resident do with a glass jar before recycling it?", "opts": ["Remove its label", "Break it into small pieces", "Rinse it with water", "Put it in a plastic bag"], "a": 2, "why": "Wadah untuk bin hijau (kaca/logam) harus dibilas terlebih dahulu."}]}, {"type": "daily", "title": "Read in Daily Life — Museum Notice", "text": "RIVERSIDE MUSEUM OF ART — Special Exhibition\n\n\"Light Over Water: Coastal Paintings, 1880–1930\" opens this Friday in Gallery 4. The exhibition brings together forty paintings of harbors, cliffs, and fishing villages, many of them lent by private collectors and shown in public for the first time.\n\nMembers may enter free at any time. Non-members pay regular admission, but admission is free for everyone on the first Sunday of each month. Photography without flash is permitted in Gallery 4; tripods are not allowed.\n\nA free guided tour leaves from the main lobby every Saturday at 11 a.m.", "qs": [{"q": "What is special about many of the paintings in the exhibition?", "opts": ["They were painted by local students", "They have never been shown in public before", "They are for sale to private collectors", "They were recently restored by the museum"], "a": 1, "why": "Banyak lukisan pinjaman kolektor pribadi yang pertama kali dipamerkan ke publik."}, {"q": "When can a non-member visit the exhibition without paying?", "opts": ["Every Friday", "Every Saturday at 11 a.m.", "On the first Sunday of each month", "Only during the guided tour"], "a": 2, "why": "Tiket gratis untuk semua orang pada Minggu pertama setiap bulan."}, {"q": "Which of the following is NOT allowed in Gallery 4?", "opts": ["Taking photographs without a flash", "Using a tripod", "Joining a guided tour", "Entering with a membership card"], "a": 1, "why": "Tripod dilarang; foto tanpa flash diperbolehkan."}]}, {"type": "daily", "title": "Read in Daily Life — Banking App Message", "text": "SaveMore App — Your weekly summary\n\nYou saved $24 this week by rounding up your purchases. Since January, your round-ups have added $312 to your emergency fund.\n\nTip: People who schedule an automatic transfer on payday are far more likely to reach their savings goal than people who save whatever is left at the end of the month. Tap \"Set up auto-transfer\" to choose an amount as small as $5 per week. You can pause or cancel at any time.", "qs": [{"q": "How does the round-up feature help the user save?", "opts": ["It invests spare change in the stock market", "It adds small amounts from purchases to savings", "It reduces the price of every purchase", "It transfers the user's whole salary to savings"], "a": 1, "why": "Pembulatan pembelian (round-up) menyisihkan selisih kecil ke tabungan."}, {"q": "According to the message, when is the best time to schedule an automatic transfer?", "opts": ["At the end of the month", "After paying all bills", "On payday", "At the beginning of January"], "a": 2, "why": "Transfer otomatis pada hari gajian lebih efektif daripada menabung sisa akhir bulan."}, {"q": "What can be inferred about the auto-transfer?", "opts": ["It requires a minimum of $24 per week", "It cannot be stopped once it starts", "It is only available in January", "It can be as small as $5 per week"], "a": 3, "why": "Teks menyebut jumlah sekecil $5 per minggu dan bisa dijeda/dibatalkan kapan saja."}]}, {"type": "academic", "title": "Read an Academic Passage — Finding Planets Around Other Stars", "text": "Thirty years ago, astronomers knew of no planets beyond our own solar system. Today, they have confirmed more than five thousand. Most of these worlds were not seen directly. Instead, they were detected by watching a star's light. When a planet passes in front of its star, as seen from Earth, it blocks a tiny fraction of the starlight, causing the star to dim briefly and regularly. This is called the transit method. The size of the dip reveals the planet's size, while the time between dips reveals how long the planet takes to complete one orbit.\n\nThe method has a built-in bias. It can only find planets whose orbits happen to line up with our line of sight, and it favors large planets close to their stars, because these produce deeper and more frequent dips. A small, Earth-like planet in a wide orbit produces a shallow dip only once a year, so confirming it requires years of patient observation. Even so, transit surveys have transformed our picture of planetary systems, showing that small rocky planets are common and that many stars host families of planets arranged quite differently from our own.", "qs": [{"q": "What is the passage mainly about?", "opts": ["Why Earth-like planets are rare in the universe", "How astronomers detect planets by observing starlight", "The history of telescopes used to study stars", "Why planets block light from their stars"], "a": 1, "why": "Passage menjelaskan metode transit: mendeteksi planet dari redupnya cahaya bintang."}, {"q": "According to the passage, what does the time between dips in starlight tell astronomers?", "opts": ["The planet's size", "The planet's temperature", "The length of the planet's orbit", "The distance from Earth to the star"], "a": 2, "why": "Jarak waktu antar-redup menunjukkan lama satu orbit planet."}, {"q": "The word \"bias\" in paragraph 2 is closest in meaning to", "opts": ["preference for certain kinds of planets", "error in measuring starlight", "disagreement among astronomers", "advantage of large telescopes"], "a": 0, "why": "Bias di sini berarti metode cenderung menemukan jenis planet tertentu."}, {"q": "Why is it difficult to confirm a small planet in a wide orbit?", "opts": ["It reflects too much light from its star", "Its dips are shallow and occur rarely", "It moves too quickly across the star", "Its orbit never crosses our line of sight"], "a": 1, "why": "Planet kecil berorbit lebar menghasilkan redup dangkal yang jarang terjadi."}, {"q": "Which of the following can be inferred from the passage?", "opts": ["Most stars have no planets at all", "Our solar system is typical of all planetary systems", "Many planets remain undetected because of orbital alignment", "Direct observation is now the main detection method"], "a": 2, "why": "Metode transit hanya menemukan planet yang orbitnya sejajar garis pandang kita."}, {"q": "What has transit surveys shown about small rocky planets?", "opts": ["They are common", "They exist only near large stars", "They are usually found alone", "They cannot be confirmed"], "a": 0, "why": "Survei transit menunjukkan planet berbatu kecil itu umum ditemukan."}]}], "upper": [{"type": "ctw", "title": "Complete the Words — Observing the Universe", "text": "Modern telescopes collect light that has traveled for billions of years, allowing astronomers to study the universe as it existed long ago. Because Earth's atmosphere dist[orts] incoming light and absorbs some wavelengths entirely, the sharpest images often come from observ[atories] placed on remote mountaintops or in orbit. By analyzing the spect[rum] of a distant galaxy, researchers can estimate its compos[ition], temperature, and speed. Such measurements have revealed that the expansion of the universe is accel[erating], driven by a mysterious influence that scientists call dark energy, whose nature remains one of the deepest unanswered quest[ions] in physics. New instruments now being constr[ucted] may finally provide the prec[ision] needed to test competing theor[ies] about how galaxies first formed and evol[ved].", "why": ["distorts = mendistorsi/membelokkan cahaya", "observatories = observatorium", "spectrum = spektrum cahaya", "composition = komposisi", "accelerating = semakin cepat", "questions = pertanyaan", "constructed = dibangun", "precision = ketepatan", "theories = teori", "evolved = berevolusi/berkembang"]}, {"type": "daily", "title": "Read in Daily Life — Planetarium Schedule", "text": "CITY PLANETARIUM — Weekend Programs\n\nSaturday\n10:00  \"Our Solar System\" (ages 6–12) — a gentle tour of the planets\n13:00  \"Black Holes\" — how astronomers weigh objects they cannot see\n15:30  \"The Night Sky Tonight\" — live presentation with this week's constellations\n\nSunday\n11:00  \"Our Solar System\" (ages 6–12)\n14:00  \"Searching for Other Earths\" — the hunt for habitable planets\n\nDoors open 20 minutes before each show. Latecomers cannot be admitted once the dome lights go down, because opening the door would flood the dome with light. Tickets bought online may be exchanged for another show up to two hours before showtime; refunds are not available.", "qs": [{"q": "Which show is designed especially for children?", "opts": ["Black Holes", "Our Solar System", "The Night Sky Tonight", "Searching for Other Earths"], "a": 1, "why": "Program untuk usia 6–12 adalah \"Our Solar System\"."}, {"q": "Why are latecomers not admitted?", "opts": ["The seats are usually all taken", "The presenter cannot be interrupted", "Light from the door would ruin the show", "Tickets stop being sold at showtime"], "a": 2, "why": "Membuka pintu akan membanjiri kubah dengan cahaya."}, {"q": "What can a visitor do with an online ticket bought for Saturday at 13:00?", "opts": ["Get a full refund at the door", "Exchange it for another show before 11:00 Saturday", "Use it any time within a month", "Give it to a child for a free seat"], "a": 1, "why": "Tiket online bisa ditukar hingga dua jam sebelum pertunjukan; refund tidak tersedia."}]}, {"type": "daily", "title": "Read in Daily Life — Workshop Flyer", "text": "BEHIND THE FRAME: A Conservation Workshop\n\nEver wondered how museums repair a torn canvas or clean a painting darkened by two centuries of candle smoke? Join senior conservator Dr. Lena Ortiz for a hands-on morning in our conservation studio. Participants will examine damaged paintings under magnification, mix traditional pigments, and practice retouching on sample panels.\n\nSaturday, May 9, 9 a.m.–12 noon. Limited to twelve participants; no experience necessary, but participants must be at least sixteen. Materials are included in the $35 fee. Museum members receive a 20 percent discount. Register at the front desk or through the museum website; payment is due at registration.", "qs": [{"q": "What will participants do in the workshop?", "opts": ["Restore a famous painting from the collection", "Practice conservation techniques on sample panels", "Paint an original landscape outdoors", "Learn to build wooden frames"], "a": 1, "why": "Peserta berlatih retouching pada panel contoh, bukan lukisan koleksi."}, {"q": "Who may NOT participate?", "opts": ["A museum member", "A beginner with no experience", "A fifteen-year-old student", "Someone who registers online"], "a": 2, "why": "Peserta harus berusia minimal enam belas tahun."}, {"q": "How much does a museum member pay?", "opts": ["$35", "$28", "$20", "Nothing"], "a": 1, "why": "Diskon 20% dari $35 adalah $28."}]}, {"type": "daily", "title": "Read in Daily Life — Transit Notice", "text": "METRO TRANSIT — Fare Changes from July 1\n\nFrom July 1, a single ride will cost $2.75, and the monthly pass will rise to $95. However, riders who travel outside the morning and evening rush hours will pay a reduced off-peak fare of $2.00. The transit agency hopes the discount will spread demand more evenly through the day and reduce crowding on the busiest trains.\n\nStudents and riders over 65 continue to pay half fare at all times with a valid transit card. Paper tickets will no longer be sold at stations after June 30, but they will remain valid until December 31.", "qs": [{"q": "What is the purpose of the off-peak fare?", "opts": ["To raise more money during rush hour", "To encourage travel at less crowded times", "To replace the monthly pass", "To reward students and older riders"], "a": 1, "why": "Diskon di luar jam sibuk bertujuan menyebar permintaan dan mengurangi kepadatan."}, {"q": "How much does a student with a valid card pay during rush hour?", "opts": ["$2.75", "$2.00", "About $1.38", "Nothing"], "a": 2, "why": "Pelajar membayar setengah tarif: setengah dari $2.75 ≈ $1.38."}, {"q": "What happens to paper tickets after June 30?", "opts": ["They become invalid immediately", "They can still be used until December 31", "They can be exchanged for monthly passes", "They are sold only at stations"], "a": 1, "why": "Tiket kertas tidak dijual lagi setelah 30 Juni tetapi tetap berlaku sampai 31 Desember."}]}, {"type": "academic", "title": "Read an Academic Passage — The Power of the Default", "text": "When a company automatically enrolls new employees in a retirement savings plan, participation typically exceeds 90 percent. When employees must actively sign up, participation often falls below 50 percent, even though the plan itself is identical. This striking difference illustrates what behavioral economists call the default effect: people tend to accept the option that is preselected for them.\n\nSeveral forces produce the effect. Choosing requires effort, and busy people postpone decisions that have no immediate deadline. The default may also be read as an implicit recommendation, a signal of what the employer or the government considers wise. In addition, losses loom larger than gains: opting out feels like giving up a benefit one already has, whereas opting in feels like accepting a smaller paycheck.\n\nDefaults are not neutral, and that raises an ethical question. If a default can steer millions of people, who should choose it, and in whose interest? Supporters argue that well-designed defaults help people achieve goals they themselves endorse, such as saving for old age, while preserving freedom to choose otherwise. Critics warn that the same tool can be used to enroll consumers in subscriptions they do not want. The debate, therefore, is less about whether defaults influence behavior—they clearly do—than about how that influence should be governed.", "qs": [{"q": "What is the passage mainly about?", "opts": ["Why retirement plans are becoming more expensive", "How preselected options influence people's decisions", "The history of behavioral economics", "Why employees distrust their employers"], "a": 1, "why": "Passage membahas default effect: pengaruh opsi yang sudah dipilihkan."}, {"q": "According to the passage, participation in a savings plan is highest when", "opts": ["the plan offers the highest returns", "employees are enrolled automatically", "employees receive financial training", "the paycheck deduction is smallest"], "a": 1, "why": "Pendaftaran otomatis membuat partisipasi di atas 90%."}, {"q": "Which of the following is NOT mentioned as a reason for the default effect?", "opts": ["People postpone effortful decisions", "The default seems like a recommendation", "Losses feel stronger than gains", "People forget that the plan exists"], "a": 3, "why": "Tiga alasan disebut: usaha/penundaan, sinyal rekomendasi, dan loss aversion."}, {"q": "The phrase \"losses loom larger than gains\" means that", "opts": ["people fear losing money more than they value gaining it", "retirement losses are usually larger than gains", "companies hide losses from employees", "gains appear only after many years"], "a": 0, "why": "Kehilangan terasa lebih berat daripada keuntungan yang setara."}, {"q": "What concern do critics raise about defaults?", "opts": ["They are too difficult to design", "They can be used to manipulate consumers", "They reduce participation in savings plans", "They remove all freedom of choice"], "a": 1, "why": "Kritikus khawatir default dipakai menjebak konsumen ke langganan yang tidak diinginkan."}, {"q": "The author's attitude toward defaults is best described as", "opts": ["completely opposed", "enthusiastically supportive", "balanced, noting benefits and risks", "indifferent"], "a": 2, "why": "Penulis menyajikan argumen pendukung dan kritikus secara seimbang."}]}], "lower": [{"type": "ctw", "title": "Complete the Words — Visiting a Museum", "text": "A museum is more than a building full of old obj[ects]. It is a place where vis[itors] can meet the past face to face. A single paint[ing] may show how people dressed, worked, and celebr[ated] hundreds of years ago. Good museums do not simply store their coll[ections] in dark rooms; they arrange exhib[itions] that tell a clear story. Labels written in simple lang[uage] help children and adults under[stand] what they are seeing. Many museums also offer free classes, guided tours, and quiet spaces where students can read or draw. In this way, a museum becomes part of the daily life of its city, welc[oming] everyone who is cur[ious] about the world.", "why": ["objects = benda-benda", "visitors = pengunjung", "painting = lukisan", "celebrated = merayakan", "collections = koleksi", "exhibitions = pameran", "language = bahasa", "understand = memahami", "welcoming = menyambut", "curious = ingin tahu"]}, {"type": "daily", "title": "Read in Daily Life — Park Cleanup Poster", "text": "HELP CLEAN RIVERSIDE PARK!\n\nSaturday, April 18, 9 a.m.–12 noon\nMeet at the main gate near the fountain.\n\nWe will pick up litter along the river path, plant flowers near the playground, and paint the park benches. Gloves, tools, and drinking water will be provided. Please wear old clothes and closed shoes.\n\nChildren are welcome with an adult. In case of heavy rain, the cleanup will move to Sunday at the same time. Questions? Call the Parks Office at 555-0142.", "qs": [{"q": "What is the poster mainly about?", "opts": ["A new playground in the park", "A volunteer cleanup event", "A painting class for children", "A change in park opening hours"], "a": 1, "why": "Poster mengajak relawan membersihkan taman pada Sabtu pagi."}, {"q": "What should volunteers bring?", "opts": ["Gloves and tools", "Drinking water", "Old clothes and closed shoes", "Flowers for the playground"], "a": 2, "why": "Sarung tangan, alat, dan air disediakan; peserta memakai pakaian lama dan sepatu tertutup."}, {"q": "What happens if it rains heavily on Saturday?", "opts": ["The cleanup is canceled", "The cleanup moves indoors", "The cleanup takes place on Sunday", "Volunteers meet at the Parks Office"], "a": 2, "why": "Hujan lebat membuat acara pindah ke Minggu jam yang sama."}]}, {"type": "daily", "title": "Read in Daily Life — Museum Ticket Information", "text": "NORTHGATE MUSEUM — Plan Your Visit\n\nOpen Tuesday to Sunday, 10 a.m. to 5 p.m. Closed on Mondays.\n\nTickets: Adults $12 · Students with ID $7 · Children under 12 free\nThe last tickets are sold at 4:15 p.m. The museum shop and café close at 4:45 p.m.\n\nLarge bags and umbrellas must be left in the free lockers near the entrance. You may take photos for personal use, but please do not use flash, as strong light can damage old paintings and fabrics.", "qs": [{"q": "On which day is the museum closed?", "opts": ["Sunday", "Monday", "Tuesday", "Saturday"], "a": 1, "why": "Museum tutup setiap Senin."}, {"q": "A student with an ID visits with a ten-year-old child. How much do they pay in total?", "opts": ["$19", "$12", "$7", "Nothing"], "a": 2, "why": "Pelajar $7 dan anak di bawah 12 tahun gratis."}, {"q": "Why is flash photography not allowed?", "opts": ["It disturbs other visitors", "Strong light can damage old objects", "The museum sells its own photos", "Cameras are not allowed inside"], "a": 1, "why": "Cahaya kuat dapat merusak lukisan dan kain tua."}]}, {"type": "daily", "title": "Read in Daily Life — Grocery Store Email", "text": "Subject: Your FreshMart points expire soon\n\nHi Daniel,\n\nYou have 840 FreshMart points, but 300 of them will expire at the end of this month. Every 100 points can be exchanged for $1 off your shopping, so your expiring points are worth $3.\n\nThis week only, members earn double points on fresh fruit and vegetables. Show your member card at the checkout or enter your phone number on the screen.\n\nSee you soon,\nThe FreshMart Team", "qs": [{"q": "Why did FreshMart send this email?", "opts": ["To tell Daniel his points will expire soon", "To offer Daniel a job at the store", "To announce a new store opening", "To ask Daniel to pay a bill"], "a": 0, "why": "Email mengingatkan 300 poin akan kedaluwarsa akhir bulan ini."}, {"q": "How much money are Daniel's expiring points worth?", "opts": ["$8.40", "$3", "$30", "$1"], "a": 1, "why": "300 poin ÷ 100 = $3."}, {"q": "How can Daniel earn double points this week?", "opts": ["By shopping online", "By buying fruit and vegetables", "By paying with cash", "By bringing a friend"], "a": 1, "why": "Poin ganda untuk buah dan sayuran segar minggu ini."}]}, {"type": "academic", "title": "Read an Academic Passage — Green Spaces in the City", "text": "Cities are often described as forests of concrete, but their parks and gardens do far more than decorate the streets. Trees cool the air around them, both by providing shade and by releasing water vapor from their leaves. On a hot summer day, a tree-lined street can be several degrees cooler than a nearby street without trees. This matters because extreme heat is dangerous, especially for older people and young children.\n\nGreen spaces also support health in less obvious ways. People who live near parks walk more, because they have a pleasant place to go. Studies show that even a short walk among trees can lower stress and help people concentrate better afterward. Parks give neighbors a place to meet, which builds trust in the community. For these reasons, many city governments now treat parks not as a luxury but as essential infrastructure, like roads and water systems.", "qs": [{"q": "What is the passage mainly about?", "opts": ["How to plant trees in a city", "The benefits of parks and trees in cities", "Why cities are made of concrete", "The history of city parks"], "a": 1, "why": "Passage menjelaskan manfaat ruang hijau kota bagi suhu, kesehatan, dan komunitas."}, {"q": "How do trees cool the air?", "opts": ["By blocking the wind", "By providing shade and releasing water vapor", "By absorbing rainwater", "By producing oxygen"], "a": 1, "why": "Pohon menyejukkan lewat naungan dan uap air dari daun."}, {"q": "According to the passage, who is most at risk from extreme heat?", "opts": ["Office workers", "Older people and young children", "Athletes", "People who live near parks"], "a": 1, "why": "Panas ekstrem terutama berbahaya bagi lansia dan anak kecil."}, {"q": "What do studies show about walking among trees?", "opts": ["It makes people tired", "It can reduce stress and improve concentration", "It is better than all medicine", "It helps people sleep longer"], "a": 1, "why": "Jalan singkat di antara pepohonan menurunkan stres dan membantu konsentrasi."}, {"q": "The word \"essential\" in the last sentence is closest in meaning to", "opts": ["expensive", "beautiful", "necessary", "modern"], "a": 2, "why": "Essential = sangat diperlukan."}, {"q": "How do many city governments now view parks?", "opts": ["As a luxury for rich neighborhoods", "As basic infrastructure like roads", "As places only for children", "As a waste of valuable land"], "a": 1, "why": "Pemerintah kota memperlakukan taman sebagai infrastruktur esensial."}]}]}, "listening": {"stage1": [{"type": "choose", "title": "Listen and Choose a Response", "items": [{"script": "Excuse me, do you know if the museum café is still open?", "voice": "F", "opts": ["Yes, it closes at five.", "The café is on the second floor.", "I had lunch there yesterday.", "No, I don't work here."], "a": 0, "why": "Pertanyaan ya/tidak tentang jam buka; jawaban yang sesuai menyebut jam tutup.", "audio": "listening-01.mp3"}, {"script": "I can't decide whether to take the bus or ride my bike to campus.", "voice": "M", "opts": ["The bus stop is across the street.", "Why not check the weather first?", "I bought my bike last year.", "Campus is closed on Sundays."], "a": 1, "why": "Respons memberi saran untuk membantu mengambil keputusan.", "audio": "listening-02.mp3"}, {"script": "Would you mind if I opened the window? It's getting warm in here.", "voice": "F", "opts": ["Not at all, go ahead.", "The window was repaired last week.", "Yes, I opened it this morning.", "It's warm outside too."], "a": 0, "why": "\"Would you mind if...\" dijawab \"Not at all\" untuk memberi izin.", "audio": "listening-03.mp3"}, {"script": "The professor moved the deadline for the astronomy report to Friday.", "voice": "M", "opts": ["That's a relief — I need more time.", "The report is about planets.", "Friday is my favorite day.", "I already printed the report twice."], "a": 0, "why": "Respons menanggapi kabar perpanjangan tenggat.", "audio": "listening-04.mp3"}, {"script": "How often do the guided tours of the exhibition run?", "voice": "F", "opts": ["The tour guide is very knowledgeable.", "Every hour, starting at ten.", "About forty paintings are on display.", "You need a ticket for the tour."], "a": 1, "why": "Pertanyaan \"how often\" dijawab frekuensi/jadwal.", "audio": "listening-05.mp3"}, {"script": "I'm thinking of joining the astronomy club this semester.", "voice": "M", "opts": ["They meet on Thursday nights at the observatory.", "The club room is being painted.", "Astronomy is a difficult subject.", "I joined a gym instead."], "a": 0, "why": "Respons memberi informasi relevan tentang klub astronomi.", "audio": "listening-06.mp3"}, {"script": "Sorry, I didn't catch your name. Could you say it again?", "voice": "F", "opts": ["Sure — it's Daniel Reyes.", "I didn't hear the question either.", "My name is on the list.", "Please spell it for me."], "a": 0, "why": "Permintaan mengulang nama dijawab dengan menyebutkan nama.", "audio": "listening-07.mp3"}, {"script": "The city planted two hundred new trees along the river last month.", "voice": "M", "opts": ["That should make the path much cooler in summer.", "The river is very wide here.", "I planted tomatoes in my garden.", "Two hundred is a large number."], "a": 0, "why": "Respons menanggapi manfaat penanaman pohon.", "audio": "listening-08.mp3"}, {"script": "Do you think I should buy the monthly transit pass or pay each time?", "voice": "F", "opts": ["The pass is cheaper if you ride more than twenty times a month.", "The bus was late this morning.", "I prefer walking to work.", "Monthly passes are blue this year."], "a": 0, "why": "Respons membantu membandingkan dua pilihan secara logis.", "audio": "listening-09.mp3"}, {"script": "I left my umbrella on the train again.", "voice": "M", "opts": ["You should check the lost and found office.", "It rained all afternoon.", "Trains are usually on time.", "I bought a new umbrella yesterday."], "a": 0, "why": "Saran yang relevan: periksa kantor barang hilang.", "audio": "listening-10.mp3"}]}, {"type": "conv", "title": "Listen to a Conversation — Museum Membership Desk", "script": "Woman: Hi, I'd like to become a member of the museum. I come here almost every weekend, so it probably makes sense.\nMan: It definitely does. A basic membership is sixty dollars a year, and it gives you free admission for yourself plus discounts in the shop and café.\nWoman: What about bringing a guest? My sister visits from out of town quite often.\nMan: Then you might prefer the Plus membership for ninety dollars. It includes free admission for you and one guest every visit, and you also get invitations to exhibition previews before they open to the public.\nWoman: The previews sound wonderful. But ninety dollars is a bit more than I planned. Is there a student discount?\nMan: There is. With a valid student ID, both memberships are twenty percent off. So the Plus would be seventy-two dollars.\nWoman: That works for me. Can I sign up today and use it right away?\nMan: Absolutely. I'll just need your student ID and an email address, and your digital card will be active within a few minutes. The plastic card will arrive by mail in about a week.\nWoman: Perfect. And does the membership start today, or from the first of next month?\nMan: It starts today and runs for twelve months from today.", "speakers": {"Woman": "F", "Man": "M"}, "qs": [{"q": "Why does the woman want to become a museum member?", "opts": ["She works at the museum", "She visits almost every weekend", "Her sister gave her a gift card", "She wants a job in the café"], "a": 1, "why": "Ia datang hampir setiap akhir pekan, jadi keanggotaan masuk akal."}, {"q": "What extra benefit does the Plus membership offer?", "opts": ["Free parking", "Free admission for one guest and preview invitations", "Free meals in the café", "A free plastic card"], "a": 1, "why": "Plus mencakup satu tamu gratis dan undangan preview pameran."}, {"q": "How much does the woman pay for the Plus membership?", "opts": ["Ninety dollars", "Sixty dollars", "Seventy-two dollars", "Twenty dollars"], "a": 2, "why": "Diskon pelajar 20% dari $90 = $72."}, {"q": "When can the woman start using her membership?", "opts": ["Next month", "In about a week", "Within a few minutes", "After the next exhibition opens"], "a": 2, "why": "Kartu digital aktif dalam beberapa menit; kartu plastik menyusul via pos."}, {"q": "What does the man ask the woman for?", "opts": ["Her student ID and email address", "Her sister's address", "A photograph", "Cash payment only"], "a": 0, "why": "Ia meminta kartu pelajar dan alamat email."}], "audio": "listening-11.mp3"}, {"type": "ann", "title": "Listen to an Announcement — Observatory Open Night", "script": "Woman: Good evening, everyone, and welcome to the university observatory's public open night. Before we begin, a few announcements. Tonight's sky is unusually clear, so we expect excellent views of Saturn and its rings through the main telescope. Because many visitors are waiting, each person will have about one minute at the eyepiece. If you would like a longer look, you are welcome to join the line again.\nPlease remember that flash photography is not allowed anywhere in the building, because bright light ruins everyone's night vision, and it takes your eyes almost twenty minutes to adjust to the dark again. For the same reason, please keep your phone screens dim. Finally, the last shuttle bus back to the main campus leaves at eleven thirty from the front gate. Thank you, and enjoy the night sky.", "speakers": {"Woman": "F2"}, "qs": [{"q": "What will visitors be able to see tonight?", "opts": ["A solar eclipse", "Saturn and its rings", "A meteor shower", "The International Space Station"], "a": 1, "why": "Pengumuman menyebut pemandangan Saturnus dan cincinnya."}, {"q": "Why is each person's time at the telescope limited?", "opts": ["The telescope needs frequent repairs", "Many visitors are waiting", "Saturn will disappear soon", "The building closes early"], "a": 1, "why": "Banyak pengunjung mengantre, jadi tiap orang sekitar satu menit."}, {"q": "Why is flash photography prohibited?", "opts": ["It can damage the telescope", "It destroys visitors' night vision", "It is against university law", "It frightens other visitors"], "a": 1, "why": "Cahaya terang merusak adaptasi mata terhadap gelap hingga ±20 menit."}, {"q": "What should visitors who need the shuttle bus remember?", "opts": ["It leaves from the parking lot", "It costs two dollars", "The last one leaves at eleven thirty", "It only goes to the train station"], "a": 2, "why": "Bus shuttle terakhir berangkat 23.30 dari gerbang depan."}], "audio": "listening-12.mp3"}, {"type": "talk", "title": "Listen to an Academic Talk — Why We Overspend", "script": "Man: Good morning. Today I want to talk about a puzzle from behavioral economics: why do intelligent people so often spend more than they intend? One answer lies in what psychologists call present bias. We value rewards that arrive immediately much more strongly than rewards in the future, even when the future reward is larger. A new phone today feels exciting; a healthier bank account next year feels abstract.\nMarketers understand this perfectly. That is why stores offer \"buy now, pay later\" plans and why sale prices are shown next to a much higher original price. The comparison makes the purchase feel like a gain rather than a loss.\nBut there are defenses. Research shows that simply waiting twenty-four hours before a non-essential purchase cuts impulse buying dramatically, because the immediate excitement fades and the future cost becomes easier to imagine. Another strategy is to make saving automatic, so that the decision is taken once, calmly, rather than fought over every payday. In short, willpower is unreliable, but well-designed habits and environments can protect us from our own present bias.", "speakers": {"Man": "M2"}, "qs": [{"q": "What is the talk mainly about?", "opts": ["How stores set their prices", "Why people spend more than they plan, and how to resist", "The history of credit cards", "How banks calculate interest"], "a": 1, "why": "Kuliah membahas present bias dan cara melawannya."}, {"q": "What is \"present bias\"?", "opts": ["Valuing immediate rewards far more than future ones", "Preferring to shop in physical stores", "Forgetting prices after a purchase", "Buying gifts for other people"], "a": 0, "why": "Present bias: imbalan segera terasa jauh lebih berharga daripada imbalan masa depan."}, {"q": "Why do stores show a high original price next to a sale price?", "opts": ["To obey advertising laws", "To make the purchase feel like a gain", "To inform customers about inflation", "To compare with other stores"], "a": 1, "why": "Perbandingan harga membuat pembelian terasa seperti keuntungan."}, {"q": "According to the speaker, what happens when people wait twenty-four hours before buying?", "opts": ["The price usually increases", "Impulse buying drops sharply", "They forget what they wanted", "Stores cancel the sale"], "a": 1, "why": "Menunggu 24 jam menurunkan pembelian impulsif secara drastis."}, {"q": "What does the speaker suggest about willpower?", "opts": ["It is the best defense against overspending", "It can be trained like a muscle", "It is unreliable compared with good habits and environments", "It improves with age"], "a": 2, "why": "Tekad saja tidak andal; kebiasaan dan lingkungan yang dirancang baik lebih melindungi."}], "audio": "listening-13.mp3"}], "upper": [{"type": "choose", "title": "Listen and Choose a Response", "items": [{"script": "The new exhibition is supposed to be remarkable, but the reviews have been mixed.", "voice": "F", "opts": ["Mixed reviews make me even more curious to see it.", "The exhibition opens next month.", "I read the newspaper every morning.", "Remarkable paintings are expensive."], "a": 0, "why": "Respons menanggapi kontras antara reputasi dan ulasan pameran.", "audio": "listening-14.mp3"}, {"script": "I was going to cycle to the observatory, but the forecast says rain after nine.", "voice": "M", "opts": ["Then you'd better take the shuttle bus instead.", "The observatory has a large telescope.", "Rain is good for the garden.", "I cycled twenty kilometers yesterday."], "a": 0, "why": "Respons menyarankan alternatif transportasi karena hujan.", "audio": "listening-15.mp3"}, {"script": "Would it be possible to extend the loan period for this telescope?", "voice": "F", "opts": ["Only if no one else has reserved it.", "The telescope is very powerful.", "I borrowed a book last week.", "Loans are usually two weeks."], "a": 0, "why": "Jawaban bersyarat yang logis untuk permintaan perpanjangan pinjaman.", "audio": "listening-16.mp3"}, {"script": "Ever since the city added protected bike lanes, my commute feels much safer.", "voice": "M", "opts": ["And more people seem to be cycling now, too.", "Commuting takes me forty minutes.", "Bike lanes are painted green.", "I feel safer at home."], "a": 0, "why": "Respons melanjutkan topik jalur sepeda dengan observasi terkait.", "audio": "listening-17.mp3"}, {"script": "I'm not sure this painting is an original — the signature looks different from the others.", "voice": "F", "opts": ["That's exactly what the conservators are investigating.", "Signatures are usually in the corner.", "I prefer modern paintings.", "The others are in the next gallery."], "a": 0, "why": "Respons menanggapi keraguan tentang keaslian lukisan.", "audio": "listening-18.mp3"}, {"script": "If we automate the transfer on payday, we won't even miss the money.", "voice": "M", "opts": ["Exactly — saving works best when you don't have to think about it.", "Payday is on Friday this month.", "Automatic doors are convenient.", "I miss my old bank."], "a": 0, "why": "Respons menyetujui gagasan tabungan otomatis.", "audio": "listening-19.mp3"}, {"script": "The lecture on dark energy was fascinating, though I only understood half of it.", "voice": "F", "opts": ["Half is more than most of us managed.", "Dark energy is a new topic.", "The lecture hall was full.", "I understood the homework."], "a": 0, "why": "Respons humoris yang menanggapi pengakuan pembicara.", "audio": "listening-20.mp3"}, {"script": "Do you know whether the gallery allows sketching in front of the paintings?", "voice": "M", "opts": ["Pencils are fine, but paint isn't permitted.", "The paintings are very old.", "I sketch every weekend.", "The gallery closes at five."], "a": 0, "why": "Jawaban membedakan alat yang boleh dan tidak boleh.", "audio": "listening-21.mp3"}, {"script": "Our neighborhood association is petitioning for more street trees.", "voice": "F", "opts": ["I'll sign it — the summers keep getting hotter.", "Petitions rarely work.", "The association meets monthly.", "Street trees need water."], "a": 0, "why": "Respons mendukung petisi dengan alasan yang relevan.", "audio": "listening-22.mp3"}]}, {"type": "conv", "title": "Listen to a Conversation — Borrowing a Telescope", "script": "Man: Excuse me, I'm preparing a presentation for my astronomy class, and I was hoping to borrow one of the department's telescopes this weekend.\nWoman: That depends on which one you need. The small refractors can be checked out by any student in the course, but the larger reflecting telescope requires a short training session first.\nMan: I did the training last semester, actually, with Professor Chen. I still have the certificate.\nWoman: Then you're eligible for the reflector. Let me check the reservation list. Hmm, it's booked on Saturday by the astronomy club, but it's free on Sunday and Monday.\nMan: Sunday works. My presentation is on Tuesday, and I want to photograph the Moon's craters along the terminator line, where the shadows are longest.\nWoman: Good plan — the contrast there is spectacular. Just remember the rules: never point it anywhere near the Sun, keep the caps on when you transport it, and if the sky clouds over, bring it back rather than leaving it outside overnight.\nMan: Of course. What time should I return it on Monday?\nWoman: By four in the afternoon, please, so we can check it before the evening lab. And bring your student card when you pick it up on Sunday morning.", "speakers": {"Man": "M", "Woman": "F"}, "qs": [{"q": "Why does the man want to borrow a telescope?", "opts": ["To join the astronomy club", "To prepare photographs for a class presentation", "To repair his own telescope", "To watch a meteor shower with friends"], "a": 1, "why": "Ia menyiapkan presentasi kelas astronomi dan ingin memotret kawah Bulan."}, {"q": "What must students do before borrowing the large reflecting telescope?", "opts": ["Pay a deposit", "Complete a training session", "Join the astronomy club", "Pass an examination"], "a": 1, "why": "Teleskop reflektor besar memerlukan sesi pelatihan singkat."}, {"q": "Why can't the man borrow the reflector on Saturday?", "opts": ["It is being repaired", "The astronomy club has reserved it", "The office is closed", "The weather will be cloudy"], "a": 1, "why": "Hari Sabtu teleskop dipesan klub astronomi."}, {"q": "Why does the man want to photograph along the terminator line?", "opts": ["The Moon is brightest there", "Long shadows reveal the craters clearly", "It is the only visible part", "His professor requires it"], "a": 1, "why": "Bayangan terpanjang di garis terminator memberi kontras kawah yang jelas."}, {"q": "When must the man return the telescope?", "opts": ["Sunday evening", "Monday by four in the afternoon", "Tuesday before his presentation", "Within one week"], "a": 1, "why": "Dikembalikan Senin pukul empat sore sebelum lab malam."}], "audio": "listening-23.mp3"}, {"type": "ann", "title": "Listen to an Announcement — Museum Late Night", "script": "Woman: Attention, museum visitors. This Friday, the Riverside Museum of Art will hold its monthly Late Night, staying open until eleven in the evening instead of the usual five. The evening will feature live jazz in the courtyard, short talks by our curators in front of selected paintings, and a sketching session in Gallery Four, where pencils and paper will be provided.\nPlease note that the café will serve a limited menu after seven, and the museum shop will offer members a double discount that evening only. Regular tickets purchased during the day remain valid for the evening, so there is no need to buy a second ticket. However, because Late Night is popular, we recommend arriving before eight to avoid the longest lines at the entrance. The last admission is at ten fifteen. We hope to see you there.", "speakers": {"Woman": "F2"}, "qs": [{"q": "What is special about this Friday at the museum?", "opts": ["Admission is free all day", "The museum stays open until eleven", "A new exhibition opens", "The café serves a full menu"], "a": 1, "why": "Late Night: museum buka sampai pukul sebelas malam."}, {"q": "What will visitors be able to do in Gallery Four?", "opts": ["Listen to jazz", "Sketch, with materials provided", "Buy discounted books", "Meet the artists"], "a": 1, "why": "Sesi menggambar dengan pensil dan kertas disediakan."}, {"q": "What is true about regular daytime tickets on Friday?", "opts": ["They are not valid in the evening", "They remain valid for Late Night", "They cost half price after seven", "They must be exchanged at the shop"], "a": 1, "why": "Tiket siang tetap berlaku untuk malam hari."}, {"q": "Why does the announcer recommend arriving before eight?", "opts": ["The talks begin at eight", "To avoid the longest entrance lines", "The café closes at eight", "Tickets sell out at eight"], "a": 1, "why": "Datang sebelum pukul delapan menghindari antrean terpanjang."}], "audio": "listening-24.mp3"}, {"type": "talk", "title": "Listen to an Academic Talk — Urban Heat Islands", "script": "Woman: Today we will examine why cities are hotter than the countryside around them, a phenomenon known as the urban heat island. On a calm summer night, a large city can be five to ten degrees warmer than nearby rural areas. The main cause is the surface itself. Asphalt and concrete absorb solar energy during the day and release it slowly at night, whereas soil and vegetation use much of that energy to evaporate water, which cools the air.\nBuildings make the problem worse in two ways. Tall structures trap heat between them, reducing the flow of cooling winds, and air conditioners, while cooling interiors, pump additional heat into the streets. Vehicles and industry add still more.\nThe consequences go beyond discomfort. Heat increases the demand for electricity, worsens air pollution, and raises the risk of heat-related illness, particularly among elderly residents who live alone. Fortunately, cities have effective tools. Planting street trees, installing reflective or green roofs, and using lighter-colored pavement can each lower local temperatures measurably. The most successful programs combine all three, treating shade and vegetation as public health infrastructure rather than decoration.", "speakers": {"Woman": "F"}, "qs": [{"q": "What is the talk mainly about?", "opts": ["How air conditioners work", "Why cities are hotter than surrounding areas and what can be done", "The history of city planning", "Why rural areas have more vegetation"], "a": 1, "why": "Kuliah menjelaskan urban heat island dan solusinya."}, {"q": "According to the speaker, why do asphalt and concrete raise nighttime temperatures?", "opts": ["They reflect sunlight into buildings", "They store daytime heat and release it slowly at night", "They block cooling winds", "They produce heat chemically"], "a": 1, "why": "Aspal/beton menyerap panas siang dan melepaskannya perlahan malam hari."}, {"q": "Which of the following is NOT mentioned as a consequence of urban heat?", "opts": ["Higher electricity demand", "Worse air pollution", "More heat-related illness", "Increased rainfall"], "a": 3, "why": "Curah hujan tidak disebut sebagai akibat."}, {"q": "What does the speaker say about air conditioners?", "opts": ["They should be banned in cities", "They cool interiors but add heat to the streets", "They are the main cause of heat islands", "They work poorly in tall buildings"], "a": 1, "why": "AC menyejukkan ruangan tetapi membuang panas tambahan ke jalan."}, {"q": "What do the most successful cooling programs have in common?", "opts": ["They focus only on planting trees", "They combine trees, reflective or green roofs, and lighter pavement", "They rely on new technology", "They are run by private companies"], "a": 1, "why": "Program tersukses menggabungkan tiga strategi sekaligus."}], "audio": "listening-25.mp3"}], "lower": [{"type": "choose", "title": "Listen and Choose a Response", "items": [{"script": "What time does the museum open on Sunday?", "voice": "F", "opts": ["At ten in the morning.", "On Sunday.", "The museum is near the river.", "Tickets are twelve dollars."], "a": 0, "why": "Pertanyaan jam buka dijawab dengan jam.", "audio": "listening-26.mp3"}, {"script": "I need to buy a notebook for my art class.", "voice": "M", "opts": ["The campus shop sells them.", "Art class is on Tuesday.", "Notebooks are useful.", "I like drawing."], "a": 0, "why": "Respons memberi tahu tempat membeli buku catatan.", "audio": "listening-27.mp3"}, {"script": "Is it going to rain this afternoon?", "voice": "F", "opts": ["Yes, take an umbrella with you.", "Rain is good for plants.", "This afternoon I have class.", "I don't like rain."], "a": 0, "why": "Jawaban ya + saran membawa payung.", "audio": "listening-28.mp3"}, {"script": "Where can I park my bicycle?", "voice": "M", "opts": ["There are racks next to the library.", "Bicycles are expensive.", "I ride to school every day.", "The library opens at nine."], "a": 0, "why": "Pertanyaan tempat dijawab lokasi rak sepeda.", "audio": "listening-29.mp3"}, {"script": "How much is a ticket for students?", "voice": "F", "opts": ["Seven dollars with your student ID.", "Students study hard.", "The ticket office is over there.", "I am a student too."], "a": 0, "why": "Pertanyaan harga dijawab nominal.", "audio": "listening-30.mp3"}, {"script": "I'm looking for a book about the planets.", "voice": "M", "opts": ["Astronomy books are on the third floor.", "Planets are very far away.", "I read a book last week.", "The third floor is quiet."], "a": 0, "why": "Respons menunjukkan lokasi buku astronomi.", "audio": "listening-31.mp3"}, {"script": "Can I pay by card, or do I need cash?", "voice": "F", "opts": ["Cards are fine.", "Cash is in my wallet.", "The shop is closed.", "I paid yesterday."], "a": 0, "why": "Pilihan pembayaran dijawab langsung.", "audio": "listening-32.mp3"}, {"script": "The park looks beautiful with all the new flowers.", "voice": "M", "opts": ["Yes, the volunteers planted them last weekend.", "Flowers need water.", "The park is very big.", "I walk here every morning."], "a": 0, "why": "Respons menanggapi pujian tentang bunga baru.", "audio": "listening-33.mp3"}, {"script": "Would you like to join us for the museum tour at eleven?", "voice": "F", "opts": ["I'd love to — see you in the lobby.", "The tour guide is friendly.", "Eleven is a nice number.", "I visited a museum once."], "a": 0, "why": "Undangan diterima dengan antusias.", "audio": "listening-34.mp3"}]}, {"type": "conv", "title": "Listen to a Conversation — At the Recycling Center", "script": "Woman: Hello, I just moved to this neighborhood. Can you tell me how recycling works here?\nMan: Of course. We have three containers outside: blue for paper, green for glass and metal, and brown for food waste.\nWoman: What about plastic bottles?\nMan: Plastic bottles go in the green container too, but please empty them first and take the caps off.\nWoman: And old batteries? I have a box of them at home.\nMan: Batteries are special. Don't put them in any container. Bring them to the front desk, and we will send them to a safe recycling plant.\nWoman: That's good to know. When are the containers emptied?\nMan: Every Tuesday and Friday morning. If a container is full, please don't leave bags on the ground. Just come back the next day, or tell us at the desk.\nWoman: Thank you, that's very clear.\nMan: You're welcome. And welcome to the neighborhood!", "speakers": {"Woman": "F", "Man": "M"}, "qs": [{"q": "Why is the woman asking questions?", "opts": ["She works at the center", "She just moved to the neighborhood", "She lost her keys", "She wants a job"], "a": 1, "why": "Ia baru pindah ke lingkungan tersebut."}, {"q": "Where do plastic bottles go?", "opts": ["In the blue container", "In the green container", "In the brown container", "At the front desk"], "a": 1, "why": "Botol plastik masuk wadah hijau setelah dikosongkan dan tutupnya dilepas."}, {"q": "What should the woman do with old batteries?", "opts": ["Put them in the brown container", "Throw them in the trash", "Bring them to the front desk", "Leave them on the ground"], "a": 2, "why": "Baterai dibawa ke meja depan untuk dikirim ke pabrik daur ulang aman."}, {"q": "When are the containers emptied?", "opts": ["Every day", "On Tuesday and Friday mornings", "On weekends", "Once a month"], "a": 1, "why": "Wadah dikosongkan Selasa dan Jumat pagi."}, {"q": "What should people do if a container is full?", "opts": ["Leave bags on the ground", "Come back the next day or tell the desk", "Use a different container", "Call the police"], "a": 1, "why": "Jangan tinggalkan kantong di tanah; kembali besok atau lapor ke meja depan."}], "audio": "listening-35.mp3"}, {"type": "ann", "title": "Listen to an Announcement — Free Art Classes", "script": "Man: Good morning, students. The community center is offering free art classes for beginners this spring. Classes meet every Wednesday evening from six to eight in Room Twelve. You will learn basic drawing and watercolor painting, and all materials are provided, so you don't need to buy anything.\nThe class is open to everyone over sixteen, but there are only twenty places. To join, please sign up at the front desk before Friday. If the class is full, you can put your name on the waiting list, and we will call you if a place opens. The first class is next Wednesday, April the eighth. We hope to see you there.", "speakers": {"Man": "M2"}, "qs": [{"q": "What is being announced?", "opts": ["A painting exhibition", "Free art classes for beginners", "A new community center", "A drawing competition"], "a": 1, "why": "Pengumuman tentang kelas seni gratis untuk pemula."}, {"q": "When do the classes meet?", "opts": ["Every Wednesday evening", "On Friday mornings", "Every day in spring", "On April the eighth only"], "a": 0, "why": "Kelas setiap Rabu malam pukul enam sampai delapan."}, {"q": "What do students need to bring?", "opts": ["Their own paints", "A notebook", "Nothing — materials are provided", "Twenty dollars"], "a": 2, "why": "Semua bahan disediakan."}, {"q": "What can people do if the class is full?", "opts": ["Come to Room Twelve anyway", "Join the waiting list", "Take a different class", "Call the teacher at home"], "a": 1, "why": "Mereka bisa masuk daftar tunggu."}], "audio": "listening-36.mp3"}, {"type": "talk", "title": "Listen to an Academic Talk — Why People Visit Museums", "script": "Woman: Why do millions of people visit museums every year? The simple answer is to learn, but research shows the reasons are richer than that. Many visitors come for a social experience: they enjoy sharing discoveries with family or friends, and the visit becomes a memory they talk about later.\nOthers come to feel connected to the past. Standing in front of a tool made five thousand years ago, or a painting from another century, makes history feel real in a way that a textbook cannot. Museums also offer a quiet, beautiful space in a busy city, and many people visit simply to slow down and think.\nFor these reasons, modern museums design exhibitions not only to present information, but also to create experiences: objects you can touch, questions that invite discussion, and spaces where visitors can sit and reflect. A successful museum, in other words, serves the mind, but also the heart.", "speakers": {"Woman": "F"}, "qs": [{"q": "What is the talk mainly about?", "opts": ["How museums make money", "The various reasons people visit museums", "The history of museums", "How to design a museum building"], "a": 1, "why": "Kuliah membahas beragam alasan orang mengunjungi museum."}, {"q": "According to the speaker, many visitors come to museums to", "opts": ["buy souvenirs", "share an experience with family or friends", "avoid bad weather", "study for examinations"], "a": 1, "why": "Banyak pengunjung datang untuk pengalaman sosial bersama keluarga/teman."}, {"q": "How does seeing an old object make people feel?", "opts": ["Connected to the past", "Tired and bored", "Proud of their city", "Worried about the future"], "a": 0, "why": "Benda kuno membuat sejarah terasa nyata dan menghubungkan dengan masa lalu."}, {"q": "Why do some people visit museums in a busy city?", "opts": ["To meet famous artists", "To find a quiet place to slow down and think", "To use free computers", "To escape from their families"], "a": 1, "why": "Museum menawarkan ruang tenang untuk melambat dan berpikir."}, {"q": "How do modern museums respond to these reasons?", "opts": ["They present only information", "They create experiences with touchable objects and discussion questions", "They close their quiet spaces", "They charge higher prices"], "a": 1, "why": "Museum modern merancang pengalaman: benda yang bisa disentuh, pertanyaan diskusi, ruang refleksi."}], "audio": "listening-37.mp3"}]}, "writing": {"build": [{"prompt": "I couldn't find the gallery. Can you tell me...?", "chunks": ["where", "the photography exhibition", "is located", "?"], "answer": ["where", "the photography exhibition", "is located", "?"], "why": "Pertanyaan tidak langsung: where + subjek + kata kerja (is located), tanpa inversi."}, {"prompt": "Why did you choose this university?", "chunks": ["because", "its astronomy program", "is", "one of the best", "in the country", "."], "answer": ["because", "its astronomy program", "is", "one of the best", "in the country", "."], "why": "Klausa because + subjek + is + frasa superlatif."}, {"prompt": "What did the professor announce?", "chunks": ["that", "the deadline", "had been extended", "until Friday", "."], "answer": ["that", "the deadline", "had been extended", "until Friday", "."], "why": "Reported speech: that + subjek + had been extended (past perfect passive)."}, {"prompt": "How was the museum tour?", "chunks": ["the guide", "explained", "how", "the paintings", "had been restored", "."], "answer": ["the guide", "explained", "how", "the paintings", "had been restored", "."], "why": "how + subjek + had been restored dalam klausa nomina."}, {"prompt": "Why are you saving money?", "chunks": ["so that", "I can", "afford", "a trip", "to the observatory", "."], "answer": ["so that", "I can", "afford", "a trip", "to the observatory", "."], "why": "so that + subjek + can + verb untuk menyatakan tujuan."}, {"prompt": "What makes this neighborhood pleasant?", "chunks": ["the trees", "that", "line the streets", "keep it cool", "in summer", "."], "answer": ["the trees", "that", "line the streets", "keep it cool", "in summer", "."], "why": "Relative clause: the trees that line the streets + kata kerja utama keep."}, {"prompt": "Did you enjoy the exhibition?", "chunks": ["yes", "although", "it was crowded", "I learned", "a great deal", "."], "answer": ["yes", "although", "it was crowded", "I learned", "a great deal", "."], "why": "although memperkenalkan konsesi sebelum klausa utama."}, {"prompt": "What should the city do about traffic?", "chunks": ["it should", "invest in", "bus lanes", "rather than", "widening roads", "."], "answer": ["it should", "invest in", "bus lanes", "rather than", "widening roads", "."], "why": "rather than + gerund (widening) setelah frasa invest in."}, {"prompt": "Why do people overspend?", "chunks": ["because", "immediate rewards", "feel", "more valuable", "than future ones", "."], "answer": ["because", "immediate rewards", "feel", "more valuable", "than future ones", "."], "why": "Perbandingan: more valuable than future ones."}, {"prompt": "What did you think of the lecture?", "chunks": ["I was surprised", "by how much", "we still don't know", "about dark energy", "."], "answer": ["I was surprised", "by how much", "we still don't know", "about dark energy", "."], "why": "by how much + klausa subjek-kata kerja."}], "email": {"scenario": "You are a student in Professor Chen's astronomy class. Last night you attended the observatory open night and took photographs of Saturn for your class presentation, but this morning you discovered that the memory card is damaged and the photographs are lost. The presentation is scheduled for Tuesday.", "task": "Write an email to Professor Chen. In your email, do the following:\n• Explain what happened to your photographs.\n• Ask whether you may borrow the department telescope on Sunday to retake them, or present on Thursday instead.\n• Say how you will make sure the new photographs are safe.", "sample": "Subject: Request regarding Tuesday's presentation\n\nDear Professor Chen,\n\nI am writing about my presentation scheduled for Tuesday. Last night I attended the observatory open night and took several photographs of Saturn for my slides. Unfortunately, when I tried to copy them this morning, I discovered that the memory card is damaged and all of the photographs have been lost.\n\nWould it be possible for me to borrow the department telescope on Sunday evening so that I can retake the photographs? If the telescope is unavailable, I would be grateful if I could present on Thursday instead, which would give me time to prepare alternative images.\n\nTo make sure this does not happen again, I will back up the new photographs in two places immediately after taking them.\n\nThank you very much for your understanding.\n\nBest regards,\nAlex Rahman\nAstronomy 201, Section B", "points": ["Salam dan subjek yang sopan dan jelas", "Ketiga poin tugas tercakup lengkap", "Nada formal, permintaan tidak memaksa (Would it be possible...)", "Penutup dan identitas pengirim"]}, "discussion": {"professor": "Dr. Alvarez: Cities have limited budgets. Some people argue that public money should first go to roads and public transport, while parks and museums are luxuries that can wait. Others argue that green spaces and cultural institutions are essential to a city's health and should be funded even in difficult times. What is your opinion, and why?", "posts": [{"name": "Maya", "text": "I think transport must come first. If buses are unreliable, people cannot get to work or school, and the whole economy suffers. Parks are nice, but a city can survive a few years without new ones, whereas broken transport hurts people every single day."}, {"name": "Jordan", "text": "I disagree. Parks and museums are not luxuries. Green spaces cool the city and improve health, and museums give everyone access to culture, not only people who can pay. Cutting them saves little money but costs the city a great deal in the long run."}], "sample": "In my opinion, a city should not treat parks and museums as luxuries, even when money is tight. I agree with Jordan that green spaces are a form of public health infrastructure: tree-lined streets can be several degrees cooler in summer, which protects elderly residents and reduces energy use. Museums, meanwhile, are one of the few places where people of all incomes can encounter art and history, and that shared culture strengthens the community.\n\nThat said, Maya raises a fair point about transport, because reliable buses are essential for daily life. The best solution, therefore, is not to choose one and abandon the other, but to protect basic funding for both while postponing expensive new projects. Maintaining existing parks and museum programs is relatively cheap compared with building new roads, yet the benefits continue every day. A city that invests only in concrete may move people efficiently, but it risks becoming a place where nobody wants to stay.", "points": ["Pendapat jelas di awal dan konsisten", "Menanggapi kedua postingan mahasiswa", "Alasan + contoh konkret, bukan sekadar opini", "Minimal ±100 kata, terorganisasi dalam paragraf"]}}, "speaking": {"repeat": [{"audio": "speaking-repeat-01.mp3", "text": "Welcome to the Riverside Museum of Art."}, {"audio": "speaking-repeat-02.mp3", "text": "The exhibition is on the second floor, next to the café."}, {"audio": "speaking-repeat-03.mp3", "text": "Please do not touch the paintings, as they are very fragile."}, {"audio": "speaking-repeat-04.mp3", "text": "Our guided tour begins in the main lobby at eleven o'clock."}, {"audio": "speaking-repeat-05.mp3", "text": "Members can enter free and bring one guest on every visit."}, {"audio": "speaking-repeat-06.mp3", "text": "If you would like to take photographs, please turn off your flash first."}, {"audio": "speaking-repeat-07.mp3", "text": "Before you leave, don't forget to visit the museum shop, where members receive a discount on books and prints."}], "interview": [{"audio": "speaking-interview-01.mp3", "q": "Some people prefer living in a big city, while others prefer a small town. Which do you prefer, and why?", "points": ["Pilih satu posisi dengan jelas", "Beri 2 alasan + contoh pribadi", "Gunakan penghubung: because, for example, however"]}, {"audio": "speaking-interview-02.mp3", "q": "Tell me about a museum, park, or public place in your area that you enjoy visiting. What makes it special?", "points": ["Sebut tempatnya dan lokasinya", "Jelaskan apa yang dilakukan di sana", "Sebutkan alasan tempat itu istimewa"]}, {"audio": "speaking-interview-03.mp3", "q": "Many people find it difficult to save money. What advice would you give a friend who wants to save more?", "points": ["Beri saran konkret (transfer otomatis, tunggu 24 jam)", "Jelaskan mengapa saran itu bekerja", "Contoh singkat dari pengalaman"]}, {"audio": "speaking-interview-04.mp3", "q": "Do you think students should be required to study subjects like astronomy or art, even if they plan a different career? Why or why not?", "points": ["Posisi jelas + alasan", "Akui sisi lain secara singkat", "Tutup dengan kesimpulan"]}]}};
+</script>
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var app=$("#app");
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmt(sec){sec=Math.max(0,Math.round(sec));var m=Math.floor(sec/60),s=sec%60;return (m<10?"0":"")+m+":"+(s<10?"0":"")+s}
+function uuid(){if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();return"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){var r=Math.random()*16|0,v=c==="x"?r:(r&3|8);return v.toString(16)})}
+
+var S={
+  name:"",contact:"",target:4.5,mode:"sim",audioSource:"mp3",
+  attemptId:uuid(),startedAt:null,finishedAt:null,warnings:[],
+  reading:{route:null,answers:{}},   // key: stage_taskIdx_qIdx / ctw stage_taskIdx_blankIdx
+  listening:{route:null,answers:{}},
+  writing:{build:{},email:"",discussion:""},
+  speaking:{recordings:{},noMic:false},
+  rubric:{email:{},discussion:{},speaking:{}},
+  scores:null,sendState:"idle",sendError:""
+};
+var timerId=null,timerEnd=0,timerCb=null;
+function setTop(sec,prog){$("#tb-sec").textContent=sec;$("#tb-prog").textContent=prog||""}
+function showTimer(sec,cb){
+  stopTimer();var el=$("#tb-timer");el.hidden=false;timerEnd=Date.now()+sec*1000;timerCb=cb;
+  function tick(){var left=(timerEnd-Date.now())/1000;el.textContent=fmt(left);el.classList.toggle("low",left<60);
+    if(left<=0){stopTimer();if(timerCb)timerCb();}}
+  tick();timerId=setInterval(tick,250);
+}
+function stopTimer(){if(timerId)clearInterval(timerId);timerId=null}
+function hideTimer(){stopTimer();$("#tb-timer").hidden=true}
+function bottom(html){var b=$("#bottombar");if(!html){b.hidden=true;return}b.hidden=false;$("#bottombar-in").innerHTML=html}
+window.addEventListener("beforeunload",function(e){if(S.startedAt&&!S.finishedAt){e.preventDefault();e.returnValue=""}});
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden&&S.startedAt&&!S.finishedAt&&S.mode==="sim"){
+    S.warnings.push("Berpindah tab/jendela pada "+new Date().toLocaleTimeString("id-ID"));
+  }
+});
+
+/* ---------- audio: MP3 default, TTS cadangan ---------- */
+var curAudio=null;
+function stopAudio(){if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}if(window.speechSynthesis)speechSynthesis.cancel()}
+function pickVoice(female){
+  if(!window.speechSynthesis)return null;
+  var vs=speechSynthesis.getVoices().filter(function(v){return/^en/i.test(v.lang)});
+  if(!vs.length)return null;
+  var fem=/female|aria|zira|samantha|jenny|emma|lily|google us english/i;
+  var mal=/male|david|daniel|christopher|eric|guy|ryan/i;
+  var hit=vs.filter(function(v){return(female?fem:mal).test(v.name)})[0];
+  return hit||vs[0];
+}
+function speakTTS(text,female){
+  return new Promise(function(resolve){
+    if(!window.speechSynthesis){resolve(false);return}
+    var lines=String(text).split(/\n+/).filter(Boolean);
+    var i=0;
+    function next(){
+      if(i>=lines.length){resolve(true);return}
+      var line=lines[i++],f=female;
+      var m=line.match(/^(Woman|Man):\s*(.*)$/);
+      if(m){f=(m[1]==="Woman");line=m[2]}
+      var u=new SpeechSynthesisUtterance(line);
+      u.lang="en-US";u.rate=0.98;var v=pickVoice(f);if(v)u.voice=v;
+      u.onend=next;u.onerror=next;
+      speechSynthesis.speak(u);
+    }
+    next();
+  });
+}
+function playAudio(file,scriptText,female){
+  stopAudio();
+  var estMs=Math.min(150000,Math.max(8000,(String(scriptText).split(/\s+/).length/2.2+6)*1000));
+  var timeout=new Promise(function(res){setTimeout(function(){res(true)},estMs)});
+  return Promise.race([playAudioInner(file,scriptText,female),timeout]);
+}
+function playAudioInner(file,scriptText,female){
+  if(S.audioSource==="tts"||!file){
+    return speakTTS(scriptText,female!==false);
+  }
+  return new Promise(function(resolve){
+    var a=new Audio("assets/audio/"+file);curAudio=a;var done=false;
+    function finish(ok){if(done)return;done=true;if(curAudio===a)curAudio=null;resolve(ok)}
+    a.onended=function(){finish(true)};
+    a.onerror=function(){
+      if(S.warnings.indexOf("Audio MP3 gagal dimuat, beralih ke TTS perangkat")<0)
+        S.warnings.push("Audio MP3 gagal dimuat, beralih ke TTS perangkat");
+      speakTTS(scriptText,female!==false).then(function(){finish(true)});
+    };
+    var p=a.play();if(p&&p.catch)p.catch(function(){a.onerror()});
+  });
+}
+
+/* ---------- check-in ---------- */
+var micStream=null,micAnalyser=null,micRAF=null;
+function renderCheckin(){
+  hideTimer();bottom("");setTop("Check-In","Simulasi TOEFL iBT Set 2 · Format 2026 · ±90 menit");
+  app.innerHTML=
+  '<section class="card"><h1>Simulasi TOEFL iBT Set 2</h1>'+
+  '<p class="muted">Format terbaru 2026, urutan <b>Reading → Listening → Writing → Speaking</b>, tanpa istirahat. Reading dan Listening adaptif dua tahap: hasil tahap 1 menentukan tingkat kesulitan tahap 2.</p>'+
+  '<div class="info" style="margin-top:14px">'+
+  [["Reading","50 item · ±30 menit","Complete the Words, Read in Daily Life, Read an Academic Passage"],
+   ["Listening","47 item · ±29 menit","Choose a Response, Conversation, Announcement, Academic Talk"],
+   ["Writing","12 item · ±23 menit","Build a Sentence (10), Write an Email (7 mnt), Academic Discussion (10 mnt)"],
+   ["Speaking","11 item · ±8 menit","Listen and Repeat (7), Take an Interview (4 × 45 detik)"]
+  ].map(function(r){return '<div style="display:flex;flex-wrap:wrap;gap:4px 14px;padding:7px 0;border-bottom:1px solid var(--line)"><b style="min-width:92px">'+r[0]+'</b><span style="min-width:150px">'+r[1]+'</span><span class="muted">'+r[2]+'</span></div>'}).join("")+
+  '</div>'+
+  '<div class="info"><b>Pengiriman hasil ke Studio.</b> Setelah selesai, hasil simulasi — skor, jawaban, teks Writing, review, dan saran — akan <b>terkirim otomatis ke Studio pengelola</b> untuk dibaca dan ditindaklanjuti. Rekaman Speaking <b>tidak</b> diunggah; rekaman hanya bisa diputar dan diunduh dari laporan di perangkat ini. Nama dan kontak bersifat opsional.</div>'+
+  '<div class="grid2" style="margin-top:16px">'+
+    '<div class="field"><label for="f-name">Nama peserta (opsional)</label><input id="f-name" autocomplete="name" placeholder="Nama lengkap"></div>'+
+    '<div class="field"><label for="f-contact">Kontak (opsional, email/WA)</label><input id="f-contact" autocomplete="email" placeholder="email@contoh.com"></div>'+
+    '<div class="field"><label for="f-target">Target band overall</label><select id="f-target">'+
+      [3,3.5,4,4.5,5,5.5].map(function(t){return '<option value="'+t+'"'+(t===4.5?" selected":"")+'>Band '+String(t).replace(".",",")+'</option>'}).join("")+
+    '</select></div>'+
+    '<div class="field"><label>Mode</label><div class="choice" id="f-mode">'+
+      '<button type="button" data-v="sim" class="sel">Simulasi Asli</button>'+
+      '<button type="button" data-v="lat">Latihan</button></div>'+
+      '<p class="small muted" id="mode-desc">Audio sekali putar, tanpa jeda/ulang, tanpa feedback sampai selesai — seperti ujian asli.</p></div>'+
+    '<div class="field"><label>Sumber audio</label><div class="choice" id="f-audio">'+
+      '<button type="button" data-v="mp3" class="sel">MP3 (disarankan)</button>'+
+      '<button type="button" data-v="tts">TTS perangkat</button></div>'+
+      '<p class="small muted">Jika file MP3 gagal dimuat, pemutar otomatis beralih ke TTS.</p></div>'+
+  '</div>'+
+  '<h3>Uji headphone &amp; mikrofon</h3>'+
+  '<div class="btnrow" style="margin-top:6px">'+
+    '<button class="btn" id="btn-test-audio" type="button">▶ Putar suara uji headphone</button>'+
+    '<button class="btn" id="btn-test-mic" type="button">🎙 Uji mikrofon</button></div>'+
+  '<div id="mic-area" style="margin-top:12px"></div>'+
+  '<div class="btnrow"><button class="btn primary" id="btn-start" type="button">Mulai Simulasi →</button></div>'+
+  '<p class="small muted">Siapkan kertas buram untuk catatan. Jangan me-refresh halaman selama simulasi berlangsung.</p>'+
+  '</section>';
+  function choice(id,cb){var el=$(id);el.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+    el.querySelectorAll("button").forEach(function(x){x.classList.toggle("sel",x===b)});cb(b.dataset.v)})}
+  choice("#f-mode",function(v){S.mode=v;$("#mode-desc").textContent=v==="sim"?
+    "Audio sekali putar, tanpa jeda/ulang, tanpa feedback sampai selesai — seperti ujian asli.":
+    "Mode Latihan: audio boleh diputar ulang dan navigasi lebih longgar. Skor tetap dihitung."});
+  choice("#f-audio",function(v){S.audioSource=v});
+  $("#btn-test-audio").onclick=function(){playAudio("test.mp3",DATA.directions.test,true)};
+  $("#btn-test-mic").onclick=testMic;
+  $("#btn-start").onclick=function(){
+    S.name=$("#f-name").value.trim();S.contact=$("#f-contact").value.trim();
+    S.target=parseFloat($("#f-target").value);S.startedAt=Date.now();
+    var mb=$("#tb-mode");mb.hidden=false;mb.textContent=S.mode==="sim"?"Simulasi Asli":"Latihan";
+    directions("reading",function(){startReading()});
+  };
+}
+function testMic(){
+  var area=$("#mic-area");
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    area.innerHTML='<div class="notice">Browser ini tidak mendukung akses mikrofon. Gunakan Chrome/Edge/Safari terbaru, atau lanjutkan Speaking tanpa rekaman (tetap bisa dinilai mandiri).</div>';return;
+  }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    micStream=stream;
+    area.innerHTML='<p class="small">Mikrofon aktif. Bicaralah — bar di bawah harus bergerak:</p><div class="levelmeter"><div id="mic-level"></div></div>';
+    var ctx=new (window.AudioContext||window.webkitAudioContext)();
+    var src=ctx.createMediaStreamSource(stream);micAnalyser=ctx.createAnalyser();micAnalyser.fftSize=256;
+    src.connect(micAnalyser);var data=new Uint8Array(micAnalyser.frequencyBinCount);
+    (function loop(){if(!micAnalyser)return;micAnalyser.getByteTimeDomainData(data);
+      var peak=0;for(var i=0;i<data.length;i++)peak=Math.max(peak,Math.abs(data[i]-128));
+      var el=$("#mic-level");if(el)el.style.width=Math.min(100,peak*2.2)+"%";
+      micRAF=requestAnimationFrame(loop)})();
+  }).catch(function(){
+    S.speaking.noMic=true;
+    area.innerHTML='<div class="notice"><b>Mikrofon ditolak atau tidak ditemukan.</b> Periksa: (1) ikon gembok/kamera di bilah alamat → izinkan Mikrofon; (2) headphone/mikrofon terpasang dan tidak dipakai aplikasi lain; (3) muat ulang halaman lalu uji lagi. Anda tetap dapat melanjutkan — Speaking dikerjakan tanpa rekaman dan dinilai dengan rubrik mandiri.</div>';
+  });
+}
+function directions(section,next){
+  stopAudio();hideTimer();bottom("");
+  var names={reading:"Reading",listening:"Listening",writing:"Writing",speaking:"Speaking"};
+  setTop(names[section]+" — Directions","Dengarkan dan baca arahan berikut");
+  app.innerHTML='<section class="card"><h2>'+names[section]+' Section</h2>'+
+    '<p class="passage">'+esc(DATA.directions[section])+'</p>'+
+    '<div class="btnrow"><button class="btn" id="dir-play" type="button">▶ Dengarkan directions</button>'+
+    '<button class="btn primary" id="dir-next" type="button">Mulai '+names[section]+' →</button></div></section>';
+  $("#dir-play").onclick=function(){playAudio("directions-"+section+".mp3",DATA.directions[section],true)};
+  $("#dir-next").onclick=function(){stopAudio();next()};
+  if(S.mode==="sim")playAudio("directions-"+section+".mp3",DATA.directions[section],true);
+}
+
+/* ---------- Reading ---------- */
+var R={stage:"stage1",tasks:[],ti:0,deadline:0};
+function ctwBlanks(text){var out=[],re=/([A-Za-z]+)\[([A-Za-z]+)\]/g,m;while((m=re.exec(text)))out.push({given:m[1],ans:m[2]});return out}
+function readingStageScore(stage,tasks){
+  var correct=0,total=0;
+  tasks.forEach(function(t,ti){
+    if(t.type==="ctw"){ctwBlanks(t.text).forEach(function(b,bi){total++;
+      var v=(S.reading.answers[stage+"_"+ti+"_"+bi]||"").trim().toLowerCase();
+      if(v===b.ans.toLowerCase())correct++})}
+    else t.qs.forEach(function(q,qi){total++;if(S.reading.answers[stage+"_"+ti+"_"+qi]===q.a)correct++});
+  });
+  return{correct:correct,total:total};
+}
+function startReading(){
+  R.stage="stage1";R.tasks=DATA.reading.stage1;R.ti=0;
+  showTimer(30*60,function(){S.warnings.push("Waktu Reading habis (auto-submit)");directions("listening",startListening)});
+  renderReadingTask();
+}
+function renderReadingTask(){
+  var t=R.tasks[R.ti];
+  setTop("Reading",t.title+" · Tugas "+(R.ti+1)+" dari "+R.tasks.length+(R.stage==="stage1"?" · Tahap 1":" · Tahap 2"));
+  var pal=R.tasks.map(function(x,i){
+    var done=readingTaskDone(R.stage,x,i);
+    return '<button type="button" data-i="'+i+'" class="'+(i===R.ti?"cur":done?"done":"")+'">'+(i+1)+'</button>'}).join("");
+  var body="";
+  if(t.type==="ctw"){
+    var bi=-1;
+    var html=esc(t.text).replace(/([A-Za-z]+)\[([A-Za-z]+)\]/g,function(_,given){
+      bi++;var key=R.stage+"_"+R.ti+"_"+bi;
+      return given+'<input data-ctw="'+bi+'" value="'+esc(S.reading.answers[key]||"")+'" aria-label="Lengkapi kata: '+given+'..." autocomplete="off" autocapitalize="off" spellcheck="false">';
+    });
+    body='<p class="muted small">Lengkapi huruf yang hilang pada setiap kata. Ketik hanya huruf tambahannya.</p><p class="passage ctw">'+html+'</p>';
+  }else{
+    var qs=t.qs.map(function(q,qi){
+      var key=R.stage+"_"+R.ti+"_"+qi,sel=S.reading.answers[key];
+      return '<div class="reviewitem"><p><b>'+(qi+1)+'.</b> '+esc(q.q)+'</p><div class="opts">'+
+        q.opts.map(function(o,oi){return '<button type="button" class="opt'+(sel===oi?" sel":"")+'" data-q="'+qi+'" data-o="'+oi+'"><span class="letter">'+"ABCD"[oi]+'.</span><span>'+esc(o)+'</span></button>'}).join("")+
+        '</div></div>'}).join("");
+    body='<div class="split"><div><p class="passage">'+esc(t.text)+'</p></div><div>'+qs+'</div></div>';
+  }
+  app.innerHTML='<section class="card"><h2>'+esc(t.title)+'</h2><div class="palette" id="r-pal">'+pal+'</div>'+body+'</section>';
+  window.scrollTo(0,0);
+  $("#r-pal").addEventListener("click",function(e){var b=e.target.closest("button");if(b){R.ti=+b.dataset.i;renderReadingTask()}});
+  app.querySelectorAll("[data-ctw]").forEach(function(inp){
+    inp.addEventListener("input",function(){S.reading.answers[R.stage+"_"+R.ti+"_"+inp.dataset.ctw]=inp.value});
+  });
+  app.querySelectorAll(".opt").forEach(function(b){
+    b.onclick=function(){S.reading.answers[R.stage+"_"+R.ti+"_"+b.dataset.q]=+b.dataset.o;renderReadingTask()};
+  });
+  var last=R.ti===R.tasks.length-1;
+  bottom('<button class="btn" id="r-back" '+(R.ti===0?"disabled":"")+'>← Kembali</button><span class="sp"></span>'+
+    '<span class="small muted">'+(R.stage==="stage1"?"Tahap 1 dari 2":"Tahap 2 dari 2")+'</span>'+
+    (last?'<button class="btn primary" id="r-finish">'+(R.stage==="stage1"?"Selesai Tahap 1 →":"Selesai Reading →")+'</button>'
+         :'<button class="btn primary" id="r-next">Berikutnya →</button>'));
+  var bk=$("#r-back");if(bk)bk.onclick=function(){R.ti--;renderReadingTask()};
+  var nx=$("#r-next");if(nx)nx.onclick=function(){R.ti++;renderReadingTask()};
+  var fn=$("#r-finish");if(fn)fn.onclick=finishReadingStage;
+}
+function readingTaskDone(stage,t,ti){
+  if(t.type==="ctw")return ctwBlanks(t.text).every(function(_,bi){return(S.reading.answers[stage+"_"+ti+"_"+bi]||"").trim()});
+  return t.qs.every(function(_,qi){return S.reading.answers[stage+"_"+ti+"_"+qi]!==undefined});
+}
+function finishReadingStage(){
+  if(R.stage==="stage1"){
+    var sc=readingStageScore("stage1",DATA.reading.stage1);
+    S.reading.route=(sc.correct/sc.total>=0.6)?"upper":"lower";
+    R.stage=S.reading.route;R.tasks=DATA.reading[S.reading.route];R.ti=0;
+    app.innerHTML='<section class="card"><h2>Reading — Tahap 2</h2><p>Tahap 1 selesai. Lanjutkan ke tahap 2. Sisa waktu Reading tetap berjalan.</p>'+
+      '<div class="btnrow"><button class="btn primary" id="r-go">Lanjut Tahap 2 →</button></div></section>';
+    bottom("");$("#r-go").onclick=renderReadingTask;
+  }else{
+    hideTimer();directions("listening",startListening);
+  }
+}
+
+/* ---------- Listening ---------- */
+var L={stage:"stage1",units:[],ui:0,qi:0,played:{},answerTimer:null};
+function listeningUnits(tasks){
+  var units=[];
+  tasks.forEach(function(t,ti){
+    if(t.type==="choose")t.items.forEach(function(it,ii){units.push({kind:"choose",task:t,ti:ti,item:it,ii:ii})});
+    else units.push({kind:t.type,task:t,ti:ti});
+  });
+  return units;
+}
+function listeningStageScore(stage,tasks){
+  var correct=0,total=0;
+  tasks.forEach(function(t,ti){
+    if(t.type==="choose")t.items.forEach(function(it,ii){total++;if(S.listening.answers[stage+"_"+ti+"_"+ii]===it.a)correct++});
+    else t.qs.forEach(function(q,qi){total++;if(S.listening.answers[stage+"_"+ti+"_"+qi]===q.a)correct++});
+  });
+  return{correct:correct,total:total};
+}
+function startListening(){
+  L.stage="stage1";L.units=listeningUnits(DATA.listening.stage1);L.ui=0;L.qi=0;L.played={};
+  showTimer(29*60,function(){S.warnings.push("Waktu Listening habis (auto-submit)");stopAudio();directions("writing",startWriting)});
+  renderListeningUnit();
+}
+function clearAnswerTimer(){if(L.answerTimer)clearInterval(L.answerTimer);L.answerTimer=null}
+function renderListeningUnit(){
+  clearAnswerTimer();stopAudio();
+  var u=L.units[L.ui];if(!u){finishListeningStage();return}
+  var totalQ=L.units.reduce(function(n,x){return n+(x.kind==="choose"?1:x.task.qs.length)},0);
+  var doneQ=L.units.slice(0,L.ui).reduce(function(n,x){return n+(x.kind==="choose"?1:x.task.qs.length)},0)+(u.kind==="choose"?0:L.qi);
+  setTop("Listening",u.task.title+" · Soal "+(doneQ+1)+" dari "+totalQ+(L.stage==="stage1"?" · Tahap 1":" · Tahap 2"));
+  var isChoose=u.kind==="choose";
+  var audioFile=isChoose?u.item.audio:u.task.audio;
+  var script=isChoose?u.item.script:u.task.script;
+  var female=isChoose?(u.item.voice==="F"||u.item.voice==="F2"):true;
+  var unitKey=L.stage+"_"+L.ui;
+  var alreadyPlayed=!!L.played[unitKey];
+  var showQs=alreadyPlayed||S.mode==="lat";
+  var qHtml="";
+  if(isChoose){
+    var key=L.stage+"_"+u.ti+"_"+u.ii,sel=S.listening.answers[key];
+    qHtml='<p class="muted">Pilih respons terbaik untuk yang Anda dengar.</p><div class="opts">'+
+      u.item.opts.map(function(o,oi){return '<button type="button" class="opt'+(sel===oi?" sel":"")+'" data-o="'+oi+'" '+(showQs?"":"disabled")+'><span class="letter">'+"ABCD"[oi]+'.</span><span>'+esc(o)+'</span></button>'}).join("")+'</div>';
+  }else{
+    var q=u.task.qs[L.qi],k2=L.stage+"_"+u.ti+"_"+L.qi,sel2=S.listening.answers[k2];
+    qHtml='<p class="muted small">Pertanyaan '+(L.qi+1)+' dari '+u.task.qs.length+'</p><p><b>'+esc(q.q)+'</b></p><div class="opts">'+
+      q.opts.map(function(o,oi){return '<button type="button" class="opt'+(sel2===oi?" sel":"")+'" data-o="'+oi+'" '+(showQs?"":"disabled")+'><span class="letter">'+"ABCD"[oi]+'.</span><span>'+esc(o)+'</span></button>'}).join("")+'</div>';
+  }
+  app.innerHTML='<section class="card"><h2>'+esc(u.task.title)+'</h2>'+
+    '<div class="info" id="l-status">'+(alreadyPlayed?"Audio selesai diputar.":"Audio akan diputar "+(S.mode==="sim"?"satu kali. Dengarkan baik-baik.":"— tekan Putar, boleh diulang."))+'</div>'+
+    (S.mode==="lat"?'<div class="btnrow"><button class="btn" id="l-play" type="button">▶ Putar / Putar Ulang Audio</button></div>':"")+
+    '<div id="l-q">'+qHtml+'</div>'+
+    '<p class="small muted" id="l-count"></p></section>';
+  window.scrollTo(0,0);
+  function bindOpts(){
+    app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+      if(isChoose)S.listening.answers[L.stage+"_"+u.ti+"_"+u.ii]=+b.dataset.o;
+      else S.listening.answers[L.stage+"_"+u.ti+"_"+L.qi]=+b.dataset.o;
+      app.querySelectorAll(".opt").forEach(function(x){x.classList.toggle("sel",x===b)});
+      var nb=$("#l-next");if(nb)nb.disabled=false;
+    }});
+  }
+  bindOpts();
+  function afterAudio(){
+    L.played[unitKey]=true;
+    var st=$("#l-status");if(st)st.textContent="Audio selesai. Jawab pertanyaan berikut.";
+    app.querySelectorAll(".opt").forEach(function(b){b.disabled=false});
+    if(S.mode==="sim")startAnswerCountdown(isChoose?30:45);
+  }
+  function doPlay(){var st=$("#l-status");if(st)st.textContent="▶ Sedang memutar audio…";
+    playAudio(audioFile,script,female).then(afterAudio)}
+  var pb=$("#l-play");if(pb)pb.onclick=doPlay;
+  if(S.mode==="sim"&&!alreadyPlayed)setTimeout(doPlay,600);
+  var isLastQ=isChoose||L.qi===u.task.qs.length-1;
+  var answered=isChoose?S.listening.answers[L.stage+"_"+u.ti+"_"+u.ii]!==undefined
+                       :S.listening.answers[L.stage+"_"+u.ti+"_"+L.qi]!==undefined;
+  bottom((S.mode==="lat"&&!isChoose&&L.qi>0?'<button class="btn" id="l-back">← Pertanyaan Sebelumnya</button>':"")+
+    '<span class="sp"></span><span class="small muted">'+(S.mode==="sim"?"Audio sekali putar · tidak bisa kembali":"Mode Latihan")+'</span>'+
+    '<button class="btn primary" id="l-next" '+(answered?"":"disabled")+'>'+(isLastQ?(L.ui===L.units.length-1?(L.stage==="stage1"?"Selesai Tahap 1 →":"Selesai Listening →"):"Berikutnya →"):"Pertanyaan Berikutnya →")+'</button>');
+  var bk=$("#l-back");if(bk)bk.onclick=function(){L.qi--;renderListeningUnit()};
+  $("#l-next").onclick=nextListening;
+  function startAnswerCountdown(sec){
+    clearAnswerTimer();var end=Date.now()+sec*1000;
+    L.answerTimer=setInterval(function(){
+      var left=(end-Date.now())/1000,el=$("#l-count");
+      if(el)el.textContent="Jendela jawab: "+fmt(left);
+      if(left<=0){clearAnswerTimer();nextListening()}
+    },250);
+  }
+}
+function nextListening(){
+  clearAnswerTimer();stopAudio();
+  var u=L.units[L.ui];
+  if(u.kind!=="choose"&&L.qi<u.task.qs.length-1){L.qi++;renderListeningUnit();return}
+  L.ui++;L.qi=0;
+  if(L.ui>=L.units.length)finishListeningStage();else renderListeningUnit();
+}
+function finishListeningStage(){
+  clearAnswerTimer();stopAudio();
+  if(L.stage==="stage1"){
+    var sc=listeningStageScore("stage1",DATA.listening.stage1);
+    S.listening.route=(sc.correct/sc.total>=0.6)?"upper":"lower";
+    L.stage=S.listening.route;L.units=listeningUnits(DATA.listening[S.listening.route]);L.ui=0;L.qi=0;L.played={};
+    app.innerHTML='<section class="card"><h2>Listening — Tahap 2</h2><p>Tahap 1 selesai. Lanjutkan ke tahap 2; audio tetap sekali putar pada mode Simulasi Asli.</p>'+
+      '<div class="btnrow"><button class="btn primary" id="l-go">Lanjut Tahap 2 →</button></div></section>';
+    bottom("");setTop("Listening","Tahap 2");$("#l-go").onclick=renderListeningUnit;
+  }else{
+    hideTimer();directions("writing",startWriting);
+  }
+}
+
+/* ---------- Writing ---------- */
+var W={bi:0};
+function startWriting(){W.bi=0;showTimer(6*60,function(){S.warnings.push("Waktu Build a Sentence habis");renderEmail()});renderBuild()}
+function renderBuild(){
+  var items=DATA.writing.build,it=items[W.bi];
+  if(!S.writing.build[W.bi])S.writing.build[W.bi]=[];
+  var placed=S.writing.build[W.bi];
+  setTop("Writing","Build a Sentence · Soal "+(W.bi+1)+" dari "+items.length);
+  var shuffled=it.chunks.map(function(c,i){return{c:c,i:i}});
+  // deterministic shuffle per item
+  shuffled.sort(function(a,b){return((a.i*7+W.bi*3)%11)-((b.i*7+W.bi*3)%11)});
+  var pool=shuffled.filter(function(x){return placed.indexOf(x.i)<0});
+  app.innerHTML='<section class="card"><h2>Build a Sentence</h2>'+
+    '<p class="muted">Susun kata/frasa menjadi kalimat balasan yang gramatikal. Klik untuk memilih, klik lagi pada jawaban untuk mengembalikan.</p>'+
+    '<p class="passage">“'+esc(it.prompt)+'”</p>'+
+    '<div class="answerline" id="w-answer">'+(placed.length?placed.map(function(i){return '<button type="button" class="chip placed" data-i="'+i+'">'+esc(it.chunks[i])+'</button>'}).join(""):'<span class="muted small">Jawaban Anda muncul di sini…</span>')+'</div>'+
+    '<div class="chips" id="w-pool">'+pool.map(function(x){return '<button type="button" class="chip" data-i="'+x.i+'">'+esc(x.c)+'</button>'}).join("")+'</div></section>';
+  window.scrollTo(0,0);
+  $("#w-pool").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;placed.push(+b.dataset.i);renderBuild()});
+  $("#w-answer").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+    placed.splice(placed.indexOf(+b.dataset.i),1);renderBuild()});
+  bottom('<button class="btn" id="w-back" '+(W.bi===0?"disabled":"")+'>← Kembali</button><span class="sp"></span>'+
+    (W.bi===items.length-1?'<button class="btn primary" id="w-next">Lanjut: Write an Email →</button>'
+                          :'<button class="btn primary" id="w-next">Berikutnya →</button>'));
+  $("#w-back").onclick=function(){W.bi--;renderBuild()};
+  $("#w-next").onclick=function(){if(W.bi===items.length-1)renderEmail();else{W.bi++;renderBuild()}};
+}
+function wordCount(s){return (s.trim().match(/\S+/g)||[]).length}
+function renderEmail(){
+  stopTimer();var e=DATA.writing.email;
+  setTop("Writing","Write an Email · 7 menit");
+  app.innerHTML='<section class="card"><h2>Write an Email</h2>'+
+    '<p>'+esc(e.scenario)+'</p><p class="passage" style="white-space:pre-wrap">'+esc(e.task)+'</p>'+
+    '<textarea id="w-email" placeholder="Tulis email Anda di sini…" aria-label="Teks email">'+esc(S.writing.email)+'</textarea>'+
+    '<p class="wordcount"><span id="w-wc">'+wordCount(S.writing.email)+'</span> kata · <span id="w-saved">tersimpan otomatis saat mengetik</span></p></section>';
+  window.scrollTo(0,0);
+  var ta=$("#w-email");
+  ta.addEventListener("input",function(){S.writing.email=ta.value;$("#w-wc").textContent=wordCount(ta.value);
+    $("#w-saved").textContent="tersimpan otomatis "+new Date().toLocaleTimeString("id-ID")});
+  bottom('<span class="small muted">Email dinilai dari kelengkapan poin, organisasi, dan ketepatan bahasa.</span><span class="sp"></span>'+
+    '<button class="btn primary" id="w-next">Lanjut: Academic Discussion →</button>');
+  $("#w-next").onclick=renderDiscussion;
+  showTimer(7*60,function(){S.warnings.push("Waktu Write an Email habis");renderDiscussion()});
+}
+function renderDiscussion(){
+  stopTimer();var d=DATA.writing.discussion;
+  setTop("Writing","Write for an Academic Discussion · 10 menit");
+  app.innerHTML='<section class="card"><h2>Write for an Academic Discussion</h2>'+
+    '<div class="info"><b>Professor:</b> '+esc(d.professor)+'</div>'+
+    d.posts.map(function(p){return '<div class="reviewitem"><p><b>'+esc(p.name)+':</b> '+esc(p.text)+'</p></div>'}).join("")+
+    '<p class="muted small">Tulis tanggapan Anda. Sampaikan pendapat, tanggapi postingan mahasiswa, dan beri alasan/contoh. Disarankan minimal ±100 kata.</p>'+
+    '<textarea id="w-disc" placeholder="Tulis tanggapan Anda di sini…" aria-label="Teks diskusi akademik">'+esc(S.writing.discussion)+'</textarea>'+
+    '<p class="wordcount"><span id="w-wc">'+wordCount(S.writing.discussion)+'</span> kata · <span id="w-saved">tersimpan otomatis saat mengetik</span></p></section>';
+  window.scrollTo(0,0);
+  var ta=$("#w-disc");
+  ta.addEventListener("input",function(){S.writing.discussion=ta.value;$("#w-wc").textContent=wordCount(ta.value);
+    $("#w-saved").textContent="tersimpan otomatis "+new Date().toLocaleTimeString("id-ID")});
+  bottom('<span class="small muted">Setelah ini: Speaking. Siapkan mikrofon.</span><span class="sp"></span>'+
+    '<button class="btn primary" id="w-next">Selesai Writing → Speaking</button>');
+  $("#w-next").onclick=function(){hideTimer();directions("speaking",startSpeaking)};
+  showTimer(10*60,function(){S.warnings.push("Waktu Academic Discussion habis");hideTimer();directions("speaking",startSpeaking)});
+}
+
+/* ---------- Speaking ---------- */
+var SP={phase:"repeat",i:0,recorder:null,chunks:[],countId:null};
+function startSpeaking(){
+  SP.phase="repeat";SP.i=0;
+  var go=function(){renderSpeakingItem()};
+  if(micStream){go();return}
+  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+    var settled=false;
+    var fail=function(){if(settled)return;settled=true;S.speaking.noMic=true;S.warnings.push("Mikrofon tidak tersedia saat Speaking");go()};
+    setTimeout(fail,10000);
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){if(settled)return;settled=true;micStream=s;go()}).catch(fail);
+  }else{S.speaking.noMic=true;go()}
+}
+function renderSpeakingItem(){
+  stopAudio();bottom("");
+  var isRepeat=SP.phase==="repeat";
+  var items=isRepeat?DATA.speaking.repeat:DATA.speaking.interview;
+  var it=items[SP.i];
+  setTop("Speaking",(isRepeat?"Listen and Repeat":"Take an Interview")+" · "+(SP.i+1)+" dari "+items.length);
+  var recSec=isRepeat?(SP.i<3?8:SP.i<5?10:12):45;
+  app.innerHTML='<section class="card"><h2>'+(isRepeat?"Listen and Repeat":"Take an Interview")+'</h2>'+
+    '<p class="muted">'+(isRepeat?
+      "Dengarkan kalimatnya, lalu ulangi <b>persis</b> seperti yang Anda dengar setelah bunyi bip.":
+      "Dengarkan pertanyaan pewawancara, lalu jawab langsung tanpa waktu persiapan. Anda punya 45 detik.")+'</p>'+
+    (S.speaking.noMic?'<div class="notice">Mikrofon tidak aktif — jawaban tidak direkam. Tetap ucapkan jawaban dengan suara keras untuk latihan, lalu nilai dengan rubrik mandiri di akhir. Untuk mengaktifkan: izinkan mikrofon di pengaturan situs browser, lalu mulai ulang simulasi.</div>':"")+
+    '<div class="info" id="sp-status">Bersiap… audio akan diputar.</div>'+
+    '<div class="progressbar" style="margin-top:14px"><div id="sp-bar" style="width:100%"></div></div>'+
+    '<p class="wordcount kbd" id="sp-count"></p>'+
+    (S.mode==="lat"?'<div class="btnrow"><button class="btn" id="sp-replay" type="button">▶ Putar Ulang Audio (Latihan)</button></div>':"")+
+    '</section>';
+  window.scrollTo(0,0);
+  var started=false;
+  function beginRecording(){
+    if(started)return;started=true;
+    beep();
+    var st=$("#sp-status");
+    if(st)st.innerHTML='<span class="recdot"></span> '+(S.speaking.noMic?"Waktu menjawab berjalan (tanpa rekaman)…":"Merekam… bicaralah sekarang.");
+    SP.chunks=[];
+    if(micStream&&window.MediaRecorder){
+      try{
+        SP.recorder=new MediaRecorder(micStream);
+        SP.recorder.ondataavailable=function(e){if(e.data.size)SP.chunks.push(e.data)};
+        SP.recorder.onstop=function(){
+          var blob=new Blob(SP.chunks,{type:SP.recorder.mimeType||"audio/webm"});
+          S.speaking.recordings[(isRepeat?"repeat-":"interview-")+(SP.i+1)]={url:URL.createObjectURL(blob),blob:blob};
+        };
+        SP.recorder.start();
+      }catch(e){SP.recorder=null}
+    }
+    var end=Date.now()+recSec*1000;
+    bottom('<span class="small muted">'+(isRepeat?"Ulangi kalimat persis seperti yang didengar.":"Jawab dengan alasan dan contoh.")+'</span><span class="sp"></span>'+
+      '<button class="btn primary" id="sp-stop">'+(isRepeat?"Selesai →":"Selesai Menjawab →")+'</button>');
+    $("#sp-stop").onclick=finishSpeakingItem;
+    SP.countId=setInterval(function(){
+      var left=(end-Date.now())/1000,el=$("#sp-count"),bar=$("#sp-bar");
+      if(el)el.textContent="Sisa waktu menjawab: "+fmt(left);
+      if(bar)bar.style.width=Math.max(0,left/recSec*100)+"%";
+      if(left<=0)finishSpeakingItem();
+    },200);
+  }
+  var rp=$("#sp-replay");if(rp)rp.onclick=function(){if(!started)playAudio(it.audio,isRepeat?it.text:it.q,!isRepeat)};
+  setTimeout(function(){
+    var st=$("#sp-status");if(st)st.textContent="▶ Memutar audio…";
+    playAudio(it.audio,isRepeat?it.text:it.q,!isRepeat).then(function(){
+      var st2=$("#sp-status");if(st2)st2.textContent="Audio selesai. Bersiap menjawab…";
+      setTimeout(beginRecording,700);
+    });
+  },600);
+}
+function beep(){
+  try{var ctx=new (window.AudioContext||window.webkitAudioContext)();
+    var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;g.gain.value=0.15;
+    o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+0.25);}catch(e){}
+}
+function finishSpeakingItem(){
+  if(SP.countId)clearInterval(SP.countId);SP.countId=null;
+  if(SP.recorder&&SP.recorder.state!=="inactive"){try{SP.recorder.stop()}catch(e){}}
+  SP.recorder=null;bottom("");
+  var items=SP.phase==="repeat"?DATA.speaking.repeat:DATA.speaking.interview;
+  SP.i++;
+  if(SP.i<items.length){renderSpeakingItem();return}
+  if(SP.phase==="repeat"){SP.phase="interview";SP.i=0;
+    app.innerHTML='<section class="card"><h2>Take an Interview</h2><p>Bagian Listen and Repeat selesai. Berikutnya 4 pertanyaan interview, masing-masing 45 detik tanpa persiapan.</p>'+
+    '<div class="btnrow"><button class="btn primary" id="sp-go">Mulai Interview →</button></div></section>';
+    setTop("Speaking","Take an Interview");$("#sp-go").onclick=renderSpeakingItem;
+  }else{
+    S.finishedAt=Date.now();hideTimer();renderRubric();
+  }
+}
+
+/* ---------- Rubrik mandiri Writing & Speaking ---------- */
+var RUBRIC={
+ email:{title:"Write an Email",criteria:["Kelengkapan tiga poin tugas","Organisasi & kesopanan (register formal)","Kosakata","Grammar & ejaan"]},
+ discussion:{title:"Academic Discussion",criteria:["Pendapat jelas & menanggapi kedua mahasiswa","Pengembangan ide (alasan + contoh)","Organisasi paragraf & kohesi","Kosakata akademik & grammar"]},
+ speaking:{title:"Speaking (Repeat + Interview)",criteria:["Ketepatan mengulang kalimat","Kelancaran & pengucapan","Kosakata & grammar saat menjawab","Koherensi & pengembangan jawaban interview"]}
+};
+function rubricSelect(group,idx){
+  var v=S.rubric[group][idx]||3;
+  return '<select data-rubric="'+group+'" data-idx="'+idx+'" aria-label="Skor rubrik">'+
+    [1,2,3,4,5].map(function(n){return '<option value="'+n+'"'+(n===v?" selected":"")+'>'+n+'</option>'}).join("")+'</select>';
+}
+function renderRubric(){
+  bottom("");setTop("Penilaian Mandiri","Writing & Speaking — rubrik 1–5");
+  var recHtml=Object.keys(S.speaking.recordings).sort().map(function(k){
+    return '<div class="reviewitem"><p><b>'+esc(k)+'</b></p><audio controls src="'+S.speaking.recordings[k].url+'"></audio></div>'}).join("");
+  function groupHtml(g,extra){
+    return '<h3>'+RUBRIC[g].title+'</h3>'+(extra||"")+'<div class="rubric">'+
+      RUBRIC[g].criteria.map(function(c,i){return '<div class="row"><span>'+esc(c)+'</span>'+rubricSelect(g,i)+'</div>'}).join("")+'</div>';
+  }
+  app.innerHTML='<section class="card"><h1>Penilaian Mandiri</h1>'+
+    '<p class="muted">Reading, Listening, dan Build a Sentence dinilai otomatis. Untuk Email, Discussion, dan Speaking, nilai diri Anda dengan jujur memakai skala 1 (sangat lemah) sampai 5 (sangat baik) — band estimasi dihitung dari rubrik ini. Contoh jawaban baik tersedia di pembahasan setelah laporan.</p>'+
+    groupHtml("email",'<details><summary>Lihat teks email Anda ('+wordCount(S.writing.email)+' kata)</summary><p class="passage">'+esc(S.writing.email||"(kosong)")+'</p></details>')+
+    groupHtml("discussion",'<details><summary>Lihat teks diskusi Anda ('+wordCount(S.writing.discussion)+' kata)</summary><p class="passage">'+esc(S.writing.discussion||"(kosong)")+'</p></details>')+
+    groupHtml("speaking",recHtml?'<details><summary>Putar ulang rekaman Speaking</summary>'+recHtml+'</details>':'<p class="small muted">Tidak ada rekaman (mikrofon tidak aktif). Nilai berdasarkan ingatan Anda saat menjawab.</p>')+
+    '<div class="btnrow"><button class="btn primary" id="rb-done">Lihat Laporan Skor →</button></div></section>';
+  window.scrollTo(0,0);
+  app.querySelectorAll("[data-rubric]").forEach(function(sel){
+    sel.onchange=function(){S.rubric[sel.dataset.rubric][sel.dataset.idx]=+sel.value};
+    S.rubric[sel.dataset.rubric][sel.dataset.idx]=+sel.value;
+  });
+  $("#rb-done").onclick=function(){computeScores();renderReport();sendResult()};
+}
+
+/* ---------- Skor ---------- */
+function pctToBand(p){
+  var table=[[0.92,6],[0.85,5.5],[0.76,5],[0.66,4.5],[0.56,4],[0.46,3.5],[0.36,3],[0.26,2.5],[0.16,2],[0.08,1.5],[0,1]];
+  for(var i=0;i<table.length;i++)if(p>=table[i][0])return table[i][1];
+  return 1;
+}
+function rubricAvg(g){var vals=RUBRIC[g].criteria.map(function(_,i){return S.rubric[g][i]||3});
+  return vals.reduce(function(a,b){return a+b},0)/vals.length}
+function rubricToBand(avg){return Math.min(6,Math.max(1,Math.round((avg*1.2)*2)/2))}
+function buildScore(){
+  var correct=0;DATA.writing.build.forEach(function(it,i){
+    var placed=(S.writing.build[i]||[]).map(function(x){return it.chunks[x]});
+    if(JSON.stringify(placed)===JSON.stringify(it.answer))correct++;
+  });
+  return{correct:correct,total:DATA.writing.build.length};
+}
+function categoryStats(){
+  var cats={};
+  function add(cat,ok){if(!cats[cat])cats[cat]={correct:0,total:0};cats[cat].total++;if(ok)cats[cat].correct++}
+  [["stage1",DATA.reading.stage1],[S.reading.route,DATA.reading[S.reading.route]]].forEach(function(pair){
+    var stage=pair[0];pair[1].forEach(function(t,ti){
+      var cat="Reading: "+t.title.split("—")[0].trim();
+      if(t.type==="ctw")ctwBlanks(t.text).forEach(function(b,bi){
+        add(cat,(S.reading.answers[stage+"_"+ti+"_"+bi]||"").trim().toLowerCase()===b.ans.toLowerCase())});
+      else t.qs.forEach(function(q,qi){add(cat,S.reading.answers[stage+"_"+ti+"_"+qi]===q.a)});
+    });
+  });
+  [["stage1",DATA.listening.stage1],[S.listening.route,DATA.listening[S.listening.route]]].forEach(function(pair){
+    var stage=pair[0];pair[1].forEach(function(t,ti){
+      var cat="Listening: "+t.title.split("—")[0].trim();
+      if(t.type==="choose")t.items.forEach(function(it,ii){add(cat,S.listening.answers[stage+"_"+ti+"_"+ii]===it.a)});
+      else t.qs.forEach(function(q,qi){add(cat,S.listening.answers[stage+"_"+ti+"_"+qi]===q.a)});
+    });
+  });
+  var bs=buildScore();cats["Writing: Build a Sentence"]={correct:bs.correct,total:bs.total};
+  return cats;
+}
+function countBlankWrong(){
+  var correct=0,wrong=0,blank=0;
+  function tally(sel,ans){if(sel===undefined||sel===""||sel===null)blank++;else if(sel===ans)correct++;else wrong++}
+  [["stage1",DATA.reading.stage1],[S.reading.route,DATA.reading[S.reading.route]]].forEach(function(pair){
+    pair[1].forEach(function(t,ti){
+      if(t.type==="ctw")ctwBlanks(t.text).forEach(function(b,bi){
+        tally((S.reading.answers[pair[0]+"_"+ti+"_"+bi]||"").trim().toLowerCase()||undefined,b.ans.toLowerCase())});
+      else t.qs.forEach(function(q,qi){tally(S.reading.answers[pair[0]+"_"+ti+"_"+qi],q.a)});
+    });
+  });
+  [["stage1",DATA.listening.stage1],[S.listening.route,DATA.listening[S.listening.route]]].forEach(function(pair){
+    pair[1].forEach(function(t,ti){
+      if(t.type==="choose")t.items.forEach(function(it,ii){tally(S.listening.answers[pair[0]+"_"+ti+"_"+ii],it.a)});
+      else t.qs.forEach(function(q,qi){tally(S.listening.answers[pair[0]+"_"+ti+"_"+qi],q.a)});
+    });
+  });
+  DATA.writing.build.forEach(function(it,i){
+    var placed=S.writing.build[i]||[];
+    if(!placed.length)blank++;
+    else if(JSON.stringify(placed.map(function(x){return it.chunks[x]}))===JSON.stringify(it.answer))correct++;
+    else wrong++;
+  });
+  return{correct:correct,wrong:wrong,blank:blank};
+}
+function computeScores(){
+  var r1=readingStageScore("stage1",DATA.reading.stage1),
+      r2=readingStageScore(S.reading.route,DATA.reading[S.reading.route]);
+  var l1=listeningStageScore("stage1",DATA.listening.stage1),
+      l2=listeningStageScore(S.listening.route,DATA.listening[S.listening.route]);
+  var rPct=(r1.correct+r2.correct)/(r1.total+r2.total);
+  var lPct=(l1.correct+l2.correct)/(l1.total+l2.total);
+  var rBand=pctToBand(rPct),lBand=pctToBand(lPct);
+  if(S.reading.route==="lower")rBand=Math.min(rBand,4.5);else rBand=Math.max(rBand,3);
+  if(S.listening.route==="lower")lBand=Math.min(lBand,4.5);else lBand=Math.max(lBand,3);
+  var bs=buildScore();
+  var wBand=Math.round((pctToBand(bs.correct/bs.total)*0.3+rubricToBand(rubricAvg("email"))*0.3+rubricToBand(rubricAvg("discussion"))*0.4)*2)/2;
+  var sBand=rubricToBand(rubricAvg("speaking"));
+  var overall=Math.round(((rBand+lBand+wBand+sBand)/4)*2)/2;
+  var comparable={6:118,5.5:110,5:102,4.5:94,4:84,3.5:72,3:60,2.5:48,2:36,1.5:24,1:12}[overall];
+  S.scores={reading:rBand,listening:lBand,writing:wBand,speaking:sBand,overall:overall,comparable:comparable,
+    rRaw:{correct:r1.correct+r2.correct,total:r1.total+r2.total},
+    lRaw:{correct:l1.correct+l2.correct,total:l1.total+l2.total},buildRaw:bs};
+  return S.scores;
+}
+function makeSuggestions(){
+  var cats=categoryStats(),out=[];
+  var sorted=Object.keys(cats).map(function(k){return{k:k,p:cats[k].correct/cats[k].total}}).sort(function(a,b){return a.p-b.p});
+  var tips={
+    "Reading: Complete the Words":"Latih vocabulary akademik dan morfologi kata (awalan/akhiran) — kerjakan Complete the Words berwaktu 1 menit per paragraf.",
+    "Reading: Read in Daily Life":"Latih membaca teks fungsional (email, pengumuman, jadwal) dan cari detail spesifik dengan scanning.",
+    "Reading: Read an Academic Passage":"Latih menemukan gagasan utama dan inferensi pada passage ±200 kata; buat ringkasan 1 kalimat per paragraf.",
+    "Listening: Listen and Choose a Response":"Latih respons pragmatik: kenali fungsi ujaran (permintaan, saran, tawaran) sebelum memilih jawaban.",
+    "Listening: Listen to a Conversation":"Latih mencatat masalah, saran, dan keputusan akhir dalam percakapan kampus.",
+    "Listening: Listen to an Announcement":"Latih menangkap detail pengumuman: waktu, tempat, syarat, dan pengecualian.",
+    "Listening: Listen to an Academic Talk":"Latih note-taking kuliah pendek: gagasan utama, contoh, dan kesimpulan pembicara.",
+    "Writing: Build a Sentence":"Latih pola kalimat kompleks: klausa nomina (where/how/that), relative clause, dan reported speech."
+  };
+  sorted.slice(0,3).forEach(function(x){if(x.p<0.85&&tips[x.k])out.push("Fokus "+x.k+" ("+Math.round(x.p*100)+"% benar): "+tips[x.k])});
+  var cwb=countBlankWrong();
+  if(cwb.blank>=5)out.push("Ada "+cwb.blank+" soal kosong. Pada ujian asli tidak ada penalti tebakan — selalu isi jawaban, dan atur tempo per tugas.");
+  if(wordCount(S.writing.discussion)<100)out.push("Academic Discussion Anda "+wordCount(S.writing.discussion)+" kata (disarankan ≥100). Latih kerangka: pendapat → alasan → contoh → tanggapan ke mahasiswa lain → kesimpulan.");
+  if(wordCount(S.writing.email)<60)out.push("Email Anda cukup singkat ("+wordCount(S.writing.email)+" kata). Pastikan ketiga poin tugas tercakup dengan kalimat lengkap dan sopan.");
+  if(rubricAvg("speaking")<3.5)out.push("Speaking perlu dilatih harian: shadowing kalimat 8–12 detik dan menjawab pertanyaan interview 45 detik dengan struktur pendapat–alasan–contoh.");
+  if(S.scores.overall<S.target)out.push("Band estimasi "+String(S.scores.overall).replace(".",",")+" masih di bawah target "+String(S.target).replace(".",",")+". Prioritaskan section terlemah pada siklus latihan berikutnya, lalu ulangi simulasi penuh.");
+  else out.push("Band estimasi sudah mencapai target "+String(S.target).replace(".",",")+". Pertahankan dengan simulasi berkala dan perhalus section terlemah.");
+  return out;
+}
+function makeReview(){
+  var sc=S.scores,cwb=countBlankWrong();
+  var secs=[["Reading",sc.reading],["Listening",sc.listening],["Writing",sc.writing],["Speaking",sc.speaking]];
+  var weakest=secs.slice().sort(function(a,b){return a[1]-b[1]})[0];
+  return "Simulasi iBT Set 2 ("+(S.mode==="sim"?"Simulasi Asli":"Latihan")+"): band estimasi overall "+sc.overall+
+    " (padanan kasar 0–120: ±"+sc.comparable+"). Reading "+sc.reading+" ("+sc.rRaw.correct+"/"+sc.rRaw.total+
+    ", rute "+S.reading.route+"), Listening "+sc.listening+" ("+sc.lRaw.correct+"/"+sc.lRaw.total+", rute "+S.listening.route+
+    "), Writing "+sc.writing+" (Build a Sentence "+sc.buildRaw.correct+"/"+sc.buildRaw.total+"), Speaking "+sc.speaking+
+    ". Section terlemah: "+weakest[0]+". Benar "+cwb.correct+", salah "+cwb.wrong+", kosong "+cwb.blank+
+    " dari item yang dinilai otomatis. Target band "+S.target+".";
+}
+
+/* ---------- Laporan & pembahasan ---------- */
+function bandStr(b){return String(b).replace(".",",")}
+function cefr(b){return b>=6?"C2":b>=5?"C1":b>=4?"B2":b>=3?"B1":b>=2?"A2":"A1"}
+function renderReport(){
+  bottom("");setTop("Laporan Skor","Simulasi TOEFL iBT Set 2 selesai");
+  var sc=S.scores,sug=makeSuggestions(),cwb=countBlankWrong();
+  var dur=S.finishedAt&&S.startedAt?Math.round((S.finishedAt-S.startedAt)/1000):0;
+  app.innerHTML='<section class="card"><h1>Laporan Skor Estimasi</h1>'+
+    '<p class="muted">'+(S.name?esc(S.name)+" · ":"")+(S.mode==="sim"?"Mode Simulasi Asli":"Mode Latihan")+' · durasi '+fmt(dur)+' · audio '+(S.audioSource==="mp3"?"MP3":"TTS")+'</p>'+
+    '<div class="bandgrid">'+
+      [["Reading",sc.reading,sc.rRaw.correct+"/"+sc.rRaw.total+" benar · rute "+S.reading.route],
+       ["Listening",sc.listening,sc.lRaw.correct+"/"+sc.lRaw.total+" benar · rute "+S.listening.route],
+       ["Writing",sc.writing,"Build a Sentence "+sc.buildRaw.correct+"/"+sc.buildRaw.total+" + rubrik mandiri"],
+       ["Speaking",sc.speaking,"Rubrik mandiri"],
+       ["Overall",sc.overall,"CEFR ±"+cefr(sc.overall)+" · padanan kasar 0–120: ±"+sc.comparable]
+      ].map(function(x){return '<div class="bandbox"><div class="muted small">'+x[0]+'</div><div class="b">'+bandStr(x[1])+'</div><div class="small muted">'+x[2]+'</div></div>'}).join("")+
+    '</div>'+
+    '<p>Target Anda: band <b>'+bandStr(S.target)+'</b> — '+(sc.overall>=S.target?"tercapai pada simulasi ini.":"belum tercapai, selisih "+bandStr(Math.round((S.target-sc.overall)*2)/2)+" band.")+'</p>'+
+    '<p class="small muted">Ini <b>estimasi latihan</b>, bukan skor resmi ETS. Writing (Email &amp; Discussion) dan Speaking dihitung dari rubrik mandiri Anda; pada ujian resmi keduanya dinilai penilai terlatih/AI ETS.</p>'+
+    (S.warnings.length?'<div class="notice"><b>Catatan selama simulasi:</b><ul>'+S.warnings.map(function(w){return "<li>"+esc(w)+"</li>"}).join("")+'</ul></div>':"")+
+    '<h3>Review</h3><p>'+esc(makeReview())+'</p>'+
+    '<h3>Saran tindak lanjut</h3><ul>'+sug.map(function(s){return "<li>"+esc(s)+"</li>"}).join("")+'</ul>'+
+    '<div class="info" id="send-status">Mengirim hasil ke Studio…</div>'+
+    '<div class="btnrow"><button class="btn" id="btn-resend" type="button">Kirim Ulang ke Studio</button>'+
+    '<button class="btn" id="btn-csv" type="button">⬇ Unduh Error Log (CSV)</button>'+
+    '<button class="btn primary" id="btn-review" type="button">Lihat Pembahasan ↓</button></div>'+
+    '</section><div id="review-area"></div>';
+  window.scrollTo(0,0);
+  updateSendStatus();
+  $("#btn-resend").onclick=function(){sendResult(true)};
+  $("#btn-csv").onclick=downloadCSV;
+  $("#btn-review").onclick=function(){renderReview();$("#review-area").scrollIntoView({behavior:"smooth"})};
+}
+function optReview(q,sel){
+  return '<div class="opts">'+q.opts.map(function(o,oi){
+    var cls=oi===q.a?"opt correct":(sel===oi?"opt wrong":"opt");
+    return '<div class="'+cls+'"><span class="letter">'+"ABCD"[oi]+'.</span><span>'+esc(o)+(oi===q.a?" ✓":"")+(sel===oi&&oi!==q.a?" ← jawaban Anda":"")+'</span></div>'}).join("")+'</div>'+
+    '<p class="small muted">'+esc(q.why)+'</p>';
+}
+function tagFor(sel,ans){
+  if(sel===undefined||sel===""||sel===null)return '<span class="tag blank">Kosong</span>';
+  return sel===ans?'<span class="tag ok">Benar</span>':'<span class="tag no">Salah</span>';
+}
+function renderReview(){
+  var html='<section class="card"><h2>Pembahasan</h2><p class="muted small">Transkrip Listening dan contoh jawaban baik Writing/Speaking hanya ditampilkan setelah simulasi selesai.</p>';
+  // Reading
+  html+='<h3>Reading</h3>';
+  [["stage1",DATA.reading.stage1,"Tahap 1"],[S.reading.route,DATA.reading[S.reading.route],"Tahap 2 ("+S.reading.route+")"]].forEach(function(pair){
+    var stage=pair[0];
+    pair[1].forEach(function(t,ti){
+      html+='<details><summary>'+esc(pair[2])+' — '+esc(t.title)+'</summary>';
+      if(t.type==="ctw"){
+        var blanks=ctwBlanks(t.text);
+        html+='<p class="passage">'+esc(t.text.replace(/\[([A-Za-z]+)\]/g,"$1"))+'</p>';
+        blanks.forEach(function(b,bi){
+          var v=(S.reading.answers[stage+"_"+ti+"_"+bi]||"").trim();
+          html+='<div class="reviewitem">'+tagFor(v.toLowerCase()||undefined,b.ans.toLowerCase())+
+            ' <b>'+esc(b.given+b.ans)+'</b> — jawaban Anda: '+esc(v?b.given+v:"(kosong)")+
+            '<br><span class="small muted">'+esc(t.why[bi]||"")+'</span></div>'});
+      }else{
+        html+='<p class="passage">'+esc(t.text)+'</p>';
+        t.qs.forEach(function(q,qi){
+          var sel=S.reading.answers[stage+"_"+ti+"_"+qi];
+          html+='<div class="reviewitem">'+tagFor(sel,q.a)+'<p><b>'+(qi+1)+'.</b> '+esc(q.q)+'</p>'+optReview(q,sel)+'</div>'});
+      }
+      html+='</details>';
+    });
+  });
+  // Listening
+  html+='<h3>Listening (dengan transkrip)</h3>';
+  [["stage1",DATA.listening.stage1,"Tahap 1"],[S.listening.route,DATA.listening[S.listening.route],"Tahap 2 ("+S.listening.route+")"]].forEach(function(pair){
+    var stage=pair[0];
+    pair[1].forEach(function(t,ti){
+      html+='<details><summary>'+esc(pair[2])+' — '+esc(t.title)+'</summary>';
+      if(t.type==="choose"){
+        t.items.forEach(function(it,ii){
+          var sel=S.listening.answers[stage+"_"+ti+"_"+ii];
+          html+='<div class="reviewitem">'+tagFor(sel,it.a)+'<p class="passage">“'+esc(it.script)+'”</p>'+
+            '<audio controls src="assets/audio/'+it.audio+'"></audio>'+optReview(it,sel)+'</div>'});
+      }else{
+        html+='<audio controls src="assets/audio/'+t.audio+'"></audio><p class="passage">'+esc(t.script)+'</p>';
+        t.qs.forEach(function(q,qi){
+          var sel=S.listening.answers[stage+"_"+ti+"_"+qi];
+          html+='<div class="reviewitem">'+tagFor(sel,q.a)+'<p><b>'+(qi+1)+'.</b> '+esc(q.q)+'</p>'+optReview(q,sel)+'</div>'});
+      }
+      html+='</details>';
+    });
+  });
+  // Writing
+  html+='<h3>Writing</h3><details><summary>Build a Sentence — kunci &amp; penjelasan</summary>';
+  DATA.writing.build.forEach(function(it,i){
+    var placed=(S.writing.build[i]||[]).map(function(x){return it.chunks[x]});
+    var ok=JSON.stringify(placed)===JSON.stringify(it.answer);
+    html+='<div class="reviewitem">'+(placed.length?(ok?'<span class="tag ok">Benar</span>':'<span class="tag no">Salah</span>'):'<span class="tag blank">Kosong</span>')+
+      '<p>“'+esc(it.prompt)+'”<br><b>Kunci:</b> '+esc(it.answer.join(" "))+
+      (placed.length&&!ok?'<br><b>Jawaban Anda:</b> '+esc(placed.join(" ")):"")+
+      '<br><span class="small muted">'+esc(it.why)+'</span></p></div>'});
+  html+='</details>';
+  html+='<details><summary>Write an Email — teks Anda &amp; contoh jawaban baik</summary>'+
+    '<p><b>Teks Anda ('+wordCount(S.writing.email)+' kata):</b></p><p class="passage">'+esc(S.writing.email||"(kosong)")+'</p>'+
+    '<p><b>Contoh jawaban baik:</b></p><p class="passage">'+esc(DATA.writing.email.sample)+'</p>'+
+    '<ul>'+DATA.writing.email.points.map(function(p){return "<li>"+esc(p)+"</li>"}).join("")+'</ul></details>';
+  html+='<details><summary>Academic Discussion — teks Anda &amp; contoh jawaban baik</summary>'+
+    '<p><b>Teks Anda ('+wordCount(S.writing.discussion)+' kata):</b></p><p class="passage">'+esc(S.writing.discussion||"(kosong)")+'</p>'+
+    '<p><b>Contoh jawaban baik:</b></p><p class="passage">'+esc(DATA.writing.discussion.sample)+'</p>'+
+    '<ul>'+DATA.writing.discussion.points.map(function(p){return "<li>"+esc(p)+"</li>"}).join("")+'</ul></details>';
+  // Speaking
+  html+='<h3>Speaking</h3><details><summary>Listen and Repeat — kalimat &amp; rekaman Anda</summary>';
+  DATA.speaking.repeat.forEach(function(it,i){
+    var rec=S.speaking.recordings["repeat-"+(i+1)];
+    html+='<div class="reviewitem"><p><b>'+(i+1)+'.</b> '+esc(it.text)+'</p>'+
+      '<audio controls src="assets/audio/'+it.audio+'"></audio>'+
+      (rec?'<p class="small muted">Rekaman Anda:</p><audio controls src="'+rec.url+'"></audio> '+
+        '<a class="btn" download="speaking-repeat-'+(i+1)+'.webm" href="'+rec.url+'">⬇ Unduh rekaman</a>'
+        :'<p class="small muted">Tidak ada rekaman.</p>')+'</div>'});
+  html+='</details><details><summary>Take an Interview — pertanyaan, rekaman &amp; poin jawaban baik</summary>';
+  DATA.speaking.interview.forEach(function(it,i){
+    var rec=S.speaking.recordings["interview-"+(i+1)];
+    html+='<div class="reviewitem"><p><b>'+(i+1)+'.</b> '+esc(it.q)+'</p>'+
+      '<audio controls src="assets/audio/'+it.audio+'"></audio>'+
+      (rec?'<p class="small muted">Rekaman Anda:</p><audio controls src="'+rec.url+'"></audio> '+
+        '<a class="btn" download="speaking-interview-'+(i+1)+'.webm" href="'+rec.url+'">⬇ Unduh rekaman</a>'
+        :'<p class="small muted">Tidak ada rekaman.</p>')+
+      '<ul>'+it.points.map(function(p){return "<li>"+esc(p)+"</li>"}).join("")+'</ul></div>'});
+  html+='</details></section>';
+  $("#review-area").innerHTML=html;
+}
+function downloadCSV(){
+  var rows=[["section","kategori","soal","jawaban_anda","kunci","status","pembahasan"]];
+  function push(sec,cat,soal,anda,kunci,status,why){rows.push([sec,cat,soal,anda,kunci,status,why])}
+  [["stage1",DATA.reading.stage1],[S.reading.route,DATA.reading[S.reading.route]]].forEach(function(pair){
+    pair[1].forEach(function(t,ti){
+      if(t.type==="ctw")ctwBlanks(t.text).forEach(function(b,bi){
+        var v=(S.reading.answers[pair[0]+"_"+ti+"_"+bi]||"").trim();
+        push("Reading",t.title,b.given+"___",v?b.given+v:"",b.given+b.ans,!v?"kosong":(v.toLowerCase()===b.ans.toLowerCase()?"benar":"salah"),t.why[bi]||"")});
+      else t.qs.forEach(function(q,qi){var sel=S.reading.answers[pair[0]+"_"+ti+"_"+qi];
+        push("Reading",t.title,q.q,sel===undefined?"":"ABCD"[sel]+". "+q.opts[sel],"ABCD"[q.a]+". "+q.opts[q.a],
+          sel===undefined?"kosong":(sel===q.a?"benar":"salah"),q.why)});
+    });
+  });
+  [["stage1",DATA.listening.stage1],[S.listening.route,DATA.listening[S.listening.route]]].forEach(function(pair){
+    pair[1].forEach(function(t,ti){
+      if(t.type==="choose")t.items.forEach(function(it,ii){var sel=S.listening.answers[pair[0]+"_"+ti+"_"+ii];
+        push("Listening",t.title,it.script,sel===undefined?"":"ABCD"[sel]+". "+it.opts[sel],"ABCD"[it.a]+". "+it.opts[it.a],
+          sel===undefined?"kosong":(sel===it.a?"benar":"salah"),it.why)});
+      else t.qs.forEach(function(q,qi){var sel=S.listening.answers[pair[0]+"_"+ti+"_"+qi];
+        push("Listening",t.title,q.q,sel===undefined?"":"ABCD"[sel]+". "+q.opts[sel],"ABCD"[q.a]+". "+q.opts[q.a],
+          sel===undefined?"kosong":(sel===q.a?"benar":"salah"),q.why)});
+    });
+  });
+  DATA.writing.build.forEach(function(it,i){
+    var placed=(S.writing.build[i]||[]).map(function(x){return it.chunks[x]});
+    push("Writing","Build a Sentence",it.prompt,placed.join(" "),it.answer.join(" "),
+      !placed.length?"kosong":(JSON.stringify(placed)===JSON.stringify(it.answer)?"benar":"salah"),it.why)});
+  var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));
+  a.download="error-log-ibt-set-2.csv";a.click();
+}
+
+/* ---------- Kirim ke Studio via Supabase ---------- */
+var sendQueue=[],sendAttempts=0;
+function studioConfig(){
+  var c=window.TOEFL_STUDIO_CONFIG||{};
+  var url=c.supabaseUrl||c.url||c.SUPABASE_URL||"";
+  var key=c.supabaseAnonKey||c.anonKey||c.supabaseKey||c.key||c.SUPABASE_ANON_KEY||"";
+  return{url:String(url).replace(/\/+$/,""),key:key};
+}
+function buildPayload(){
+  var sc=S.scores,cwb=countBlankWrong();
+  return{
+    attempt_id:S.attemptId,
+    finished_at:new Date(S.finishedAt||Date.now()).toISOString(),
+    participant_name:S.name||null,
+    participant_contact:S.contact||null,
+    test_type:"iBT",
+    set_name:"iBT Set 2",
+    mode:S.mode==="sim"?"Simulasi Asli":"Latihan",
+    audio_source:S.audioSource==="mp3"?"MP3":"TTS",
+    total_score:sc.overall,
+    section_scores:{reading:sc.reading,listening:sc.listening,writing:sc.writing,speaking:sc.speaking,
+      overall:sc.overall,comparable_0_120:sc.comparable,cefr:cefr(sc.overall),
+      reading_route:S.reading.route,listening_route:S.listening.route},
+    correct:cwb.correct,wrong:cwb.wrong,blank:cwb.blank,
+    duration_seconds:S.finishedAt&&S.startedAt?Math.round((S.finishedAt-S.startedAt)/1000):0,
+    warnings:S.warnings,
+    category_stats:categoryStats(),
+    answers:{reading:S.reading.answers,listening:S.listening.answers,
+      writing:{build:S.writing.build,email:S.writing.email,discussion:S.writing.discussion},
+      rubric:S.rubric},
+    review:makeReview(),
+    suggestions:makeSuggestions().join("\n"),
+    target_score:S.target,
+    user_agent:navigator.userAgent
+  };
+}
+function updateSendStatus(){
+  var el=$("#send-status");if(!el)return;
+  var msg={idle:"Hasil belum dikirim ke Studio.",
+    sending:"Mengirim hasil ke Studio…",
+    sent:"✓ Hasil terkirim ke Studio. Pengelola dapat membaca record, review, dan saran Anda di sana.",
+    queued:"Hasil masuk antrean kirim ulang (attempt_id sama, tidak akan dobel). Periksa koneksi lalu tekan Kirim Ulang.",
+    noconfig:"Konfigurasi Studio (../toefl/config.js) belum tersedia di alamat ini, jadi hasil belum terkirim. Unduh Error Log CSV sebagai cadangan, atau tekan Kirim Ulang setelah konfigurasi terpasang."}[S.sendState]||"";
+  el.textContent=msg+(S.sendError&&S.sendState==="queued"?" ("+S.sendError+")":"");
+}
+function sendResult(manual){
+  var cfg=studioConfig();
+  if(!cfg.url||!cfg.key){S.sendState="noconfig";updateSendStatus();return}
+  var payload=sendQueue[0]||buildPayload();
+  if(!sendQueue.length)sendQueue.push(payload);
+  S.sendState="sending";updateSendStatus();
+  fetch(cfg.url+"/rest/v1/simulation_results",{
+    method:"POST",
+    headers:{"apikey":cfg.key,"Authorization":"Bearer "+cfg.key,
+      "Content-Type":"application/json","Prefer":"return=minimal"},
+    body:JSON.stringify(payload)
+  }).then(function(r){
+    if(r.ok||r.status===409){sendQueue.shift();S.sendState="sent";S.sendError="";updateSendStatus()}
+    else return r.text().then(function(t){throw new Error("HTTP "+r.status+" "+t.slice(0,140))});
+  }).catch(function(err){
+    S.sendState="queued";S.sendError=String(err&&err.message||err);updateSendStatus();
+    sendAttempts++;
+    if(sendAttempts<=4&&!manual)setTimeout(function(){sendResult()},Math.min(30000,3000*Math.pow(2,sendAttempts)));
+  });
+}
+
+/* Konfigurasi bersama Studio (di repo: ../toefl/config.js -> window.TOEFL_STUDIO_CONFIG).
+   Dimuat dinamis agar halaman tetap jalan bila file belum terpasang. */
+(function(){try{var s=document.createElement("script");
+  s.src=["..","toefl","config.js"].join("/");
+  s.onerror=function(){/* konfigurasi belum tersedia; status ditampilkan di laporan */};
+  document.head.appendChild(s);}catch(e){}})();
+
+renderCheckin();
+})();
+
+</script>
+</body>
+</html>
