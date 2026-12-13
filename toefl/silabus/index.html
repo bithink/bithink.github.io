@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Silabus Pelatihan TOEFL — Paket ITP + iBT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f5; --surface:#ffffff; --surface2:#f7fafb; --ink:#16233a; --muted:#54657c;
+  --line:#d7e0e8; --teal:#0b7285; --teal-soft:#e0f2f5; --plum:#5f4bb6; --plum-soft:#ece9fa;
+  --amber:#b97d10; --amber-soft:#fdf0d5; --good:#1c7c4d; --good-soft:#e2f4e9;
+  --bad:#b3372f; --bad-soft:#fbe7e5; --navy:#12263f; --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d141f;--surface:#16202f;--surface2:#1a2637;--ink:#e8eef6;--muted:#a7b6c9;
+  --line:#2a3a50;--teal:#3fc1d4;--teal-soft:#12333d;--plum:#b3a6f2;--plum-soft:#2a2450;
+  --amber:#f0bc55;--amber-soft:#3d2f10;--good:#5fd598;--good-soft:#123527;
+  --bad:#ff9d94;--bad-soft:#40201d;--navy:#0a1626;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Public Sans",system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.2;margin:0}
+h2{font-size:clamp(1.55rem,4vw,2.1rem);margin-bottom:.4rem}
+h3{font-size:1.18rem;margin:1.4rem 0 .5rem}
+p{margin:.5rem 0}
+a{color:var(--teal)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:40px;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 70px}
+.mono{font-family:"IBM Plex Mono",monospace}
+.muted{color:var(--muted)} .small{font-size:.88rem}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.02em}
+.tag.ibt{background:var(--teal-soft);color:var(--teal)}
+.tag.itp{background:var(--plum-soft);color:var(--plum)}
+.tag.warn{background:var(--amber-soft);color:var(--amber)}
+
+/* hero */
+.hero{background:var(--navy);color:#eef4fa;margin:0 -18px;padding:38px 18px 30px}
+.hero .inner{max-width:1120px;margin:0 auto}
+.hero h1{font-size:clamp(1.9rem,5.5vw,3rem);max-width:16ch}
+.hero p{color:#bcd0e4;max-width:68ch}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero .chips span{border:1px solid #33506f;border-radius:999px;padding:5px 12px;font-size:.85rem;color:#d7e6f5}
+.hero .chips b{color:#ffd97a}
+
+/* nav */
+nav.toc{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+nav.toc .row{display:flex;flex-wrap:wrap;gap:6px;max-width:1120px;margin:0 auto}
+nav.toc a{text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;padding:7px 13px;font-size:.86rem;font-weight:600;min-height:36px;display:inline-flex;align-items:center}
+nav.toc a:hover{border-color:var(--teal);color:var(--teal)}
+@media(max-width:760px){nav.toc{position:static}}
+
+section{padding-top:42px}
+.lede{color:var(--muted);max-width:72ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+.card h3{margin-top:0}
+.callout{border:1px solid var(--line);background:var(--surface2);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.callout.amber{background:var(--amber-soft);border-color:transparent}
+.callout.teal{background:var(--teal-soft);border-color:transparent}
+ul.tight{margin:.4rem 0;padding-left:1.2rem} ul.tight li{margin:.3rem 0}
+ol.tight{margin:.4rem 0;padding-left:1.3rem} ol.tight li{margin:.3rem 0}
+
+/* tables */
+.tbl{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;font-size:.93rem;margin:16px 0}
+.tbl th,.tbl td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:break-word;hyphens:auto}
+select{max-width:100%}
+.tbl th{background:var(--surface2);font-weight:700}
+.tbl tr:last-child td{border-bottom:none}
+@media(max-width:640px){.tbl{font-size:.85rem}.tbl th,.tbl td{padding:8px}}
+
+/* tabs & accordions */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.tabs button{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700}
+.tabs button[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (prefers-color-scheme:dark){.tabs button[aria-selected="true"]{background:var(--teal);color:#06222a;border-color:var(--teal)}}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:10px 0;padding:0 18px}
+details summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px;display:flex;align-items:center;gap:8px}
+details .body{padding:0 0 16px}
+
+/* quiz */
+.qset{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0}
+.qset>h3{margin-top:0}
+.passage{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;font-size:.97rem}
+.q{margin:18px 0;padding-top:14px;border-top:1px dashed var(--line)}
+.q:first-of-type{border-top:none}
+.q .stem{font-weight:600;margin-bottom:8px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px}
+.opts button:hover{border-color:var(--teal)}
+.opts button.sel{border-color:var(--teal);background:var(--teal-soft);font-weight:600}
+.opts button.right{border-color:var(--good);background:var(--good-soft)}
+.opts button.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.feedback{display:none;margin-top:10px;border-radius:10px;padding:10px 14px;font-size:.92rem}
+.feedback.show{display:block}
+.feedback.ok{background:var(--good-soft)} .feedback.no{background:var(--bad-soft)}
+.btn{background:var(--teal);color:#fff;border:none;border-radius:10px;padding:10px 18px;font-weight:700;min-height:44px}
+@media (prefers-color-scheme:dark){.btn{color:#06222a}}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn.plum{background:var(--plum);color:#fff}
+@media (prefers-color-scheme:dark){.btn.plum{color:#171233}}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.score{font-weight:800}
+input.blank{width:110px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);min-height:40px}
+input.blank.right{border-color:var(--good);background:var(--good-soft)}
+input.blank.wrong{border-color:var(--bad);background:var(--bad-soft)}
+textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);padding:12px}
+.chipbank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chipbank button{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:600}
+.chipbank button.used{opacity:.35}
+.built{min-height:48px;border:1px dashed var(--line);border-radius:10px;padding:10px 14px;background:var(--surface2);font-weight:600}
+.timer{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.05rem}
+select,input[type="text"]{border:1px solid var(--line);border-radius:10px;background:var(--surface2);padding:9px 12px;min-height:44px}
+label.f{display:block;font-weight:600;font-size:.9rem;margin:10px 0 4px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kbd{font-family:"IBM Plex Mono",monospace;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:.88em}
+.src{font-size:.85rem;color:var(--muted)}
+.checklist{list-style:none;padding:0;margin:.6rem 0}
+.checklist li{padding:8px 0 8px 34px;position:relative;border-bottom:1px dashed var(--line)}
+.checklist li:last-child{border-bottom:none}
+.checklist li::before{content:"✓";position:absolute;left:4px;top:8px;width:20px;height:20px;border-radius:6px;
+  background:var(--good-soft);color:var(--good);font-weight:800;text-align:center;line-height:20px;font-size:.8rem}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:.9rem}
+@media print{
+  nav.toc,.btn,.btnrow,.tabs,button{display:none!important}
+  body{background:#fff} .hero{background:#fff;color:#000} .hero p{color:#333}
+  details{border:none} section{padding-top:20px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="inner">
+    <p style="margin:0 0 8px"><span class="tag ibt">TOEFL iBT · format 2026</span> <span class="tag itp">TOEFL ITP</span></p>
+    <h1>Paket pelatihan TOEFL: silabus, cara penyampaian &amp; latihan</h1>
+    <p>Satu paket untuk dua jalur. <b style="color:#fff">iBT</b> untuk aplikasi eksternal (universitas/beasiswa luar negeri), <b style="color:#fff">ITP</b> untuk kebutuhan institusional di Indonesia (penempatan, kelulusan, jalur internal, sebagian beasiswa). Format iBT di halaman ini mengikuti perubahan ETS yang berlaku sejak <b style="color:#fff">21 Januari 2026</b> — bukan format lama.</p>
+    <div class="chips">
+      <span>iBT: <b>±90 menit</b> · skor <b>1–6</b></span>
+      <span>ITP Level 1: <b>140 soal · 115 menit</b> · skor <b>310–677</b></span>
+      <span>3 opsi durasi program</span>
+      <span>Latihan interaktif + kunci terpisah</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Daftar isi">
+  <div class="row">
+    <a href="#jalur">Pilih jalur</a><a href="#format">Format &amp; skor</a><a href="#silabus">Silabus</a>
+    <a href="#penyampaian">Cara penyampaian</a><a href="#latihan-itp">Latihan ITP</a><a href="#latihan-ibt">Latihan iBT</a>
+    <a href="#strategi">Strategi</a><a href="#vocab">Vocabulary &amp; grammar</a><a href="#rubrik">Rubrik</a>
+    <a href="#errorlog">Error log</a><a href="#kunci">Kunci jawaban</a><a href="#sumber">Sumber</a><a href="#simulasi-online">Simulasi online gratis</a>
+  </div>
+</nav>
+
+<section id="jalur">
+  <h2>1 · Tentukan dulu tesnya, baru silabusnya</h2>
+  <p class="lede">Kesalahan paling mahal adalah berlatih format yang salah. ETS menegaskan ITP <b>bukan pengganti iBT</b>: skor ITP pada prinsipnya berlaku untuk institusi penyelenggara, sedangkan iBT dikirim ke institusi pilihan peserta. Minta peserta membawa dokumen syarat resmi (jenis tes, skor total, minimum per section, masa berlaku, deadline) pada sesi konsultasi awal.</p>
+
+  <table class="tbl">
+    <tr><th style="width:22%">Aspek</th><th><span class="tag ibt">iBT 2026</span></th><th><span class="tag itp">ITP</span></th></tr>
+    <tr><td><b>Penyelenggara</b></td><td>ETS; daftar sendiri, tes di authorized test center atau Home Edition dengan proctor manusia</td><td>Institusi/lembaga mitra; di Indonesia melalui jaringan resmi IIEF/ETS Authorized Test Center — cek status resmi lembaga sebelum membayar</td></tr>
+    <tr><td><b>Keterampilan</b></td><td>Reading, Listening, Writing, Speaking</td><td>Listening, Structure, Reading (Speaking terpisah, hanya versi digital)</td></tr>
+    <tr><td><b>Bentuk soal</b></td><td>Adaptif (Reading/Listening), pilihan ganda, isian kata, susun kalimat, menulis, berbicara direkam</td><td>Pilihan ganda</td></tr>
+    <tr><td><b>Durasi</b></td><td>Base time ±90 menit; sediakan ±2 jam termasuk arahan; tanpa istirahat terjadwal</td><td>Level 1: 115 menit · Level 2: 70 menit · Speaking ±15 menit tambahan</td></tr>
+    <tr><td><b>Skor</b></td><td>1–6 per section &amp; overall (langkah 0,5); comparable 0–120 selama transisi</td><td>Level 1: 310–677 · Level 2: 200–500 · Speaking 31–68</td></tr>
+    <tr><td><b>Kegunaan</b></td><td>Admisi universitas luar negeri, beasiswa, sebagian visa/lisensi/kerja yang eksplisit menerimanya; ETS menyebut diterima 13.500+ institusi di 160+ negara</td><td>Placement, monitoring progres, exit/kelulusan, pathway internal, dokumentasi beasiswa tertentu</td></tr>
+    <tr><td><b>Masa berlaku</b></td><td>2 tahun</td><td>2 tahun</td></tr>
+    <tr><td><b>Lulus/gagal</b></td><td>Tidak ada dari ETS — institusi tujuan yang menetapkan syarat</td><td>Tidak ada dari ETS — institusi yang menetapkan syarat</td></tr>
+  </table>
+  <p class="src">Sumber: <a href="https://www.ets.org/toefl/test-takers/ibt/about/content.html">ETS — TOEFL iBT Test Content</a> (diverifikasi 13 Des 2026); <a href="https://www.in.ets.org/toefl/itp/test-content.html">ETS — TOEFL ITP Test Content</a>.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Konteks Indonesia: contoh LPDP</h3>
+      <p>Sebagai ilustrasi — <b>bukan patokan universal</b> — ringkasan Buku Panduan LPDP 2026 kategori umum menyebut: S2 dalam negeri ITP 500 atau iBT 61 (skala lama); S3 dalam negeri ITP 530 atau iBT 70; S2 luar negeri iBT 80 (ITP tidak tercantum); S3 luar negeri iBT 94 (ITP tidak tercantum).</p>
+      <p class="small muted">Kategori afirmasi dan program lain berbeda, dan kampus tujuan bisa mensyaratkan lebih tinggi termasuk minimum per section. Selalu cek booklet resmi terbaru. Untuk kerja/CPNS/BUMN/kampus tidak ada satu skor nasional tunggal — ikuti pengumuman instansi periode berjalan.</p>
+      <p class="src">Ringkasan panduan: <a href="https://tryoutmu.com/blog/skor-toefl-untuk-lpdp">Tryoutmu</a>, <a href="https://akademibahasa.sch.id/tes-toefl-untuk-beasiswa-dalam-dan-luar-negeri/">Akademi Bahasa</a> (indeks, 13 Des 2026).</p>
+    </div>
+    <div class="card">
+      <h3>Waspadai tiga hal</h3>
+      <ul class="tight">
+        <li><b>“TOEFL prediction / TOEFL-like / EPT lokal”</b> berguna sebagai latihan, tetapi bukan sertifikat resmi ETS/IIEF dan umumnya tidak bisa dipakai untuk berkas yang mensyaratkan tes resmi.</li>
+        <li><b>TOEFL Essentials:</b> sumber akhir 2026 tidak sepakat soal statusnya. Jangan jadikan jalur utama kecuali institusi tujuan menyatakan tertulis masih menerimanya dan ketersediaan pendaftaran terkonfirmasi di akun ETS.</li>
+        <li><b>Materi pra-2026</b> (passage 700 kata, integrated speaking/writing) masih berguna untuk bahasa akademik umum, tetapi strategi dan simulasi iBT harus memakai format baru. Periksa edisi Official Guide.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="format">
+  <h2>2 · Format &amp; skor</h2>
+  <h3><span class="tag ibt">iBT</span> Format resmi sejak 21 Januari 2026</h3>
+  <p class="lede">Urutan kini <b>Reading – Listening – Writing – Speaking</b>. Reading dan Listening <b>adaptif dua tahap</b>: performa modul pertama menentukan kesulitan modul kedua (lower/upper). Modul kedua terasa lebih sulit bisa berarti routing ke jalur upper — bukan tanda gagal. Kerjakan modul pertama akurat dan stabil.</p>
+  <table class="tbl">
+    <tr><th>#</th><th>Section</th><th>Jenis tugas</th><th>Item ditampilkan*</th><th>Base time</th></tr>
+    <tr><td>1</td><td><b>Reading</b></td><td>Complete the Words · Read in Daily Life · Read an Academic Passage</td><td>50</td><td>±30 mnt</td></tr>
+    <tr><td>2</td><td><b>Listening</b></td><td>Listen and Choose a Response · Conversation · Announcement · Academic Talk</td><td>47</td><td>±29 mnt</td></tr>
+    <tr><td>3</td><td><b>Writing</b></td><td>Build a Sentence (10) · Write an Email (7 mnt) · Academic Discussion (10 mnt)</td><td>12</td><td>±23 mnt</td></tr>
+    <tr><td>4</td><td><b>Speaking</b></td><td>Listen and Repeat (7 kalimat) · Take an Interview (4 × ±45 detik)</td><td>11</td><td>±8 mnt</td></tr>
+  </table>
+  <p class="small muted">*ETS menyatakan waktu dan jumlah item dapat bervariasi karena adaptif; base time belum termasuk arahan. Catatan boleh dibuat (kertas buram di test center; whiteboard transparan di rumah). Jika peserta tidak menyelesaikan minimal satu soal di tiap section, tes tidak dinilai. Sumber sekunder yang membaca spesifikasi ETS menyebut item yang dinilai 35 per section Reading/Listening, selebihnya termasuk item uji coba — angka ini tidak tampil di halaman ringkas ETS, jadi latih peserta menghadapi semua item tanpa menebak mana yang unscored.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Skor baru 1–6 &amp; CEFR</h3>
+      <p>Empat section dan overall dilaporkan <b>1–6 dalam langkah 0,5</b>. Overall = rata-rata empat section, dibulatkan ke setengah band terdekat (mis. 5,25 → 5,5). Selama transisi dua tahun setelah Januari 2026, laporan juga memuat <b>comparable overall 0–120</b> — peserta tidak perlu mengonversi sendiri. Skor tersedia di akun ETS 3 hari setelah tes, berlaku 2 tahun.</p>
+      <p><span class="tag ibt">6 = C2</span> <span class="tag ibt">5–5,5 = C1</span> <span class="tag ibt">4–4,5 = B2</span> <span class="tag ibt">3–3,5 = B1</span> <span class="tag ibt">2–2,5 = A2</span> <span class="tag ibt">1–1,5 = A1</span></p>
+      <label class="f" for="bandSel">Lihat padanan band dengan skala lama (tabel comparability ETS)</label>
+      <select id="bandSel"></select>
+      <p id="bandOut" style="margin-top:10px"></p>
+      <p class="src">Ini tabel <i>comparability</i> untuk membaca syarat lama, bukan rumus konversi pasti per peserta. Bila institusi masih menulis syarat 0–120, bandingkan dengan comparable score di laporan resmi dan konfirmasi ke institusi. Sumber: <a href="https://www.ets.org/toefl/test-takers/ibt/scores/understand-scores.html">ETS — Understand Your Scores</a>.</p>
+    </div>
+    <div class="card">
+      <h3>Yang berubah dari format lama</h3>
+      <ul class="tight">
+        <li><b>Reading:</b> 2 passage ±700 kata → teks pendek beragam + Complete the Words, adaptif.</li>
+        <li><b>Listening:</b> lecture/conversation panjang → ujaran-respons, conversation, announcement, talk pendek; audio diputar sekali.</li>
+        <li><b>Speaking:</b> 4 tugas integrated + prep time → Listen and Repeat + Interview, tanpa persiapan khusus.</li>
+        <li><b>Writing:</b> Integrated Writing hilang → Build a Sentence + Email + Academic Discussion.</li>
+        <li><b>Inti latihan baru:</b> kecepatan memproses teks/audio pendek, vocabulary dalam konteks, respons pragmatik kampus, kalimat gramatikal, email 7 menit, diskusi 10 menit, mengulang kalimat persis, interview 45 detik spontan.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3><span class="tag itp">ITP</span> Format &amp; skala</h3>
+  <table class="tbl">
+    <tr><th>Level</th><th>Section</th><th>Soal</th><th>Waktu</th><th>Skala section</th><th>Total</th></tr>
+    <tr><td rowspan="3"><b>Level 1</b><br><span class="muted small">intermediate–advanced</span></td><td>Listening Comprehension</td><td>50</td><td>35 mnt</td><td>31–68</td><td rowspan="3"><b>310–677</b><br><span class="muted small">140 soal · 115 mnt</span></td></tr>
+    <tr><td>Structure and Written Expression</td><td>40</td><td>25 mnt</td><td>31–68</td></tr>
+    <tr><td>Reading Comprehension</td><td>50</td><td>55 mnt</td><td>31–67</td></tr>
+    <tr><td rowspan="3"><b>Level 2</b><br><span class="muted small">high beginner–intermediate</span></td><td>Listening Comprehension</td><td>30</td><td>22 mnt</td><td>20–50</td><td rowspan="3"><b>200–500</b><br><span class="muted small">95 soal · 70 mnt</span></td></tr>
+    <tr><td>Structure and Written Expression</td><td>25</td><td>17 mnt</td><td>20–50</td></tr>
+    <tr><td>Reading and Vocabulary</td><td>40</td><td>31 mnt</td><td>20–50</td></tr>
+    <tr><td><b>Speaking</b> <span class="muted small">(opsional, digital)</span></td><td colspan="2">Read aloud + 2 independent + 1 integrated (4 tugas)</td><td>±15 mnt</td><td>31–68</td><td>terpisah</td></tr>
+  </table>
+  <p class="small muted">Semua section inti pilihan ganda, tersedia kertas/digital. Pemetaan CEFR minimum ETS (Level 1): <b>A2 = 343 · B1 = 433 · B2 = 543 · C1 = 620</b>. Gunakan CEFR sebagai jangkar perencanaan lintas tes, <b>bukan</b> konversi resmi ITP↔iBT — ETS tidak menerbitkan konversi langsung. Peserta ITP yang kuat di pilihan ganda belum tentu siap iBT karena tes inti ITP tidak menguji writing/speaking produktif.</p>
+  <p class="src">Sumber: <a href="https://www.in.ets.org/toefl/itp/test-content.html">ETS ITP Test Content</a>; <a href="https://www.ets.org/content/dam/ets-org/de/pdfs/toeic/mapping-cefr-toefl-itp-test.pdf">ETS Mapping TOEFL ITP to CEFR (PDF)</a>.</p>
+</section>
+
+<section id="silabus">
+  <h2>3 · Silabus materi</h2>
+  <p class="lede">Pilih durasi berdasarkan <b>gap skor</b>, bukan kalender semata. Asumsi: kelas kecil 6–12 peserta (speaking/writing butuh feedback individual), plus self-study harian. Persentase waktu adalah titik awal — sesuaikan dengan hasil diagnostic, section terlemah mendapat porsi lebih.</p>
+
+  <h3>Level peserta berdasarkan target (jangkar CEFR)</h3>
+  <table class="tbl">
+    <tr><th>Level program</th><th>Profil masuk</th><th>Target khas*</th><th>Fokus utama</th></tr>
+    <tr><td><b>Fondasi</b> A2→B1</td><td>ITP &lt;433 / iBT &lt;3</td><td>ITP 433–480 / iBT 3–3,5</td><td>2.000 kata frekuensi tinggi, grammar inti, listening kalimat pendek, teks fungsional, kalimat sederhana akurat</td></tr>
+    <tr><td><b>Intermediate</b> B1→B2</td><td>ITP 433–542 / iBT 3–4</td><td>ITP 500–550 / iBT 4–4,5</td><td>AWL sublist awal, struktur kompleks, inferensi, note-taking, email &amp; diskusi terstruktur, interview 45 detik</td></tr>
+    <tr><td><b>Upper-intermediate</b> B2 solid</td><td>ITP 543–619 / iBT 4–4,5</td><td>ITP 550–600 / iBT 4,5–5</td><td>Kecepatan &amp; konsistensi, vocabulary akademik lanjutan, paraphrase, elaborasi, minimisasi error berulang</td></tr>
+    <tr><td><b>Advanced</b> B2→C1</td><td>ITP ≥580 / iBT ≥4,5</td><td>ITP 620+ / iBT 5–5,5</td><td>Presisi leksikal, nuansa register, inferensi sulit, fluency, editing mandiri</td></tr>
+  </table>
+  <p class="small muted">*Contoh perencanaan; target resmi selalu dari institusi tujuan.</p>
+
+  <h3>Tiga opsi program</h3>
+  <div class="tabs" role="tablist" aria-label="Opsi durasi program">
+    <button role="tab" aria-selected="true" data-prog="intensif">Intensif · 2 minggu</button>
+    <button role="tab" aria-selected="false" data-prog="reguler">Reguler · 1 bulan</button>
+    <button role="tab" aria-selected="false" data-prog="komprehensif">Komprehensif · 2–3 bulan</button>
+  </div>
+  <div id="progPanel" class="card" style="margin-top:12px"></div>
+  <p class="small muted">Pembagian waktu awal jalur iBT: Reading 25% · Listening 25% · Writing 25% · Speaking 20% · strategi/review 5% (di luar mock penuh). Jalur ITP: Listening 35% · Structure 30% · Reading 35%. Vocabulary/grammar/pronunciation disisipkan di dalam section terkait (±15 menit per pertemuan), bukan blok terpisah berbulan-bulan.</p>
+
+  <h3>Silabus per pertemuan — Reguler 1 bulan (jalur iBT, 12 × 2 jam)</h3>
+  <p class="small muted">Untuk jalur ITP, ganti blok Writing/Speaking dengan Structure dan Reading passage panjang; urutan modulnya sama. Ketuk tiap pertemuan untuk isi dan cara penyampaiannya.</p>
+  <div id="meetings"></div>
+
+  <h3>Urutan modul dari fondasi sampai simulasi</h3>
+  <ol class="tight">
+    <li><b>Modul 0 — Orientasi &amp; diagnosis:</b> format, target tertulis, diagnostic berwaktu, error log, rencana belajar.</li>
+    <li><b>Modul 1 — Fondasi bahasa:</b> grammar inti + vocabulary + bunyi, selalu ditempelkan ke tugas tes.</li>
+    <li><b>Modul 2 — Strategi per tipe tugas:</b> satu per satu, untimed → timed ringan.</li>
+    <li><b>Modul 3 — Integrasi &amp; kecepatan:</b> set campuran, modul adaptif-style (iBT) / section penuh (ITP), feedback dan retry.</li>
+    <li><b>Modul 4 — Simulasi &amp; taper:</b> full mock kondisi resmi, review mendalam, perbaiki 2–3 kelemahan teratas, simulasi terakhir 3–7 hari sebelum tes resmi, lalu ringan.</li>
+  </ol>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Materi per section — <span class="tag ibt">iBT 2026</span></h3>
+      <ul class="tight">
+        <li><b>Reading:</b> Complete the Words (prediksi part of speech + morfologi + collocation), Daily Life (jenis teks, tujuan, angka/syarat), Academic Passage ±200 kata (peta paragraf, fakta vs inferensi, vocabulary in context).</li>
+        <li><b>Listening:</b> Choose a Response (fungsi ujaran &amp; pragmatik), Conversation/Announcement (siapa–di mana–masalah–keputusan), Academic Talk ±175–250 kata (sinyal struktur, definisi, contoh, sikap).</li>
+        <li><b>Writing:</b> Build a Sentence (subjek–verba, pertanyaan tidak langsung), Email 7 menit (salam–tujuan–3 poin–penutup, register sopan), Academic Discussion 10 menit (posisi + 2 alasan + contoh + tanggapan, ≥100 kata).</li>
+        <li><b>Speaking:</b> Listen and Repeat (chunk makna, function words, ritme), Interview 45 detik (jawaban langsung → alasan → contoh → penutup, mulai dalam 1–2 detik).</li>
+      </ul>
+      <p class="small muted">Rincian panjang teks/waktu per tugas dirangkum dari spesifikasi ETS oleh sumber sekunder — panduan latihan, bukan janji setiap form identik.</p>
+    </div>
+    <div class="card">
+      <h3>Materi per section — <span class="tag itp">ITP</span></h3>
+      <ul class="tight">
+        <li><b>Listening:</b> short conversation (inferensi, idiom, saran, negasi, who/where/what next), long conversation, talk/lecture (gagasan utama, detail, tujuan, inferensi).</li>
+        <li><b>Structure:</b> 15–20 pola berfrekuensi tinggi — agreement, tense, passive, clause, gerund/infinitive, comparison, article, preposition, word form, parallel, pronoun. Dua bentuk: melengkapi kalimat &amp; menemukan kesalahan tertulis.</li>
+        <li><b>Reading:</b> skimming gagasan utama, scanning detail, vocabulary in context, pronoun reference, inferensi, tujuan penulis, organisasi teks. Patokan Level 1: ±1 menit/soal termasuk membaca passage.</li>
+      </ul>
+      <h3>Fondasi lintas section</h3>
+      <ul class="tight">
+        <li><b>Vocabulary:</b> kata frekuensi tinggi → Academic Word List (570 word families, ±10% token teks akademik). Ajarkan per word family + collocation, bukan daftar arti semata. Beban realistis 15–25 kata baru/hari dengan retrieval.</li>
+        <li><b>Grammar inti:</b> pola kalimat &amp; klausa, agreement, tense/aspect, modal, passive, gerund/infinitive, relative &amp; noun clause, conditional, comparison, articles, preposisi, parallel structure, word order pertanyaan.</li>
+        <li><b>Pronunciation:</b> bunyi yang mengubah makna, word &amp; sentence stress, intonasi, linking/reduksi (dikenali, tidak wajib diproduksi), chunking. Tujuan <i>intelligibility</i>, bukan aksen native.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="penyampaian">
+  <h2>4 · Cara penyampaian</h2>
+  <p class="lede">Program efektif = <b>diagnosis → target &amp; gap → siklus input–strategi–latihan terbimbing–drill berwaktu–feedback–retry → simulasi berkala</b>. Bukan ceramah grammar panjang lalu tryout di akhir.</p>
+
+  <div class="card">
+    <h3>Pola satu pertemuan 2 jam</h3>
+    <table class="tbl" style="margin:8px 0">
+      <tr><th style="width:90px">Menit</th><th>Aktivitas</th><th style="width:34%">Catatan pengajar</th></tr>
+      <tr><td class="mono">0–10</td><td>Retrieval vocabulary (kuis/flashcard aktif)</td><td>Ingat dulu sebelum lihat jawaban</td></tr>
+      <tr><td class="mono">10–20</td><td>Review homework &amp; error log</td><td>Angkat 2–3 error terbanyak</td></tr>
+      <tr><td class="mono">20–40</td><td>Input singkat + model (<i>think-aloud</i>)</td><td>Input ≤20% waktu; tunjukkan mengapa opsi salah</td></tr>
+      <tr><td class="mono">40–70</td><td>Guided practice per tipe tugas</td><td>Pair work; pengajar berkeliling</td></tr>
+      <tr><td class="mono">70–95</td><td>Timed drill</td><td>Kondisi mendekati tes: audio sekali, timer terlihat</td></tr>
+      <tr><td class="mono">95–115</td><td>Feedback spesifik + <b>retry segera</b></td><td>Tanpa retry, feedback hanya komentar</td></tr>
+      <tr><td class="mono">115–120</td><td>Exit ticket: 5 soal retrieval + 1 kalimat refleksi error</td><td>Briefing homework</td></tr>
+    </table>
+  </div>
+
+  <div class="grid3">
+    <div class="card"><h3>Diagnostic &amp; gap analysis</h3><p>Satu set representatif per section berwaktu + cek vocabulary + sampel speaking/writing. Laporkan sebagai profil per section + tipe kesalahan, bukan satu angka. Gap tertulis dipecah jadi subtarget per section dan 3 penyebab terbesar; tinjau ulang tiap mid-test. Peserta dengan gap &gt;1 band iBT / &gt;70 poin ITP jangan dimasukkan kelas intensif singkat dengan janji lulus.</p></div>
+    <div class="card"><h3>Spaced retrieval</h3><p>Meta-analisis 48 eksperimen (3.411 peserta) menemukan manfaat medium-to-large dari praktik L2 yang disebar. Jadwal praktis: belajar hari 0, retrieval hari <b>1, 3, 7, 14, 30</b> (flashcard/Anki atau kuis kelas). Mengingat aktif lebih kuat daripada membaca ulang.</p><p class="src">Kim &amp; Webb (2022), diringkas <a href="https://eflcafe.net/efl-esl-research-briefs/does-spaced-retrieval-help-learners-remember-vocabulary">EFL Cafe</a>.</p></div>
+    <div class="card"><h3>Deliberate practice</h3><p>Latih subketerampilan terlemah dalam set pendek dengan target jelas dan feedback langsung — bukan mengulang tes penuh terus-menerus. Listening-speaking: shadowing 10–15 menit/hari, note-taking simbol/singkatan yang sangat ringkas (audio iBT baru pendek — jangan menulis kalimat penuh).</p></div>
+    <div class="card"><h3>Peer review berubrik</h3><p>Peserta menilai contoh anonim dulu (kalibrasi), lalu karya teman: 2 kekuatan + 1 prioritas perbaikan; pengajar memoderasi. Feedback menjawab: tujuan apa, posisi sekarang di mana, langkah berikutnya apa — fokus tugas/proses, bukan pujian umum.</p></div>
+    <div class="card"><h3>Error log</h3><p>Kolom: tanggal – section – soal/tugas – jenis error – penyebab – bentuk benar – rencana retrieval. Review mingguan; error yang muncul ≥3 kali menjadi target drill berikutnya. Template interaktif ada di <a href="#errorlog">bagian 9</a>.</p></div>
+    <div class="card"><h3>Homework terstruktur</h3><p>30–90 menit/hari: vocabulary retrieval 15′ + listening/shadowing 15′ + satu tugas produktif/set soal 20–30′ + review error log 10′. Tugas tanpa kunci/feedback tidak diberikan.</p></div>
+  </div>
+
+  <div class="callout amber">
+    <b>Kesalahan umum peserta Indonesia</b> — riset error analysis berulang kali menemukan tense, subject–verb agreement, artikel, preposisi, akhiran/plural, dan word order; pada speaking intermediate, <i>omission</i> (menghilangkan unsur wajib) adalah kategori terbesar. Masuk akal secara kontrastif: bahasa Indonesia tidak menandai tense pada verba, tidak punya artikel a/the, dan plural tidak wajib ditandai. Intervensinya: drill chunk (<i>a significant increase, has been conducted</i>), editing checklist artikel &amp; akhiran, shadowing dengan perhatian ke function words, belajar verb+preposition sebagai satu unit (<i>discuss</i> tanpa <i>about</i>; <i>depend on</i>).
+  </div>
+</section>
+
+<section id="latihan-itp">
+  <h2>5 · Latihan <span class="tag itp">ITP</span></h2>
+  <p class="lede">Kerjakan tanpa kamus, pakai timer. Listening: tekan <b>Putar audio</b> (suara perangkat membacakan naskah) dan dengarkan <b>sekali</b> seperti tes resmi; naskah untuk pengajar tersembunyi di tombol “Naskah pengajar”. Pilih jawaban, lalu tekan <b>Periksa</b> untuk skor dan pembahasan. Kunci lengkap juga ada terpisah di <a href="#kunci">bagian akhir</a>.</p>
+  <div id="itpSets"></div>
+</section>
+
+<section id="latihan-ibt">
+  <h2>6 · Latihan <span class="tag ibt">iBT 2026</span></h2>
+  <p class="lede">Set mini per tipe tugas baru. Urutan dan tekanan waktunya meniru format 2026: teks/audio pendek, respons spontan, tanpa persiapan khusus untuk speaking.</p>
+  <div id="ibtSets"></div>
+
+  <div class="qset">
+    <h3><span class="tag ibt">Writing</span> Build a Sentence</h3>
+    <p class="small muted">Susun kata/frasa menjadi kalimat balasan yang gramatikal. Ketuk kata untuk menyusun, ketuk lagi di bank untuk membatalkan pilihan terakhir lewat tombol Urungkan. Patokan latihan: 10 soal / ±6 menit; set ini 4 soal.</p>
+    <div id="buildSets"></div>
+  </div>
+
+  <div class="qset">
+    <h3><span class="tag ibt">Writing</span> Write an Email — 7 menit</h3>
+    <div class="passage"><b>Situasi:</b> You are taking Professor Alvarez's research methods class. You were assigned to present your project proposal next Tuesday, but you have just learned that your internship interview is scheduled at the same time. Write an email to Professor Alvarez. In your email: explain the conflict, apologize for the short notice, and propose two alternative times to present.</div>
+    <p class="small muted">Struktur: salam – tujuan – 3 poin prompt – penutup. Register sopan (<i>I was wondering if…</i>), target ±80–120 kata. Rencana 1′ · tulis 5′ · cek poin &amp; register 1′.</p>
+    <div class="btnrow" style="margin:0 0 10px">
+      <button class="btn" data-timer="420" data-target="emailTimer">Mulai timer 7:00</button>
+      <span class="timer" id="emailTimer">7:00</span>
+      <span class="muted small">Kata: <b id="emailCount">0</b></span>
+    </div>
+    <textarea id="emailText" placeholder="Dear Professor Alvarez, …" aria-label="Tulis email di sini"></textarea>
+  </div>
+
+  <div class="qset">
+    <h3><span class="tag ibt">Writing</span> Academic Discussion — 10 menit</h3>
+    <div class="passage">
+      <p><b>Professor:</b> Universities should require all students to take a course in data literacy, regardless of their major. Do you agree or disagree? Why?</p>
+      <p><b>Maya:</b> I agree. Almost every job now involves interpreting charts and statistics, and students who cannot question data are easily misled.</p>
+      <p><b>Daniel:</b> I disagree. Students already have heavy course loads; data skills should be taught inside each major, where the examples are relevant.</p>
+    </div>
+    <p class="small muted">Posisi jelas di kalimat pertama, 2 alasan + contoh konkret, tanggapi satu pendapat di atas. Minimal ±100 kata. Rencana 1–2′ · tulis 7′ · cek 1′.</p>
+    <div class="btnrow" style="margin:0 0 10px">
+      <button class="btn" data-timer="600" data-target="discTimer">Mulai timer 10:00</button>
+      <span class="timer" id="discTimer">10:00</span>
+      <span class="muted small">Kata: <b id="discCount">0</b></span>
+    </div>
+    <textarea id="discText" placeholder="I agree with Maya that …" aria-label="Tulis tanggapan diskusi di sini"></textarea>
+  </div>
+
+  <div class="qset">
+    <h3><span class="tag ibt">Speaking</span> Listen and Repeat</h3>
+    <p class="small muted">Dengarkan sekali, lalu ulangi <b>persis</b> dengan ritme yang sama. Pegang function words (artikel, preposisi, auxiliary) — di situlah peserta Indonesia paling sering kehilangan kata. Rekam dengan perekam suara ponsel dan bandingkan.</p>
+    <div id="repeatSets"></div>
+  </div>
+
+  <div class="qset">
+    <h3><span class="tag ibt">Speaking</span> Take an Interview — 45 detik per jawaban</h3>
+    <p class="small muted">Tanpa persiapan: baca/dengar pertanyaan, langsung jawab. Struktur 3–4 kalimat: jawaban langsung → alasan → contoh/detail → penutup singkat. Mulai bicara dalam 1–2 detik.</p>
+    <div id="interviewSets"></div>
+  </div>
+</section>
+
+<section id="strategi">
+  <h2>7 · Strategi per tipe soal &amp; manajemen waktu</h2>
+  <details open><summary><span class="tag ibt">iBT</span> Reading &amp; Listening (adaptif)</summary><div class="body">
+    <ul class="tight">
+      <li><b>Complete the Words:</b> baca kalimat utuh dulu, prediksi part of speech + makna, cek akhiran (-tion/-ly/-ed) dan collocation, baru ketik huruf yang hilang. Patokan ±35–40 detik/item.</li>
+      <li><b>Daily Life:</b> identifikasi jenis teks, pengirim, tujuan, tanggal/angka/syarat; scanning detail, jangan baca kata per kata.</li>
+      <li><b>Academic Passage:</b> peta paragraf 20–30 detik; ±5–6 menit per passage beserta soalnya; eliminasi opsi terlalu luas/sempit/berlawanan.</li>
+      <li><b>Choose a Response:</b> kenali fungsi ujaran (tawaran, keluhan, permintaan, saran); waspadai pengulangan kata yang menipu.</li>
+      <li><b>Listening umum:</b> audio sekali, tidak bisa diulang. Catatan hanya kata kunci/angka. Kehilangan satu soal? Lepaskan, fokus audio berikutnya. Modul pertama kerjakan akurat — itu menentukan routing.</li>
+    </ul></div></details>
+  <details><summary><span class="tag ibt">iBT</span> Writing &amp; Speaking</summary><div class="body">
+    <ul class="tight">
+      <li><b>Build a Sentence:</b> temukan subjek–verba dulu; hati-hati pertanyaan tidak langsung (<i>Do you know where the library is?</i> — bukan <i>where is the library</i>). ±6 menit untuk 10 soal.</li>
+      <li><b>Email:</b> 1′ rencana, 5′ tulis, 1′ cek semua poin prompt tercakup + register.</li>
+      <li><b>Discussion:</b> posisi di kalimat pertama; template hafalan yang tidak menjawab prompt dinilai rendah elaborasinya.</li>
+      <li><b>Repeat:</b> dengar dalam chunk makna; utamakan chunk utuh daripada berhenti di tengah kalimat.</li>
+      <li><b>Interview:</b> frasa pembuka fleksibel (bukan hafalan utuh), isi 45 detik penuh tanpa mengulang; jeda panjang dan jawaban terlalu pendek adalah penyebab skor rendah tersering.</li>
+    </ul></div></details>
+  <details><summary><span class="tag itp">ITP</span> Listening · Structure · Reading</summary><div class="body">
+    <ul class="tight">
+      <li><b>Listening:</b> ikuti ritme audio; baca opsi saat jeda bila format memungkinkan; prediksi; catat angka/nama/keputusan; jangan terpaku satu soal.</li>
+      <li><b>Structure:</b> ±35 detik/soal. Cari subjek–verba, cek yang hilang/berlebih, eliminasi. Pada error-identification, periksa tiap bagian bergaris bawah terhadap pola grammar.</li>
+      <li><b>Reading:</b> alokasikan waktu per passage, sisakan 3–5 menit untuk soal tersisa. Membaca dengan menerjemahkan semua kata = kehabisan waktu; latih chunking frasa.</li>
+      <li><b>Umum:</b> isi semua jawaban — tidak ada pengurangan nilai untuk tebakan; latih eliminasi sampai 2 opsi.</li>
+    </ul></div></details>
+  <div class="callout teal"><b>Hari-H:</b> tidur cukup, datang/login lebih awal. iBT tanpa istirahat terjadwal — latih stamina lewat simulasi penuh, bukan hanya set pendek. Untuk Home Edition, cek ruangan/perangkat sesuai aturan ETS jauh-jauh hari.</div>
+</section>
+
+<section id="vocab">
+  <h2>8 · Vocabulary &amp; grammar inti</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Academic Word List — cara melatihnya</h3>
+      <p>AWL Coxhead: 570 word families, ±10% token teks akademik. Latih per <b>word family</b> dan <b>collocation</b>, lalu pakai produktif dalam kalimat/interview — vocabulary pasif yang tidak bisa diproduksi adalah keluhan tersering di speaking/writing.</p>
+      <table class="tbl" style="margin:8px 0">
+        <tr><th>Word family</th><th>Collocation</th><th>Contoh</th></tr>
+        <tr><td>analyse · analysis · analytical</td><td>conduct an analysis</td><td>The study analyses survey data.</td></tr>
+        <tr><td>significant · significantly</td><td>a significant increase</td><td>Scores rose significantly.</td></tr>
+        <tr><td>require · requirement</td><td>meet the requirement</td><td>Applicants must meet the requirement.</td></tr>
+        <tr><td>evidence · evident</td><td>strong evidence suggests</td><td>Evidence suggests a link.</td></tr>
+        <tr><td>factor · factors</td><td>a key factor in</td><td>Cost is a key factor in the decision.</td></tr>
+        <tr><td>approach · approaches</td><td>take an approach</td><td>The city took a new approach.</td></tr>
+        <tr><td>occur · occurrence</td><td>occur frequently</td><td>Errors occur frequently in essays.</td></tr>
+        <tr><td>benefit · beneficial</td><td>benefit from</td><td>Students benefit from feedback.</td></tr>
+      </table>
+      <p class="src">Coxhead (2000), <i>A New Academic Word List</i>, TESOL Quarterly — <a href="https://www.lextutor.ca/myanmar/2/coxhead_2000.pdf">PDF</a>.</p>
+    </div>
+    <div class="card">
+      <h3>Grammar inti — ceklis penguasaan</h3>
+      <p class="small muted">Peserta dianggap menguasai pola bila bisa memproduksinya spontan di speaking/writing, bukan hanya mengenalinya di pilihan ganda.</p>
+      <ul class="checklist">
+        <li>Subject–verb agreement, termasuk subjek jauh dari verba (<i>The report, together with its appendices, <b>is</b>…</i>)</li>
+        <li>Tense &amp; aspect: present perfect vs past simple, past perfect setelah <i>hardly/barely</i></li>
+        <li>Passive voice &amp; modal (<i>must be submitted, should have been checked</i>)</li>
+        <li>Gerund vs infinitive (<i>aimed at reducing, decide to apply</i>)</li>
+        <li>Relative clause (<i>students who…, the city where…</i>) &amp; noun clause</li>
+        <li>Conditional &amp; comparison (<i>the more…, the better…</i>)</li>
+        <li>Articles a/an/the &amp; plural -s — titik lemah khas peserta Indonesia</li>
+        <li>Preposisi sebagai collocation (<i>depend on, interested in, responsible for</i>)</li>
+        <li>Parallel structure &amp; word order pertanyaan tidak langsung</li>
+        <li>Inversi setelah kata negatif (<i>Hardly had the lecture begun…</i>)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="rubrik">
+  <h2>9 · Rubrik, asesmen &amp; kesiapan ujian</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Rubrik kelas 0–5 (adaptasi deskriptor ETS, bukan skor resmi)</h3>
+      <ul class="tight">
+        <li><b>Writing:</b> elaborasi &amp; pencapaian tujuan, organisasi/register (email), rentang vocabulary/struktur, akurasi.</li>
+        <li><b>Speaking Interview:</b> relevansi &amp; elaborasi, fluency/pace, intelligibility, grammar/vocabulary.</li>
+        <li><b>Listen and Repeat:</b> ketepatan isi/urutan, kejelasan, kelancaran.</li>
+      </ul>
+      <p>Beri skor holistik 0–5 plus kode error — <span class="kbd">VT</span> tense, <span class="kbd">ART</span> artikel, <span class="kbd">PREP</span> preposisi, <span class="kbd">WO</span> word order, <span class="kbd">VOC</span> pilihan kata — agar peserta merevisi sendiri tanpa pengajar menulis ulang semuanya. Batasi feedback: 1 isu makna + 1 isu bahasa per tugas pendek; tunjukkan perbaikan satu kalimat, peserta memperbaiki sisanya. Feedback lisan ditunda sampai tugas selesai agar tidak memotong fluency.</p>
+    </div>
+    <div class="card">
+      <h3>Ritme asesmen</h3>
+      <table class="tbl" style="margin:8px 0">
+        <tr><th>Alat</th><th>Frekuensi</th></tr>
+        <tr><td>Pre-test/diagnostic</td><td>Awal — profil per section, placement, gap</td></tr>
+        <tr><td>Quiz retrieval per topik</td><td>Tiap pertemuan/minggu</td></tr>
+        <tr><td>Tugas produktif terubrik</td><td>1 writing + 1 speaking/minggu, wajib retry/revisi</td></tr>
+        <tr><td>Mid-test</td><td>Tengah program — ubah alokasi waktu bila gap tidak menyempit</td></tr>
+        <tr><td>Full simulation</td><td>Akhir tiap fase, 1–3 kali total, kondisi resmi</td></tr>
+        <tr><td>Error log review</td><td>Mingguan</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Indikator kesiapan ujian resmi <span class="tag warn">rekomendasi penyelenggara</span></h3>
+    <ul class="checklist">
+      <li>Dua simulasi penuh terakhir mencapai target dengan margin keamanan: iBT +0,5 band di atas syarat overall dan tidak ada section di bawah minimum; ITP +20–30 poin di atas syarat. Skor harian berfluktuasi.</li>
+      <li>Selesai dalam waktu resmi tanpa soal kosong beruntun; pacing stabil.</li>
+      <li>Error berulang teratas menurun; peserta bisa menjelaskan strategi tiap tipe tugas.</li>
+      <li>iBT: terbiasa mengetik, headphone/mikrofon, berbicara tanpa persiapan.</li>
+      <li>Belum tercapai dan deadline memungkinkan? Tunda tes resmi — biaya tes ulang jauh lebih besar daripada menambah 2–4 minggu latihan terarah.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="errorlog">
+  <h2>10 · Error log pribadi</h2>
+  <p class="lede">Catat setiap kesalahan: bukan sekadar skor total, log inilah yang menentukan materi pertemuan berikutnya. Isi di bawah, lalu unduh sebagai CSV untuk disimpan/dibawa ke kelas.</p>
+  <div class="card">
+    <div class="formgrid">
+      <div><label class="f" for="elSection">Section</label>
+        <select id="elSection"><option>ITP Listening</option><option>ITP Structure</option><option>ITP Reading</option><option>iBT Reading</option><option>iBT Listening</option><option>iBT Writing</option><option>iBT Speaking</option></select></div>
+      <div><label class="f" for="elType">Tipe soal/tugas</label><input type="text" id="elType" placeholder="mis. Complete the Words" style="width:100%"></div>
+      <div><label class="f" for="elCause">Penyebab salah</label>
+        <select id="elCause"><option>Vocabulary</option><option>Grammar</option><option>Kurang fokus</option><option>Kehabisan waktu</option><option>Strategi</option><option>Pronunciation/fluency</option></select></div>
+      <div><label class="f" for="elRule">Aturan yang harus diingat</label><input type="text" id="elRule" placeholder="mis. aimed at + -ing" style="width:100%"></div>
+    </div>
+    <div class="btnrow">
+      <button class="btn" id="elAdd">Tambah ke log</button>
+      <button class="btn ghost" id="elDownload">Unduh CSV</button>
+      <span class="muted small" id="elCount">0 entri sesi ini</span>
+    </div>
+    <div id="elList" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<section id="kunci">
+  <h2>11 · Kunci jawaban &amp; pembahasan</h2>
+  <p class="lede">Terpisah dari soal — buka hanya setelah selesai mengerjakan. Pembahasan per soal juga muncul saat menekan <b>Periksa</b> di tiap set latihan.</p>
+  <details><summary>Buka kunci jawaban lengkap</summary><div class="body" id="keyBody"></div></details>
+</section>
+
+<section id="sumber">
+  <h2>12 · Sumber belajar resmi &amp; referensi</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Cara memakai sumber resmi ETS</h3>
+      <ol class="tight">
+        <li><b>Diagnostic &amp; simulasi:</b> practice test resmi format baru (TOEFL TestReady / practice test PDF resmi) untuk pre-test dan simulasi akhir — jangan habiskan semua tes resmi di awal.</li>
+        <li><b>Latihan per section:</b> Section Tests &amp; Focused Practice di TestReady (sebagian berbayar, ada sampel gratis) sebagai homework dengan target skor + error log. Harga/isi dapat berubah — cek di akun ETS.</li>
+        <li><b>Official Guide edisi terbaru</b> untuk penjelasan tugas, rubrik, contoh respons. Pastikan edisi yang diperbarui untuk format 2026; edisi lama sudah tidak sesuai.</li>
+        <li><b>ITP:</b> handbook/sample resmi melalui institusi/IIEF; simulasi internal dilabeli jelas sebagai prediksi, bukan skor resmi.</li>
+        <li><b>Legalitas:</b> akses materi lewat ETS/penerbit/penjual resmi. Hindari PDF bajakan dan “soal asli” tak resmi — selain melanggar hak cipta, sering format lama dan menyesatkan.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Referensi</h3>
+      <ul class="tight">
+        <li>ETS — <a href="https://www.ets.org/toefl/test-takers/ibt/about/content.html">TOEFL iBT Test Content and Structure</a> (diverifikasi live, 13 Des 2026)</li>
+        <li>ETS — <a href="https://www.ets.org/toefl/test-takers/ibt/scores/understand-scores.html">Understand Your Scores</a></li>
+        <li>ETS — <a href="https://www.in.ets.org/toefl/itp/test-content.html">TOEFL ITP Test Content</a></li>
+        <li>ETS — <a href="https://www.ets.org/content/dam/ets-org/de/pdfs/toeic/mapping-cefr-toefl-itp-test.pdf">Mapping TOEFL ITP to CEFR (PDF)</a></li>
+        <li>ETS Blog — <a href="https://www.ets.org/toefl/blog/what-are-the-best-tools-to-use-for-your-toefl-test.html">Best Tools to Use for Your TOEFL Test</a></li>
+        <li>Coxhead (2000) — <a href="https://www.lextutor.ca/myanmar/2/coxhead_2000.pdf">A New Academic Word List</a></li>
+      </ul>
+      <p class="small muted"><b>Belum terverifikasi / pertanyaan terbuka:</b> status TOEFL Essentials bertentangan antar-sumber akhir 2026; jumlah item scored vs unscored dan aturan routing adaptif tidak dipublikasikan rinci di halaman ringkas ETS (angka 35/section dari sumber sekunder); syarat LPDP/kampus/kerja berubah per periode — verifikasi ke booklet resmi terbaru; harga tes &amp; TestReady di Indonesia tidak diverifikasi dalam riset ini — cek ETS/IIEF.</p>
+    </div>
+  </div>
+  <div class="callout">
+    <b>Rekomendasi penyelenggara:</b> skrining sebelum menjual program (jenis tes, target tertulis, deadline, skor awal); pisahkan kelas iBT dan ITP setelah modul fondasi bersama; batasi kelas produktif ±12 peserta; standarkan bank soal berlabel level, rubrik, template error log, jadwal mock, dan kalibrasi antar-pengajar; laporkan progres dengan bukti (profil pre/mid/final + tren error), bukan janji skor; bedakan tegas “tes resmi ETS/IIEF” vs “simulasi/prediksi” dalam pemasaran.
+  </div>
+</section>
+
+<section id="simulasi-online">
+  <h2>13 · Simulasi ujian online gratis — lewat platform apa?</h2>
+  <p class="lede">Untuk simulasi TOEFL yang terasa seperti ujian sungguhan, pilihan gratis terbaik: <b>GitHub Pages + Supabase</b>. GitHub saja cukup untuk prototipe; Supabase ditambahkan kalau hasil peserta perlu tersimpan.</p>
+  <table class="tbl">
+    <tr><th style="width:24%">Platform</th><th>Kelebihan</th><th>Kekurangan</th></tr>
+    <tr><td><b>Google Forms</b><br><span class="muted small">gratis</span></td><td>Paling cepat dibuat, penilaian pilihan ganda otomatis, hasil masuk Sheets</td><td>Tidak ada timer per peserta dan bank soal acak — kurang terasa seperti simulasi ujian</td></tr>
+    <tr><td><b>GitHub Pages</b><br><span class="muted small">gratis untuk repo publik</span></td><td>Tampilan dan alur bisa persis TOEFL: timer per section, audio Listening, navigasi soal, skor langsung</td><td>Hanya website statis, tidak punya database bawaan</td></tr>
+    <tr><td><b>GitHub Pages + Supabase</b><br><span class="muted small">gratis pada tier awal</span></td><td>Semua fitur di atas, plus login peserta, penyimpanan skor, riwayat latihan, upload rekaman Speaking</td><td>Perlu sedikit pengaturan teknis</td></tr>
+    <tr><td><b>Moodle</b><br><span class="muted small">software gratis</span></td><td>Bank soal, pengacakan, timer, laporan peserta sangat lengkap</td><td>Butuh server/hosting dan admin; cocok kalau sekolah/kampus sudah punya Moodle</td></tr>
+  </table>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Alur untuk satu peserta di GitHub Pages</h3>
+      <ol class="tight">
+        <li>Peserta membuka satu link, mis. <span class="kbd">username.github.io/simulasi-toefl</span>, memilih mode <b>ITP</b> atau <b>iBT</b>.</li>
+        <li>Instruksi dan <b>timer terpisah per section</b>; waktu habis → otomatis pindah section.</li>
+        <li>Listening: audio hanya bisa diputar sesuai aturan simulasi. Reading: passage dan soal berdampingan.</li>
+        <li>Structure, Complete the Words, Build a Sentence dinilai otomatis; Writing dengan penghitung kata + timer; Speaking direkam langsung dari browser.</li>
+        <li>Halaman hasil: skor per section, jawaban benar/salah, pembahasan, dan error log.</li>
+      </ol>
+      <p class="small muted">GitHub Pages gratis untuk repository publik, dengan batas situs terbit 1 GB dan bandwidth lunak 100 GB/bulan — lebih dari cukup untuk kelas kecil sampai menengah.</p>
+    </div>
+    <div class="card">
+      <h3>Penyimpanan hasil &amp; batasannya</h3>
+      <ul class="tight">
+        <li><b>Tanpa Supabase:</b> skor hanya tampil di akhir sesi (atau diunduh peserta sebagai CSV, seperti error log di halaman ini) — pengajar tidak melihat riwayat.</li>
+        <li><b>Dengan Supabase:</b> tier gratis menyediakan database 500 MB dan penyimpanan file 1 GB, cukup untuk skor dan rekaman Speaking peserta dalam jumlah wajar; proyek gratis bisa dijeda setelah sekitar seminggu tidak aktif.</li>
+        <li><b>Kunci jawaban tidak rahasia:</b> karena repo gratis bersifat publik, kode, soal, dan kunci bisa dilihat orang yang membuka sumber halaman. Cocok untuk latihan dan simulasi, <b>bukan</b> ujian rahasia atau seleksi resmi/berisiko tinggi.</li>
+        <li><b>Bukan untuk layanan berbayar:</b> GitHub menyatakan Pages bukan untuk menjalankan layanan komersial/SaaS berbayar — kalau pelatihannya nanti dijual, hosting sebaiknya dipindah.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout teal"><b>Rekomendasi:</b> mulai dari prototipe GitHub Pages berisi satu set ITP dan satu set iBT lengkap dengan timer, audio, dan skor otomatis — persis pola latihan interaktif di halaman ini. Setelah alurnya terbukti enak dipakai peserta, baru tambahkan Supabase untuk akun dan riwayat hasil.</div>
+</section>
+
+<footer>
+  <p>Paket pelatihan TOEFL ITP + iBT · Format iBT mengikuti ETS per 21 Januari 2026; fakta format/skor diverifikasi dari ETS pada 13 Desember 2026. Rancangan silabus, jadwal, dan ambang kesiapan adalah rekomendasi pedagogis, bukan ketentuan ETS. Soal latihan di halaman ini adalah soal orisinal bergaya tes untuk keperluan belajar, bukan soal resmi ETS.</p>
+</footer>
+</div>
+
+<script>
+/* ---------- data: program & pertemuan ---------- */
+var PROGRAMS = {
+  intensif:{title:'Intensif 2 minggu — 10 × 2,5 jam (5×/minggu) · total 25 jam tatap muka',
+    cocok:'Gap kecil: iBT ≤0,5 band / ITP ≤30 poin dari target; sudah familiar bahasa akademik. Self-study 1,5–2 jam/hari.',
+    steps:['1 · Diagnostic + strategi global','2 · Reading','3 · Listening','4 · Writing (iBT) / Structure (ITP)','5 · Speaking (iBT) / Reading passage (ITP)','6 · Mid-mock + review','7 · Kelemahan Reading/Listening','8 · Kelemahan Writing/Speaking (atau Structure/Reading)','9 · Full mock kondisi resmi','10 · Review final + taper plan'],
+    note:'Tanpa fondasi baru yang besar — fokus kecepatan, akurasi, manajemen waktu. Milestone: diagnostic hari 1, mid-mock hari 5–6, full mock hari 9.'},
+  reguler:{title:'Reguler 1 bulan — 12 × 2 jam (3×/minggu) · total 24 jam tatap muka',
+    cocok:'Gap sedang: iBT 0,5–1 band / ITP 30–70 poin. Self-study 60–90 menit/hari.',
+    steps:['Minggu 1 · Diagnostic & format → Reading dasar → Listening dasar','Minggu 2 · Writing/Structure → Speaking/Reading → set akademik + quiz','Minggu 3 · Mid-test + gap review → pendalaman produktif → fluency & inferensi','Minggu 4 · Set campuran berwaktu → full simulation → review & strategi hari-H'],
+    note:'Rincian per pertemuan ada di tabel silabus di bawah. Milestone: quiz mingguan, mid-test minggu 2, full mock minggu 4.'},
+  komprehensif:{title:'Komprehensif 2–3 bulan — 24–36 × 2 jam (3×/minggu) · total 48–72 jam',
+    cocok:'Gap besar / naik satu level CEFR; fondasi belum kuat. Self-study 45–90 menit/hari.',
+    steps:['Minggu 1–2 · Fondasi bahasa + diagnostic','Minggu 3–6 · Strategi per section bergiliran','Minggu 7 · Mid-test + penyesuaian alokasi','Minggu 8–10 · Integrasi, set campuran, mock ke-2','Minggu 11 · Full simulation','Minggu 12 · Review, perbaikan terarah, keputusan kesiapan'],
+    note:'Untuk ITP, blok Writing/Speaking diganti Structure dan Reading passage panjang. Mock tiap 3–4 minggu.'}
+};
+var MEETINGS = [
+ ['Diagnostic + format + error log','Tes diagnostik berwaktu per section, cek vocabulary, sampel speaking/writing.','Jelaskan format 2026 vs lama, tetapkan target tertulis & gap per section, buat error log. Hasil dilaporkan sebagai profil, bukan satu angka.'],
+ ['Reading: Complete the Words & Daily Life','Prediksi part of speech, morfologi akhiran, scanning teks fungsional.','Think-aloud pengajar pada 2 paragraf, guided practice berpasangan, timed drill 35–40 detik/item, retry.'],
+ ['Listening: Choose a Response & Conversation','Fungsi ujaran & pragmatik; siapa–di mana–masalah–keputusan.','Dengar sekali → jawab → dengar ulang dengan transkrip untuk diagnosis → shadowing 10–20 detik → dengar sekali lagi tanpa transkrip.'],
+ ['Writing: Build a Sentence & Email','Word order, pertanyaan tidak langsung; struktur & register email 7 menit.','Model email lemah vs kuat, peer review berubrik (kalibrasi contoh anonim dulu), tulis berwaktu, revisi 1 isu makna + 1 isu bahasa.'],
+ ['Speaking: Repeat & Interview','Chunk makna & function words; struktur jawaban 45 detik.','Shadowing dan backward build-up untuk kalimat panjang; rekam jawaban interview, dengar ulang, feedback tertunda, retry.'],
+ ['Reading akademik + Listening talk · quiz','Peta paragraf, inferensi; sinyal struktur talk akademik.','Quiz retrieval mingguan; set campuran timed ringan; review error log — error ≥3 kali jadi target drill.'],
+ ['Mid-test + gap review','Set section berwaktu mendekati kondisi tes.','Bandingkan dengan diagnostic; ubah alokasi waktu bila gap tidak menyempit; perbarui subtarget per section.'],
+ ['Writing: Academic Discussion + peer review','Posisi + alasan + contoh + tanggapan pendapat lain, ≥100 kata/10 menit.','Kalibrasi rubrik 0–5, tulis berwaktu, peer review 2 kekuatan + 1 prioritas, revisi.'],
+ ['Speaking fluency + Listening inferensi','Mengurangi jeda panjang; sikap pembicara & inferensi talk.','Drill subketerampilan terlemah (deliberate practice), rekaman pribadi sebelum tampil, target intelligibility.'],
+ ['Set campuran berwaktu Reading/Listening','Modul adaptif-style: modul 1 akurat, modul 2 lebih sulit.','Simulasi pacing; strategi melepas soal sulit; analisis tipe error, bukan hanya skor.'],
+ ['Full simulation','Seluruh section, urutan & timer resmi, audio sekali, tanpa jeda ekstra.','Kondisi resmi penuh termasuk stamina tanpa istirahat terjadwal.'],
+ ['Review mock, strategi hari-H, rencana mandiri','Perbaiki 2–3 kelemahan teratas; taper plan.','Keputusan kesiapan berdasarkan indikator (margin +0,5 band); rencana self-study pasca-program dengan spaced retrieval.']
+];
+var progPanel=document.getElementById('progPanel');
+function renderProg(key){
+  var p=PROGRAMS[key];
+  progPanel.innerHTML='<h3>'+p.title+'</h3><p>'+p.cocok+'</p><ol class="tight">'+
+    p.steps.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol><p class="small muted">'+p.note+'</p>';
+}
+document.querySelectorAll('[data-prog]').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('[data-prog]').forEach(function(x){x.setAttribute('aria-selected','false')});
+    b.setAttribute('aria-selected','true'); renderProg(b.getAttribute('data-prog'));
+  });
+});
+renderProg('intensif');
+document.getElementById('meetings').innerHTML = MEETINGS.map(function(m,i){
+  return '<details'+(i===0?' open':'')+'><summary>Pertemuan '+(i+1)+' — '+m[0]+'</summary><div class="body">'+
+    '<p><b>Materi:</b> '+m[1]+'</p><p><b>Penyampaian:</b> '+m[2]+'</p></div></details>';
+}).join('');
+
+/* ---------- data: band skor ---------- */
+var BANDS=[['6','C2','29–30','28–30','28–30','29–30','114+'],['5,5','C1','27–28','26–27','27','27–28','107+'],
+['5','C1','24–26','22–25','25–26','24–26','95+'],['4,5','B2','22–23','20–21','23–24','21–23','86+'],
+['4','B2','18–21','17–19','20–22','17–20','72+'],['3,5','B1','12–17','13–16','18–19','15–16','58+'],
+['3','B1','6–11','9–12','16–17','13–14','44+'],['2,5','A2','4–5','6–8','13–15','11–12','34+'],
+['2','A2','3','4–5','10–12','7–10','24+'],['1,5','A1','2','2–3','5–9','3–6','12+'],['1','A1','0–1','0–1','0–4','0–2','0+']];
+var bandSel=document.getElementById('bandSel');
+bandSel.innerHTML=BANDS.map(function(b,i){return '<option value="'+i+'">Band '+b[0]+' ('+b[1]+')</option>'}).join('');
+bandSel.value='3';
+function renderBand(){
+  var b=BANDS[+bandSel.value];
+  document.getElementById('bandOut').innerHTML='<b>Band '+b[0]+' = '+b[1]+'</b> · padanan skala lama — Reading '+b[2]+
+   ' · Listening '+b[3]+' · Speaking '+b[4]+' · Writing '+b[5]+' · <b>Total '+b[6]+'</b>';
+}
+bandSel.addEventListener('change',renderBand); renderBand();
+
+/* ---------- audio (suara perangkat) ---------- */
+function speak(lines){
+  if(!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  lines.forEach(function(l){
+    var u=new SpeechSynthesisUtterance(l[1]); u.lang='en-US'; u.rate=0.95;
+    u.pitch=(l[0]==='W'||l[0]==='S1')?1.15:0.85;
+    speechSynthesis.speak(u);
+  });
+}
+
+/* ---------- data: soal ---------- */
+var ITP_SETS=[
+ {tag:'ITP · Listening',title:'Percakapan kampus (3 soal) — dengarkan sekali',
+  audio:[['W','Excuse me, I reserved a study room for three o’clock, but my group needs it earlier. Is Room B available at two?'],
+         ['M','Let me check. Room B is booked until two-thirty, but Room C is free from two to four.'],
+         ['W','That works. Can we still use the projector?'],
+         ['M','Yes, but you’ll need to pick up the remote from the front desk.']],
+  qs:[
+   {s:'What does the woman want to change?',o:['The size of her group','The time of her reservation','The location of the library','The topic of her project'],a:1,w:'Ia memesan pukul 3 tetapi butuh lebih awal — yang diubah adalah waktu reservasi.'},
+   {s:'When can the group use Room C?',o:['At 2:00','At 2:30','At 3:00','At 4:00'],a:0,w:'Room C bebas “from two to four”; 2:30 adalah akhir pemesanan Room B (pengecoh angka).'},
+   {s:'What must the woman pick up?',o:['A key','A book','A remote','A form'],a:2,w:'“pick up the remote from the front desk.”'}]},
+ {tag:'ITP · Listening',title:'Talk akademik singkat (3 soal) — dengarkan sekali',
+  audio:[['M','Good morning. Today I want to explain why our campus recycling program was redesigned last semester. Previously, students had to sort waste into five different bins, and as a result, contamination rates were high — nearly forty percent of recycled material had to be thrown away. The new system uses only two bins, one for containers and one for paper, and sorting happens at a central facility. Since the change, contamination has dropped below ten percent, and total recycling has increased. The lesson is simple: when a system is easier to use, people participate more and make fewer mistakes.']],
+  qs:[
+   {s:'What is the talk mainly about?',o:['The history of the campus','Why the recycling program was redesigned','How to build a sorting facility','The cost of waste disposal'],a:1,w:'Pembicara membuka dengan “why our campus recycling program was redesigned”.'},
+   {s:'What problem did the old system have?',o:['Too few bins on campus','Students refused to recycle','High contamination rates','The facility was too far away'],a:2,w:'Lima bin membuat kontaminasi hampir 40%.'},
+   {s:'What can be inferred from the talk?',o:['Simpler systems can increase participation','Paper cannot be recycled','Students prefer five bins','Contamination is impossible to reduce'],a:0,w:'Kesimpulan pembicara: sistem yang lebih mudah dipakai membuat orang lebih berpartisipasi dan lebih sedikit salah.'}]},
+ {tag:'ITP · Structure',title:'Structure and Written Expression (8 soal) — target ±5 menit',
+  intro:'Pilih kata/frasa yang melengkapi kalimat dengan benar.',
+  qs:[
+   {s:'The report, together with its appendices, ___ on the manager’s desk.',o:['are','were','is','have been'],a:2,w:'Subjek tunggal “report”; frasa “together with…” tidak mengubah jumlah subjek.'},
+   {s:'Neither the students nor the lecturer ___ aware of the schedule change.',o:['was','were','are being','have'],a:0,w:'Pada neither…nor, verba mengikuti subjek terdekat: “lecturer” (tunggal) → was.'},
+   {s:'___ the experiment failed, the researchers revised their method.',o:['Despite','Because','Unless','Whereas'],a:1,w:'Hubungan sebab-akibat → Because + klausa. Despite diikuti frasa benda/-ing.'},
+   {s:'The university offers scholarships to students ___ demonstrate academic excellence.',o:['which','whom','who','whose'],a:2,w:'Relative pronoun subjek untuk orang → who.'},
+   {s:'Hardly ___ the lecture begun when the power went out.',o:['had','has','did','was'],a:0,w:'Inversi setelah Hardly + past perfect: Hardly had … begun when…'},
+   {s:'The new policy is aimed ___ reducing plastic waste on campus.',o:['at','to','for','with'],a:0,w:'Collocation: aimed at + -ing.'},
+   {s:'The committee has postponed ___ a decision until Friday.',o:['make','to make','making','made'],a:2,w:'Postpone diikuti gerund: postpone making.'},
+   {s:'___ of the two proposals was accepted by the board.',o:['None','Neither','Either one','Both'],a:1,w:'Dua pilihan dan keduanya tidak diterima → Neither (tunggal, cocok dengan was).'}]},
+ {tag:'ITP · Reading',title:'Reading Comprehension (5 soal) — target ±6 menit',
+  passage:'Urban trees do more than provide shade. Their leaves filter dust and absorb gases, while their roots help rainwater enter the soil instead of running into drains. In dense neighborhoods, a mature tree can also lower nearby air temperature through evaporation from its leaves. However, these benefits depend on maintenance. Trees planted in narrow pits with compacted soil often grow slowly and die young, so cities increasingly design wider planting areas and choose species suited to local conditions.',
+  qs:[
+   {s:'What is the main idea of the passage?',o:['Cities should remove old trees','Urban trees provide benefits but need proper care','Rainwater is the main problem in cities','Tree species are difficult to identify'],a:1,w:'Paragraf menyebut manfaat lalu syarat perawatan (“However, these benefits depend on maintenance”).'},
+   {s:'According to the passage, roots help to ___',o:['increase runoff','absorb rainwater into the soil','block drains','raise air temperature'],a:1,w:'“roots help rainwater enter the soil instead of running into drains.”'},
+   {s:'The word “mature” is closest in meaning to ___',o:['fully grown','newly planted','damaged','rare'],a:0,w:'Mature tree = pohon dewasa/penuh tumbuh.'},
+   {s:'Why do some urban trees die young?',o:['They produce too much shade','They are planted in poor soil conditions','They absorb too many gases','They grow too quickly'],a:1,w:'“narrow pits with compacted soil” membuat pohon tumbuh lambat dan mati muda.'},
+   {s:'What can be inferred about city planning?',o:['Planting design affects whether trees survive','All species suit all climates','Maintenance is unnecessary','Narrow pits are preferred'],a:0,w:'Kota merancang area tanam lebih lebar dan memilih spesies sesuai kondisi lokal.'}]}
+];
+var IBT_SETS=[
+ {tag:'iBT · Reading',title:'Read in Daily Life (3 soal)',
+  passage:'<b>NOTICE — University Library</b><br>During final examination week (December 15–19), the main library will remain open until 2 a.m. Group study rooms must be reserved at least one day in advance through the library website. Food is not permitted in reading areas, but covered drinks are allowed. Students who need materials from the closed stacks should submit requests before 9 p.m.',
+  qs:[
+   {s:'What is the main purpose of the notice?',o:['To announce a new library building','To explain library rules and hours during exam week','To recruit library staff','To cancel group study rooms'],a:1,w:'Pengumuman berisi jam buka khusus dan aturan selama pekan ujian.'},
+   {s:'What must students do to use a group study room?',o:['Arrive before 9 p.m.','Reserve it at least one day ahead online','Bring a covered drink','Ask at the closed stacks'],a:1,w:'“must be reserved at least one day in advance through the library website.”'},
+   {s:'Which of the following is allowed in reading areas?',o:['Food','Group discussions','Covered drinks','Overnight stays'],a:2,w:'Makanan dilarang, “but covered drinks are allowed.”'}]},
+ {tag:'iBT · Reading',title:'Read an Academic Passage (4 soal)',
+  passage:'Sleep plays a central role in memory consolidation, the process by which newly learned information becomes stable. During deep sleep, the brain reactivates patterns of activity formed while awake, strengthening connections between neurons. Studies show that students who sleep after studying recall more material the next day than those who stay awake for the same period. However, not all sleep stages contribute equally: researchers believe that the combination of deep sleep early in the night and rapid-eye-movement sleep later produces the greatest benefit. This finding has practical implications for education, suggesting that all-night study sessions may undermine the very learning they are meant to support.',
+  qs:[
+   {s:'What is the passage mainly about?',o:['The stages of sleep','How sleep supports memory','Why students stay up late','The history of sleep research'],a:1,w:'Seluruh paragraf membahas peran tidur dalam konsolidasi memori.'},
+   {s:'According to the passage, during deep sleep the brain ___',o:['forms entirely new memories','reactivates patterns from waking activity','stops processing information','produces rapid eye movements'],a:1,w:'“the brain reactivates patterns of activity formed while awake.”'},
+   {s:'The word “undermine” is closest in meaning to ___',o:['improve','weaken','measure','replace'],a:1,w:'All-night study dapat melemahkan (undermine) pembelajaran itu sendiri.'},
+   {s:'What can be inferred about all-night study sessions?',o:['They are the most effective way to learn','They may reduce retention of studied material','They increase deep sleep','They are recommended by researchers'],a:1,w:'Tanpa tidur, konsolidasi memori terganggu sehingga retensi menurun.'}]},
+ {tag:'iBT · Listening',title:'Listen and Choose a Response (3 soal) — dengarkan ujaran, pilih respons terbaik',
+  qs:[
+   {s:'Choose the best response.',audio:[['W','I’m afraid the workshop you registered for is already full.']],o:['That’s great news, thank you.','Is there a waiting list I could join?','I registered yesterday morning.','The workshop starts at nine.'],a:1,w:'Respons pragmatik yang nyambung dengan kabar buruk: menanyakan waiting list. Opsi C hanya mengulang kata register.'},
+   {s:'Choose the best response.',audio:[['M','Would you like me to review your presentation slides before Friday?']],o:['Yes, that would be really helpful.','I presented last Friday.','The slides are blue.','No, I don’t like presentations.'],a:0,w:'Tawaran bantuan dijawab menerima dengan sopan.'},
+   {s:'Choose the best response.',audio:[['W','The professor moved the deadline to Monday, didn’t she?']],o:['Yes, she announced it in class today.','Monday is my favorite day.','The deadline was very difficult.','She teaches on Mondays.'],a:0,w:'Tag question meminta konfirmasi; jawaban A mengonfirmasi.'}]},
+ {tag:'iBT · Listening',title:'Announcement (3 soal) — dengarkan sekali',
+  audio:[['W','Attention, students. The campus shuttle service will change its schedule starting next Monday. Buses will now depart every fifteen minutes instead of every twenty, but the last bus will leave at ten p.m. rather than eleven. The change is intended to reduce crowding during morning peak hours. Students who travel late in the evening are encouraged to use the campus escort service, which operates until midnight.']],
+  qs:[
+   {s:'What is the announcement mainly about?',o:['A new shuttle route','Changes to the shuttle schedule','Morning crowding on campus','The campus escort service'],a:1,w:'Pengumuman mengumumkan perubahan jadwal shuttle mulai Senin.'},
+   {s:'How often will buses depart under the new schedule?',o:['Every ten minutes','Every fifteen minutes','Every twenty minutes','Every thirty minutes'],a:1,w:'“every fifteen minutes instead of every twenty.”'},
+   {s:'What are late-evening travelers encouraged to do?',o:['Walk home in groups','Take the last bus at eleven','Use the campus escort service','Reserve a shuttle seat'],a:2,w:'Escort service beroperasi sampai tengah malam.'}]}
+];
+var COMPLETE={title:'Complete the Words (6 kata)',
+ intro:'Separuh akhir tiap kata kedua dihilangkan. Baca kalimat utuh, prediksi part of speech dan makna, lalu ketik huruf yang hilang.',
+ parts:['Photosynthesis is the process by wh',' plants con',' sunlight into chemical ene','. This ene',' is sto',' in sugars, which the plant la',' uses for growth.'],
+ answers:['ich','vert','rgy','rgy','red','ter'],
+ full:'which · convert · energy · energy · stored · later'};
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function renderSets(el,sets,prefix){
+  el.innerHTML=sets.map(function(set,si){
+    var h='<div class="qset"><h3><span class="tag '+(prefix==='itp'?'itp':'ibt')+'">'+set.tag+'</span> '+set.title+'</h3>';
+    if(set.intro)h+='<p class="small muted">'+set.intro+'</p>';
+    if(set.audio){
+      h+='<div class="btnrow" style="margin:0 0 6px"><button class="btn '+(prefix==='itp'?'plum':'')+'" data-play="'+prefix+'-'+si+'">▶ Putar audio (sekali)</button>'+
+         '<button class="btn ghost" data-script="'+prefix+'-'+si+'">Naskah pengajar</button></div>'+
+         '<div class="passage" id="script-'+prefix+'-'+si+'" style="display:none">'+
+         set.audio.map(function(l){return '<p style="margin:.3rem 0"><b>'+(l[0]==='W'?'Woman':l[0]==='M'?'Man':'Speaker')+':</b> '+esc(l[1])+'</p>'}).join('')+'</div>';
+    }
+    if(set.passage)h+='<div class="passage">'+set.passage+'</div>';
+    h+=set.qs.map(function(q,qi){
+      var qh='<div class="q"><div class="stem">'+(qi+1)+'. '+q.s+'</div>';
+      if(q.audio)qh+='<div class="btnrow" style="margin:0 0 10px"><button class="btn" data-playq="'+prefix+'-'+si+'-'+qi+'">▶ Dengarkan ujaran</button></div>';
+      qh+='<div class="opts" data-opts="'+prefix+'-'+si+'-'+qi+'">'+
+        q.o.map(function(o,oi){return '<button data-oi="'+oi+'">'+'ABCD'[oi]+'. '+o+'</button>'}).join('')+'</div>'+
+        '<div class="feedback" id="fb-'+prefix+'-'+si+'-'+qi+'"></div></div>';
+      return qh;
+    }).join('');
+    h+='<div class="btnrow"><button class="btn '+(prefix==='itp'?'plum':'')+'" data-check="'+prefix+'-'+si+'">Periksa jawaban</button>'+
+       '<button class="btn ghost" data-reset="'+prefix+'-'+si+'">Ulangi set</button>'+
+       '<span class="score" id="score-'+prefix+'-'+si+'"></span></div></div>';
+    return h;
+  }).join('');
+}
+renderSets(document.getElementById('itpSets'),ITP_SETS,'itp');
+renderSets(document.getElementById('ibtSets'),IBT_SETS,'ibt');
+
+/* Complete the Words disisipkan sebagai set pertama iBT */
+(function(){
+  var host=document.getElementById('ibtSets');
+  var div=document.createElement('div'); div.className='qset';
+  var body=COMPLETE.parts.map(function(p,i){
+    return esc(p)+(i<COMPLETE.answers.length?'<input class="blank" id="cw-'+i+'" aria-label="Lengkapi kata '+(i+1)+'" autocomplete="off">':'');
+  }).join('');
+  div.innerHTML='<h3><span class="tag ibt">iBT · Reading</span> '+COMPLETE.title+'</h3><p class="small muted">'+COMPLETE.intro+'</p>'+
+    '<div class="passage" style="line-height:2.2">'+body+'</div>'+
+    '<div class="btnrow"><button class="btn" id="cwCheck">Periksa jawaban</button><span class="score" id="cwScore"></span></div>'+
+    '<div class="feedback" id="cwFb"></div>';
+  host.insertBefore(div,host.firstChild);
+  document.getElementById('cwCheck').addEventListener('click',function(){
+    var right=0;
+    COMPLETE.answers.forEach(function(ans,i){
+      var inp=document.getElementById('cw-'+i);
+      var ok=inp.value.trim().toLowerCase()===ans;
+      inp.className='blank '+(ok?'right':'wrong'); if(ok)right++;
+    });
+    document.getElementById('cwScore').textContent='Skor: '+right+' / '+COMPLETE.answers.length;
+    var fb=document.getElementById('cwFb');
+    fb.className='feedback show '+(right===COMPLETE.answers.length?'ok':'no');
+    fb.innerHTML='<b>Kata lengkap:</b> '+COMPLETE.full+'. Perhatikan akhiran: <i>convert</i> (verba), <i>stored</i> (passive setelah is), <i>later</i> (adverb waktu).';
+  });
+})();
+
+var chosen={};
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.hasAttribute('data-play')){
+    var p=t.getAttribute('data-play').split('-');
+    speak((p[0]==='itp'?ITP_SETS:IBT_SETS)[+p[1]].audio);
+  }
+  if(t.hasAttribute('data-playq')){
+    var p2=t.getAttribute('data-playq').split('-');
+    speak((p2[0]==='itp'?ITP_SETS:IBT_SETS)[+p2[1]].qs[+p2[2]].audio);
+  }
+  if(t.hasAttribute('data-script')){
+    var el=document.getElementById('script-'+t.getAttribute('data-script'));
+    el.style.display=el.style.display==='none'?'block':'none';
+  }
+  var opts=t.closest('[data-opts]');
+  if(opts&&t.hasAttribute('data-oi')){
+    var key=opts.getAttribute('data-opts'); chosen[key]=+t.getAttribute('data-oi');
+    opts.querySelectorAll('button').forEach(function(b){b.classList.remove('sel')});
+    t.classList.add('sel');
+  }
+  if(t.hasAttribute('data-check')){
+    var key2=t.getAttribute('data-check'), pp=key2.split('-');
+    var set=(pp[0]==='itp'?ITP_SETS:IBT_SETS)[+pp[1]], right=0;
+    set.qs.forEach(function(q,qi){
+      var k=key2+'-'+qi, pick=chosen[k];
+      var box=document.querySelector('[data-opts="'+k+'"]');
+      box.querySelectorAll('button').forEach(function(b,bi){
+        b.classList.remove('right','wrong');
+        if(bi===q.a)b.classList.add('right');
+        else if(bi===pick)b.classList.add('wrong');
+      });
+      var fb=document.getElementById('fb-'+k), ok=pick===q.a;
+      if(ok)right++;
+      fb.className='feedback show '+(ok?'ok':'no');
+      fb.innerHTML=(ok?'<b>Benar.</b> ':'<b>Belum tepat — jawaban: '+'ABCD'[q.a]+'.</b> ')+q.w;
+    });
+    document.getElementById('score-'+key2).textContent='Skor: '+right+' / '+set.qs.length;
+  }
+  if(t.hasAttribute('data-reset')){
+    var key3=t.getAttribute('data-reset'), pp3=key3.split('-');
+    var set3=(pp3[0]==='itp'?ITP_SETS:IBT_SETS)[+pp3[1]];
+    set3.qs.forEach(function(q,qi){
+      delete chosen[key3+'-'+qi];
+      document.querySelector('[data-opts="'+key3+'-'+qi+'"]').querySelectorAll('button')
+        .forEach(function(b){b.classList.remove('sel','right','wrong')});
+      document.getElementById('fb-'+key3+'-'+qi).className='feedback';
+    });
+    document.getElementById('score-'+key3).textContent='';
+  }
+});
+
+/* ---------- Build a Sentence ---------- */
+var BUILD=[
+ {prompt:'A: I can’t find the new chemistry textbook anywhere.',words:['do','you','know','where','it','is','sold'],ans:'do you know where it is sold',note:'Pertanyaan tidak langsung: urutan subjek–verba (where it is), bukan inversi.'},
+ {prompt:'A: The seminar was cancelled yesterday.',words:['could','you','tell','me','why','it','was','cancelled'],ans:'could you tell me why it was cancelled',note:'Setelah “tell me why”, gunakan urutan pernyataan: it was cancelled.'},
+ {prompt:'A: I need to submit my application soon.',words:['the','deadline','is','next','Friday','isn’t','it'],ans:'the deadline is next friday isn’t it',note:'Tag question negatif setelah pernyataan positif: isn’t it?'},
+ {prompt:'A: She speaks three languages fluently.',words:['she','learned','them','while','living','abroad'],ans:'she learned them while living abroad',note:'While + -ing untuk aksi bersamaan dengan subjek yang sama.'}
+];
+var buildState=BUILD.map(function(){return []});
+document.getElementById('buildSets').innerHTML=BUILD.map(function(b,i){
+  return '<div class="q"><div class="stem">'+(i+1)+'. '+b.prompt+'</div>'+
+   '<div class="built" id="built-'+i+'"><span class="muted">Susun kalimatmu di sini…</span></div>'+
+   '<div class="chipbank" id="bank-'+i+'">'+b.words.map(function(w,wi){return '<button data-build="'+i+'" data-wi="'+wi+'">'+w+'</button>'}).join('')+'</div>'+
+   '<div class="btnrow" style="margin-top:6px"><button class="btn ghost" data-undo="'+i+'">Urungkan</button>'+
+   '<button class="btn" data-buildcheck="'+i+'">Periksa</button></div>'+
+   '<div class="feedback" id="buildfb-'+i+'"></div></div>';
+}).join('');
+function renderBuild(i){
+  var el=document.getElementById('built-'+i);
+  el.innerHTML=buildState[i].length?esc(buildState[i].map(function(wi){return BUILD[i].words[wi]}).join(' '))+' ?'
+    :'<span class="muted">Susun kalimatmu di sini…</span>';
+  document.querySelectorAll('#bank-'+i+' button').forEach(function(btn){
+    btn.classList.toggle('used',buildState[i].indexOf(+btn.getAttribute('data-wi'))>-1);
+  });
+}
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.hasAttribute('data-build')){
+    var i=+t.getAttribute('data-build'), wi=+t.getAttribute('data-wi');
+    if(buildState[i].indexOf(wi)===-1){buildState[i].push(wi);renderBuild(i);}
+  }
+  if(t.hasAttribute('data-undo')){var j=+t.getAttribute('data-undo');buildState[j].pop();renderBuild(j);}
+  if(t.hasAttribute('data-buildcheck')){
+    var k=+t.getAttribute('data-buildcheck');
+    var got=buildState[k].map(function(wi){return BUILD[k].words[wi]}).join(' ').toLowerCase();
+    var ok=got===BUILD[k].ans, fb=document.getElementById('buildfb-'+k);
+    fb.className='feedback show '+(ok?'ok':'no');
+    fb.innerHTML=(ok?'<b>Benar.</b> ':'<b>Belum tepat.</b> Susunan yang benar: <i>'+BUILD[k].ans+'?</i> ')+BUILD[k].note;
+  }
+});
+
+/* ---------- Speaking: repeat & interview ---------- */
+var REPEAT=['The library extends its opening hours during the final examination period.',
+ 'Please submit your assignment through the online portal before midnight on Friday.',
+ 'Students who wish to change their major should consult an academic advisor first.'];
+document.getElementById('repeatSets').innerHTML=REPEAT.map(function(s,i){
+  return '<div class="q"><div class="stem">Kalimat '+(i+1)+'</div><div class="btnrow" style="margin:0">'+
+   '<button class="btn" data-repeat="'+i+'">▶ Dengarkan sekali</button>'+
+   '<button class="btn ghost" data-reveal="'+i+'">Lihat teks (setelah mencoba)</button></div>'+
+   '<p id="repeatText-'+i+'" style="display:none" class="passage">'+s+'</p></div>';
+}).join('');
+var INTERVIEW=['Some students prefer studying alone, while others prefer studying in a group. Which do you prefer, and why?',
+ 'Describe a skill you would like to learn in the future. Why is it important to you?',
+ 'Do you think universities should require students to attend classes in person, or should online attendance be enough?',
+ 'Tell me about a place in your hometown that you would recommend to a visitor.'];
+document.getElementById('interviewSets').innerHTML=INTERVIEW.map(function(s,i){
+  return '<div class="q"><div class="stem">'+(i+1)+'. '+s+'</div><div class="btnrow" style="margin:0">'+
+   '<button class="btn" data-timer="45" data-target="ivTimer-'+i+'">Mulai jawab · 0:45</button>'+
+   '<span class="timer" id="ivTimer-'+i+'">0:45</span></div></div>';
+}).join('');
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.hasAttribute('data-repeat'))speak([['W',REPEAT[+t.getAttribute('data-repeat')]]]);
+  if(t.hasAttribute('data-reveal')){
+    var el=document.getElementById('repeatText-'+t.getAttribute('data-reveal'));
+    el.style.display=el.style.display==='none'?'block':'none';
+  }
+});
+
+/* ---------- timer & hitung kata ---------- */
+var timers={};
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(!t.hasAttribute('data-timer'))return;
+  var id=t.getAttribute('data-target'), left=+t.getAttribute('data-timer');
+  var el=document.getElementById(id);
+  clearInterval(timers[id]);
+  function show(){el.textContent=Math.floor(left/60)+':'+('0'+(left%60)).slice(-2);}
+  show();
+  timers[id]=setInterval(function(){
+    left--; if(left<0){clearInterval(timers[id]);el.textContent='Waktu habis';return;} show();
+  },1000);
+});
+[['emailText','emailCount'],['discText','discCount']].forEach(function(pair){
+  var ta=document.getElementById(pair[0]);
+  ta.addEventListener('input',function(){
+    var n=ta.value.trim()?ta.value.trim().split(/\s+/).length:0;
+    document.getElementById(pair[1]).textContent=n;
+  });
+});
+
+/* ---------- error log ---------- */
+var logRows=[];
+function renderLog(){
+  document.getElementById('elCount').textContent=logRows.length+' entri sesi ini';
+  document.getElementById('elList').innerHTML=logRows.length?
+    '<table class="tbl" style="margin:0"><tr><th>Section</th><th>Tipe soal</th><th>Penyebab</th><th>Aturan yang diingat</th></tr>'+
+    logRows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td></tr>'}).join('')+'</table>'
+    :'<p class="muted small">Belum ada entri. Setelah memeriksa set latihan, catat kesalahan pertamamu di sini.</p>';
+}
+document.getElementById('elAdd').addEventListener('click',function(){
+  logRows.push([document.getElementById('elSection').value,
+    document.getElementById('elType').value.trim()||'—',
+    document.getElementById('elCause').value,
+    document.getElementById('elRule').value.trim()||'—']);
+  document.getElementById('elType').value='';document.getElementById('elRule').value='';
+  renderLog();
+});
+document.getElementById('elDownload').addEventListener('click',function(){
+  var csv='Section,Tipe soal,Penyebab,Aturan yang diingat\n'+logRows.map(function(r){
+    return r.map(function(c){return '"'+c.replace(/"/g,'""')+'"'}).join(',');
+  }).join('\n');
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download='error-log-toefl.csv'; a.click(); URL.revokeObjectURL(a.href);
+});
+renderLog();
+
+/* ---------- kunci jawaban ---------- */
+function keyBlock(title,sets){
+  return '<h3>'+title+'</h3>'+sets.map(function(set){
+    return '<p><b>'+set.tag+' — '+set.title+':</b> '+
+      set.qs.map(function(q,i){return (i+1)+'-'+'ABCD'[q.a]}).join(', ')+'</p>';
+  }).join('');
+}
+document.getElementById('keyBody').innerHTML=
+  keyBlock('ITP',ITP_SETS)+keyBlock('iBT',IBT_SETS)+
+  '<p><b>iBT Reading — Complete the Words:</b> '+COMPLETE.full+'</p>'+
+  '<p><b>iBT Writing — Build a Sentence:</b></p><ol class="tight">'+
+  BUILD.map(function(b){return '<li><i>'+b.ans+'?</i> — '+b.note+'</li>'}).join('')+'</ol>'+
+  '<p><b>iBT Speaking — Listen and Repeat (teks):</b></p><ol class="tight">'+
+  REPEAT.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol>'+
+  '<p class="small muted">Email, Academic Discussion, dan Interview dinilai dengan rubrik 0–5 (bagian 9), bukan kunci tunggal. Minta pengajar/teman menilai: pencapaian poin prompt, elaborasi, register/fluency, dan akurasi — lalu revisi dan coba lagi.</p>';
+</script>
+</body>
+</html>

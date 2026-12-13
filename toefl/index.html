@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Menu multi-simulasi TOEFL ITP dan iBT, silabus interaktif, dan buku silabus & pelatihan PDF dalam satu repository GitHub Pages." />
+<link rel="icon" href="data:," />
+<title>Menu Multi-Simulasi TOEFL</title>
+<style>
+  :root{
+    --bg:#eef2f5; --surface:#ffffff; --surface-2:#e6edf2; --ink:#12212e; --muted:#4c6172;
+    --line:#c9d6df; --navy:#0d2f45; --teal:#0b6e6a; --teal-ink:#ffffff; --amber:#b45309;
+    --amber-bg:#fdf3e3; --ok:#0b6e6a; --ok-bg:#e2f2f0; --soon:#6b5a1e; --soon-bg:#f7efcf;
+    --focus:#c2410c; --shadow:0 10px 30px rgba(13,47,69,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b141c; --surface:#13222f; --surface-2:#1a2e3f; --ink:#e8f0f5; --muted:#a9bfcd;
+      --line:#2b4356; --navy:#dcebf5; --teal:#2bb3a8; --teal-ink:#06231f; --amber:#f2b25c;
+      --amber-bg:#2c2110; --ok:#5fd3c7; --ok-bg:#0f2e2b; --soon:#ecd27a; --soon-bg:#2e2a12;
+      --focus:#fda27a; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:ui-sans-system,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55; padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:var(--teal)}
+  :focus-visible{outline:3px solid var(--focus); outline-offset:2px; border-radius:4px}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 1.1rem}
+
+  header.hero{
+    background:linear-gradient(150deg,#0d2f45 0%,#0b4a56 70%,#0b6e6a 100%);
+    color:#f2f8fa; padding:2.6rem 0 2.2rem;
+  }
+  .hero .kicker{font-size:.82rem; letter-spacing:.14em; text-transform:uppercase; color:#a8d8d2; margin:0 0 .5rem; font-weight:700}
+  .hero h1{font-family:Georgia,"Times New Roman",serif; font-size:clamp(1.9rem,5vw,3rem); line-height:1.12; margin:0 0 .8rem; font-weight:700}
+  .hero p.lead{max-width:44rem; margin:0 0 1.2rem; font-size:1.05rem; color:#d9eaf0}
+  .hero-grid{display:grid; gap:.9rem; grid-template-columns:1fr; margin-bottom:1.1rem}
+  @media(min-width:720px){ .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} }
+  .hero-card{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.25); border-radius:14px; padding:1rem 1.1rem}
+  .hero-card h2{margin:0 0 .35rem; font-size:1.02rem}
+  .hero-card p{margin:0; color:#d9eaf0; font-size:.95rem}
+  .hero-card strong{color:#fff}
+  .disclaimer{
+    background:rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.3); border-radius:12px;
+    padding:.8rem 1rem; font-size:.92rem; color:#fdeecb; margin:0;
+  }
+  .disclaimer strong{color:#fff}
+
+  main{padding:1.6rem 0 2.6rem}
+  section{margin-bottom:2.2rem}
+  h2.section-title{font-family:Georgia,"Times New Roman",serif; font-size:1.55rem; margin:0 0 .4rem; color:var(--navy)}
+  .section-sub{color:var(--muted); margin:0 0 1rem; max-width:46rem}
+
+  #last-opened{
+    display:none; background:var(--ok-bg); border:1px solid var(--ok); color:var(--ink);
+    border-radius:12px; padding:.85rem 1.1rem; margin-bottom:1.4rem; font-size:.96rem;
+  }
+  #last-opened.show{display:block}
+  #last-opened a{font-weight:700}
+
+  .filters{display:flex; flex-wrap:wrap; gap:.5rem; margin:0 0 .6rem; padding:0; list-style:none}
+  .filters button{
+    min-height:44px; padding:.55rem 1.1rem; border-radius:999px; cursor:pointer;
+    border:1.5px solid var(--line); background:var(--surface); color:var(--ink);
+    font:inherit; font-weight:600; transition:background .15s,color .15s,border-color .15s;
+  }
+  .filters button:hover{border-color:var(--teal)}
+  .filters button[aria-pressed="true"]{background:var(--teal); border-color:var(--teal); color:var(--teal-ink)}
+  #filter-status{color:var(--muted); font-size:.9rem; margin:0 0 1rem}
+
+  .cards{display:grid; gap:1.1rem; grid-template-columns:minmax(0,1fr)}
+  @media(min-width:760px){ .cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} }
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:16px;
+    padding:1.3rem; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:.8rem;
+  }
+  .card[hidden]{display:none}
+  .card.active{border:2px solid var(--teal)}
+  .card-top{display:flex; flex-wrap:wrap; gap:.45rem; align-items:center}
+  .badge{font-size:.78rem; font-weight:700; letter-spacing:.04em; padding:.22rem .65rem; border-radius:999px}
+  .badge.type{background:var(--surface-2); color:var(--navy); border:1px solid var(--line)}
+  .badge.ready{background:var(--ok-bg); color:var(--ok); border:1px solid var(--ok)}
+  .badge.soon{background:var(--soon-bg); color:var(--soon); border:1px solid var(--soon)}
+  .card h3{margin:0; font-size:1.22rem; line-height:1.3; color:var(--navy)}
+  .card p{margin:0; color:var(--muted); font-size:.96rem}
+  .meta{display:flex; flex-wrap:wrap; gap:.5rem 1.2rem; font-size:.94rem}
+  .meta b{color:var(--ink)}
+  table.sections{width:100%; border-collapse:collapse; font-size:.93rem}
+  table.sections caption{text-align:left; font-weight:700; padding-bottom:.35rem; color:var(--ink)}
+  table.sections th, table.sections td{border-top:1px solid var(--line); padding:.42rem .3rem; text-align:left}
+  table.sections td.num, table.sections th.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .modes{display:grid; gap:.55rem}
+  .mode{background:var(--surface-2); border-radius:10px; padding:.65rem .85rem; font-size:.92rem}
+  .mode b{display:block}
+  .mode span{color:var(--muted)}
+  .warn{
+    background:var(--amber-bg); border:1px solid var(--amber); border-radius:10px;
+    padding:.65rem .85rem; font-size:.92rem; color:var(--ink);
+  }
+  .warn strong{color:var(--amber)}
+  .card .spacer{flex:1}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+    min-height:48px; padding:.7rem 1.4rem; border-radius:12px; font:inherit; font-weight:700;
+    text-decoration:none; border:1.5px solid transparent; cursor:pointer; width:100%;
+  }
+  .btn.primary{background:var(--teal); color:var(--teal-ink)}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .btn.secondary{background:var(--surface); color:var(--teal); border-color:var(--teal)}
+  .btn.secondary:hover{background:var(--ok-bg)}
+  .btn.disabled{background:var(--surface-2); color:var(--muted); border-color:var(--line); cursor:not-allowed}
+  .btn-note{font-size:.85rem; color:var(--muted); text-align:center; margin:0}
+
+  .steps{list-style:none; margin:0; padding:0; display:grid; gap:.8rem; counter-reset:step}
+  @media(min-width:760px){ .steps{grid-template-columns:repeat(5,1fr)} }
+  .steps li{
+    background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1rem;
+    counter-increment:step; position:relative;
+  }
+  .steps li::before{
+    content:counter(step); display:flex; align-items:center; justify-content:center;
+    width:2rem; height:2rem; border-radius:50%; background:var(--teal); color:var(--teal-ink);
+    font-weight:800; margin-bottom:.55rem;
+  }
+  .steps b{display:block; margin-bottom:.25rem}
+  .steps span{color:var(--muted); font-size:.92rem}
+
+  .two-col{display:grid; gap:1.1rem; grid-template-columns:minmax(0,1fr)}
+  @media(min-width:760px){ .two-col{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} }
+  .panel{min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1.3rem}
+  .panel h3{margin:0 0 .7rem; font-size:1.1rem; color:var(--navy)}
+  .panel ul{margin:0; padding-left:1.2rem; color:var(--muted)}
+  .panel li{margin-bottom:.45rem}
+  .panel li strong{color:var(--ink)}
+  .panel p{color:var(--muted); margin:0 0 .7rem}
+  .panel p:last-child{margin-bottom:0}
+  code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.88em;
+    background:var(--surface-2); border:1px solid var(--line); border-radius:6px; padding:.08em .4em;
+    overflow-wrap:anywhere;
+  }
+  pre{
+    background:var(--surface-2); border:1px solid var(--line); border-radius:12px;
+    padding:1rem; max-width:100%; white-space:pre-wrap; overflow-wrap:anywhere; font-size:.86rem; line-height:1.5; margin:0;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:var(--ink);
+  }
+  footer{border-top:1px solid var(--line); padding:1.4rem 0 2rem; color:var(--muted); font-size:.9rem}
+  footer p{margin:0 0 .4rem}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Pusat Latihan TOEFL</p>
+    <h1>Menu Multi-Simulasi TOEFL</h1>
+    <p class="lead">Satu pintu untuk semua set simulasi, buku silabus, dan bahan pelatihan dalam repository ini. Pilih set yang sesuai dengan targetmu, kerjakan dalam kondisi semirip mungkin dengan ujian sebenarnya, lalu catat setiap kesalahan di <em>error log</em> sebelum pindah ke set berikutnya.</p>
+    <div class="hero-grid">
+      <div class="hero-card">
+        <h2>TOEFL ITP — kebutuhan institusi dalam negeri</h2>
+        <p>Untuk <strong>placement, syarat kelulusan kampus, dan beasiswa tertentu di Indonesia</strong>. Format Level 1: Listening, Structure, dan Reading — 140 soal dalam 115 menit, skor skala 310–677.</p>
+      </div>
+      <div class="hero-card">
+        <h2>TOEFL iBT — studi luar negeri</h2>
+        <p>Untuk <strong>pendaftaran universitas dan visa di luar negeri</strong>. Format 2026: Reading, Listening, Writing, dan Speaking — skor <strong>band 1–6</strong> per section dan overall.</p>
+      </div>
+    </div>
+    <p class="disclaimer"><strong>Catatan penting:</strong> skor dari simulasi di halaman ini adalah <strong>estimasi latihan</strong> untuk mengukur kesiapan, bukan skor resmi ETS dan tidak dapat dipakai sebagai sertifikat. Syarat skor tiap institusi dapat berubah — selalu cek ketentuan resmi terbaru dari kampus atau pemberi beasiswa tujuanmu.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div id="last-opened" role="status"></div>
+
+  <section id="daftar-simulasi" aria-labelledby="judul-daftar">
+    <h2 class="section-title" id="judul-daftar">Pilih simulasi</h2>
+    <p class="section-sub">Set yang sudah aktif dapat langsung dikerjakan. Set bertanda “Segera” sedang disiapkan dan akan muncul di menu ini begitu bank soalnya selesai divalidasi.</p>
+
+    <ul class="filters" aria-label="Filter daftar simulasi">
+      <li><button type="button" data-filter="semua" aria-pressed="true">Semua</button></li>
+      <li><button type="button" data-filter="itp" aria-pressed="false">ITP</button></li>
+      <li><button type="button" data-filter="ibt" aria-pressed="false">iBT</button></li>
+      <li><button type="button" data-filter="tersedia" aria-pressed="false">Tersedia</button></li>
+    </ul>
+    <p id="filter-status" aria-live="polite"></p>
+
+    <div class="cards" id="cards">
+
+      <article class="card active" data-type="itp" data-available="true" data-set-id="itp-set-1" data-set-name="TOEFL ITP Level 1 — Set 1 (Simulasi Asli)">
+        <div class="card-top">
+          <span class="badge type">TOEFL ITP Level 1</span>
+          <span class="badge ready">Sudah aktif</span>
+        </div>
+        <h3>TOEFL ITP Level 1 — Set 1 (Simulasi Asli)</h3>
+        <p>Simulasi penuh 140 soal dengan alur meniru ujian ITP sungguhan: directions berbahasa Inggris, Listening mengalir otomatis sekali putar, timer per section, dan laporan skor gaya <em>score report</em> di akhir.</p>
+        <div class="meta">
+          <span><b>140</b> soal</span>
+          <span><b>115</b> menit</span>
+          <span>Skor estimasi <b>310–677</b></span>
+        </div>
+        <table class="sections">
+          <caption>Rincian section</caption>
+          <thead>
+            <tr><th scope="col">Section</th><th scope="col" class="num">Soal</th><th scope="col" class="num">Waktu</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Listening Comprehension</td><td class="num">50</td><td class="num">35 menit</td></tr>
+            <tr><td>Structure &amp; Written Expression</td><td class="num">40</td><td class="num">25 menit</td></tr>
+            <tr><td>Reading Comprehension</td><td class="num">50</td><td class="num">55 menit</td></tr>
+          </tbody>
+        </table>
+        <div class="modes">
+          <div class="mode"><b>Mode Simulasi Asli</b><span>Section berurutan, audio sekali putar tanpa jeda/ulang, pertanyaan Listening hanya terdengar, tanpa feedback sampai ujian selesai.</span></div>
+          <div class="mode"><b>Mode Latihan</b><span>Lebih longgar untuk belajar per section, cocok setelah diagnostic atau saat mengulang materi yang masih lemah.</span></div>
+        </div>
+        <p class="warn"><strong>Perhatian:</strong> pada mode Simulasi Asli, audio Listening hanya diputar <strong>satu kali</strong> dan tidak bisa dijeda atau diulang — sama seperti ujian sebenarnya. Siapkan headphone dan waktu 115 menit tanpa gangguan sebelum mulai.</p>
+        <div class="spacer"></div>
+        <a class="btn primary" href="../simulasi-toefl-itp/" data-open-set>Mulai Simulasi</a>
+        <p class="btn-note">Terbuka di halaman simulasi dalam repository yang sama.</p>
+      </article>
+
+      <article class="card" data-type="itp" data-available="false">
+        <div class="card-top">
+          <span class="badge type">TOEFL ITP Level 1</span>
+          <span class="badge soon">Segera</span>
+        </div>
+        <h3>TOEFL ITP Level 1 — Set 2</h3>
+        <p>Set kedua dengan 140 soal baru untuk mengukur kemajuan setelah Set 1 dan error log-nya dibahas. Format, durasi, dan mode pengerjaan sama dengan Set 1.</p>
+        <div class="meta">
+          <span><b>140</b> soal</span>
+          <span><b>115</b> menit</span>
+          <span>Skor estimasi <b>310–677</b></span>
+        </div>
+        <table class="sections">
+          <caption>Rincian section</caption>
+          <thead>
+            <tr><th scope="col">Section</th><th scope="col" class="num">Soal</th><th scope="col" class="num">Waktu</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Listening Comprehension</td><td class="num">50</td><td class="num">35 menit</td></tr>
+            <tr><td>Structure &amp; Written Expression</td><td class="num">40</td><td class="num">25 menit</td></tr>
+            <tr><td>Reading Comprehension</td><td class="num">50</td><td class="num">55 menit</td></tr>
+          </tbody>
+        </table>
+        <div class="spacer"></div>
+        <button class="btn disabled" type="button" disabled aria-disabled="true">Segera hadir</button>
+        <p class="btn-note">Bank soal sedang disusun dan divalidasi.</p>
+      </article>
+
+      <article class="card" data-type="itp" data-available="false">
+        <div class="card-top">
+          <span class="badge type">TOEFL ITP Level 1</span>
+          <span class="badge soon">Segera</span>
+        </div>
+        <h3>TOEFL ITP Level 1 — Set 3</h3>
+        <p>Set ketiga sebagai simulasi final sebelum ujian resmi: targetkan skor targetmu <strong>plus margin aman 20–30 poin</strong> di set ini agar siap menghadapi variasi soal dan tekanan hari-H.</p>
+        <div class="meta">
+          <span><b>140</b> soal</span>
+          <span><b>115</b> menit</span>
+          <span>Skor estimasi <b>310–677</b></span>
+        </div>
+        <table class="sections">
+          <caption>Rincian section</caption>
+          <thead>
+            <tr><th scope="col">Section</th><th scope="col" class="num">Soal</th><th scope="col" class="num">Waktu</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Listening Comprehension</td><td class="num">50</td><td class="num">35 menit</td></tr>
+            <tr><td>Structure &amp; Written Expression</td><td class="num">40</td><td class="num">25 menit</td></tr>
+            <tr><td>Reading Comprehension</td><td class="num">50</td><td class="num">55 menit</td></tr>
+          </tbody>
+        </table>
+        <div class="spacer"></div>
+        <button class="btn disabled" type="button" disabled aria-disabled="true">Segera hadir</button>
+        <p class="btn-note">Bank soal sedang disusun dan divalidasi.</p>
+      </article>
+
+      <article class="card" data-type="ibt" data-available="false">
+        <div class="card-top">
+          <span class="badge type">TOEFL iBT format 2026</span>
+          <span class="badge soon">Segera</span>
+        </div>
+        <h3>TOEFL iBT — Set 1 (Format 2026)</h3>
+        <p>Simulasi mengikuti format iBT terbaru sejak 21 Januari 2026, dengan urutan Reading → Listening → Writing → Speaking dan penilaian <strong>band 1–6</strong> per section.</p>
+        <div class="meta">
+          <span><b>±90</b> menit</span>
+          <span>4 section</span>
+          <span>Skor <b>band 1–6</b></span>
+        </div>
+        <table class="sections">
+          <caption>Rincian section</caption>
+          <thead>
+            <tr><th scope="col">Section</th><th scope="col">Tipe tugas</th><th scope="col" class="num">Waktu</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Reading</td><td>Complete the Words, Read in Daily Life, Academic Passage</td><td class="num">±30 menit</td></tr>
+            <tr><td>Listening</td><td>Choose a Response, Conversation, Announcement, Academic Talk</td><td class="num">±29 menit</td></tr>
+            <tr><td>Writing</td><td>Build a Sentence, Write an Email, Academic Discussion</td><td class="num">±23 menit</td></tr>
+            <tr><td>Speaking</td><td>Listen and Repeat, Take an Interview</td><td class="num">±8 menit</td></tr>
+          </tbody>
+        </table>
+        <div class="spacer"></div>
+        <button class="btn disabled" type="button" disabled aria-disabled="true">Segera hadir</button>
+        <p class="btn-note">Mesin ujian iBT sedang disiapkan; format lama tidak dipakai sebagai simulasi utama.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="buku-silabus" aria-labelledby="judul-buku">
+    <h2 class="section-title" id="judul-buku">Buku Silabus &amp; Pelatihan</h2>
+    <p class="section-sub">Panduan belajarnya tersedia dalam dua format yang saling melengkapi: versi web interaktif untuk belajar dan berlatih langsung dari browser, dan versi PDF untuk dicetak, dibagikan ke peserta, atau dipakai sebagai pegangan pengajar di kelas.</p>
+
+    <div class="cards">
+      <article class="card active">
+        <div class="card-top">
+          <span class="badge type">Versi web interaktif</span>
+          <span class="badge ready">Sudah aktif</span>
+        </div>
+        <h3>Silabus Pelatihan TOEFL (Interaktif)</h3>
+        <p>Silabus lengkap ITP dan iBT format 2026, materi per section, cara penyampaian tiap pertemuan, dan latihan yang bisa langsung dikerjakan — termasuk audio Listening, latihan Writing ber-timer, dan praktik Speaking.</p>
+        <div class="meta">
+          <span><b>ITP + iBT</b> format 2026</span>
+          <span>Latihan <b>interaktif</b></span>
+        </div>
+        <div class="modes">
+          <div class="mode"><b>Kapan memakai versi web</b><span>Saat belajar mandiri atau mengajar daring: buka dari HP/laptop, kerjakan latihannya langsung, dan gunakan sebagai rujukan cepat sebelum masuk simulasi penuh.</span></div>
+        </div>
+        <div class="spacer"></div>
+        <a class="btn primary" href="silabus/">Baca Silabus Interaktif</a>
+        <p class="btn-note">Terbuka di folder <code>silabus/</code> dalam repository yang sama.</p>
+      </article>
+
+      <article class="card active">
+        <div class="card-top">
+          <span class="badge type">PDF siap cetak</span>
+          <span class="badge ready">Sudah aktif</span>
+        </div>
+        <h3>Buku Silabus &amp; Pelatihan TOEFL</h3>
+        <p>Buku 32 halaman siap cetak berisi silabus program reguler 16 pertemuan dan intensif 10 hari, diagnostic test, latihan semua section, strategi per tipe soal, rubrik penilaian Speaking/Writing, serta kunci jawaban dan pembahasan terpisah di bagian akhir.</p>
+        <div class="meta">
+          <span><b>32</b> halaman A4</span>
+          <span><b>16</b> pertemuan reguler</span>
+          <span><b>10</b> hari intensif</span>
+        </div>
+        <div class="modes">
+          <div class="mode"><b>Kapan memakai versi PDF</b><span>Saat pelatihan tatap muka: cetak atau fotokopi untuk peserta, pakai lembar error log dan tabel pencatatan skornya, dan jadikan pegangan pengajar tanpa bergantung pada koneksi internet.</span></div>
+        </div>
+        <div class="spacer"></div>
+        <a class="btn secondary" href="buku-silabus-dan-pelatihan-toefl.pdf" download>Unduh Buku Silabus &amp; Pelatihan (PDF)</a>
+        <p class="btn-note">File PDF berada di folder menu yang sama, siap dicetak ukuran A4.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="judul-urutan">
+    <h2 class="section-title" id="judul-urutan">Urutan pengerjaan yang disarankan</h2>
+    <p class="section-sub">Jangan menghabiskan set simulasi penuh hanya untuk “mencoba-coba”. Setiap set punya peran: ukur, latih kelemahan, lalu buktikan kemajuan di set berikutnya.</p>
+    <ol class="steps">
+      <li><b>Diagnostic</b><span>Kerjakan satu set penuh (atau tes penempatan) untuk memetakan level awal dan section terlemah.</span></li>
+      <li><b>Latihan per section</b><span>Fokus pada tipe soal yang paling sering salah, memakai mode Latihan dan drill ber-timer pendek.</span></li>
+      <li><b>Simulasi penuh</b><span>Kerjakan mode Simulasi Asli utuh 115 menit, tanpa jeda, tanpa kamus, seperti ujian sebenarnya.</span></li>
+      <li><b>Error log</b><span>Catat tiap kesalahan: tipe soal, penyebab (vocabulary / grammar / fokus / waktu), dan aturan yang harus diingat.</span></li>
+      <li><b>Set berikutnya</b><span>Naik ke set selanjutnya hanya setelah error log dibahas; targetkan skor target plus margin aman.</span></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="judul-panduan">
+    <h2 class="section-title" id="judul-panduan">Panduan memilih set &amp; persiapan perangkat</h2>
+    <p class="section-sub">Pilih berdasarkan tujuan akhir, bukan berdasarkan mana yang terasa lebih mudah.</p>
+    <div class="two-col">
+      <div class="panel">
+        <h3>Memilih ITP atau iBT</h3>
+        <ul>
+          <li><strong>Syarat kampus/beasiswa dalam negeri</strong> yang menyebut “TOEFL ITP” atau skor skala 310–677 → ambil set <strong>ITP</strong>.</li>
+          <li><strong>Studi atau kerja di luar negeri</strong> yang mensyaratkan TOEFL iBT → ambil set <strong>iBT format 2026</strong> (band 1–6).</li>
+          <li><strong>Belum tahu targetnya?</strong> Cek dulu booklet resmi institusi tujuan; syarat skor berubah per periode, jangan menebak.</li>
+          <li><strong>Sudah pernah simulasi?</strong> Lanjutkan ke set berikutnya yang belum pernah dikerjakan agar skornya tidak naik hanya karena hafal soal.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Syarat perangkat</h3>
+        <ul>
+          <li><strong>Headphone/earphone</strong> yang berfungsi baik — uji dulu sebelum mulai, audio Listening tidak diulang.</li>
+          <li><strong>Browser terbaru</strong> (Chrome, Edge, Firefox, atau Safari versi terkini) di laptop atau HP.</li>
+          <li><strong>Koneksi internet stabil</strong> selama pengerjaan; hindari berpindah tab/aplikasi saat simulasi berjalan.</li>
+          <li><strong>Waktu dan tempat tenang</strong> selama 115 menit penuh untuk ITP, tanpa gangguan.</li>
+          <li><strong>Kertas dan pensil</strong> untuk coretan dan note-taking Listening, seperti di ujian asli.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="warn" style="margin-top:1.1rem"><strong>Ingat:</strong> pada mode Simulasi Asli, audio Listening hanya sekali putar — tidak ada tombol jeda, ulang, atau kembali ke soal sebelumnya. Kalau suara perangkatmu bermasalah, berhenti dan perbaiki dulu sebelum memulai set baru, jangan mengorbankan satu set penuh.</p>
+  </section>
+
+  <section aria-labelledby="judul-repo">
+    <h2 class="section-title" id="judul-repo">Satu repository, banyak simulasi</h2>
+    <p class="section-sub">Menu ini, semua simulasinya, silabus interaktif, dan buku PDF-nya tinggal dalam satu repository GitHub Pages. Menambah set baru cukup menambah satu folder halaman simulasi, lalu satu kartu di menu ini — tanpa mengubah alamat yang sudah dibagikan ke peserta.</p>
+    <div class="two-col">
+      <div class="panel">
+        <h3>Struktur alamat saat ini</h3>
+        <pre>bithink.github.io/
+├── toefl/  ← menu ini
+│   ├── silabus/
+│   │   ← silabus interaktif
+│   └── buku-silabus-dan-pelatihan-toefl.pdf
+│       ← buku 32 halaman
+└── simulasi-toefl-itp/
+    ← ITP Set 1 (aktif)</pre>
+      </div>
+      <div class="panel">
+        <h3>Rencana penambahan</h3>
+        <p>Set berikutnya akan ditambahkan sebagai folder baru di repository yang sama, misalnya <code>simulasi-toefl-itp-set-2/</code> dan <code>simulasi-toefl-ibt/</code>, kemudian kartunya di menu ini diubah dari “Segera” menjadi aktif dengan tautan relatif.</p>
+        <p>Karena audio Listening memakai suara bawaan perangkat (bukan file MP3), ukuran tiap set sangat kecil — satu repository sanggup menampung belasan set dengan mudah.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Menu Multi-Simulasi TOEFL</strong> — bahan latihan mandiri. TOEFL® adalah merek dagang ETS; halaman ini bukan produk resmi ETS dan skor simulasi di dalamnya adalah estimasi latihan.</p>
+    <p>Untuk simulasi akhir sebelum ujian resmi, gunakan juga tes latihan resmi dari ETS agar prediksi skormu paling mendekati hasil sebenarnya.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var STORAGE_KEY = "toefl-menu:last-opened";
+
+  /* --- Filter kartu --- */
+  var buttons = Array.prototype.slice.call(document.querySelectorAll(".filters button[data-filter]"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#cards .card"));
+  var status = document.getElementById("filter-status");
+  var labels = { semua: "semua simulasi", itp: "simulasi ITP", ibt: "simulasi iBT", tersedia: "simulasi yang tersedia" };
+
+  function applyFilter(filter) {
+    var visible = 0;
+    cards.forEach(function (card) {
+      var show =
+        filter === "semua" ||
+        (filter === "tersedia" && card.getAttribute("data-available") === "true") ||
+        card.getAttribute("data-type") === filter;
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+    buttons.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-filter") === filter ? "true" : "false");
+    });
+    status.textContent = "Menampilkan " + visible + " dari " + cards.length + " " + (labels[filter] || "simulasi") + ".";
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () { applyFilter(btn.getAttribute("data-filter")); });
+  });
+  applyFilter("semua");
+
+  /* --- Catat set terakhir yang dibuka dari menu ini (hanya di perangkat ini) --- */
+  function readLast() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+  function saveLast(id, name, href) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        id: id, name: name, href: href, openedAt: new Date().toISOString()
+      }));
+    } catch (e) { /* penyimpanan tidak tersedia; abaikan */ }
+  }
+
+  var banner = document.getElementById("last-opened");
+  var last = readLast();
+  if (last && last.name && last.href) {
+    var when = "";
+    if (last.openedAt) {
+      var d = new Date(last.openedAt);
+      if (!isNaN(d.getTime())) {
+        when = " pada " + d.toLocaleString("id-ID", {
+          day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit"
+        });
+      }
+    }
+    banner.innerHTML = "";
+    var text = document.createTextNode("Terakhir dibuka dari menu ini: ");
+    var link = document.createElement("a");
+    link.href = last.href;
+    link.textContent = last.name;
+    link.setAttribute("data-open-set", "");
+    var tail = document.createTextNode(when + ". Lanjutkan dari sana, atau pilih set lain di bawah.");
+    banner.appendChild(text);
+    banner.appendChild(link);
+    banner.appendChild(tail);
+    banner.classList.add("show");
+  }
+
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest ? event.target.closest("a[data-open-set]") : null;
+    if (!link) return;
+    var card = link.closest ? link.closest(".card") : null;
+    var id = card ? card.getAttribute("data-set-id") : (last && last.id) || "itp-set-1";
+    var name = card ? card.getAttribute("data-set-name") : (last && last.name) || link.textContent.trim();
+    saveLast(id, name, link.getAttribute("href"));
+  });
+})();
+</script>
+</body>
+</html>

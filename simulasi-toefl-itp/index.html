@@ -96,6 +96,7 @@ input[type=text]{width:100%;padding:12px 14px;border:1px solid var(--line);borde
 .audio-box .row{justify-content:space-between}
 .audio-status{font-size:.88rem;color:var(--muted)}
 .audio-status.done{color:var(--teal);font-weight:700}
+.audio-fallback-note{color:var(--accent);font-weight:600;font-size:.86rem;margin:10px 0 0}
 .stem{font-size:1.12rem;font-weight:600;margin:0 0 18px;white-space:pre-wrap}
 .stem u{text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--accent)}
 .stem .u-label{font-size:.72em;font-weight:800;color:var(--accent);vertical-align:super;margin-right:2px}
@@ -705,7 +706,7 @@ function validateBank(){
 /* ---------- state + autosave ---------- */
 const LS_KEY="toefl-itp-140-v2";
 let S=null;
-function freshState(){return {name:"",mode:"full",phase:"start",sectionIdx:0,qPos:0,
+function freshState(){return {name:"",mode:"full",audioSource:"mp3",phase:"start",sectionIdx:0,qPos:0,
   answers:{},flags:{},played:{},timeLeft:[0,0,0],timeUsed:[0,0,0],warned:{},reviewSection:0,filter:"all",
   dirStage:null,lStep:0,answerEndsAt:0,timerOn:false,timerEndsAt:0,
   warnings:{fullscreen:0,tab:0},startedAt:null,enteredFullscreen:false};}
@@ -786,28 +787,136 @@ function speakQueue(items,done){
   }
   next();
 }
+/* ---------- sumber audio: MP3 (folder audio/) atau TTS perangkat ----------
+   Pilihan peserta (S.audioSource, default "mp3") dipakai di semua alur:
+   uji headphone, directions, Listening otomatis, dan Mode Latihan.
+   Bila file MP3 gagal dimuat/diputar, item yang sama langsung dibacakan
+   TTS perangkat dan catatan kecil ditampilkan — ujian tidak macet. */
+let mp3El=null, audioToken=0, transcriptAid=null;
+const preloadCache={};
+function audioSource(){return S&&S.audioSource==="tts"?"tts":"mp3";}
+function preloadMp3(src){
+  if(!src||preloadCache[src])return;
+  try{const a=new Audio();a.preload="auto";a.src=src;preloadCache[src]=a;}catch(e){}
+}
+function showFallbackNote(){
+  const msg=hasTTS
+    ?"File MP3 tidak dapat dimuat — cadangan suara TTS perangkat dipakai untuk bagian ini."
+    :"File MP3 tidak dapat dimuat dan TTS tidak tersedia — naskah ditampilkan sebagai cadangan.";
+  const el=document.querySelector("#audio-fallback-note");
+  if(el){el.textContent=msg;el.hidden=false;}
+  else toast(msg);
+}
+/* Satu elemen <audio> dipakai ulang untuk semua MP3: setelah sekali
+   diizinkan browser (klik peserta), file berikutnya dapat mengalir
+   otomatis tanpa kontrol putar/jeda/ulang dari peserta. */
+function playMp3File(src,token,cb){
+  if(!mp3El){mp3El=new Audio();mp3El.preload="auto";}
+  const el=mp3El; let settled=false, stallTimer=null, endTimer=null;
+  const finish=ok=>{
+    if(settled)return; settled=true;
+    clearTimeout(stallTimer); clearTimeout(endTimer);
+    el.onended=el.onerror=el.onplaying=null;
+    if(!ok){try{el.pause();}catch(e){}}
+    if(token===audioToken)cb(ok);
+  };
+  el.onended=()=>finish(true);
+  el.onerror=()=>finish(false);
+  el.onplaying=()=>{
+    clearTimeout(stallTimer);
+    if(isFinite(el.duration)&&el.duration>0){
+      clearTimeout(endTimer);
+      endTimer=setTimeout(()=>finish(false),el.duration*1000+20000);
+    }
+  };
+  stallTimer=setTimeout(()=>finish(false),12000); /* tidak mulai = anggap gagal, jatuh ke TTS */
+  try{
+    el.src=src;
+    const p=el.play();
+    if(p&&p.catch)p.catch(()=>finish(false));
+  }catch(e){finish(false);}
+}
+/* segments: [{mp3:"audio/....mp3", tts:[item speakQueue]}]
+   handlers.done({fallback}) / handlers.onNoAudio() bila MP3 gagal dan
+   TTS pun tidak tersedia. Mengembalikan false hanya bila sejak awal
+   tidak ada audio yang bisa diputar (sumber TTS tanpa dukungan TTS). */
+function playSegments(segments,handlers){
+  handlers=handlers||{};
+  const token=++audioToken;
+  let fallbackUsed=false, idx=0;
+  const done=()=>{if(token===audioToken&&handlers.done)handlers.done({fallback:fallbackUsed});};
+  const noAudio=()=>{if(token===audioToken&&handlers.onNoAudio)handlers.onNoAudio();};
+  function ttsSegment(seg,next){
+    if(!hasTTS){noAudio();return;}
+    speakQueue(seg.tts,next);
+  }
+  function step(){
+    if(token!==audioToken)return;
+    if(idx>=segments.length){done();return;}
+    const seg=segments[idx++];
+    if(audioSource()==="mp3"&&seg.mp3){
+      playMp3File(seg.mp3,token,ok=>{
+        if(token!==audioToken)return;
+        if(ok){step();return;}
+        fallbackUsed=true; showFallbackNote();
+        ttsSegment(seg,step);
+      });
+    }else ttsSegment(seg,step);
+  }
+  if(audioSource()==="tts"&&!hasTTS){noAudio();return false;}
+  step();
+  return true;
+}
+function narrateItems(texts){
+  const items=[];
+  texts.forEach(t=>{items.push({who:"N",text:t,rate:0.95});items.push({pause:450});});
+  return items;
+}
 function testSound(){
-  if(!hasTTS){toast("Perangkat ini tidak mendukung text-to-speech. Gunakan mode cadangan naskah pada soal Listening.");return;}
-  speakQueue([{who:"N",text:"This is a sound test for the TOEFL ITP listening simulation. Please adjust your volume."}],
-    ()=>toast("Uji suara selesai. Jika terdengar jelas, Anda siap memulai."));
+  playSegments([{mp3:"audio/test.mp3",
+    tts:[{who:"N",text:"This is a sound test for the TOEFL ITP listening simulation. Please adjust your volume."}]}],
+    {done:info=>toast("Uji suara selesai ("+(info.fallback?"cadangan TTS":audioSource()==="mp3"?"MP3":"TTS perangkat")+"). Jika terdengar jelas, Anda siap memulai."),
+     onNoAudio:()=>toast("Audio tidak dapat diputar di perangkat ini. Coba sumber MP3, atau naskah Listening akan ditampilkan sebagai cadangan.")});
+}
+/* Segmen audio satu kelompok soal Listening untuk Mode Latihan.
+   Part A: satu file berisi percakapan + pertanyaan. Part B/C: file
+   percakapan/talk diikuti file pertanyaan satu per satu. */
+function practiceSegments(aid){
+  const group=AUDIO[aid];
+  if(aid.indexOf("LA")===0){
+    const q=byId[group.qids[0]];
+    return [{mp3:"audio/part-a-q"+String(q.no).padStart(2,"0")+".mp3",
+      tts:group.lines.map(l=>({who:l[0],text:l[1]}))
+        .concat([{who:"N",text:"Question "+q.no+". "+q.stem}])}];
+  }
+  const part=aid.indexOf("LB")===0?"b":"c", n=aid.slice(2);
+  return [{mp3:"audio/part-"+part+"-"+n+".mp3",
+      tts:group.lines.map(l=>({who:l[0],text:l[1]}))}]
+    .concat(group.qids.map(qid=>{
+      const q=byId[qid];
+      return {mp3:"audio/part-"+part+"-q"+q.no+".mp3",
+        tts:[{who:"N",text:"Question "+q.no+". "+q.stem}]};
+    }));
 }
 function playAudio(aid){
   if(playingAudioId)return;
   if(S.mode==="full"&&S.played[aid]){toast("Audio ini sudah diputar dan tidak dapat diulang dalam mode Simulasi Asli.");return;}
-  const group=AUDIO[aid];
-  if(!hasTTS){ /* cadangan: tampilkan naskah sekali */
-    S.played[aid]=true; save(); renderExam();
-    const box=$("#audio-fallback"); if(box)box.hidden=false;
-    toast("Text-to-speech tidak tersedia; naskah ditampilkan sebagai cadangan.");
-    return;
-  }
   S.played[aid]=true; save(); /* sekali tekan = sudah terpakai (mode penuh) */
   playingAudioId=aid; renderExam();
-  const items=group.lines.map(l=>({who:l[0],text:l[1]}));
-  group.qids.forEach(qid=>{const q=byId[qid];items.push({who:"N",text:"Question "+q.no+". "+q.stem});});
-  speakQueue(items,()=>{playingAudioId=null; if(S.phase==="exam")renderExam();});
+  playSegments(practiceSegments(aid),{
+    done:()=>{playingAudioId=null; if(S.phase==="exam")renderExam();},
+    onNoAudio:()=>{playingAudioId=null; transcriptAid=aid;
+      if(S.phase==="exam")renderExam();
+      toast("Audio tidak dapat diputar; naskah ditampilkan sebagai cadangan.");}
+  });
 }
-function stopAudio(){ speechToken++; if(hasTTS)speechSynthesis.cancel(); playingAudioId=null; }
+function stopAudio(){
+  audioToken++; speechToken++;
+  if(hasTTS)speechSynthesis.cancel();
+  if(mp3El){try{mp3El.pause();}catch(e){}
+    mp3El.onended=mp3El.onerror=mp3El.onplaying=null;}
+  playingAudioId=null;
+}
 
 /* ================================================================
    DIRECTIONS (ditulis sendiri, gaya formal ujian, Bahasa Inggris)
@@ -848,11 +957,9 @@ const STRUCTURE_EXAMPLE = {
  opts:["open","opens","opening","to open"],ans:1,
  note:"The correct answer is B: the singular subject 'the library' requires 'opens'."};
 
-function narrate(texts,done){
-  if(!hasTTS){if(done)done();return;}
-  const items=[];
-  texts.forEach(t=>{items.push({who:"N",text:t,rate:0.95});items.push({pause:450});});
-  speakQueue(items,done);
+function playDirections(stage){
+  playSegments([{mp3:"audio/directions-"+stage+".mp3",tts:narrateItems(DIRECTIONS[stage].paras)}],
+    {onNoAudio:()=>toast("Audio directions tidak tersedia di perangkat ini; silakan baca directions pada layar.")});
 }
 function examInProgress(){return S&&["directions","listening","exam","submitReview"].includes(S.phase);}
 function requestFullscreenSafe(){
@@ -920,10 +1027,11 @@ function renderDirections(stage){
         <button class="btn" id="btn-dir-listen">🔊 Dengarkan Directions</button>
         <button class="btn primary" id="btn-dir-begin" style="flex:1">${esc(d.begin)} →</button>
       </div>
-      <p class="small muted mt">Directions tidak memakan waktu section. Timer ${sec.minutes} menit mulai berjalan saat Anda menekan tombol mulai${stage==="listening"?" dan Part A dimulai (directions Part A–C serta contoh tidak dihitung)":""}.</p>
+      <p class="audio-fallback-note" id="audio-fallback-note" hidden></p>
+      <p class="small muted mt">Directions tidak memakan waktu section. Timer ${sec.minutes} menit mulai berjalan saat Anda menekan tombol mulai${stage==="listening"?" dan Part A dimulai (directions Part A–C serta contoh tidak dihitung)":""}. Sumber audio: <b>${audioSource()==="mp3"?"MP3":"TTS perangkat"}</b>, sesuai pilihan saat check-in.</p>
     </div>
   </div></div>`;
-  $("#btn-dir-listen").onclick=()=>narrate(d.paras);
+  $("#btn-dir-listen").onclick=()=>playDirections(stage);
   $("#btn-dir-begin").onclick=()=>{
     stopAudio();
     if(stage==="listening"){S.lStep=0;S.answerEndsAt=0;S.phase="listening";save();renderListeningStep();}
@@ -931,7 +1039,12 @@ function renderDirections(stage){
       toast("Section "+(d.sectionIdx+1)+": "+sec.name+" — "+secQuestions(sec.id).length+" soal, "+fmtTime(S.timeLeft[d.sectionIdx])+" menit.");}
     window.scrollTo({top:0,behavior:"instant"});
   };
-  setTimeout(()=>{if(S.phase==="directions"&&S.dirStage===stage)narrate(d.paras);},400);
+  if(audioSource()==="mp3"){
+    preloadMp3("audio/directions-"+stage+".mp3");
+    if(stage==="listening"){preloadMp3("audio/part-a-directions.mp3");
+      preloadMp3("audio/example.mp3"); preloadMp3("audio/part-a-q01.mp3");}
+  }
+  setTimeout(()=>{if(S.phase==="directions"&&S.dirStage===stage)playDirections(stage);},400);
   window.scrollTo({top:0,behavior:"instant"});
 }
 
@@ -960,6 +1073,38 @@ function buildListeningSteps(){
   return steps;
 }
 const LSTEPS=buildListeningSteps();
+/* Segmen audio satu langkah alur Listening: file MP3 dari folder audio/
+   beserta naskah TTS yang sama persis sebagai cadangan. Part A satu file
+   berisi percakapan + pertanyaan; Part B/C percakapan/talk dan tiap
+   pertanyaan adalah file terpisah. */
+function listeningStepSegments(step){
+  const q=step.qid?byId[step.qid]:null;
+  if(step.type==="dir")return [{mp3:"audio/part-"+step.part.toLowerCase()+"-directions.mp3",
+    tts:narrateItems(PART_DIRECTIONS[step.part].paras)}];
+  if(step.type==="example")return [{mp3:"audio/example.mp3",
+    tts:[{who:"N",text:"Listen to an example.",rate:0.95},{pause:600}]
+      .concat(linesToSpeech(LISTENING_EXAMPLE.lines))
+      .concat([{pause:700},{who:"N",text:LISTENING_EXAMPLE.q,rate:0.95},{pause:800}])}];
+  if(step.type==="audio")return [{mp3:"audio/part-a-q"+String(q.no).padStart(2,"0")+".mp3",
+    tts:linesToSpeech(AUDIO[q.audioId].lines)
+      .concat([{pause:800},{who:"N",text:"Number "+q.no+". "+q.stem,rate:0.95},{pause:400}])}];
+  if(step.type==="audioGroup")return [{mp3:"audio/part-"+step.part.toLowerCase()+"-"+step.aid.slice(2)+".mp3",
+    tts:linesToSpeech(AUDIO[step.aid].lines,0.96)}];
+  if(step.type==="question")return [{mp3:"audio/part-"+step.part.toLowerCase()+"-q"+q.no+".mp3",
+    tts:[{who:"N",text:"Number "+q.no+". "+q.stem,rate:0.95},{pause:400}]}];
+  return [];
+}
+/* Muat file MP3 beberapa langkah berikutnya di latar belakang agar
+   tidak ada jeda unduh di tengah ujian. */
+function preloadListeningAhead(fromStep){
+  if(audioSource()!=="mp3")return;
+  let count=0;
+  for(let i=fromStep;i<LSTEPS.length&&count<3;i++){
+    listeningStepSegments(LSTEPS[i]).forEach(s=>{
+      if(s.mp3){preloadMp3(s.mp3);count++;}
+    });
+  }
+}
 let flowTimeout=null;
 function clearFlowTimeout(){if(flowTimeout){clearTimeout(flowTimeout);flowTimeout=null;}}
 function flowAfter(ms,fn){
@@ -1023,23 +1168,23 @@ function renderListeningStep(){
   }else if(step.type==="example"){
     head="Example — not scored";
     body=`<p class="listen-note">Listen to the example conversation and question. The correct answer will be shown. This example does not count toward your score.</p>
-      ${!hasTTS?`<div class="example-box">${LISTENING_EXAMPLE.lines.map(l=>"<p><b>"+speakerName(l[0])+":</b> "+esc(l[1])+"</p>").join("")}<p><b>Question:</b> ${esc(LISTENING_EXAMPLE.q)}</p></div>`:""}
+      ${!hasTTS?`<div class="example-box transcript-fallback" ${audioSource()==="mp3"?"hidden":""}>${LISTENING_EXAMPLE.lines.map(l=>"<p><b>"+speakerName(l[0])+":</b> "+esc(l[1])+"</p>").join("")}<p><b>Question:</b> ${esc(LISTENING_EXAMPLE.q)}</p></div>`:""}
       <div class="opts" id="example-opts">${LISTENING_EXAMPLE.opts.map((o,i)=>`<div class="opt" data-ex="${i}"><span class="letter">${LETTERS[i]}.</span><span>${esc(o)}</span></div>`).join("")}</div>
       <p class="listen-note" id="example-note" style="margin-top:14px"></p>`;
   }else if(step.type==="audio"){
     head="Question "+q.no+" of 50";
     body=`<p class="listen-note">Listen to the conversation and the question. The recording will be played only once. You may choose your answer now or during the answering time that follows.</p>
-      ${!hasTTS?`<div class="example-box"><div class="ex-label">Mode cadangan — naskah (text-to-speech tidak tersedia)</div>${AUDIO[q.audioId].lines.map(l=>"<p><b>"+speakerName(l[0])+":</b> "+esc(l[1])+"</p>").join("")}</div>`:""}
+      ${!hasTTS?`<div class="example-box transcript-fallback" ${audioSource()==="mp3"?"hidden":""}><div class="ex-label">Mode cadangan — naskah (audio tidak tersedia)</div>${AUDIO[q.audioId].lines.map(l=>"<p><b>"+speakerName(l[0])+":</b> "+esc(l[1])+"</p>").join("")}</div>`:""}
       ${listeningOptsHTML(q,false)}`;
   }else if(step.type==="audioGroup"){
     const g=AUDIO[step.aid], nos=g.qids.map(id=>byId[id].no);
     head="Questions "+nos[0]+"–"+nos[nos.length-1]+" of 50";
     body=`<p class="listen-note">Listen to the ${step.part==="B"?"conversation":"talk"}. It will be played only once, and the questions will follow one at a time. You may take notes.</p>
-      ${!hasTTS?`<div class="example-box"><div class="ex-label">Mode cadangan — naskah (text-to-speech tidak tersedia)</div>${g.lines.map(l=>"<p><b>"+speakerName(l[0])+":</b> "+esc(l[1])+"</p>").join("")}</div>`:""}`;
+      ${!hasTTS?`<div class="example-box transcript-fallback" ${audioSource()==="mp3"?"hidden":""}><div class="ex-label">Mode cadangan — naskah (audio tidak tersedia)</div>${g.lines.map(l=>"<p><b>"+speakerName(l[0])+":</b> "+esc(l[1])+"</p>").join("")}</div>`:""}`;
   }else if(step.type==="question"){
     head="Question "+q.no+" of 50";
     body=`<p class="listen-note">Listen to the question, then choose the best answer.</p>
-      ${!hasTTS?`<div class="example-box"><div class="ex-label">Mode cadangan — pertanyaan (text-to-speech tidak tersedia)</div><p>${esc(q.stem)}</p></div>`:""}
+      ${!hasTTS?`<div class="example-box transcript-fallback" ${audioSource()==="mp3"?"hidden":""}><div class="ex-label">Mode cadangan — pertanyaan (audio tidak tersedia)</div><p>${esc(q.stem)}</p></div>`:""}
       ${listeningOptsHTML(q,false)}`;
   }else if(step.type==="answer"){
     head="Question "+q.no+" of 50 — choose your answer";
@@ -1059,6 +1204,7 @@ function renderListeningStep(){
         <span class="qcount">${esc(head)}</span>
         <span class="sound-bars ${step.type==="answer"?"idle":""}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
       ${body}
+      <p class="audio-fallback-note" id="audio-fallback-note" hidden></p>
     </div>
     <p class="small muted" style="text-align:center;margin-top:14px">Audio berjalan otomatis dan tidak dapat dijeda, diulang, atau dilompati — seperti rekaman ujian sesungguhnya.</p>
   </div></div>`;
@@ -1066,44 +1212,46 @@ function renderListeningStep(){
   if(q&&(step.type==="audio"||step.type==="question"||step.type==="answer"))bindListeningOpts(q);
   const atStep=S.lStep;
   const stillHere=()=>S.phase==="listening"&&S.lStep===atStep;
-  if(step.type==="dir"){
-    if(hasTTS){narrate(PART_DIRECTIONS[step.part].paras,()=>{if(stillHere())flowAfter(1200,nextListeningStep);});
-      speechWatchdog(PART_DIRECTIONS[step.part].paras.join(" "),nextListeningStep);}
-    else flowAfter(15000,nextListeningStep);
-  }else if(step.type==="example"){
+  if(step.type==="answer"){
+    if(!S.answerEndsAt||S.answerEndsAt<=Date.now())S.answerEndsAt=Date.now()+ANSWER_SECONDS*1000;
+    save(); updateAnswerCountdown();
+    flowAfter(Math.max(0,S.answerEndsAt-Date.now()),nextListeningStep);
+  }else{
+    /* Satu jalur untuk MP3 dan TTS: audio selesai -> langkah berikut
+       (jendela jawab 12 detik untuk soal). MP3 gagal -> TTS + catatan;
+       keduanya gagal -> naskah ditampilkan dan alur tetap berjalan. */
     const reveal=()=>{if(!stillHere())return;
       const el=document.querySelector('[data-ex="'+LISTENING_EXAMPLE.ans+'"]');
       if(el){el.classList.add("correct");el.insertAdjacentHTML("beforeend",'<span class="mark">✓</span>');}
       const note=$("#example-note");
       if(note)note.textContent="The correct answer is "+LETTERS[LISTENING_EXAMPLE.ans]+". Part A will now begin.";
       flowAfter(5000,nextListeningStep);};
-    if(hasTTS){
-      const items=[{who:"N",text:"Listen to an example.",rate:0.95},{pause:600}]
-        .concat(linesToSpeech(LISTENING_EXAMPLE.lines))
-        .concat([{pause:700},{who:"N",text:LISTENING_EXAMPLE.q,rate:0.95},{pause:800}]);
-      speakQueue(items,reveal);
-      speechWatchdog(LISTENING_EXAMPLE.lines.map(l=>l[1]).join(" ")+" "+LISTENING_EXAMPLE.q,reveal);
-    }else flowAfter(10000,reveal);
-  }else if(step.type==="audio"){
-    if(hasTTS){
-      const items=linesToSpeech(AUDIO[q.audioId].lines)
-        .concat([{pause:800},{who:"N",text:"Number "+q.no+". "+q.stem,rate:0.95},{pause:400}]);
-      speakQueue(items,()=>{if(stillHere())nextListeningStep();});
-      speechWatchdog(AUDIO[q.audioId].lines.map(l=>l[1]).join(" ")+" "+q.stem,nextListeningStep);
-    }else flowAfter(fallbackSeconds(AUDIO[q.audioId].lines),nextListeningStep);
-  }else if(step.type==="audioGroup"){
-    if(hasTTS){speakQueue(linesToSpeech(AUDIO[step.aid].lines,0.96),()=>{if(stillHere())flowAfter(900,nextListeningStep);});
-      speechWatchdog(AUDIO[step.aid].lines.map(l=>l[1]).join(" "),nextListeningStep);}
-    else flowAfter(fallbackSeconds(AUDIO[step.aid].lines),nextListeningStep);
-  }else if(step.type==="question"){
-    if(hasTTS){speakQueue([{who:"N",text:"Number "+q.no+". "+q.stem,rate:0.95},{pause:400}],
-      ()=>{if(stillHere())nextListeningStep();});
-      speechWatchdog(q.stem,nextListeningStep);}
-    else flowAfter(6000,nextListeningStep);
-  }else if(step.type==="answer"){
-    if(!S.answerEndsAt||S.answerEndsAt<=Date.now())S.answerEndsAt=Date.now()+ANSWER_SECONDS*1000;
-    save(); updateAnswerCountdown();
-    flowAfter(Math.max(0,S.answerEndsAt-Date.now()),nextListeningStep);
+    let doneFn=nextListeningStep, fallbackMs=6000, watchText="";
+    if(step.type==="dir"){
+      doneFn=()=>flowAfter(1200,nextListeningStep); fallbackMs=15000;
+      watchText=PART_DIRECTIONS[step.part].paras.join(" ");
+    }else if(step.type==="example"){
+      doneFn=reveal; fallbackMs=10000;
+      watchText=LISTENING_EXAMPLE.lines.map(l=>l[1]).join(" ")+" "+LISTENING_EXAMPLE.q;
+    }else if(step.type==="audio"){
+      fallbackMs=fallbackSeconds(AUDIO[q.audioId].lines);
+      watchText=AUDIO[q.audioId].lines.map(l=>l[1]).join(" ")+" "+q.stem;
+    }else if(step.type==="audioGroup"){
+      doneFn=()=>flowAfter(900,nextListeningStep);
+      fallbackMs=fallbackSeconds(AUDIO[step.aid].lines);
+      watchText=AUDIO[step.aid].lines.map(l=>l[1]).join(" ");
+    }else if(step.type==="question"){
+      watchText=q.stem;
+    }
+    preloadListeningAhead(atStep+1);
+    const started=playSegments(listeningStepSegments(step),{
+      done:()=>{if(stillHere())doneFn();},
+      onNoAudio:()=>{if(!stillHere())return;
+        const tb=document.querySelector(".transcript-fallback");
+        if(tb)tb.hidden=false;
+        flowAfter(fallbackMs,step.type==="example"?reveal:nextListeningStep);}
+    });
+    if(started)speechWatchdog(watchText,step.type==="example"?reveal:nextListeningStep);
   }
   window.scrollTo({top:0,behavior:"instant"});
 }
@@ -1127,6 +1275,7 @@ function resumeListening(){
   }
   save();
   if(S.lStep>=LSTEPS.length){finishListening();return;}
+  preloadListeningAhead(S.lStep);
   renderListeningStep();
 }
 
@@ -1164,11 +1313,17 @@ function renderStart(){
           <span><b>Simulasi Asli (utama)</b><span>Seperti ujian sesungguhnya: layar penuh, directions berbahasa Inggris, Listening mengalir otomatis sekali putar tanpa jeda/ulang/navigasi, timer resmi, tanpa pembahasan sampai seluruh ujian selesai.</span></span></label>
         <label class="mode-opt"><input type="radio" name="mode" value="practice" aria-label="Mode Latihan" ${S.mode==="practice"?"checked":""}>
           <span><b>Mode Latihan</b><span>Versi longgar untuk belajar: timer dua kali lebih lama, audio boleh diulang dan dikendalikan sendiri, pembahasan ditampilkan setelah setiap section.</span></span></label>
+        <label class="field" style="margin-top:16px">Sumber audio Listening</label>
+        <label class="mode-opt"><input type="radio" name="audio-source" value="mp3" aria-label="Sumber audio MP3 (disarankan)" ${S.audioSource!=="tts"?"checked":""}>
+          <span><b>MP3 (disarankan)</b><span>File rekaman siap putar — suara pria, wanita, dan narrator yang sama di semua perangkat. File audionya dimuat saat halaman dibuka, jadi pastikan koneksi cukup sebelum mulai.</span></span></label>
+        <label class="mode-opt"><input type="radio" name="audio-source" value="tts" aria-label="Sumber audio TTS perangkat" ${S.audioSource==="tts"?"checked":""}>
+          <span><b>TTS perangkat</b><span>Suara bawaan HP/laptop Anda (text-to-speech). Kualitas dan aksennya bergantung pada perangkat, tetapi dapat dipakai luring setelah halaman termuat.</span></span></label>
         <div class="row mt">
           <button class="btn" id="btn-test">🔊 Uji Suara</button>
           <button class="btn primary" id="btn-start" style="flex:1">Masuk Ruang Ujian (Layar Penuh)</button>
         </div>
-        <p class="small muted mt">${hasTTS?"Audio Listening diputar dengan suara bawaan perangkat (text-to-speech), dengan suara berbeda untuk pembicara pria, wanita, dan narrator bila perangkat menyediakannya. <b>Gunakan headphone</b> dan uji suara sebelum mulai; kualitas dan aksen bergantung pada perangkat Anda.":"<b>Perangkat ini tidak mendukung text-to-speech.</b> Sebagai cadangan, naskah Listening akan ditampilkan selama alur berjalan."}</p>
+        <p class="audio-fallback-note" id="audio-fallback-note" hidden></p>
+        <p class="small muted mt"><b>MP3</b> memberi suara yang sama di semua perangkat, sedangkan <b>TTS</b> bergantung pada perangkat Anda dan bisa dipakai luring setelah halaman termuat. Bila file MP3 gagal dimuat, ujian otomatis memakai cadangan TTS untuk bagian itu. Apa pun pilihannya, <b>gunakan headphone</b> dan uji suara sebelum mulai.${hasTTS?"":" <b>Perangkat ini tidak mendukung TTS</b>, jadi gunakan MP3; bila file MP3 juga gagal dimuat, naskah Listening ditampilkan sebagai cadangan terakhir."}</p>
       </div>
       <div class="card panel">
         <h2>Peraturan ujian (Simulasi Asli)</h2>
@@ -1188,6 +1343,11 @@ function renderStart(){
   </div>`;
   $("#btn-test").onclick=testSound;
   $("#btn-start").onclick=startExam;
+  document.querySelectorAll('input[name="audio-source"]').forEach(r=>{
+    r.onchange=()=>{S.audioSource=r.value;save();stopAudio();
+      if(r.value==="mp3")preloadMp3("audio/test.mp3");};
+  });
+  if(audioSource()==="mp3")preloadMp3("audio/test.mp3");
   const r=$("#btn-resume"); if(r)r.onclick=()=>{
     if(S.mode==="full")requestFullscreenSafe();
     syncTimer();
@@ -1204,7 +1364,10 @@ function startExam(){
   const name=$("#inp-name").value.trim();
   if(!name){toast("Isi nama peserta terlebih dahulu.");$("#inp-name").focus();return;}
   const mode=document.querySelector('input[name=mode]:checked').value;
-  S=freshState(); S.name=name; S.mode=mode; S.sectionIdx=0; S.qPos=0;
+  const srcEl=document.querySelector('input[name="audio-source"]:checked');
+  const audioSrc=srcEl?srcEl.value:audioSource();
+  stopAudio();
+  S=freshState(); S.name=name; S.mode=mode; S.audioSource=audioSrc; S.sectionIdx=0; S.qPos=0;
   S.startedAt=new Date().toISOString();
   S.timeLeft=SECTIONS.map(s=>(mode==="full"?s.minutes:s.practiceMinutes)*60);
   if(mode==="full"){
@@ -1213,12 +1376,13 @@ function startExam(){
     toast("Selamat datang, "+name+". Dengarkan directions Section 1, lalu tekan tombol mulai.");
   }else{
     S.phase="exam"; setTimerOn(true); save(); renderExam(); window.scrollTo({top:0,behavior:"instant"});
+    if(audioSrc==="mp3")preloadMp3("audio/part-a-q01.mp3");
     toast("Mode Latihan — Section 1: Listening Comprehension, 50 soal, "+fmtTime(S.timeLeft[0])+" menit. Selamat mengerjakan, "+name+"!");
   }
 }
 function confirmRestart(){
   showModal("Mulai ulang dari awal?","Seluruh jawaban, tanda flag, dan sisa waktu yang tersimpan akan dihapus. Tindakan ini tidak dapat dibatalkan.",
-   [{label:"Batal"},{label:"Ya, hapus & mulai ulang",cls:"danger",fn:()=>{stopAudio();clearFlowTimeout();setTimerOn(false);clearSave();S=freshState();if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});renderStart();}}]);
+   [{label:"Batal"},{label:"Ya, hapus & mulai ulang",cls:"danger",fn:()=>{const src=audioSource();stopAudio();clearFlowTimeout();setTimerOn(false);clearSave();S=freshState();S.audioSource=src;save();if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});renderStart();}}]);
 }
 
 /* ---------- layar ujian ---------- */
@@ -1269,10 +1433,11 @@ function audioBoxHTML(q){
                      :"Belum diputar. Mode Latihan mengizinkan pengulangan audio.");
   const groupQs=g.qids.map(id=>"Soal "+byId[id].no).join(", ");
   return `<div class="audio-box">
-    <div class="row"><div><b>🎧 ${esc(g.title)}</b><div class="small muted">Berlaku untuk: ${groupQs}</div></div>
+    <div class="row"><div><b>🎧 ${esc(g.title)}</b><div class="small muted">Berlaku untuk: ${groupQs} · Sumber: ${audioSource()==="mp3"?"MP3":"TTS perangkat"}</div></div>
     <button class="btn primary" id="btn-audio" ${locked||playing||(playingAudioId&&!playing)?"disabled":""}>${label}</button></div>
     <div class="audio-status ${locked?"done":""} mt" style="margin-top:10px">${status}</div>
-    ${!hasTTS?`<div id="audio-fallback" ${played?"":"hidden"}><div class="notice" style="margin-top:10px">Mode cadangan (text-to-speech tidak tersedia) — naskah ditampilkan:</div>
+    <p class="audio-fallback-note" id="audio-fallback-note" hidden></p>
+    ${!hasTTS?`<div id="audio-fallback" ${transcriptAid===q.audioId?"":"hidden"}><div class="notice" style="margin-top:10px">Mode cadangan (audio tidak dapat diputar) — naskah ditampilkan:</div>
       <div class="transcript" style="margin-top:10px">${g.lines.map(l=>"<p><b>"+speakerName(l[0])+":</b> "+esc(l[1])+"</p>").join("")}</div></div>`:""}
   </div>`;
 }
@@ -1347,6 +1512,11 @@ function renderExam(){
   $("#btn-restart").onclick=confirmRestart;
   $("#btn-flag").onclick=()=>{S.flags[q.id]=!S.flags[q.id];if(!S.flags[q.id])delete S.flags[q.id];save();renderExam();};
   const ab=$("#btn-audio"); if(ab)ab.onclick=()=>playAudio(q.audioId);
+  if(q.section==="listening"&&audioSource()==="mp3"){
+    practiceSegments(q.audioId).forEach(s=>preloadMp3(s.mp3));
+    const nextQ=qs.slice(S.qPos+1).find(x=>x.audioId!==q.audioId);
+    if(nextQ)practiceSegments(nextQ.audioId).slice(0,1).forEach(s=>preloadMp3(s.mp3));
+  }
   document.querySelectorAll(".pal-btn").forEach(b=>{b.onclick=()=>{S.qPos=Number(b.dataset.pos);save();renderExam();window.scrollTo({top:0,behavior:"instant"});};});
 }
 function refreshProgressUI(){
