@@ -275,15 +275,23 @@ async function dasborSiswa(pesan){
    <button id="buka-bank-int">Kerjakan bank soal internasional</button>
    <div id="bank-int-area"></div>
   </div>`+`
-  <div class="card"><h2>Masukan untuk guru</h2>
+  <div class="card"><h2>Masukan siswa / orang tua untuk guru</h2>
    <p class="meta">Ada soal yang tidak ada jawabannya, soal yang salah, atau mau request soal,
    tingkat kesulitan, atau materi? Kirim di sini, guru akan membacanya di studio admin.</p>
+   <label>Masukan dari<select id="fb-pengirim">
+    <option value="siswa">Siswa</option>
+    <option value="orang-tua">Orang tua</option></select></label>
+   <label>Nama pengirim (boleh kosong)<input id="fb-nama" placeholder="mis. Ibu/Bapak ..."></label>
    <label>Jenis masukan<select id="fb-kategori">
     <option value="soal-tidak-ada-jawaban">Soal tidak ada jawabannya</option>
     <option value="soal-salah">Soal atau kunci salah</option>
+    <option value="suara-tidak-jelas">Suara/audio tidak jelas</option>
+    <option value="paragraf-tidak-ada">Paragraf/stimulus tidak ada</option>
     <option value="request-soal">Request soal</option>
     <option value="request-tingkat-kesulitan">Request tingkat kesulitan soal</option>
     <option value="request-materi">Request materi</option>
+    <option value="request-jadwal">Request/perubahan jadwal</option>
+    <option value="tanya-perkembangan">Tanya perkembangan Ananda</option>
     <option value="lainnya">Lainnya</option></select></label>
    <label>Sesi terkait (boleh kosong)<select id="fb-sesi"><option value="">— tidak terkait sesi tertentu —</option>
    ${list.map(x=>`<option value="${esc(x.id)}">Pekan ${x.pekan} ${x.jenis==="uji"?"Uji":"Materi"} — ${esc(x.mapel)}: ${esc(x.topik)}</option>`).join("")}
@@ -324,7 +332,7 @@ async function dasborSiswa(pesan){
     st.textContent="Mengirim masukan…";
     try{
       await api("training_feedback",{method:"POST",prefer:"return=minimal",
-        body:{student_id:siswa.student_id,kategori:$("#fb-kategori").value,
+        body:{student_id:siswa.student_id,pengirim:$("#fb-pengirim").value,nama_pengirim:$("#fb-nama").value.trim()||null,kategori:$("#fb-kategori").value,
           session_id:$("#fb-sesi").value||null,soal_ref:$("#fb-soal").value.trim()||null,
           pesan:pesanFb}});
       $("#fb-pesan").value="";$("#fb-soal").value="";
@@ -464,7 +472,7 @@ async function muatAdmin(){
     api("training_attendance?select=student_id,session_id,tanggal,hadir,checked_at&order=checked_at.asc&limit=5000",{token:adminToken}),
     api("training_progress?select=student_id,session_id,jenis,skor,benar,total,detail,selesai_at&order=selesai_at.asc&limit=5000",{token:adminToken})]);
   let feedback=[];
-  try{feedback=await api("training_feedback?select=id,student_id,kategori,session_id,soal_ref,pesan,status,created_at&order=created_at.desc&limit=5000",{token:adminToken})||[];}catch(e){feedback=[];}
+  try{feedback=await api("training_feedback?select=id,student_id,pengirim,nama_pengirim,kategori,session_id,soal_ref,pesan,status,created_at&order=created_at.desc&limit=5000",{token:adminToken})||[];}catch(e){feedback=[];}
   adminData={students:students||[],attendance:attendance||[],progress:progress||[],feedback};
 }
 function progresSiswa(sid){return adminData.progress.filter(r=>r.student_id===sid);}
@@ -518,10 +526,11 @@ function dasborAdmin(pesan){
        :`<p class="meta">Belum ada siswa di jenjang ini.</p>`);
    }).join("")}
   </div>
-  <div class="card"><h2>Masukan siswa (${(adminData.feedback||[]).filter(f=>f.status==="baru").length} baru)</h2>
+  <div class="card"><h2>Masukan siswa / orang tua (${(adminData.feedback||[]).filter(f=>f.status==="baru").length} baru)</h2>
    ${!(adminData.feedback||[]).length?`<p class="meta">Belum ada masukan siswa.</p>`:
    `<div class="scroll"><table><tr><th>Tanggal</th><th>Siswa</th><th>Jenis</th><th>Sesi/soal</th><th>Pesan</th><th>Status</th></tr>`+
    adminData.feedback.map(f=>`<tr><td>${tglSingkat(f.created_at)}</td><td>${esc(f.student_id)}</td>
+    <td>${f.pengirim==="orang-tua"?"Orang tua":"Siswa"}${f.nama_pengirim?" ("+esc(f.nama_pengirim)+")":""}</td>
     <td>${esc(f.kategori)}</td><td>${esc(f.session_id||"—")}${f.soal_ref?" · "+esc(f.soal_ref):""}</td>
     <td>${esc(f.pesan)}</td>
     <td><select data-fb-status="${f.id}">

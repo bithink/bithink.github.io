@@ -159,3 +159,17 @@ create policy training_feedback_anon_insert on public.training_feedback
 
 -- Nomor WhatsApp siswa/orang tua untuk kirim ID + PIN.
 alter table public.training_students add column if not exists wa_number text;
+
+-- Masukan dari siswa/orang tua + kategori tambahan.
+alter table public.training_feedback
+  add column if not exists pengirim text not null default 'siswa'
+    check (pengirim in ('siswa','orang-tua')),
+  add column if not exists nama_pengirim text
+    check (char_length(nama_pengirim) <= 120);
+alter table public.training_feedback
+  drop constraint if exists training_feedback_kategori_check;
+alter table public.training_feedback
+  add constraint training_feedback_kategori_check
+  check (kategori in ('soal-tidak-ada-jawaban','soal-salah','suara-tidak-jelas',
+    'paragraf-tidak-ada','request-soal','request-tingkat-kesulitan',
+    'request-materi','request-jadwal','tanya-perkembangan','lainnya'));
