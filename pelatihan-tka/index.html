@@ -529,6 +529,26 @@ function dasborAdmin(pesan){
     </select></td></tr>`).join("")+`</table></div>`}
   </div>
 
+
+  <div class="card"><h2>Pemasaran</h2>
+   <p class="meta">Teks promosi siap salin-tempel. Laporan ke orang tua menyebut nama Ananda
+   masing-masing siswa supaya personal.</p>
+   <label>Teks promosi<textarea id="promo-teks" rows="12">Pendaftaran Pelatihan TKA 15 Pekan dibuka!
+
+Untuk SD kelas 4/5/6 dan SMA IPA/IPS. Setiap pekan 2 sesi online: sesi materi + sesi uji, 22 Desember 2026 – 2 April 2027.
+
+Materi disusun dari riset dan prediksi TKA terbaru, soal prediksi diselingi soal lebih sulit, plus Bank Soal Internasional gaya TIMSS/PISA/Kangaroo Math yang diterjemahkan lengkap dengan pembahasan.
+
+Setiap siswa punya ID login pribadi. Kehadiran tercatat otomatis, dan orang tua menerima info perkembangan Ananda lewat WhatsApp: kehadiran, progres sesi, dan rerata skor uji.
+
+Siswa juga bisa request soal, tingkat kesulitan, dan materi langsung dari platform.
+
+Platform: https://bithink.github.io/pelatihan-tka/</textarea></label>
+   <button id="promo-salin">Salin teks promosi</button>
+   <a id="promo-wa" href="#" target="_blank" rel="noopener"><button class="alt">Bagikan via WhatsApp</button></a>
+   <p class="meta" id="promo-status"></p>
+  </div>
+
   <div class="card"><h2>Buat ID login siswa</h2>
    <label>Nama siswa<input id="nama-baru" placeholder="Nama lengkap siswa"></label>
    <label>Nomor WhatsApp (siswa/orang tua)<input id="wa-baru" placeholder="mis. 081234567890"></label>
@@ -597,6 +617,17 @@ function dasborAdmin(pesan){
   $("#csv-progres").onclick=()=>unduhCsv("pelatihan-tka-progres.csv",
     ["student_id","session_id","jenis","skor","benar","total","selesai_at"],
     adminData.progress.map(r=>[r.student_id,r.session_id,r.jenis,r.skor,r.benar,r.total,r.selesai_at]));
+
+  const promoWa=$("#promo-wa");
+  if(promoWa){
+    const perbarui=()=>{promoWa.href="https://wa.me/?text="+encodeURIComponent($("#promo-teks").value);};
+    perbarui(); $("#promo-teks").oninput=perbarui;
+    $("#promo-salin").onclick=async()=>{
+      try{await navigator.clipboard.writeText($("#promo-teks").value);
+        $("#promo-status").textContent="Teks promosi tersalin, siap ditempel ke grup/status.";
+      }catch(e){$("#promo-status").textContent="Salin otomatis gagal, salin manual dari kotak teks ya.";}
+    };
+  }
   $("#buat-siswa").onclick=buatSiswa;
   document.querySelectorAll("[data-aktif]").forEach(b=>b.onclick=()=>ubahAktif(b.dataset.aktif,b.dataset.nilai==="1"));
   document.querySelectorAll("[data-kirim-wa]").forEach(b=>b.onclick=()=>{
