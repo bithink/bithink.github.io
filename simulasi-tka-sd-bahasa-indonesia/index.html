@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulasi TKA SD Kelas 4, 5, 6 — Bahasa Indonesia</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:860px;margin:0 auto;padding:24px 18px 64px;line-height:1.6;color:#1c2430;background:#fbfcfe}
+h1{font-size:1.6rem;line-height:1.3}.card{background:#fff;border:1px solid #dbe3ee;border-radius:14px;padding:20px;margin:16px 0}
+button{background:#2563eb;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-size:1rem;cursor:pointer}
+button.alt{background:#e2e8f0;color:#1c2430}button:disabled{opacity:.5}
+input,select{font-size:1rem;padding:9px;border:1px solid #b6c2d4;border-radius:9px;width:100%;box-sizing:border-box;margin:6px 0 14px}
+.opt{display:block;width:100%;text-align:left;background:#f1f5f9;color:#1c2430;margin:8px 0;border:2px solid transparent}
+.opt.sel{border-color:#2563eb;background:#eff6ff}.opt.benar{border-color:#16a34a;background:#f0fdf4}.opt.salah{border-color:#dc2626;background:#fef2f2}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.nav button{padding:6px 10px;background:#e2e8f0;color:#1c2430;font-size:.9rem}
+.nav button.done{background:#2563eb;color:#fff}.nav button.flag{background:#f59e0b;color:#fff}
+.meta{color:#475569;font-size:.92rem}.stimulus{background:#f8fafc;border:1px solid #dbe3ee;border-radius:12px;padding:14px 18px;margin:12px 0;white-space:pre-line}.stimulus table{background:#fff}.timer{font-weight:700;font-size:1.15rem}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #cbd5e1;padding:7px 9px;text-align:left}
+@media(prefers-color-scheme:dark){body{background:#0f172a;color:#e2e8f0}.card{background:#16213a;border-color:#334155}.stimulus{background:#1e293b;border-color:#334155}.stimulus table{background:#16213a}.opt{background:#1e293b;color:#e2e8f0}.meta{color:#94a3b8}}
+</style></head><body>
+<h1>Simulasi TKA SD Kelas 4, 5, 6 — Bahasa Indonesia</h1>
+<p class="meta">30 soal orisinal per kelas mengikuti kerangka TKA SD
+047/H/AN/2025: membaca teks informasi, teks fiksi, puisi pendek, dan teks
+singkat dengan bagan/tabel. Kompetensi yang diuji: Tekstual, Inferensial,
+dan Evaluasi. Bentuk soal: pilihan ganda, Benar/Salah kompleks, dan jawaban
+benar lebih dari satu. TKA resmi hanya untuk kelas 6 dengan dua mata uji
+(Bahasa Indonesia dan Matematika, masing-masing 30 soal/75 menit); kelas 4
+dan 5 adalah latihan format yang sama (30 soal/60 menit). Skor di sini skor
+latihan, bukan nilai resmi. Jawaban tersimpan otomatis di browser ini dan
+dapat dilanjutkan setelah halaman dimuat ulang.</p>
+<div id="app"></div>
+<script src="config.js"></script>
+<script src="bank.js"></script>
+<script>
+const $=s=>document.querySelector(s), app=$('#app');
+const DUR={4:60,5:60,6:75};
+let S=JSON.parse(localStorage.getItem('tka-sd-bi')||'null');
+function save(){localStorage.setItem('tka-sd-bi',JSON.stringify(S));}
+
+function stimulusHtml(text){
+  const lines=text.split('\n'); let html='', inTable=false;
+  for(const line of lines){
+    if(line.trim().startsWith('|')){
+      const cells=line.split('|').slice(1,-1).map(c=>c.trim());
+      if(!inTable){html+='<table>';inTable=true;}
+      html+='<tr>'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>';
+    }else{
+      if(inTable){html+='</table>';inTable=false;}
+      html+=line+'\n';
+    }
+  }
+  if(inTable)html+='</table>';
+  return html;
+}
+function items(){return window.BANK.items.filter(i=>i.grade===S.grade);}
+function start(){
+  app.innerHTML=`<div class="card"><label>Nama peserta (pakai nama yang sama persis setiap pengerjaan)
+  <input id="nama" placeholder="Nama lengkap"></label>
+  <label>Kelas<select id="kelas"><option value="4">Kelas 4 — 30 soal, 60 menit</option>
+  <option value="5">Kelas 5 — 30 soal, 60 menit</option>
+  <option value="6" selected>Kelas 6 — 30 soal, 75 menit (format TKA)</option></select></label>
+  <button id="mulai">Mulai simulasi</button>
+  ${S&&!S.done?'<p class="meta">Ada pengerjaan tersimpan yang belum selesai.</p><button class="alt" id="lanjut">Lanjutkan pengerjaan tersimpan</button>':''}</div>`;
+  $('#mulai').onclick=()=>{
+    const nama=$('#nama').value.trim(); if(!nama){alert('Isi nama dulu ya.');return;}
+    S={nama,grade:+$('#kelas').value,idx:0,ans:{},flag:{},start:Date.now(),end:Date.now()+DUR[+$('#kelas').value]*60000,done:false,attempt:crypto.randomUUID()};
+    save();exam();};
+  const l=$('#lanjut'); if(l)l.onclick=()=>exam();
+}
+let tick=null;
+function exam(){
+  clearInterval(tick);
+  const list=items(), it=list[S.idx];
+  const typeLabel={pg:'Pilihan ganda — pilih satu jawaban',bs:'Benar/Salah kompleks — pilih semua pernyataan yang BENAR',multi:'Jawaban benar lebih dari satu — pilih semua yang benar'}[it.type];
+  app.innerHTML=`<div class="card">
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap">
+  <span class="meta">${S.nama} · Kelas ${S.grade} · ${it.jenis_teks} · ${it.element} · ${it.topic}</span>
+  <span class="timer" id="timer"></span></div>
+  <p class="meta">Soal ${S.idx+1} dari ${list.length} · ${typeLabel}</p>
+  <div class="stimulus">${stimulusHtml(it.stimulus)}</div>
+  <p style="font-size:1.08rem">${it.stem}</p>
+  ${it.options.map((o,i)=>`<button class="opt ${(S.ans[it.id]||[]).includes(i)?'sel':''}" data-i="${i}">${'ABCDE'[i]}. ${o}</button>`).join('')}
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+  <button class="alt" id="prev" ${S.idx===0?'disabled':''}>Sebelumnya</button>
+  <button class="alt" id="flag">${S.flag[it.id]?'Hapus tanda ragu':'Tandai ragu-ragu'}</button>
+  <button id="next">${S.idx===list.length-1?'Selesai dan lihat hasil':'Berikutnya'}</button></div>
+  <div class="nav">${list.map((q,i)=>`<button data-n="${i}" class="${S.flag[q.id]?'flag':(S.ans[q.id]?'done':'')}">${i+1}</button>`).join('')}</div></div>`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; let a=S.ans[it.id]||[];
+    if(it.type==='pg')a=[i]; else a=a.includes(i)?a.filter(x=>x!==i):[...a,i].sort();
+    S.ans[it.id]=a; save(); exam();});
+  $('#prev').onclick=()=>{S.idx--;save();exam();};
+  $('#flag').onclick=()=>{S.flag[it.id]=!S.flag[it.id];save();exam();};
+  $('#next').onclick=()=>{if(S.idx===list.length-1)finish();else{S.idx++;save();exam();}};
+  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{S.idx=+b.dataset.n;save();exam();});
+  const upd=()=>{const ms=S.end-Date.now();
+    if(ms<=0){finish();return;}
+    const m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);
+    const t=$('#timer'); if(t)t.textContent=`Sisa waktu ${m}:${String(s).padStart(2,'0')}`;};
+  upd(); tick=setInterval(upd,1000);
+}
+function score(it){
+  const a=(S.ans[it.id]||[]).slice().sort(), k=it.answer.slice().sort();
+  return JSON.stringify(a)===JSON.stringify(k)?1:0;
+}
+function finish(){
+  clearInterval(tick); S.done=true; save();
+  const list=items(); let total=0; const per={};
+  list.forEach(it=>{const s=score(it); total+=s;
+    per[it.element]=per[it.element]||[0,0]; per[it.element][0]+=s; per[it.element][1]++;});
+  const pct=Math.round(total/list.length*100);
+  app.innerHTML=`<div class="card"><h2>Hasil ${S.nama} — Kelas ${S.grade}</h2>
+  <p style="font-size:1.3rem"><strong>${total} dari ${list.length} benar (${pct}%)</strong></p>
+  <table><tr><th>Kompetensi</th><th>Benar</th></tr>
+  ${Object.entries(per).map(([e,[b,t]])=>`<tr><td>${e}</td><td>${b} dari ${t}</td></tr>`).join('')}</table>
+  <p class="meta">Skor latihan, bukan nilai resmi TKA. Pelajari pembahasan soal yang salah di bawah ini.</p>
+  <button id="unduh">Unduh hasil (JSON)</button> <button class="alt" id="lagi">Kerjakan lagi</button></div>
+  ${list.map((it,i)=>{const a=S.ans[it.id]||[];
+    return `<div class="card"><p class="meta">Soal ${i+1} · ${it.element} · ${it.topic} · ${score(it)?'Benar':'Salah/kosong'}</p>
+    <div class="stimulus">${stimulusHtml(it.stimulus)}</div><p>${it.stem}</p>
+    ${it.options.map((o,j)=>`<button class="opt ${it.answer.includes(j)?'benar':(a.includes(j)?'salah':'')}" disabled>${'ABCDE'[j]}. ${o}${it.answer.includes(j)?' ✓':''}</button>`).join('')}
+    <p><strong>Pembahasan:</strong> ${it.explanation}</p></div>`;}).join('')}`;
+
+  const statusEl=document.createElement('p');statusEl.className='meta';statusEl.textContent='Mengirim hasil ke Studio Terpadu…';
+  app.querySelector('.card').appendChild(statusEl);
+  const weakest=Object.entries(per).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1])[0];
+  const payload={attempt_id:S.attempt||crypto.randomUUID(),finished_at:new Date().toISOString(),
+    participant_name:S.nama,grade:S.grade,set_name:'TKA SD Bahasa Indonesia Kelas '+S.grade,mode:'full',subject:'Bahasa Indonesia',
+    total_score:pct,subject_scores:per,correct_count:total,
+    wrong_count:list.filter(it=>S.ans[it.id]&&S.ans[it.id].length&&!score(it)).length,
+    blank_count:list.filter(it=>!S.ans[it.id]||!S.ans[it.id].length).length,
+    duration_seconds:S.start?Math.round((Date.now()-S.start)/1000):null,
+    category_stats:per,answers:S.ans,
+    review:{per_kompetensi:per,terlemah:weakest?weakest[0]:null},
+    suggestions:weakest?['Latih lagi kompetensi '+weakest[0]+' ('+weakest[1][0]+' dari '+weakest[1][1]+' benar) dengan membaca teks informasi dan fiksi secara rutin.']:[]};
+  const cfg=window.TKA_SD_STUDIO_CONFIG;
+  fetch(cfg.supabaseUrl+'/rest/v1/tka_sd_results',{method:'POST',
+    headers:{apikey:cfg.supabaseAnonKey,Authorization:'Bearer '+cfg.supabaseAnonKey,
+    'Content-Type':'application/json',Prefer:'resolution=ignore-duplicates'},
+    body:JSON.stringify(payload)})
+    .then(r=>{statusEl.textContent=r.ok?'Hasil terkirim otomatis ke Studio Terpadu untuk dianalisis admin.':'Pengiriman otomatis belum berhasil (kode '+r.status+'); unduh JSON di bawah dan kirim ke guru.';})
+    .catch(()=>{statusEl.textContent='Pengiriman otomatis belum berhasil; unduh JSON di bawah dan kirim ke guru.';});
+  $('#lagi').onclick=()=>{localStorage.removeItem('tka-sd-bi');S=null;start();};
+  $('#unduh').onclick=()=>{
+    const data={nama:S.nama,kelas:S.grade,benar:total,total:list.length,persen:pct,
+      mata_uji:'Bahasa Indonesia',per_kompetensi:per,jawaban:S.ans,tanggal:new Date().toISOString()};
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+    a.download='hasil-tka-sd-bahasa-indonesia-kelas'+S.grade+'.json'; a.click();};
+}
+if(S&&S.done)finish(); else start();
+</script></body></html>
