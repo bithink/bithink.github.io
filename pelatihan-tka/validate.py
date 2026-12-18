@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validasi data.js pelatihan TKA terhadap kontrak platform.
 
-Memeriksa: 5 track x 30 sesi; tanggal Selasa (materi) / Jumat (uji) berurutan
+Memeriksa: 8 track x 30 sesi; tanggal Selasa (materi) / Jumat (uji) berurutan
 22 Des 2026-2 Apr 2027; jenis bergantian materi/uji; sesi materi 5 soal +
 materi + contoh; sesi uji 10 soal dengan 7 prediksi + 3 lebih-sulit;
 4 opsi unik, tepat 1 kunci dalam rentang, pembahasan ada; id sesi dan soal unik.
@@ -16,7 +16,7 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 START = date(2026, 12, 22)
-EXPECTED_TRACKS = {"sd4", "sd5", "sd6", "sma-ipa", "sma-ips"}
+EXPECTED_TRACKS = {"sd4", "sd5", "sd6", "smp7", "smp8", "smp9", "sma-ipa", "sma-ips"}
 
 
 def load():

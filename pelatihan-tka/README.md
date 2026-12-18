@@ -1,4 +1,4 @@
-# Pelatihan TKA — Program 15 Pekan (SD & SMA)
+# Pelatihan TKA — Program 15 Pekan (SD, SMP & SMA)
 
 Platform pelatihan Tes Kemampuan Akademik multi-user: siswa masuk dengan ID + PIN
 buatan admin, admin memantau kehadiran, progres materi, dan analisa pemahaman per
@@ -6,15 +6,18 @@ siswa. Satu halaman statis (`index.html`) + data jadwal/soal (`data.js`) + Supab
 proyek yang sama dengan Studio Terpadu untuk akun, kehadiran, dan progres.
 
 Program: 15 pekan, Selasa sesi materi dan Jumat sesi uji, 22 Desember 2026 sampai
-2 April 2027, 30 sesi per track. Track: `sd4`, `sd5`, `sd6`, `sma-ipa`, `sma-ips`.
+2 April 2027, 30 sesi per track. Track: `sd4`, `sd5`, `sd6`, `smp7`, `smp8`, `smp9`, `sma-ipa`, `sma-ips`. Admin satu pintu: studio admin yang sama menangani SD/SMP/SMA di platform ini dan TOEFL di `../toefl-pelatihan/` (login admin Supabase Auth yang sama, saling bertautan).
 Sesi materi berisi materi ringkas, contoh berlangkah, dan 5 soal latihan; sesi uji
 berisi 10 soal berlabel level **Prediksi** (level yang diprediksi keluar) atau
 **Lebih Sulit** (di atas level prediksi).
 
-Dasar prediksi (ringkas dari riset 18 Desember 2026): kerangka asesmen resmi
-BSKAP (Perka 045/H/AN/2025 untuk SMA, 047/H/AN/2025 untuk SD), pelaksanaan
-TKA 2025/2026, dan pendahulunya AKM/ANBK. TKA SD hanya Bahasa Indonesia dan
-Matematika kelas 6 (kelas 4–5 di sini latihan fondasi format yang sama);
+Dasar prediksi (ringkas dari riset 18–19 Desember 2026): kerangka asesmen resmi
+BSKAP (Perka 045/H/AN/2025 untuk SMA, 047/H/AN/2025 untuk SD dan SMP),
+pelaksanaan TKA 2025/2026, dan pendahulunya AKM/ANBK. TKA SD hanya Bahasa
+Indonesia dan Matematika kelas 6 (kelas 4–5 di sini latihan fondasi format
+yang sama); TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika 30 soal/75
+menit per mata uji (jumlah soal sekunder konsisten), stimulus BI 200–250 kata
+(kelas 7–8 di sini fondasi berjenjang dengan stimulus lebih pendek);
 TKA SMA tiga mata uji wajib (Bahasa Indonesia, Matematika, Bahasa Inggris)
 plus pilihan sesuai jurusan (IPA/IPS). Soal di platform ini soal prediksi
 orisinal, bukan soal resmi dan bukan bocoran; proporsi topik per elemen tidak

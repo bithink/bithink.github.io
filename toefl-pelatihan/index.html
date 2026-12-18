@@ -18,6 +18,13 @@ table{border-collapse:collapse;width:100%;font-size:.94rem}th,td{border:1px soli
 .opt.sel{border-color:#2563eb;background:#eff6ff}.opt.benar{border-color:#16a34a;background:#f0fdf4}.opt.salah{border-color:#dc2626;background:#fef2f2}
 .badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.82rem;background:#e2e8f0;color:#1c2430;margin-right:6px}
 .badge.selesai{background:#dcfce7}.badge.uji{background:#fef3c7}
+.badge.apresiasi{background:linear-gradient(135deg,#f59e0b,#facc15);color:#451a03;font-weight:700;padding:4px 14px;font-size:.95rem}
+.kartu-badge{border:2px solid #f59e0b;background:linear-gradient(135deg,#fffbeb,#fef3c7)}
+.kartu-sambutan{border:2px solid #2563eb;background:linear-gradient(135deg,#eff6ff,#dbeafe)}
+@media(prefers-color-scheme:dark){.kartu-sambutan{background:linear-gradient(135deg,#172554,#1e3a8a)}}
+.kartu-peringatan{border:2px solid #dc2626;background:linear-gradient(135deg,#fef2f2,#fee2e2)}
+@media(prefers-color-scheme:dark){.kartu-peringatan{background:linear-gradient(135deg,#450a0a,#7f1d1d)}}
+@media(prefers-color-scheme:dark){.kartu-badge{background:linear-gradient(135deg,#451a03,#713f12)}}
 .gbar{cursor:pointer}.gbar:hover{opacity:.75}.glabel{font-size:12px;fill:currentColor}
 .detail-grafik{border:1px solid #93c5fd;border-radius:12px;padding:14px;margin:12px 0;display:none}
 .err{border:1px solid #fca5a5;background:#fef2f2;border-radius:12px;padding:14px;margin:12px 0}
@@ -30,6 +37,7 @@ table{border-collapse:collapse;width:100%;font-size:.94rem}th,td{border:1px soli
 @media print{button{display:none}}
 </style></head><body>
 <h1>Studio Pelatihan TOEFL — ITP dan iBT</h1>
+<p class="meta">Admin satu pintu SD/SMP/SMA/TOEFL (login admin yang sama): <a href="../pelatihan-tka/" target="_blank" rel="noopener">Pelatihan TKA (SD/SMP/SMA)</a></p>
 <p class="meta">Pelatihan TOEFL multi-user ala kursus skill bertahap: diagnostic singkat,
 materi dan latihan per skill cluster dengan pembahasan langsung, mini-test, lalu simulasi
 penuh 7 set. Semua soal latihan orisinal; skor di sini skor latihan, bukan skor TOEFL resmi.
@@ -46,7 +54,7 @@ const PROGRAM_NAMA={itp:"TOEFL ITP",ibt:"TOEFL iBT format 2026"};
 const PROGRAM_PREFIX={itp:"ITP",ibt:"IBT"};
 const PROGRAM_IDS=["itp","ibt"];
 let siswa=null, adminToken=null;
-let adminData={students:[],attendance:[],progress:[],feedback:[],classes:[]};
+let adminData={students:[],attendance:[],progress:[],feedback:[],classes:[],promoTemplates:[],welcomeTemplates:[]};
 const pinTerakhir={};
 
 function esc(s){return String(s??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -162,7 +170,7 @@ function kartuStrategiHtml(program){
 
 /* ---------- Layar awal & login ---------- */
 function layarAwal(pesan){
-  siswa=null;adminToken=null;
+  siswa=null;adminToken=null;sambutanAcakKunjungan=null;
   app.innerHTML=`
   ${pesan?`<div class="ok">${esc(pesan)}</div>`:""}
   ${!D?dataKosongHtml():""}
@@ -199,13 +207,15 @@ async function loginSiswa(){
   try{
     let rows;
     try{rows=await api("toefl_training_students?student_id=eq."+encodeURIComponent(sid)+
+      "&select=student_id,nama,program,pin_hash,aktif,kelas,asal_sekolah");}
+    catch(e){try{rows=await api("toefl_training_students?student_id=eq."+encodeURIComponent(sid)+
       "&select=student_id,nama,program,pin_hash,aktif,kelas");}
-    catch(e){rows=await api("toefl_training_students?student_id=eq."+encodeURIComponent(sid)+
-      "&select=student_id,nama,program,pin_hash,aktif");}
+    catch(e2){rows=await api("toefl_training_students?student_id=eq."+encodeURIComponent(sid)+
+      "&select=student_id,nama,program,pin_hash,aktif");}}
     const row=rows&&rows[0];
     if(!row||row.pin_hash!==await sha256(pin)){st.textContent="ID atau PIN tidak cocok.";return;}
     if(!row.aktif){st.textContent="Akun ini nonaktif. Hubungi admin ya.";return;}
-    siswa={student_id:row.student_id,nama:row.nama,program:row.program,kelas:row.kelas||null};
+    siswa={student_id:row.student_id,nama:row.nama,program:row.program,kelas:row.kelas||null,asal_sekolah:row.asal_sekolah||null};sambutanAcakKunjungan=null;
     sessionStorage.setItem("toefl-pelatihan-siswa",JSON.stringify(siswa));
     await dasborSiswa();
   }catch(e){st.textContent=e.message;}
@@ -218,7 +228,7 @@ async function dataSiswa(){
   return {attendance:attendance||[],progress:progress||[]};
 }
 async function catatHadir(sessionId){
-  try{await api("toefl_training_attendance",{method:"POST",
+  try{await api("toefl_training_attendance?on_conflict=student_id,session_id",{method:"POST",
     prefer:"resolution=ignore-duplicates,return=minimal",
     body:{student_id:siswa.student_id,session_id:sessionId,
       tanggal:new Date().toISOString().slice(0,10),hadir:true}});}catch(e){}
@@ -239,18 +249,260 @@ async function jadwalKelasSiswa(){
      `</table></div></div>`;
   }catch(e){return "";}
 }
+
+/* ---------- Badge apresiasi + papan prestasi ----------
+   Tahap awal satu badge; struktur BADGE_APRESIASI siap ditambah apresiasi lain.
+   Aturan: progres aktivitas selesai (sampai pembahasan) > 50% total aktivitas
+   program DAN mendahului jadwal kelasnya (pertemuan yang menurut tanggal hari
+   ini seharusnya sudah berjalan lebih sedikit dari yang diselesaikan, diskala
+   ke total aktivitas). Bila siswa belum punya kelas/jadwal, badge diberikan
+   saat progres melewati 50% total aktivitas. */
+const BADGE_APRESIASI={id:"penguasa-toefl",nama:"Penguasa TOEFL",
+  subjudul:"Pembelajar Antusias — Pelahap Materi Sulit",
+  cara:"Badge ini didapat karena menyelesaikan lebih dari 50% aktivitas pelatihan sampai pembahasan, mendahului jadwal kelasnya. Terus melaju, jangan kasih kendor!"};
+function totalAktivitas(program){return clustersOf(program).length+2;}
+function hariIniISO(){const d=new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function aktivitasTerjadwal(kelasRow,total,selesai){
+  if(!kelasRow||!Array.isArray(kelasRow.timeline)||!kelasRow.timeline.length)return null;
+  const jumlah=kelasRow.jumlah_pertemuan||kelasRow.timeline.length;
+  return infoJadwalBadge(kelasRow.timeline.map(x=>x.tanggal),total/jumlah,selesai);
+}
+function hitungBadge(selesai,total,jadwal){
+  const terjadwal=(jadwal&&typeof jadwal==="object")?jadwal.terjadwal:jadwal;
+  const persen=total?Math.round(selesai/total*100):0;
+  const dapat=total>0&&selesai/total>0.5&&(terjadwal==null||selesai>terjadwal);
+  const keunggulan=terjadwal==null?null:selesai-terjadwal;
+  const tanggalTersusul=(jadwal&&typeof jadwal==="object")?jadwal.tanggalTersusul:null;
+  let hariLagi=null;
+  if(tanggalTersusul){
+    hariLagi=Math.round((new Date(tanggalTersusul+"T00:00:00")-
+      new Date(hariIniISO()+"T00:00:00"))/86400000);
+  }
+  /* Peringatan sebelum badge turun: keunggulan tinggal <=2 aktivitas atau
+     jadwal menyusul dalam <=7 hari. */
+  const terancam=dapat&&terjadwal!=null&&selesai<total&&
+    (keunggulan<=2||(hariLagi!=null&&hariLagi>=0&&hariLagi<=7));
+  /* Badge baru turun: progres >50% tetapi jadwal sudah menyusul. */
+  const turun=!dapat&&total>0&&selesai/total>0.5&&terjadwal!=null&&selesai<=terjadwal;
+  const perluLagi=turun?Math.floor(terjadwal)-selesai+1:0;
+  return {selesai,total,persen,terjadwal,dapat,keunggulan,tanggalTersusul,
+    hariLagi,terancam,turun,perluLagi};
+}
+function infoJadwalBadge(tanggalList,skala,selesai){
+  /* tanggalList: tanggal terjadwal urut; skala: pengali ke total aktivitas.
+     Mengembalikan jumlah terjadwal s.d. hari ini + tanggal pertama jadwal
+     menyamai/melewati progres siswa (tanggal badge turun bila berhenti). */
+  if(!tanggalList||!tanggalList.length)return null;
+  const hariIni=hariIniISO();
+  const terjadwal=tanggalList.filter(x=>String(x)<=hariIni).length*skala;
+  let tanggalTersusul=null;
+  const urut=[...tanggalList].map(String).sort();
+  for(let i=0;i<urut.length;i++){
+    if((i+1)*skala>=selesai){tanggalTersusul=urut[i];break;}
+  }
+  return {terjadwal,tanggalTersusul};
+}
+async function dataPrestasi(){
+  try{
+    let students;
+    try{students=await api("toefl_training_students?select=student_id,nama,program,kelas,asal_sekolah,aktif&order=nama.asc");}
+    catch(e){students=await api("toefl_training_students?select=student_id,nama,program,kelas,aktif&order=nama.asc");}
+    const [progress,classes]=await Promise.all([
+      api("toefl_training_progress?select=student_id,session_id,skor,selesai_at&limit=5000"),
+      api("toefl_training_classes?select=nama,program,jumlah_pertemuan,timeline").catch(()=>[])]);
+    const kelasByNama=new Map((classes||[]).map(k=>[k.nama,k]));
+    const selesaiBy=new Map(),skorBy=new Map(),capaiBy=new Map();
+    (progress||[]).forEach(r=>{
+      if(!selesaiBy.has(r.student_id)){selesaiBy.set(r.student_id,new Set());
+        skorBy.set(r.student_id,[]);}
+      if(selesaiBy.get(r.student_id).has(r.session_id))return;
+      selesaiBy.get(r.student_id).add(r.session_id);
+      if(r.skor!=null)skorBy.get(r.student_id).push(Number(r.skor));
+      /* capaiPada: kapan progres terakhirnya tercapai (penentu seri). */
+      if(r.selesai_at&&(!capaiBy.has(r.student_id)||r.selesai_at>capaiBy.get(r.student_id)))
+        capaiBy.set(r.student_id,r.selesai_at);});
+    const rows=(students||[]).filter(x=>x.aktif).map(x=>{
+      const total=totalAktivitas(x.program);
+      const selesai=(selesaiBy.get(x.student_id)||new Set()).size;
+      const badge=hitungBadge(selesai,total,
+        aktivitasTerjadwal(x.kelas?kelasByNama.get(x.kelas):null,total,selesai));
+      const skorList=skorBy.get(x.student_id)||[];
+      const rerataSkor=skorList.length?skorList.reduce((a,b)=>a+b,0)/skorList.length:null;
+      return {...x,badge,rerataSkor,capaiPada:capaiBy.get(x.student_id)||null};
+    }).sort(bandingPrestasi);
+    beriPeringkat(rows);return rows;
+  }catch(e){return [];}
+}
+
+/* Peringkat Papan Prestasi: bisa lebih dari satu peraih badge.
+   Urut: progres tertinggi; seri -> rerata skor lebih tinggi; seri lagi ->
+   lebih dulu mencapai progres itu; terakhir nama A-Z. Peringkat berurutan
+   1,2,3,... tanpa nomor kembar karena seri selalu ada penentunya. */
+function bandingPrestasi(a,b){
+  const ra=a.badge.total?a.badge.selesai/a.badge.total:0;
+  const rb=b.badge.total?b.badge.selesai/b.badge.total:0;
+  if(rb!==ra)return rb-ra;
+  const sa=a.rerataSkor==null?-1:a.rerataSkor, sb=b.rerataSkor==null?-1:b.rerataSkor;
+  if(sb!==sa)return sb-sa;
+  const ca=a.capaiPada||"9999", cb=b.capaiPada||"9999";
+  if(ca!==cb)return ca<cb?-1:1;
+  return a.nama.localeCompare(b.nama);
+}
+function beriPeringkat(rows){
+  const juara=(rows||[]).filter(x=>x.badge.dapat).sort(bandingPrestasi);
+  juara.forEach((x,i)=>{x.peringkat=i+1;x.jumlahJuara=juara.length;});
+  return juara;
+}
+function medaliPeringkat(n){return ["🥇","🥈","🥉"][n-1]||("#"+n);}
+function badgeSayaHtml(info){
+  if(!info)return "";
+  const b=info.badge;
+  if(b.turun){
+    return `<div class="card kartu-peringatan"><h2>🔥 Badge ${esc(BADGE_APRESIASI.nama)}-mu baru saja turun!</h2>
+     <p>Progresmu <strong>${b.selesai}/${b.total} aktivitas (${b.persen}%)</strong> sudah melewati separuh,
+     tetapi jadwal kelas sudah menyusulmu, jadi namamu sementara turun dari Papan Prestasi
+     yang dilihat seluruh peserta.</p>
+     <p><strong>Rebut kembali!</strong> Selesaikan <strong>${b.perluLagi} aktivitas lagi</strong> sampai pembahasan
+     untuk mendahului jadwal lagi dan badge ${esc(BADGE_APRESIASI.nama)} kembali jadi milikmu.
+     Kamu sudah membuktikan bisa — jangan kasih kendor!</p></div>`;
+  }
+  if(!b.dapat)return "";
+  const sisa=Math.max(1,Math.ceil(b.keunggulan||1));
+  const peringatan=b.terancam?`<div class="card kartu-peringatan">
+   <h2>⚠️ Badge ${esc(BADGE_APRESIASI.nama)}-mu terancam turun!</h2>
+   <p>Jadwal tinggal <strong>${sisa} aktivitas lagi</strong> menyusul progresmu${
+     b.tanggalTersusul?` — bila kamu berhenti, badge ini turun pada <strong>${tglSingkat(b.tanggalTersusul)}</strong>`:""}.
+   Selesaikan aktivitas berikutnya${b.tanggalTersusul?` sebelum <strong>${tglSingkat(b.tanggalTersusul)}</strong>`:""}
+   agar badge tetap jadi milikmu dan namamu tetap tampil di Papan Prestasi
+   yang dilihat seluruh peserta. Ayo, jangan sampai tersusul!</p></div>`:"";
+  return `<div class="card kartu-badge"><h2>🏆 Badge Apresiasi: ${esc(BADGE_APRESIASI.nama)}</h2>
+   <p><span class="badge apresiasi">🏆 ${esc(BADGE_APRESIASI.nama)}</span>
+   <strong>${esc(BADGE_APRESIASI.subjudul)}</strong></p>
+   <p>Progresmu <strong>${b.selesai}/${b.total} aktivitas (${b.persen}%)</strong>
+   sudah melewati separuh perjalanan dan mendahului jadwal. ${esc(BADGE_APRESIASI.cara)}</p>
+   <p>🌟 <strong>Prestasi ini tampil di Papan Prestasi dan dilihat seluruh peserta pelatihan</strong>
+   — nama, asal sekolah, kelas, dan progresmu jadi teladan bagi yang lain. Pertahankan!</p>
+   ${info.peringkat?`<p>🏅 <strong>Kamu peringkat ${info.peringkat} dari ${info.jumlahJuara}
+   ${esc(BADGE_APRESIASI.nama)}</strong> di Papan Prestasi yang dilihat seluruh peserta.${
+   info.peringkat===1?" Kamu yang terdepan — jangan sampai disalip!":" Kejar peringkat di atasmu!"}</p>`:""}</div>`+peringatan;
+}
+/* Ucapan selamat datang personal: memakai area Papan Prestasi yang masih
+   kosong; bila papan sudah ada peraih, sambutan singkat tetap tampil untuk
+   siswa yang belum ber-badge (peraih badge sudah disapa kartu badge-nya). */
+/* Sambutan selamat datang tersimpan di server (tabel toefl_training_welcome_templates);
+   13 varian bawaan di bawah adalah seed SQL + cadangan pra-SQL.
+   Varian dipilih acak setiap siswa login/membuka dasbor, peluang merata
+   1:13 selama 13 template aktif, sehingga sambutan bisa berbeda antar
+   login; dalam satu kunjungan varian yang terpilih tetap dipakai
+   (termasuk sambutan singkatnya). Bila admin menambah/menghapus/
+   menonaktifkan template, jumlah aktif berubah dan peluang menyesuaikan
+   jumlah aktif itu.
+   Placeholder: {sapaan} (", nama"), {nama}, {program}, {jenjang},
+   {badge}, {subjudul}, {satuan}, {tautan}. Isi boleh HTML sederhana
+   (h2/p/strong) seperti bawaan. */
+const SAMBUTAN_TABLE="toefl_training_welcome_templates";
+const SAMBUTAN_TAUTAN="https://bithink.github.io/toefl-pelatihan/";
+const SAMBUTAN_BAWAAN=[{"nama": "Sambutan 1 — Hangat", "isi": "<h2>👋 Selamat datang{sapaan}!</h2><p>Terima kasih atas kepercayaanmu bergabung di <strong>{program}</strong>. Kami senang menyambutmu di perjalanan belajar ini — semoga kita bertumbuh dan maju bersama, selangkah demi selangkah, sampai targetmu tercapai.</p><p>Papan Prestasi ini masih kosong, menunggu nama pertama yang terukir di sana. Selesaikan lebih dari 50% {satuan}mu sampai pembahasan dan dahului jadwal kelasmu, maka badge <strong>🏆 {badge}</strong> — {subjudul} — jadi milikmu, dan namamu tampil di papan ini dilihat seluruh peserta. Jadilah {badge} pertama{sapaan}. Ayo mulai, jangan kasih kendor! 🔥</p>", "isi_singkat": "<p>👋 Selamat datang{sapaan}! Terima kasih atas kepercayaanmu bergabung di <strong>{program}</strong> — semoga kita maju bersama. Papan di bawah ini menunggumu: selesaikan lebih dari 50% {satuan}mu sampai pembahasan mendahului jadwal, dan namamu ikut terukir sebagai {badge}.</p>"}, {"nama": "Sambutan 2 — Semangat", "isi": "<h2>🔥 Halo{sapaan}, selamat bergabung!</h2><p>Terima kasih sudah mempercayakan perjalanan belajarmu kepada <strong>{program}</strong>. Mulai hari ini kita berjuang bersama — kamu berlatih dengan sungguh-sungguh, kami mendampingi sampai kamu maju selangkah demi selangkah.</p><p>Lihat Papan Prestasi ini: masih kosong, belum ada satu nama pun. Selesaikan lebih dari 50% {satuan}mu sampai pembahasan, dahului jadwal kelasmu, dan badge <strong>🏆 {badge}</strong> — {subjudul} — akan jadi milikmu, tampil dilihat seluruh peserta. Nama pertama di papan itu bisa namamu{sapaan}. Gas mulai sekarang!</p>", "isi_singkat": "<p>🔥 Halo{sapaan}, selamat bergabung di <strong>{program}</strong>! Terima kasih atas kepercayaanmu — ayo maju bersama. Selesaikan lebih dari 50% {satuan}mu sampai pembahasan mendahului jadwal, dan namamu naik ke papan ini sebagai {badge}.</p>"}, {"nama": "Sambutan 3 — Bertumbuh", "isi": "<h2>🌱 Selamat datang{sapaan}</h2><p>Terima kasih atas kepercayaanmu menanam langkah pertama di <strong>{program}</strong>. Setiap perjalanan besar dimulai dari satu langkah kecil; semoga kita bertumbuh bersama, hari demi hari, sampai buahnya kamu petik sendiri.</p><p>Papan Prestasi ini masih seperti halaman kosong yang menunggu tulisan pertama. Selesaikan lebih dari 50% {satuan}mu sampai pembahasan dan dahului jadwal kelasmu, maka badge <strong>🏆 {badge}</strong> — {subjudul} — terukir untukmu, dilihat seluruh peserta. Tulislah namamu di sana{sapaan}, mulai dari {satuan} pertamamu.</p>", "isi_singkat": "<p>🌱 Selamat datang{sapaan}, terima kasih atas kepercayaanmu di <strong>{program}</strong> — semoga kita bertumbuh bersama. Selesaikan lebih dari 50% {satuan}mu sampai pembahasan mendahului jadwal, dan namamu terukir di papan ini sebagai {badge}.</p>"}, {"nama": "Sambutan 4 — Arena pembuktian", "isi": "<h2>🎯 Selamat datang{sapaan}. Ini arena pembuktianmu.</h2><p>Terima kasih atas kepercayaanmu bergabung di <strong>{program}</strong>. Di sini kita maju bersama dengan satu cara: berlatih, memahami pembahasan, lalu mengulang sampai benar-benar bisa.</p><p>Papan Prestasi ini masih kosong — belum ada yang membuktikan dirinya. Selesaikan lebih dari 50% {satuan}mu sampai pembahasan dan dahului jadwal kelasmu, badge <strong>🏆 {badge}</strong> — {subjudul} — jadi milikmu dan namamu tampil dilihat seluruh peserta. Buktikan kamulah yang pertama{sapaan}. Mulai sekarang.</p>", "isi_singkat": "<p>🎯 Selamat datang{sapaan} di <strong>{program}</strong>, terima kasih atas kepercayaanmu — kita maju bersama lewat latihan dan pembahasan. Selesaikan lebih dari 50% {satuan}mu sampai pembahasan mendahului jadwal, dan buktikan namamu layak di papan ini sebagai {badge}.</p>"}, {"nama": "Sambutan 5 — Jenaka", "isi": "<h2>😄 Halo{sapaan}, akhirnya sampai juga!</h2><p>Terima kasih atas kepercayaanmu bergabung di <strong>{program}</strong> — pilihan yang tepat, dan kami tidak akan mengecewakanmu. Semoga kita maju bersama, serius saat belajar, tetap tersenyum saat soal terasa sulit.</p><p>Ngomong-ngomong, Papan Prestasi ini masih kosong melompong, kasihan sekali. Selesaikan lebih dari 50% {satuan}mu sampai pembahasan dan dahului jadwal kelasmu, badge <strong>🏆 {badge}</strong> — {subjudul} — jadi milikmu, namamu tampil dilihat seluruh peserta. Masa papan sebagus ini dibiarkan kosong{sapaan}? Ayo isi dengan namamu!</p>", "isi_singkat": "<p>😄 Halo{sapaan}, selamat datang di <strong>{program}</strong> dan terima kasih atas kepercayaanmu — semoga kita maju bersama. Selesaikan lebih dari 50% {satuan}mu sampai pembahasan mendahului jadwal, dan isi papan ini dengan namamu sebagai {badge}.</p>"}, {"nama": "Sambutan 6 — Bersyukur", "isi": "<h2>🤲 Selamat datang{sapaan}, kami bersyukur kamu di sini</h2><p>Terima kasih atas kepercayaanmu bergabung di <strong>{program}</strong>. Kepercayaan itu amanah bagi kami; semoga kita bertumbuh dan maju bersama, dan setiap usaha belajarmu berbuah kemajuan yang nyata.</p><p>Papan Prestasi ini masih kosong, menunggu peraih pertamanya. Selesaikan lebih dari 50% {satuan}mu sampai pembahasan dan dahului jadwal kelasmu, maka badge <strong>🏆 {badge}</strong> — {subjudul} — jadi milikmu, tampil dilihat seluruh peserta sebagai teladan. Semoga nama pertamanya adalah namamu{sapaan}. Mulailah dengan niat baik hari ini.</p>", "isi_singkat": "<p>🤲 Selamat datang{sapaan}, terima kasih atas kepercayaanmu di <strong>{program}</strong> — semoga kita maju bersama dan usahamu berbuah nyata. Selesaikan lebih dari 50% {satuan}mu sampai pembahasan mendahului jadwal, dan namamu tampil di papan ini sebagai {badge}.</p>"}, {"nama": "Sambutan 7 — Petualangan", "isi": "<h2>🧭 Selamat datang di perjalanan baru{sapaan}!</h2><p>Terima kasih atas kepercayaanmu bergabung di <strong>{program}</strong>. Anggap ini peta petualanganmu: setiap {satuan} adalah satu pos, dan kami berjalan bersamamu sampai kamu tiba di tujuan dengan kemajuan yang membanggakan.</p><p>Papan Prestasi ini masih kosong, menunggu penjelajah pertama yang menancapkan benderanya. Selesaikan lebih dari 50% {satuan}mu sampai pembahasan dan dahului jadwal kelasmu, badge <strong>🏆 {badge}</strong> — {subjudul} — jadi milikmu, dilihat seluruh peserta. Bendera pertama itu menunggumu{sapaan}. Langkah pertama, mulai!</p>", "isi_singkat": "<p>🧭 Selamat datang{sapaan} di <strong>{program}</strong>, terima kasih atas kepercayaanmu — ayo berjalan dan maju bersama. Selesaikan lebih dari 50% {satuan}mu sampai pembahasan mendahului jadwal, dan tancapkan namamu di papan ini sebagai {badge}.</p>"}, {"nama": "Sambutan 8 — Hormat", "isi": "<h2>🙏 Selamat datang{sapaan}</h2><p>Dengan hormat kami ucapkan terima kasih atas kepercayaanmu bergabung di <strong>{program}</strong>. Semoga kebersamaan ini membawa kemajuan bersama: kamu tekun berlatih, kami setia mendampingi dan memantau perkembanganmu.</p><p>Papan Prestasi ini untuk sementara masih kosong, menunggu siswa pertama yang meraihnya. Selesaikan lebih dari 50% {satuan}mu sampai pembahasan dan dahului jadwal kelasmu, maka badge <strong>🏆 {badge}</strong> — {subjudul} — menjadi milikmu, dan namamu ditampilkan di papan ini untuk dilihat seluruh peserta. Kami menantikan namamu di sana{sapaan}. Silakan mulai belajarmu.</p>", "isi_singkat": "<p>🙏 Selamat datang{sapaan}, terima kasih atas kepercayaanmu bergabung di <strong>{program}</strong> — semoga kita maju bersama. Selesaikan lebih dari 50% {satuan}mu sampai pembahasan mendahului jadwal, dan namamu ditampilkan di papan ini sebagai {badge}.</p>"}, {"nama": "Sambutan 9 — Calon juara", "isi": "<h2>🏅 Halo calon juara{sapaan}!</h2><p>Terima kasih atas kepercayaanmu bergabung di <strong>{program}</strong>. Juara tidak lahir dalam semalam, tetapi lahir dari latihan yang tidak putus — dan di perjalanan itu kita maju bersama, satu {satuan} demi satu {satuan}.</p><p>Papan Prestasi ini masih kosong, podiumnya belum ada yang menaiki. Selesaikan lebih dari 50% {satuan}mu sampai pembahasan dan dahului jadwal kelasmu, badge <strong>🏆 {badge}</strong> — {subjudul} — jadi milikmu, namamu tampil dilihat seluruh peserta. Podium pertama itu untuk yang berani mulai lebih dulu{sapaan}. Ayo naik!</p>", "isi_singkat": "<p>🏅 Halo calon juara{sapaan}, terima kasih atas kepercayaanmu di <strong>{program}</strong> — kita maju bersama satu {satuan} demi satu {satuan}. Selesaikan lebih dari 50% {satuan}mu sampai pembahasan mendahului jadwal, dan naiklah ke papan ini sebagai {badge}.</p>"}, {"nama": "Sambutan 10 — Keluarga", "isi": "<h2>🏠 Selamat datang di keluarga besar kami{sapaan}!</h2><p>Terima kasih atas kepercayaanmu bergabung di <strong>{program}</strong>. Di sini kamu tidak belajar sendirian — ada guru yang mendampingi dan teman-teman seperjuangan; semoga kita semua bertumbuh dan maju bersama.</p><p>Papan Prestasi keluarga kita ini masih kosong, menunggu nama pertama yang membanggakan. Selesaikan lebih dari 50% {satuan}mu sampai pembahasan dan dahului jadwal kelasmu, badge <strong>🏆 {badge}</strong> — {subjudul} — jadi milikmu, dilihat seluruh peserta. Jadilah kebanggaan pertama kami{sapaan}. Mulai {satuan} pertamamu sekarang.</p>", "isi_singkat": "<p>🏠 Selamat datang{sapaan} di keluarga <strong>{program}</strong>, terima kasih atas kepercayaanmu — semoga kita maju bersama. Selesaikan lebih dari 50% {satuan}mu sampai pembahasan mendahului jadwal, dan jadilah kebanggaan di papan ini sebagai {badge}.</p>"}, {"nama": "Sambutan 11 — Bintang", "isi": "<h2>⭐ Selamat datang{sapaan}, bintang berikutnya!</h2><p>Terima kasih atas kepercayaanmu bergabung di <strong>{program}</strong>. Setiap siswa punya cahaya kemampuannya sendiri; tugas kita bersama menyalakannya lewat latihan, sampai kamu maju lebih jauh dari yang kamu bayangkan.</p><p>Papan Prestasi ini masih gelap dan kosong, menunggu bintang pertamanya bersinar. Selesaikan lebih dari 50% {satuan}mu sampai pembahasan dan dahului jadwal kelasmu, badge <strong>🏆 {badge}</strong> — {subjudul} — jadi milikmu, namamu bersinar dilihat seluruh peserta. Nyalakan cahayamu{sapaan}, mulai hari ini.</p>", "isi_singkat": "<p>⭐ Selamat datang{sapaan} di <strong>{program}</strong>, terima kasih atas kepercayaanmu — ayo bersinar dan maju bersama. Selesaikan lebih dari 50% {satuan}mu sampai pembahasan mendahului jadwal, dan namamu bersinar di papan ini sebagai {badge}.</p>"}, {"nama": "Sambutan 12 — Disiplin", "isi": "<h2>⏰ Selamat datang{sapaan}, waktumu mulai berharga</h2><p>Terima kasih atas kepercayaanmu bergabung di <strong>{program}</strong>. Kemajuan bersama lahir dari kedisiplinan kecil yang diulang: datang, berlatih, memahami pembahasan, dan tidak menunda {satuan} berikutnya.</p><p>Papan Prestasi ini masih kosong karena belum ada yang mendahului jadwalnya. Selesaikan lebih dari 50% {satuan}mu sampai pembahasan dan dahului jadwal kelasmu, badge <strong>🏆 {badge}</strong> — {subjudul} — jadi milikmu, tampil dilihat seluruh peserta. Yang disiplin akan tercatat lebih dulu{sapaan}. Mulai tepat waktu, mulai sekarang.</p>", "isi_singkat": "<p>⏰ Selamat datang{sapaan} di <strong>{program}</strong>, terima kasih atas kepercayaanmu — kemajuan bersama lahir dari disiplin. Selesaikan lebih dari 50% {satuan}mu sampai pembahasan mendahului jadwal, dan namamu tercatat di papan ini sebagai {badge}.</p>"}, {"nama": "Sambutan 13 — Fajar baru", "isi": "<h2>🌅 Selamat datang{sapaan}, hari baru dimulai</h2><p>Terima kasih atas kepercayaanmu bergabung di <strong>{program}</strong>. Semoga hari ini menjadi awal yang baik: kita bertumbuh dan maju bersama, dan kelak kamu menoleh ke belakang sambil bangga pada langkah yang kamu mulai di sini.</p><p>Papan Prestasi ini masih kosong, seperti fajar yang menunggu matahari pertamanya. Selesaikan lebih dari 50% {satuan}mu sampai pembahasan dan dahului jadwal kelasmu, badge <strong>🏆 {badge}</strong> — {subjudul} — jadi milikmu, namamu tampil dilihat seluruh peserta. Jadilah matahari pertama di papan ini{sapaan}. Ayo mulai perjalananmu.</p>", "isi_singkat": "<p>🌅 Selamat datang{sapaan} di <strong>{program}</strong>, terima kasih atas kepercayaanmu — semoga kita bertumbuh dan maju bersama. Selesaikan lebih dari 50% {satuan}mu sampai pembahasan mendahului jadwal, dan namamu terbit di papan ini sebagai {badge}.</p>"}];
+let sambutanServer=null; /* null = belum termuat/pra-SQL; [] = server kosong */
+function sambutanAktif(){
+  if(Array.isArray(sambutanServer)&&sambutanServer.length)return sambutanServer;
+  return SAMBUTAN_BAWAAN;
+}
+async function muatSambutanSiswa(){
+  try{
+    const rows=await api(SAMBUTAN_TABLE+
+      "?select=id,nama,isi,isi_singkat,urutan,aktif&aktif=eq.true&order=urutan.asc,created_at.asc")||[];
+    sambutanServer=rows.filter(t=>t&&t.isi);
+  }catch(e){sambutanServer=null;}
+}
+let sambutanAcakKunjungan=null; /* diundi sekali per login/kunjungan */
+function varianSambutan(jumlah){
+  if(!jumlah)return 0;
+  if(sambutanAcakKunjungan===null)sambutanAcakKunjungan=Math.random();
+  return Math.min(jumlah-1,Math.floor(sambutanAcakKunjungan*jumlah));
+}
+function isiPlaceholderSambutan(teks,nama){
+  const namaEsc=nama?esc(nama):"";
+  return String(teks||"")
+    .split("{sapaan}").join(namaEsc?", "+namaEsc:"")
+    .split("{nama}").join(namaEsc)
+    .split("{program}").join("Pelatihan TOEFL")
+    .split("{jenjang}").join(esc((siswa&&siswa.program?(PROGRAM_NAMA[siswa.program]||siswa.program):"")))
+    .split("{badge}").join(esc(BADGE_APRESIASI.nama))
+    .split("{subjudul}").join(esc(BADGE_APRESIASI.subjudul))
+    .split("{satuan}").join("aktivitas")
+    .split("{tautan}").join(SAMBUTAN_TAUTAN);
+}
+function sambutanHtml(papanKosong){
+  const daftar=sambutanAktif();
+  const v=daftar[varianSambutan(daftar.length)]||SAMBUTAN_BAWAAN[0];
+  return isiPlaceholderSambutan(papanKosong?v.isi:(v.isi_singkat||v.isi),
+    siswa&&siswa.nama?siswa.nama:"");
+}
+function papanPrestasiHtml(rows){
+  const juara=beriPeringkat(rows||[]);
+  const sayaBerbadge=siswa&&juara.some(x=>x.student_id===siswa.student_id);
+  const sambutan=juara.length?(sayaBerbadge?"":sambutanHtml(false)):sambutanHtml(true);
+  return `<div class="card${juara.length?"":" kartu-sambutan"}"><h2>🏆 Papan Prestasi — ${esc(BADGE_APRESIASI.nama)}</h2>
+   <p class="meta">${esc(BADGE_APRESIASI.subjudul)}. Badge ini didapat siswa yang menyelesaikan
+   lebih dari 50% aktivitas sampai pembahasan mendahului jadwal kelasnya
+   (tanpa kelas, cukup melewati 50% total aktivitas). Peringkat diurutkan dari progres tertinggi; bila seri, rerata skor lebih tinggi menang, lalu yang lebih dulu mencapai progres itu. Ayo kejar, namamu berikutnya!</p>
+   ${sambutan}
+   ${juara.length?`<div class="scroll"><table>
+    <tr><th>Peringkat</th><th>Nama</th><th>Asal sekolah</th><th>Kelas</th><th>Program</th><th>Progres</th><th>Badge</th></tr>
+    ${juara.map(x=>`<tr><td><strong>${medaliPeringkat(x.peringkat)} ${x.peringkat}</strong></td>
+     <td><strong>${esc(x.nama)}</strong></td>
+     <td>${x.asal_sekolah?esc(x.asal_sekolah):"—"}</td><td>${x.kelas?esc(x.kelas):"—"}</td>
+     <td>${esc(PROGRAM_NAMA[x.program]||x.program)}</td>
+     <td>${x.badge.selesai}/${x.badge.total} aktivitas (${x.badge.persen}%)</td>
+     <td><span class="badge apresiasi">🏆 ${esc(BADGE_APRESIASI.nama)}</span></td></tr>`).join("")}
+    </table></div>`
+:`<p class="meta">Belum ada yang meraih badge ini — papan ini masih kosong dan menunggu peraih pertamanya.</p>`}
+  </div>`;
+}
+function badgeAdmin(s){
+  const total=totalAktivitas(s.program);
+  const kelasRow=s.kelas?(adminData.classes||[]).find(k=>k.nama===s.kelas):null;
+  const selesai=progresSiswa(s.student_id).length;
+  return hitungBadge(selesai,total,aktivitasTerjadwal(kelasRow,total,selesai));
+}
+function peringkatAdmin(s){
+  /* Peringkat sama seperti Papan Prestasi: hanya siswa aktif ber-badge. */
+  const rows=(adminData.students||[]).filter(x=>x.aktif).map(x=>{
+    const pr=progresSiswa(x.student_id);
+    const skorList=pr.filter(r=>r.skor!=null).map(r=>Number(r.skor));
+    const capai=pr.map(r=>r.selesai_at).filter(Boolean).sort();
+    return {student_id:x.student_id,nama:x.nama,badge:badgeAdmin(x),
+      rerataSkor:skorList.length?skorList.reduce((a,b)=>a+b,0)/skorList.length:null,
+      capaiPada:capai.length?capai[capai.length-1]:null};});
+  const juara=beriPeringkat(rows);
+  const saya=juara.find(x=>x.student_id===s.student_id);
+  return saya?{peringkat:saya.peringkat,jumlahJuara:juara.length}:null;
+}
+function badgeSelHtml(s){
+  const b=badgeAdmin(s);
+  if(!b.dapat)return "—";
+  const r=s.aktif?peringkatAdmin(s):null;
+  return `<span class="badge apresiasi">🏆 ${esc(BADGE_APRESIASI.nama)}${r?` · peringkat ${r.peringkat}/${r.jumlahJuara}`:""}</span>`;
+}
 async function dasborSiswa(pesan){
   let d={attendance:[],progress:[]},galat="";
   try{d=await dataSiswa();}catch(e){galat=e.message;}
   const jadwalKelas=await jadwalKelasSiswa();
+  const prestasi=await dataPrestasi();
+  await muatSambutanSiswa();
   const clusters=clustersOf(siswa.program);
   const selesai=new Map(d.progress.map(r=>[r.session_id,r]));
+  const dibuka=new Set(d.attendance.map(r=>r.session_id));
+  const statusAkt=id=>selesai.has(id)?"Selesai — pembahasan sudah dilihat · skor "+selesai.get(id).skor
+    :dibuka.has(id)?"Sudah dibuka — belum selesai":"Belum dibuka";
   app.innerHTML=`
   <div class="card"><h2>Halo, ${esc(siswa.nama)}</h2>
-   <p class="meta">${esc(siswa.student_id)} · ${esc(PROGRAM_NAMA[siswa.program]||siswa.program)}${siswa.kelas?" · Kelas "+esc(siswa.kelas):""}</p>
+   <p class="meta">${esc(siswa.student_id)} · ${esc(PROGRAM_NAMA[siswa.program]||siswa.program)}${siswa.kelas?" · Kelas "+esc(siswa.kelas):""}${siswa.asal_sekolah?" · "+esc(siswa.asal_sekolah):""}</p>
    <div class="grid">
-    <div class="stat"><b>${d.progress.length}</b>aktivitas selesai tercatat</div>
-    <div class="stat"><b>${d.attendance.length}</b>kehadiran tercatat (saat aktivitas dibuka)</div>
+    <div class="stat"><b>${d.progress.length}</b>aktivitas selesai (sampai pembahasan)</div>
+    <div class="stat"><b>${d.attendance.filter(r=>!selesai.has(r.session_id)).length}</b>aktivitas sudah dibuka — belum selesai</div>
     <div class="stat"><b>${clusters.filter(c=>selesai.has("latihan-"+c.id)).length}/${clusters.length}</b>skill cluster sudah dilatih</div>
    </div>
    ${pesan?`<div class="ok">${esc(pesan)}</div>`:""}
@@ -261,18 +513,22 @@ async function dasborSiswa(pesan){
    ${grafikSkill(d.progress)}
    <button class="alt" id="keluar-siswa">Keluar</button>
   </div>
+  ${badgeSayaHtml(prestasi.find(x=>x.student_id===siswa.student_id))}
+  ${papanPrestasiHtml(prestasi)}
   ${jadwalKelas}
   <div class="card"><h2>Diagnostic & mini-test</h2>
-   <p><button data-aktivitas="diagnostic">Diagnostic singkat ${selesai.has("diagnostic-"+siswa.program)?"(skor pertama "+selesai.get("diagnostic-"+siswa.program).skor+")":""}</button>
-   <button data-aktivitas="mini-test">Mini-test ${selesai.has("mini-test-"+siswa.program)?"(skor pertama "+selesai.get("mini-test-"+siswa.program).skor+")":""}</button></p>
+   <p><button data-aktivitas="diagnostic">Diagnostic singkat</button>
+   <span class="meta">${esc(statusAkt("diagnostic-"+siswa.program))}</span></p>
+   <p><button data-aktivitas="mini-test">Mini-test</button>
+   <span class="meta">${esc(statusAkt("mini-test-"+siswa.program))}</span></p>
    <p class="meta">Simulasi penuh: ${(D&&D.simulasi?D.simulasi:[]).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nama)}</a>`).join(" · ")}</p>
   </div>
   <div class="card"><h2>Materi & latihan per skill cluster</h2>
    ${clusters.length?`<div class="scroll"><table><tr><th>Skill</th><th>Section</th><th>Status</th><th></th></tr>`+
      clusters.map(c=>{const r=selesai.get("latihan-"+c.id);
        return `<tr><td><strong>${esc(c.id)}</strong> — ${esc(c.nama)}</td><td>${esc(c.section||"")}</td>
-       <td>${r?`<span class="badge selesai">Selesai · skor ${r.skor}</span>`:"Belum dilatih"}</td>
-       <td><button data-cluster="${esc(c.id)}">${r?"Buka lagi":"Buka materi"}</button></td></tr>`;}).join("")+
+       <td>${r?`<span class="badge selesai">Selesai — pembahasan sudah dilihat · skor ${r.skor}</span>`:dibuka.has("latihan-"+c.id)?"Sudah dibuka — belum selesai":"Belum dibuka"}</td>
+       <td><button data-cluster="${esc(c.id)}">${r?"Buka lagi":dibuka.has("latihan-"+c.id)?"Lanjutkan":"Buka materi"}</button></td></tr>`;}).join("")+
      `</table></div>`:`<p class="meta">Materi program ini belum tersedia.</p>`}
   </div>
   ${kartuStrategiHtml(siswa.program)}
@@ -383,21 +639,105 @@ async function simpanProgres(sessionId,jenis,soal,jawaban,clusterDefault){
   const skor=soal.length?Math.round(benar/soal.length*100):0;
   let catatan="Skor "+skor+" ("+benar+"/"+soal.length+" benar).";
   try{
-    await api("toefl_training_progress",{method:"POST",
+    await api("toefl_training_progress?on_conflict=student_id,session_id",{method:"POST",
       prefer:"resolution=ignore-duplicates,return=minimal",
       body:{student_id:siswa.student_id,session_id:sessionId,jenis,skor,benar,
         total:soal.length,detail}});
-    catatan+=" Tercatat di progresmu (skor pertama per aktivitas yang disimpan).";
+    catatan+=" Tercatat di progresmu (skor pertama per aktivitas yang disimpan). Aktivitas ini terhitung satu sesi selesai karena sudah sampai pembahasan.";
   }catch(e){catatan+=" Belum dapat dicatat: "+e.message;}
-  await dasborSiswa(catatan);
+  layarTawaran(sessionId,catatan);
 }
-async function bukaCluster(clusterId){
+/* Urutan sesi program: diagnostic, latihan tiap skill cluster, mini-test. */
+function urutanSesi(){
+  return [{id:"diagnostic-"+siswa.program,jenis:"diagnostic",label:"Diagnostic singkat "+(PROGRAM_NAMA[siswa.program]||"")},
+    ...clustersOf(siswa.program).map(c=>({id:"latihan-"+c.id,jenis:"latihan",clusterId:c.id,
+      label:c.id+" — "+c.nama+(c.section?" ("+c.section+")":"")})),
+    {id:"mini-test-"+siswa.program,jenis:"mini-test",label:"Mini-test "+(PROGRAM_NAMA[siswa.program]||"")}];
+}
+function sesiSetelah(sessionId){
+  const u=urutanSesi(),i=u.findIndex(x=>x.id===sessionId);
+  return i>=0&&i+1<u.length?u[i+1]:null;
+}
+function tawaranBerikutnyaHtml(sessionId){
+  const berikut=sesiSetelah(sessionId);
+  if(!berikut)return `<div class="card"><h3>Ini aktivitas terakhir</h3>
+   <p class="meta">Tidak ada sesi berikutnya dalam urutan program ini. Kamu bisa melihat lagi
+   pembahasan aktivitas ini atau kembali ke dasbor.</p>
+   <button class="alt" data-tawaran="review">Lihat lagi pembahasan aktivitas ini</button>
+   <button class="alt" data-tawaran="dasbor">Kembali ke dasbor</button></div>`;
+  return `<div class="card"><h3>Mau lanjut ke sesi berikutnya?</h3>
+   <p>Sesi berikutnya: <strong>${esc(berikut.label)}</strong>.</p>
+   <p class="meta">Jika tidak, kamu tetap bisa melihat lagi pembahasan aktivitas ini;
+   skor pertama yang tercatat tidak berubah.</p>
+   <button data-tawaran="lanjut">Ya, lanjut sesi berikutnya</button>
+   <button class="alt" data-tawaran="review">Tidak, lihat lagi pembahasan aktivitas ini</button>
+   <button class="alt" data-tawaran="dasbor">Kembali ke dasbor</button></div>`;
+}
+function pasangTawaran(sessionId){
+  document.querySelectorAll("[data-tawaran]").forEach(b=>b.onclick=()=>{
+    const berikut=sesiSetelah(sessionId);
+    if(b.dataset.tawaran==="lanjut"&&berikut)bukaSesiToefl(berikut);
+    else if(b.dataset.tawaran==="review")lihatPembahasan(sessionId);
+    else dasborSiswa();
+  });
+}
+function layarTawaran(sessionId,catatan){
+  const kini=urutanSesi().find(x=>x.id===sessionId);
+  app.innerHTML=`<div class="card">
+   <p><span class="badge selesai">Selesai — pembahasan sudah dilihat</span></p>
+   <h2>${esc(kini?kini.label:sessionId)}</h2>
+   ${catatan?`<p class="meta">${esc(catatan)}</p>`:""}</div>`+tawaranBerikutnyaHtml(sessionId);
+  pasangTawaran(sessionId);
+}
+function lihatPembahasan(sessionId){
+  const kini=urutanSesi().find(x=>x.id===sessionId);
+  if(!kini){dasborSiswa();return;}
+  if(kini.jenis==="latihan")bukaCluster(kini.clusterId,{review:true});
+  else bukaAktivitas(kini.jenis,{review:true});
+}
+/* Gerbang logika sesi: cek pernah dibuka (kehadiran) dan sudah sampai
+   pembahasan belum (progres) sebelum membuka aktivitas. */
+async function bukaSesiToefl(desc){
+  let d={attendance:[],progress:[]};
+  try{d=await dataSiswa();}catch(e){}
+  const progres=d.progress.find(r=>r.session_id===desc.id);
+  if(progres){
+    layarTawaran(desc.id,"Aktivitas ini sudah terhitung satu sesi selesai. Skor pertama tercatat "+
+      progres.skor+" ("+progres.benar+" dari "+progres.total+" benar).");
+    return;
+  }
+  const pernahDibuka=d.attendance.some(r=>r.session_id===desc.id);
+  await catatHadir(desc.id);
+  const catatan=pernahDibuka
+    ?"Aktivitas ini sudah pernah kamu buka tetapi belum selesai sampai pembahasan, jadi belum terhitung satu sesi. Lanjutkan aktivitas yang sama ini sampai melihat pembahasannya."
+    :"Aktivitas ini ditandai sudah dibuka. Baru terhitung satu sesi setelah kamu selesai mengerjakan dan melihat pembahasannya.";
+  if(desc.jenis==="latihan")bukaCluster(desc.clusterId,{lewatCek:true,catatan});
+  else bukaAktivitas(desc.jenis,{lewatCek:true,catatan});
+}
+function tampilReview(soal,sessionId){
+  soal.forEach((q,i)=>{
+    document.querySelectorAll(`[data-soal="${i}"]`).forEach(x=>{
+      x.disabled=true;
+      x.classList.toggle("benar",+x.dataset.opsi===q.ans);});
+    const el=$("#bahas-"+i);
+    if(el)el.innerHTML=`<div class="ok">Kunci: ${"ABCD"[q.ans]}. ${esc(q.opts[q.ans])}<br>Pembahasan: ${esc(q.exp)}</div>`;
+  });
+  const btn=$("#selesai-aktivitas");
+  if(btn)btn.outerHTML=tawaranBerikutnyaHtml(sessionId);
+  pasangTawaran(sessionId);
+}
+async function bukaCluster(clusterId,opts){
+  opts=opts||{};
   const c=clusterById(clusterId); if(!c)return;
-  await catatHadir("latihan-"+c.id);
+  if(!opts.lewatCek&&!opts.review){
+    await bukaSesiToefl({id:"latihan-"+c.id,jenis:"latihan",clusterId:c.id,
+      label:c.id+" — "+c.nama});return;}
   const soal=c.latihan||[];
   app.innerHTML=`
   <div class="card"><h2>${esc(c.id)} — ${esc(c.nama)}</h2>
    <p class="meta">${esc(c.section||"")} · ${esc(PROGRAM_NAMA[siswa.program]||"")}</p>
+   ${opts.review?`<p class="meta">Mode lihat lagi pembahasan: kunci dan pembahasan ditampilkan. Skor pertama yang tetap tercatat.</p>`
+     :opts.catatan?`<p class="meta">${esc(opts.catatan)}</p>`:""}
    <h3>Strategi</h3><p>${esc(c.strategi)}</p>
    ${c.contoh?`<h3>Contoh langkah</h3><div class="stimulus">${esc(c.contoh.soal||"")}</div>
      <ol>${(c.contoh.langkah||[]).map(l=>`<li>${esc(l)}</li>`).join("")}</ol>
@@ -408,21 +748,28 @@ async function bukaCluster(clusterId){
   ${renderSoalList(soal,c.id)}
   <div class="card"><button id="selesai-aktivitas">Selesai & catat skor latihan</button></div>`;
   $("#kembali").onclick=()=>dasborSiswa();
-  pasangSoal(soal,jawaban=>simpanProgres("latihan-"+c.id,"latihan",soal,jawaban,c.id));
+  if(opts.review){pasangSoal(soal,()=>{});tampilReview(soal,"latihan-"+c.id);}
+  else pasangSoal(soal,jawaban=>simpanProgres("latihan-"+c.id,"latihan",soal,jawaban,c.id));
 }
-async function bukaAktivitas(jenis){
+async function bukaAktivitas(jenis,opts){
+  opts=opts||{};
   const soal=(D&&D[jenis==="diagnostic"?"diagnostic":"miniTest"]||{})[siswa.program]||[];
   const sessionId=jenis+"-"+siswa.program;
-  await catatHadir(sessionId);
+  if(!opts.lewatCek&&!opts.review){
+    await bukaSesiToefl({id:sessionId,jenis,
+      label:(jenis==="diagnostic"?"Diagnostic singkat ":"Mini-test ")+(PROGRAM_NAMA[siswa.program]||"")});return;}
   app.innerHTML=`
   <div class="card"><h2>${jenis==="diagnostic"?"Diagnostic singkat":"Mini-test"} — ${esc(PROGRAM_NAMA[siswa.program]||"")}</h2>
    <p class="meta">${soal.length} soal campuran skill cluster. Pembahasan tampil langsung per soal;
    skor pertama aktivitas ini yang tercatat.</p>
+   ${opts.review?`<p class="meta">Mode lihat lagi pembahasan: kunci dan pembahasan ditampilkan. Skor pertama yang tetap tercatat.</p>`
+     :opts.catatan?`<p class="meta">${esc(opts.catatan)}</p>`:""}
    <button class="alt" id="kembali">Kembali ke dasbor</button></div>
   ${soal.length?renderSoalList(soal):`<div class="err">Soal aktivitas ini belum tersedia di data.js.</div>`}
   <div class="card"><button id="selesai-aktivitas">Selesai & catat skor</button></div>`;
   $("#kembali").onclick=()=>dasborSiswa();
-  pasangSoal(soal,jawaban=>simpanProgres(sessionId,jenis,soal,jawaban,null));
+  if(opts.review){pasangSoal(soal,()=>{});tampilReview(soal,sessionId);}
+  else pasangSoal(soal,jawaban=>simpanProgres(sessionId,jenis,soal,jawaban,null));
 }
 
 /* ---------- Admin ---------- */
@@ -442,7 +789,8 @@ async function loginAdmin(){
 }
 async function muatAdmin(){
   const [students,attendance,progress]=await Promise.all([
-    api("toefl_training_students?select=student_id,nama,program,aktif,wa_number,kelas,created_at&order=created_at.asc",{token:adminToken})
+    api("toefl_training_students?select=student_id,nama,program,aktif,wa_number,kelas,asal_sekolah,created_at&order=created_at.asc",{token:adminToken})
+      .catch(()=>api("toefl_training_students?select=student_id,nama,program,aktif,wa_number,kelas,created_at&order=created_at.asc",{token:adminToken}))
       .catch(()=>api("toefl_training_students?select=student_id,nama,program,aktif,wa_number,created_at&order=created_at.asc",{token:adminToken})),
     api("toefl_training_attendance?select=student_id,session_id,tanggal,hadir,checked_at&order=checked_at.asc&limit=5000",{token:adminToken}),
     api("toefl_training_progress?select=student_id,session_id,jenis,skor,benar,total,detail,selesai_at&order=selesai_at.asc&limit=5000",{token:adminToken})]);
@@ -450,7 +798,9 @@ async function muatAdmin(){
   try{feedback=await api("toefl_training_feedback?select=id,student_id,pengirim,nama_pengirim,kategori,session_id,soal_ref,pesan,status,created_at&order=created_at.desc&limit=5000",{token:adminToken})||[];}catch(e){feedback=[];}
   let classes=[];
   try{classes=await api("toefl_training_classes?select=id,nama,program,tanggal_mulai,hari,jumlah_pertemuan,timeline,created_at&order=created_at.asc",{token:adminToken})||[];}catch(e){classes=[];}
-  adminData={students:students||[],attendance:attendance||[],progress:progress||[],feedback,classes};
+  const promoTemplates=await promoMuatServer();
+  const welcomeTemplates=await sambutanMuatServer();
+  adminData={students:students||[],attendance:attendance||[],progress:progress||[],feedback,classes,promoTemplates,welcomeTemplates};
 }
 function progresSiswa(sid){return adminData.progress.filter(r=>r.student_id===sid);}
 function hadirSiswa(sid){return adminData.attendance.filter(r=>r.student_id===sid);}
@@ -528,6 +878,270 @@ function teksJadwal(timeline,program,namaKelas){
   return {siswa:`Halo, jadwal Pelatihan ${nama}${kelas} ${timeline.length} pertemuan sudah tersusun.\nMulai ${fmt(timeline[0].tanggal)} sampai ${fmt(akhir.tanggal)}.\n\n${baris}\n\nPlatform: https://bithink.github.io/toefl-pelatihan/\nMasuk dengan ID + PIN pribadi kamu. Sampai jumpa di pertemuan pertama!`,
   ortu:`Assalamu'alaikum Bapak/Ibu, jadwal Pelatihan ${nama}${kelas} Ananda ${timeline.length} pertemuan sudah tersusun.\nMulai ${fmt(timeline[0].tanggal)} sampai ${fmt(akhir.tanggal)}.\n\n${baris}\n\nKehadiran Ananda tercatat otomatis dan info perkembangannya akan kami kirim lewat WhatsApp secara berkala. Terima kasih.`};
 }
+
+/* ===== Pemasaran: template broadcast WhatsApp =====
+   Template tersimpan di server (tabel toefl_training_marketing_templates, hanya admin authenticated);
+   7 template bawaan di bawah adalah seed SQL + cadangan pra-SQL.
+   Placeholder terisi dari siswa terpilih. */
+const PROMO_KEY="toefl-pelatihan-template-promo";
+const PROMO_TABLE="toefl_training_marketing_templates";
+const PROMO_TAUTAN="https://bithink.github.io/toefl-pelatihan/";
+const TEMPLATE_PROMO_BAWAAN=[{"judul": "Undangan bergabung — pendaftaran dibuka", "isi": "🔥 Pendaftaran Pelatihan TOEFL dibuka!\n\n30 pertemuan 3x seminggu untuk program itp dan ibt: diagnostic, materi per skill cluster, kartu strategi per section, audio listening dialog, latihan berpembahasan, mini-test, dan 7 set simulasi penuh.\n\nSetiap siswa punya ID login pribadi, kehadiran tercatat otomatis, progres terpantau, dan orang tua menerima info perkembangan Ananda lewat WhatsApp.\n\nKuota tiap kelas terbatas supaya pendampingan tetap personal. Amankan kursi Ananda sekarang!\n\nDaftar/info: {tautan}"}, {"judul": "Badge Penguasa TOEFL + Papan Prestasi", "isi": "🏆 Siapa Penguasa TOEFL berikutnya?\n\nDi Pelatihan TOEFL, siswa yang menyelesaikan lebih dari 50% aktivitas sampai pembahasan dan mendahului jadwal meraih badge Penguasa TOEFL — Pembelajar Antusias, Pelahap Materi Sulit!\n\nNama, asal sekolah, kelas, dan progres peraihnya tampil berperingkat di Papan Prestasi yang dilihat seluruh peserta. Bukan sekadar belajar, ini arena pembuktian!\n\nAyo bergabung dan rebut peringkat teratas: {tautan}"}, {"judul": "Laporan perkembangan ke orang tua", "isi": "Assalamu'alaikum Bapak/Ibu, berikut info perkembangan Ananda {nama} di Pelatihan TOEFL kelas {kelas} ({jenjang}).\n\nProgres Ananda saat ini {progres}. Setiap aktivitas yang selesai sampai pembahasan tercatat di platform, dan kami pantau pemahamannya per topik.\n\nTerima kasih atas dukungan Bapak/Ibu di rumah. Mohon Ananda terus didampingi menjaga ritme belajarnya.\n\nPlatform: {tautan}"}, {"judul": "Awal program — sesi pertama dimulai", "isi": "🚀 Pelatihan TOEFL resmi dimulai!\n\nPelatihan TOEFL kelas {kelas} ({jenjang}) memulai perjalanan pertamanya. Setiap aktivitas ada materi, latihan, dan pembahasan — yang rajin mendahului jadwal berpeluang meraih badge Penguasa TOEFL dan tampil di Papan Prestasi.\n\nBagi yang belum bergabung, pintu masih terbuka. Jangan sampai Ananda tertinggal start!\n\nInfo: {tautan}"}, {"judul": "Apresiasi siswa mendahului jadwal", "isi": "🌟 Selamat, {nama}!\n\nAnanda {nama} dari {sekolah} kelas {kelas} sudah menyelesaikan {progres} dan mendahului jadwal Pelatihan TOEFL. Kerja kerasnya berbuah badge {badge} peringkat {peringkat} di Papan Prestasi yang dilihat seluruh peserta!\n\nTerus melaju, jangan kasih kendor. Siapa menyusul berikutnya?\n\n{tautan}"}, {"judul": "Ajakan daftar kelas baru", "isi": "📣 Kelas baru Pelatihan TOEFL dibuka!\n\nKelas {kelas} untuk {jenjang} siap dimulai. 30 pertemuan 3x seminggu untuk program itp dan ibt: diagnostic, materi per skill cluster, kartu strategi per section, audio listening dialog, latihan berpembahasan, mini-test, dan 7 set simulasi penuh.\n\nSetiap siswa dipantau progresnya, orang tua menerima laporan perkembangan lewat WhatsApp, dan siswa tercepat meraih badge Penguasa TOEFL di Papan Prestasi.\n\nTempat terbatas — daftar sekarang sebelum penuh: {tautan}"}, {"judul": "Pengingat semangat pekan ini", "isi": "💪 Semangat pekan ini, para pejuang Pelatihan TOEFL!\n\nJadwal terus berjalan dan Papan Prestasi terus berubah. Selesaikan aktivitas berikutnya sampai pembahasan, jaga keunggulanmu, dan pertahankan badge Penguasa TOEFL-mu — atau rebut dari yang di atasmu!\n\nBelum bergabung? Ini saatnya mulai: {tautan}"}];
+let promoServerOk=false;
+function promoCustom(){try{const v=JSON.parse(localStorage.getItem(PROMO_KEY)||"[]");
+  return Array.isArray(v)?v.filter(t=>t&&t.judul&&t.isi):[];}catch(e){return[];}}
+function promoSimpanCustom(list){localStorage.setItem(PROMO_KEY,JSON.stringify(list));}
+function promoSemua(){
+  if(promoServerOk)return (adminData.promoTemplates||[]).map(t=>({id:t.id,judul:t.nama,isi:t.isi,bawaan:!!t.bawaan}));
+  return TEMPLATE_PROMO_BAWAAN.map((t,i)=>({id:"bawaan-"+i,judul:t.judul,isi:t.isi,bawaan:true}))
+    .concat(promoCustom().map((t,i)=>({id:"custom-"+i,judul:t.judul,isi:t.isi,bawaan:false})));}
+async function promoMuatServer(){
+  try{
+    let list=await api(PROMO_TABLE+"?select=id,nama,isi,bawaan,urutan,created_at,updated_at&order=urutan.asc,created_at.asc",{token:adminToken})||[];
+    promoServerOk=true;
+    // Impor otomatis sekali template tambahan lama dari localStorage browser ini.
+    const flag=PROMO_KEY+"-sudah-impor-server", lokal=promoCustom();
+    if(lokal.length&&!localStorage.getItem(flag)){
+      await api(PROMO_TABLE+"?on_conflict=nama",{method:"POST",token:adminToken,
+        prefer:"resolution=ignore-duplicates,return=minimal",
+        body:lokal.map((t,i)=>({nama:String(t.judul).slice(0,160),isi:String(t.isi),bawaan:false,urutan:100+i}))});
+      localStorage.setItem(flag,"1");
+      list=await api(PROMO_TABLE+"?select=id,nama,isi,bawaan,urutan,created_at,updated_at&order=urutan.asc,created_at.asc",{token:adminToken})||[];
+    }
+    return list;
+  }catch(e){promoServerOk=false;return[];}
+}
+const PROMO_PESAN_SQL="Tabel template pemasaran belum ada di server. Jalankan studio-schema.sql terbaru sekali di Supabase SQL Editor proyek yang sama, lalu sinkronkan/muat ulang — template akan tersimpan di server dan tersedia di semua browser admin.";
+function promoIsiPlaceholder(teks,s){
+  const b=s?badgeAdmin(s):null, r=(s&&s.aktif)?peringkatAdmin(s):null;
+  const total=s?(s=>totalAktivitas(s.program))(s):0, selesai=s?progresSiswa(s.student_id).length:0;
+  const peta={"{nama}":s?s.nama:"Ananda","{kelas}":(s&&s.kelas)?s.kelas:"kelas baru",
+    "{jenjang}":s?(s=>PROGRAM_NAMA[s.program]||s.program)(s):"ITP/iBT","{program}":s?(s=>PROGRAM_NAMA[s.program]||s.program)(s):"ITP/iBT",
+    "{sekolah}":(s&&s.asal_sekolah)?s.asal_sekolah:"sekolahnya",
+    "{tautan}":PROMO_TAUTAN,
+    "{progres}":s?(selesai+"/"+total+" ("+(b?b.persen:0)+"%)"):"progres terbaiknya",
+    "{badge}":(b&&b.dapat)?BADGE_APRESIASI.nama:BADGE_APRESIASI.nama,
+    "{peringkat}":r?String(r.peringkat):"teratas"};
+  let out=teks; for(const k in peta)out=out.split(k).join(peta[k]); return out;
+}
+function kartuPemasaranHtml(){
+  const semua=promoSemua();
+  return `<div class="card"><h2>Pemasaran — template broadcast WhatsApp</h2>
+   <p class="meta">Pilih template sesuai kebutuhan, teksnya bisa diedit sebelum dibroadcast.
+   Placeholder terisi otomatis dari siswa terpilih: <code>{nama}</code> <code>{kelas}</code>
+   <code>{jenjang}</code>/<code>{program}</code> <code>{sekolah}</code> <code>{progres}</code>
+   <code>{badge}</code> <code>{peringkat}</code> <code>{tautan}</code>.
+   Skor yang disebut adalah skor latihan di platform, bukan skor resmi.
+   ${promoServerOk
+     ?"Template tersimpan di <strong>server</strong> dan tersedia di semua browser admin. Template bawaan pun bisa diubah/dihapus; tombol Pulihkan template bawaan mengembalikannya."
+     :"<strong>"+PROMO_PESAN_SQL+"</strong> Sementara ini yang tampil adalah 7 template bawaan dari kode"+(promoCustom().length?" plus template tambahan lama di browser ini":"")+"."}
+   Untuk menambah/mengubah template, pilih “tanpa siswa” agar placeholder tetap utuh di teks yang disimpan.</p>
+   <label>Template<select id="promo-template">${semua.map(t=>
+     `<option value="${esc(t.id)}">${esc(t.judul)}${t.bawaan?" (bawaan)":""}</option>`).join("")}</select></label>
+   <label>Siswa untuk placeholder (opsional)<select id="promo-siswa">
+     <option value="">— tanpa siswa (placeholder umum) —</option>
+     ${adminData.students.map(s=>`<option value="${esc(s.student_id)}">${esc(s.student_id)} — ${esc(s.nama)}${s.kelas?" ("+esc(s.kelas)+")":""}</option>`).join("")}
+   </select></label>
+   <label>Teks broadcast<textarea id="promo-teks" rows="12"></textarea></label>
+   <p><button id="promo-salin">Salin teks</button>
+   <a id="promo-wa" href="#" target="_blank" rel="noopener"><button class="alt">Broadcast via WhatsApp</button></a></p>
+   <p class="meta" id="promo-status"></p>
+   <h3>Tambah / ubah template di server</h3>
+   <label>Nama template<input id="promo-nama-baru" placeholder="mis. Promo akhir bulan"></label>
+   <p><button id="promo-tambah">Simpan teks di atas sebagai template baru</button>
+   <button class="alt" id="promo-ubah">Ubah template terpilih</button>
+   <button class="alt" id="promo-hapus">Hapus template terpilih</button>
+   <button class="alt" id="promo-pulihkan">Pulihkan template bawaan</button></p>
+   <p><button class="alt" id="promo-ekspor">Ekspor template (JSON)</button>
+   <label style="display:inline-block">Impor <input type="file" id="promo-impor" accept=".json,application/json"></label></p>
+  </div>`;
+}
+function pasangPemasaran(){
+  const sel=$("#promo-template"); if(!sel)return;
+  const teks=$("#promo-teks"), wa=$("#promo-wa"), status=$("#promo-status");
+  const siswaTerpilih=()=>adminData.students.find(s=>s.student_id===$("#promo-siswa").value)||null;
+  const perbaruiWa=()=>{wa.href="https://wa.me/?text="+encodeURIComponent(teks.value);};
+  const muatTemplate=()=>{const t=promoSemua().find(x=>x.id===sel.value);
+    if(t)teks.value=promoIsiPlaceholder(t.isi,siswaTerpilih()); perbaruiWa();};
+  sel.onchange=muatTemplate; $("#promo-siswa").onchange=muatTemplate;
+  teks.oninput=perbaruiWa; muatTemplate();
+  $("#promo-salin").onclick=async()=>{try{await navigator.clipboard.writeText(teks.value);
+    status.textContent="Teks tersalin, siap ditempel ke grup/status/broadcast.";}
+    catch(e){status.textContent="Salin otomatis gagal, salin manual dari kotak teks ya.";}};
+  const perluServer=()=>{if(promoServerOk)return true;status.textContent=PROMO_PESAN_SQL;return false;};
+  $("#promo-tambah").onclick=async()=>{if(!perluServer())return;
+    const nama=$("#promo-nama-baru").value.trim();
+    if(!nama){status.textContent="Isi nama template dulu ya.";return;}
+    if(!teks.value.trim()){status.textContent="Teks template masih kosong.";return;}
+    try{await api(PROMO_TABLE,{method:"POST",token:adminToken,prefer:"return=minimal",
+        body:{nama,isi:teks.value,bawaan:false,urutan:100+promoSemua().length}});
+      await muatAdmin();dasborAdmin("Template \""+nama+"\" tersimpan di server.");}
+    catch(e){status.textContent="Gagal menyimpan ke server: "+e.message;}};
+  $("#promo-ubah").onclick=async()=>{if(!perluServer())return;
+    const t=promoSemua().find(x=>x.id===sel.value); if(!t)return;
+    if(!teks.value.trim()){status.textContent="Teks template masih kosong.";return;}
+    const nama=$("#promo-nama-baru").value.trim()||t.judul;
+    try{await api(PROMO_TABLE+"?id=eq."+encodeURIComponent(t.id),
+        {method:"PATCH",token:adminToken,prefer:"return=minimal",
+         body:{nama,isi:teks.value,updated_at:new Date().toISOString()}});
+      await muatAdmin();dasborAdmin("Template \""+nama+"\" diperbarui di server.");}
+    catch(e){status.textContent="Gagal mengubah di server: "+e.message;}};
+  $("#promo-hapus").onclick=async()=>{if(!perluServer())return;
+    const t=promoSemua().find(x=>x.id===sel.value); if(!t)return;
+    if(!confirm("Hapus template \""+t.judul+"\" dari server?"+(t.bawaan?" Template bawaan bisa dipulihkan lagi dengan tombol Pulihkan.":"")))return;
+    try{await api(PROMO_TABLE+"?id=eq."+encodeURIComponent(t.id),
+        {method:"DELETE",token:adminToken,prefer:"return=minimal"});
+      await muatAdmin();dasborAdmin("Template \""+t.judul+"\" dihapus dari server.");}
+    catch(e){status.textContent="Gagal menghapus di server: "+e.message;}};
+  $("#promo-pulihkan").onclick=async()=>{if(!perluServer())return;
+    try{await api(PROMO_TABLE+"?on_conflict=nama",{method:"POST",token:adminToken,
+        prefer:"resolution=merge-duplicates,return=minimal",
+        body:TEMPLATE_PROMO_BAWAAN.map((t,i)=>({nama:t.judul,isi:t.isi,bawaan:true,urutan:i+1,
+          updated_at:new Date().toISOString()}))});
+      await muatAdmin();dasborAdmin("7 template bawaan dipulihkan di server.");}
+    catch(e){status.textContent="Gagal memulihkan: "+e.message;}};
+  $("#promo-ekspor").onclick=()=>{const blob=new Blob(
+      [JSON.stringify(promoSemua().map(t=>({judul:t.judul,isi:t.isi})),null,2)],
+      {type:"application/json"}); const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob); a.download="template-pemasaran.json"; a.click();
+    URL.revokeObjectURL(a.href);};
+  $("#promo-impor").onchange=async e=>{const f=e.target.files[0]; if(!f)return;
+    try{const v=JSON.parse(await f.text());
+      if(!Array.isArray(v))throw new Error("format bukan daftar template");
+      const bersih=v.filter(t=>t&&t.judul&&t.isi).map(t=>({judul:String(t.judul),isi:String(t.isi)}));
+      if(promoServerOk){
+        await api(PROMO_TABLE+"?on_conflict=nama",{method:"POST",token:adminToken,
+          prefer:"resolution=ignore-duplicates,return=minimal",
+          body:bersih.map((t,i)=>({nama:t.judul.slice(0,160),isi:t.isi,bawaan:false,urutan:200+i}))});
+        await muatAdmin();dasborAdmin(bersih.length+" template terimpor ke server (nama yang sudah ada dilewati).");
+      }else{
+        promoSimpanCustom(promoCustom().concat(bersih));
+        dasborAdmin(bersih.length+" template terimpor ke browser ini. "+PROMO_PESAN_SQL);
+      }}
+    catch(err){status.textContent="Impor gagal: "+err.message;}};
+}
+
+/* ===== Sambutan siswa: template selamat datang di server =====
+   Tabel toefl_training_welcome_templates: anon hanya membaca template aktif (siswa membaca
+   sambutannya), admin authenticated kelola penuh. 13 varian bawaan
+   di-seed SQL; pra-SQL kartu menampilkan bawaan dari kode. */
+let sambutanServerOk=false;
+const SAMBUTAN_PESAN_SQL="Tabel sambutan belum ada di server. Jalankan studio-schema.sql terbaru sekali di Supabase SQL Editor proyek yang sama, lalu sinkronkan/muat ulang — sambutan akan tersimpan di server dan bisa ditambah/diedit/dihapus dari sini.";
+function sambutanSemuaAdmin(){
+  if(sambutanServerOk)return (adminData.welcomeTemplates||[]).map(t=>({
+    id:t.id,nama:t.nama,isi:t.isi,isi_singkat:t.isi_singkat||"",urutan:t.urutan,
+    aktif:!!t.aktif,bawaan:/^Sambutan \d+ — /.test(t.nama)}));
+  return SAMBUTAN_BAWAAN.map((t,i)=>({id:"bawaan-"+i,nama:t.nama,isi:t.isi,
+    isi_singkat:t.isi_singkat,urutan:i+1,aktif:true,bawaan:true}));
+}
+async function sambutanMuatServer(){
+  try{
+    const list=await api(SAMBUTAN_TABLE+
+      "?select=id,nama,isi,isi_singkat,urutan,aktif,created_at,updated_at&order=urutan.asc,created_at.asc",
+      {token:adminToken})||[];
+    sambutanServerOk=true;
+    return list;
+  }catch(e){sambutanServerOk=false;return[];}
+}
+function kartuSambutanHtml(){
+  const semua=sambutanSemuaAdmin();
+  const aktif=semua.filter(t=>t.aktif).length;
+  return `<div class="card"><h2>Sambutan siswa — selamat datang di server</h2>
+   <p class="meta">Sambutan tampil di area Papan Prestasi dasbor siswa. Tiap siswa mendapat
+   satu varian secara acak setiap kali login/membuka dasbor, jadi sambutannya bisa berbeda antar login (peluang merata 1:${aktif||13} dari ${aktif} template aktif),
+   intinya sama, redaksinya berbeda; sambutan singkat tampil bila papan sudah ada peraih.
+   Bila template ditambah/dihapus/dinonaktifkan, pembagian menyesuaikan jumlah template aktif.
+   Placeholder: <code>{sapaan}</code> (“, nama”) <code>{nama}</code> <code>{program}</code>
+   <code>{jenjang}</code> <code>{badge}</code> <code>{subjudul}</code> <code>{satuan}</code>
+   <code>{tautan}</code>. Isi boleh HTML sederhana (<code>h2</code>/<code>p</code>/<code>strong</code>).
+   ${sambutanServerOk
+     ?"Template tersimpan di <strong>server</strong>; siswa hanya membaca yang aktif. Template bawaan pun bisa diubah/dihapus; tombol Pulihkan 13 bawaan mengembalikannya."
+     :"<strong>"+SAMBUTAN_PESAN_SQL+"</strong> Sementara ini yang tampil dan dipakai siswa adalah 13 varian bawaan dari kode."}</p>
+   ${semua.length?`<div class="scroll"><table>
+    <tr><th>Urutan</th><th>Nama template</th><th>Aktif</th><th></th></tr>
+    ${semua.map(t=>`<tr><td>${t.urutan}</td><td><strong>${esc(t.nama)}</strong>${t.bawaan?" (bawaan)":""}</td>
+     <td>${t.aktif?"Ya":"Tidak"}</td>
+     <td><button class="alt" data-pilih-sambutan="${esc(t.id)}">Pilih</button></td></tr>`).join("")}
+    </table></div>`:`<p class="meta">Belum ada template sambutan di server.</p>`}
+   <label>Template<select id="sambutan-template">${semua.map(t=>
+     `<option value="${esc(t.id)}">${esc(t.nama)}${t.bawaan?" (bawaan)":""}${t.aktif?"":" (nonaktif)"}</option>`).join("")}</select></label>
+   <label>Nama template<input id="sambutan-nama" placeholder="mis. Sambutan 14 — Pantang menyerah"></label>
+   <label>Urutan<input type="number" id="sambutan-urutan" min="1" max="999" value="14"></label>
+   <label style="display:block"><input type="checkbox" id="sambutan-aktif" checked> Aktif (ikut dibagikan ke siswa)</label>
+   <label>Isi sambutan (papan masih kosong)<textarea id="sambutan-isi" rows="7"></textarea></label>
+   <label>Isi singkat (papan sudah ada peraih)<textarea id="sambutan-isi-singkat" rows="4"></textarea></label>
+   <label>Nama contoh untuk pratinjau<input id="sambutan-nama-contoh" value="Ananda"></label>
+   <h3>Pratinjau</h3>
+   <div class="card kartu-sambutan" id="sambutan-pratinjau"></div>
+   <div id="sambutan-pratinjau-singkat"></div>
+   <p class="meta" id="sambutan-status"></p>
+   <p><button id="sambutan-tambah">Tambah sebagai template baru</button>
+   <button class="alt" id="sambutan-ubah">Ubah template terpilih</button>
+   <button class="alt" id="sambutan-hapus">Hapus template terpilih</button>
+   <button class="alt" id="sambutan-pulihkan">Pulihkan 13 bawaan</button></p>
+  </div>`;
+}
+function pasangSambutan(){
+  const sel=$("#sambutan-template"); if(!sel)return;
+  const status=$("#sambutan-status");
+  const terpilih=()=>sambutanSemuaAdmin().find(t=>t.id===sel.value)||null;
+  const pratinjau=()=>{
+    const nama=$("#sambutan-nama-contoh").value.trim();
+    $("#sambutan-pratinjau").innerHTML=isiPlaceholderSambutan($("#sambutan-isi").value,nama);
+    $("#sambutan-pratinjau-singkat").innerHTML=
+      isiPlaceholderSambutan($("#sambutan-isi-singkat").value,nama);
+  };
+  const muat=()=>{const t=terpilih(); if(!t)return;
+    $("#sambutan-nama").value=t.nama; $("#sambutan-urutan").value=t.urutan||100;
+    $("#sambutan-aktif").checked=!!t.aktif;
+    $("#sambutan-isi").value=t.isi; $("#sambutan-isi-singkat").value=t.isi_singkat||"";
+    pratinjau();};
+  sel.onchange=muat;
+  document.querySelectorAll("[data-pilih-sambutan]").forEach(b=>b.onclick=()=>{
+    sel.value=b.dataset.pilihSambutan; muat();});
+  ["#sambutan-isi","#sambutan-isi-singkat","#sambutan-nama-contoh"].forEach(id=>{
+    $(id).oninput=pratinjau;});
+  muat();
+  const perluServer=()=>{if(sambutanServerOk)return true;
+    status.textContent=SAMBUTAN_PESAN_SQL;return false;};
+  const badan=()=>({nama:$("#sambutan-nama").value.trim(),
+    isi:$("#sambutan-isi").value,isi_singkat:$("#sambutan-isi-singkat").value,
+    urutan:Math.max(1,parseInt($("#sambutan-urutan").value,10)||100),
+    aktif:$("#sambutan-aktif").checked});
+  const sah=b=>{if(!b.nama){status.textContent="Isi nama template dulu ya.";return false;}
+    if(!b.isi.trim()){status.textContent="Isi sambutan masih kosong.";return false;}
+    return true;};
+  $("#sambutan-tambah").onclick=async()=>{if(!perluServer())return;
+    const b=badan(); if(!sah(b))return;
+    try{await api(SAMBUTAN_TABLE,{method:"POST",token:adminToken,prefer:"return=minimal",body:b});
+      await muatAdmin();dasborAdmin("Template sambutan \""+b.nama+"\" tersimpan di server.");}
+    catch(e){status.textContent="Gagal menyimpan ke server: "+e.message;}};
+  $("#sambutan-ubah").onclick=async()=>{if(!perluServer())return;
+    const t=terpilih(); if(!t)return;
+    const b=badan(); if(!sah(b))return;
+    try{await api(SAMBUTAN_TABLE+"?id=eq."+encodeURIComponent(t.id),
+        {method:"PATCH",token:adminToken,prefer:"return=minimal",
+         body:Object.assign({},b,{updated_at:new Date().toISOString()})});
+      await muatAdmin();dasborAdmin("Template sambutan \""+b.nama+"\" diperbarui di server.");}
+    catch(e){status.textContent="Gagal mengubah di server: "+e.message;}};
+  $("#sambutan-hapus").onclick=async()=>{if(!perluServer())return;
+    const t=terpilih(); if(!t)return;
+    if(!confirm("Hapus template sambutan \""+t.nama+"\" dari server?"+
+      (t.bawaan?" Template bawaan bisa dipulihkan lagi dengan tombol Pulihkan 13 bawaan.":"")+
+      " Pembagian sambutan siswa menyesuaikan jumlah template aktif yang tersisa."))return;
+    try{await api(SAMBUTAN_TABLE+"?id=eq."+encodeURIComponent(t.id),
+        {method:"DELETE",token:adminToken,prefer:"return=minimal"});
+      await muatAdmin();dasborAdmin("Template sambutan \""+t.nama+"\" dihapus dari server.");}
+    catch(e){status.textContent="Gagal menghapus di server: "+e.message;}};
+  $("#sambutan-pulihkan").onclick=async()=>{if(!perluServer())return;
+    try{await api(SAMBUTAN_TABLE+"?on_conflict=nama",{method:"POST",token:adminToken,
+        prefer:"resolution=merge-duplicates,return=minimal",
+        body:SAMBUTAN_BAWAAN.map((t,i)=>({nama:t.nama,isi:t.isi,isi_singkat:t.isi_singkat,
+          urutan:i+1,aktif:true,updated_at:new Date().toISOString()}))});
+      await muatAdmin();dasborAdmin("13 template sambutan bawaan dipulihkan di server.");}
+    catch(e){status.textContent="Gagal memulihkan: "+e.message;}};
+}
+
 function dasborAdmin(pesan){
   const aktif=adminData.students.filter(s=>s.aktif).length;
   app.innerHTML=`
@@ -536,7 +1150,7 @@ function dasborAdmin(pesan){
    ${!D?dataKosongHtml():""}
    <div class="grid">
     <div class="stat"><b>${adminData.students.length}</b>siswa terdaftar (${aktif} aktif)</div>
-    <div class="stat"><b>${adminData.attendance.length}</b>catatan kehadiran</div>
+    <div class="stat"><b>${adminData.attendance.length}</b>aktivitas dibuka (kehadiran)</div>
     <div class="stat"><b>${adminData.progress.length}</b>aktivitas selesai tercatat</div>
    </div>
    <p><button id="sinkron">Sinkronkan sekarang</button>
@@ -551,13 +1165,14 @@ function dasborAdmin(pesan){
      const ids=new Set(list.map(x=>x.student_id));
      const prog=adminData.progress.filter(r=>ids.has(r.student_id));
      const fb=adminData.feedback.filter(f=>ids.has(f.student_id)&&f.status==="baru").length;
-     return `<h3>${esc(PROGRAM_NAMA[pid])} — ${list.length} siswa (${list.filter(x=>x.aktif).length} aktif) · aktivitas selesai ${prog.length} · masukan baru ${fb}</h3>`+
-     (list.length?`<div class="scroll"><table><tr><th>ID</th><th>Nama</th><th>Kelas</th><th>Nomor WhatsApp</th><th>Hadir</th><th>Aktivitas selesai</th><th>Skill terlemah</th><th>Aktivitas terakhir</th><th></th></tr>`+
+     return `<h3>${esc(PROGRAM_NAMA[pid])} — ${list.length} siswa (${list.filter(x=>x.aktif).length} aktif) · dibuka ${adminData.attendance.filter(r=>list.some(x=>x.student_id===r.student_id)).length} · selesai sampai pembahasan ${prog.length} · masukan baru ${fb}</h3>`+
+     (list.length?`<div class="scroll"><table><tr><th>ID</th><th>Nama</th><th>Asal sekolah</th><th>Kelas</th><th>Nomor WhatsApp</th><th>Hadir</th><th>Aktivitas selesai</th><th>Badge</th><th>Skill terlemah</th><th>Aktivitas terakhir</th><th></th></tr>`+
        list.map(x=>{const lemah=agregatSkill(progresSiswa(x.student_id))[0];
          return `<tr><td>${esc(x.student_id)}</td><td>${esc(x.nama)}${x.aktif?"":" (nonaktif)"}</td>
+          <td>${x.asal_sekolah?esc(x.asal_sekolah):"—"}</td>
           <td>${x.kelas?esc(x.kelas):"—"}</td>
           <td>${x.wa_number?esc(x.wa_number):"—"}</td><td>${hadirSiswa(x.student_id).length}</td>
-          <td>${progresSiswa(x.student_id).length}</td>
+          <td>${progresSiswa(x.student_id).length}/${totalAktivitas(x.program)} (${badgeAdmin(x).persen}%)</td><td>${badgeSelHtml(x)}</td>
           <td>${lemah?esc(lemah.cluster)+" ("+lemah.persen+"%)":"—"}</td>
           <td>${esc(aktivitasTerakhir(x.student_id))}</td>
           <td><button data-analisa="${esc(x.student_id)}">Analisa</button>
@@ -582,6 +1197,8 @@ function dasborAdmin(pesan){
     </select></td></tr>`).join("")+`</table></div>`}
   </div>
 
+  ${kartuPemasaranHtml()}
+  ${kartuSambutanHtml()}
   <div class="card"><h2>Kelas & jadwal pertemuan</h2>
    <p class="meta">Beri nama kelas (bisa custom, mis. Kelas 1 ITP), isi tanggal mulai, pilih 3 hari
    pertemuan tiap pekan, dan tentukan jumlah pertemuan (bawaan 30). Timeline tersusun otomatis
@@ -615,6 +1232,7 @@ function dasborAdmin(pesan){
   <div class="card"><h2>Buat ID login siswa</h2>
    <label>Nama siswa<input id="nama-baru" placeholder="Nama lengkap siswa"></label>
    <label>Nomor WhatsApp (siswa/orang tua)<input id="wa-baru" placeholder="mis. 081234567890"></label>
+   <label>Asal sekolah<input id="sekolah-baru" placeholder="mis. SMA ... / SMK ... / universitas ..."></label>
    <label>Program<select id="program-baru">${PROGRAM_IDS.map(id=>
      `<option value="${id}">${esc(PROGRAM_NAMA[id])}</option>`).join("")}</select></label>
    <label>Kelas<select id="kelas-baru"><option value="">— belum ada kelas —</option>
@@ -625,12 +1243,15 @@ function dasborAdmin(pesan){
    <p class="meta">ID dibuat urut per program (mis. ITP-001, IBT-001) dan PIN awal 6 digit acak.
    PIN hanya ditampilkan sekali di sini; catat dan bagikan ke siswa secara pribadi.</p>
   </div>
-  <div class="card"><h2>Daftar siswa</h2>
+  <div class="card"><h2>Tabel siswa — nama, asal sekolah, kelas, progres, badge</h2>
    ${adminData.students.length?`<div class="scroll"><table>
-    <tr><th>ID</th><th>Nama</th><th>Kelas</th><th>WhatsApp</th><th>Program</th><th>Status</th><th>Aksi</th></tr>
+    <tr><th>ID</th><th>Nama</th><th>Asal sekolah</th><th>Kelas</th><th>WhatsApp</th><th>Program</th><th>Progres</th><th>Badge</th><th>Status</th><th>Aksi</th></tr>
     ${adminData.students.map(s=>`<tr><td>${esc(s.student_id)}</td><td>${esc(s.nama)}</td>
+      <td>${s.asal_sekolah?esc(s.asal_sekolah):"—"}</td>
       <td>${s.kelas?esc(s.kelas):"—"}</td>
       <td>${s.wa_number?esc(s.wa_number):"—"}</td><td>${esc(PROGRAM_NAMA[s.program]||s.program)}</td>
+      <td>${progresSiswa(s.student_id).length}/${totalAktivitas(s.program)} (${badgeAdmin(s).persen}%)</td>
+      <td>${badgeSelHtml(s)}</td>
       <td>${s.aktif?"Aktif":"Nonaktif"}</td>
       <td><button data-edit-siswa="${esc(s.student_id)}">Edit</button>
         <button class="alt" data-aktif="${esc(s.student_id)}" data-nilai="${s.aktif?"0":"1"}">
@@ -643,11 +1264,13 @@ function dasborAdmin(pesan){
   $("#sinkron").onclick=async()=>{try{await muatAdmin();
     dasborAdmin("Sinkronisasi terakhir "+new Date().toLocaleString("id-ID")+".");
   }catch(e){$("#status-admin").textContent=e.message;}};
+  pasangPemasaran();
+  pasangSambutan();
   $("#keluar-admin").onclick=()=>{sessionStorage.removeItem("toefl-pelatihan-admin");layarAwal();};
   $("#csv-siswa").onclick=()=>unduhCsv("siswa-toefl.csv",
-    ["student_id","nama","program","kelas","wa_number","aktif","hadir","aktivitas_selesai"],
-    adminData.students.map(s=>[s.student_id,s.nama,s.program,s.kelas||"",s.wa_number||"",s.aktif,
-      hadirSiswa(s.student_id).length,progresSiswa(s.student_id).length]));
+    ["student_id","nama","asal_sekolah","program","kelas","wa_number","aktif","hadir","aktivitas_selesai","total_aktivitas","progres_persen","badge","peringkat_badge"],
+    adminData.students.map(s=>{const b=badgeAdmin(s);return [s.student_id,s.nama,s.asal_sekolah||"",s.program,s.kelas||"",s.wa_number||"",s.aktif,
+      hadirSiswa(s.student_id).length,progresSiswa(s.student_id).length,totalAktivitas(s.program),b.persen,b.dapat?BADGE_APRESIASI.nama:"",(s.aktif&&peringkatAdmin(s))?peringkatAdmin(s).peringkat:""];}) );
   $("#csv-progres").onclick=()=>unduhCsv("progres-toefl.csv",
     ["student_id","session_id","jenis","skor","benar","total","selesai_at"],
     adminData.progress.map(r=>[r.student_id,r.session_id,r.jenis,r.skor,r.benar,r.total,r.selesai_at]));
@@ -756,6 +1379,7 @@ async function buatSiswa(){
   const nama=$("#nama-baru").value.trim(), program=$("#program-baru").value;
   const wa=$("#wa-baru").value.trim(), el=$("#hasil-buat");
   const kelas=$("#kelas-baru")?$("#kelas-baru").value:"";
+  const asalSekolah=$("#sekolah-baru")?$("#sekolah-baru").value.trim():"";
   if(!nama){el.innerHTML=`<div class="err">Isi nama siswa dulu ya.</div>`;return;}
   const nomor=adminData.students.filter(s=>s.program===program)
     .map(s=>{const m=String(s.student_id).match(/-(\d+)$/);return m?+m[1]:0;})
@@ -765,13 +1389,13 @@ async function buatSiswa(){
   el.innerHTML=`<p class="meta">Membuat akun ${esc(studentId)}…</p>`;
   try{
     const bodySiswa={student_id:studentId,nama,program,pin_hash:await sha256(pin),
-      aktif:true,wa_number:wa||null,kelas:kelas||null};
+      aktif:true,wa_number:wa||null,kelas:kelas||null,asal_sekolah:asalSekolah||null};
     try{
       await api("toefl_training_students",{method:"POST",token:adminToken,
         prefer:"return=minimal",body:bodySiswa});
     }catch(e){
-      if(kelas)throw new Error(e.message+" (kolom kelas belum ada? jalankan SQL terbaru)");
-      delete bodySiswa.kelas;
+      if(kelas||asalSekolah)throw new Error(e.message+" (kolom kelas/asal_sekolah belum ada? jalankan SQL terbaru)");
+      delete bodySiswa.kelas;delete bodySiswa.asal_sekolah;
       await api("toefl_training_students",{method:"POST",token:adminToken,
         prefer:"return=minimal",body:bodySiswa});
     }
@@ -792,6 +1416,7 @@ function bukaEditSiswa(sid){
   $("#edit-area").innerHTML=`<div class="card"><h3>Edit siswa ${esc(s.student_id)}</h3>
    <label>Nama siswa<input id="edit-nama" value="${esc(s.nama)}"></label>
    <label>Nomor WhatsApp (siswa/orang tua)<input id="edit-wa" value="${esc(s.wa_number||"")}" placeholder="mis. 081234567890"></label>
+   <label>Asal sekolah<input id="edit-sekolah" value="${esc(s.asal_sekolah||"")}" placeholder="mis. SMA ... / SMK ... / universitas ..."></label>
    <label>Kelas<select id="edit-kelas"><option value="" ${!s.kelas?"selected":""}>— belum ada kelas —</option>
    ${(adminData.classes||[]).map(k=>`<option value="${esc(k.nama)}" ${s.kelas===k.nama?"selected":""}>${esc(k.nama)} (${esc(PROGRAM_NAMA[k.program]||k.program)})</option>`).join("")}
    ${s.kelas&&!kelasAda?`<option value="${esc(s.kelas)}" selected>${esc(s.kelas)} (kelas saat ini)</option>`:""}
@@ -814,18 +1439,19 @@ async function simpanEditSiswa(sid){
   const s=adminData.students.find(x=>x.student_id===sid);
   const nama=$("#edit-nama").value.trim(), wa=$("#edit-wa").value.trim();
   const kelas=$("#edit-kelas").value, aktif=$("#edit-aktif").value==="1";
+  const asalSekolah=$("#edit-sekolah")?$("#edit-sekolah").value.trim():"";
   const st=$("#edit-status");
   if(!nama){st.textContent="Nama siswa tidak boleh kosong ya.";return;}
-  const body={nama,wa_number:wa||null,aktif,kelas:kelas||null};
+  const body={nama,wa_number:wa||null,aktif,kelas:kelas||null,asal_sekolah:asalSekolah||null};
   st.textContent="Menyimpan perubahan "+sid+"…";
   try{
     try{
       await api("toefl_training_students?student_id=eq."+encodeURIComponent(sid),
         {method:"PATCH",token:adminToken,prefer:"return=minimal",body});
     }catch(e){
-      if(kelas!==(s?s.kelas||"":""))
-        throw new Error(e.message+" (kolom kelas belum ada? jalankan SQL terbaru)");
-      delete body.kelas;
+      if(kelas!==(s?s.kelas||"":"")||asalSekolah!==(s?s.asal_sekolah||"":""))
+        throw new Error(e.message+" (kolom kelas/asal_sekolah belum ada? jalankan SQL terbaru)");
+      delete body.kelas;delete body.asal_sekolah;
       await api("toefl_training_students?student_id=eq."+encodeURIComponent(sid),
         {method:"PATCH",token:adminToken,prefer:"return=minimal",body});
     }
@@ -862,7 +1488,7 @@ async function resetPin(sid,targetId){
 (async function mulai(){
   try{
     const tersimpanSiswa=sessionStorage.getItem("toefl-pelatihan-siswa");
-    if(tersimpanSiswa){siswa=JSON.parse(tersimpanSiswa);await dasborSiswa();return;}
+    if(tersimpanSiswa){siswa=JSON.parse(tersimpanSiswa);sambutanAcakKunjungan=null;await dasborSiswa();return;}
     const tersimpanAdmin=sessionStorage.getItem("toefl-pelatihan-admin");
     if(tersimpanAdmin){adminToken=tersimpanAdmin;await muatAdmin();dasborAdmin();return;}
   }catch(e){sessionStorage.removeItem("toefl-pelatihan-siswa");

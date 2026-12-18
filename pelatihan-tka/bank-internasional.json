@@ -1,1439 +1,2300 @@
 {
-  "tracks": {
-    "sd4": [
-      {
-        "id": "int-sd4-01",
-        "mapel": "Matematika",
-        "topik": "Bilangan: nilai tempat dan pola",
-        "level": "prediksi",
-        "stimulus": "Di perpustakaan kota, nomor rak buku cerita berurutan: 1.248, 1.258, 1.268, …",
-        "stem": "Nomor rak berikutnya adalah …",
-        "options": [
-          "1.358",
-          "1.288",
-          "1.278",
-          "2.268"
-        ],
-        "answer": [
-          2
-        ],
-        "pembahasan": "Pola bertambah 10 setiap langkah: 1.268 + 10 = 1.278.",
-        "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd4-02",
-        "mapel": "Matematika",
-        "topik": "Pecahan dan desimal",
-        "level": "prediksi",
-        "stimulus": "Sebuah pizza dipotong menjadi 8 bagian sama besar. Rani memakan 3 potong.",
-        "stem": "Bagian pizza yang dimakan Rani adalah …",
-        "options": [
-          "8/3",
-          "3/8",
-          "3/5",
-          "5/8"
-        ],
-        "answer": [
-          1
-        ],
-        "pembahasan": "Dari 8 bagian sama besar, yang dimakan 3, jadi 3/8.",
-        "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd4-03",
-        "mapel": "Bahasa Indonesia",
-        "topik": "Teks informasi: informasi tersurat",
-        "level": "prediksi",
-        "stimulus": "Taman kota dibuka setiap hari pukul 06.00–18.00. Pengunjung dilarang memberi makan burung karena makanan manusia dapat membuat burung sakit. Di dekat danau tersedia tempat sampah khusus botol plastik.",
-        "stem": "Mengapa pengunjung dilarang memberi makan burung?",
-        "options": [
-          "Agar burung mau terbang jauh",
-          "Karena makanan manusia dapat membuat burung sakit",
-          "Karena taman tutup pukul 18.00",
-          "Agar danau tetap jernih"
-        ],
-        "answer": [
-          1
-        ],
-        "pembahasan": "Alasan tersurat dalam teks: makanan manusia dapat membuat burung sakit.",
-        "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd4-04",
-        "mapel": "Matematika",
-        "topik": "Keliling bangun datar",
-        "level": "prediksi",
-        "stimulus": "Sebuah kebun berbentuk persegi panjang panjangnya 12 m dan lebarnya 7 m. Di sekeliling kebun akan dipasang pagar.",
-        "stem": "Panjang pagar yang dibutuhkan adalah …",
-        "options": [
-          "19 m",
-          "84 m",
-          "26 m",
-          "38 m"
-        ],
-        "answer": [
-          3
-        ],
-        "pembahasan": "Keliling = 2 × (12 + 7) = 2 × 19 = 38 m.",
-        "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd4-05",
-        "mapel": "Bahasa Indonesia",
-        "topik": "Teks fiksi: sifat tokoh",
-        "level": "prediksi",
-        "stimulus": "Setiap pagi, Bimo menyisihkan sebagian bekalnya untuk kucing liar di gerbang sekolah. Ketika hujan, ia memayungi kucing itu dengan jaketnya sampai hujan reda.",
-        "stem": "Sifat Bimo yang paling tepat adalah …",
-        "options": [
-          "pemarah",
-          "pelit",
-          "penyayang",
-          "penakut"
-        ],
-        "answer": [
-          2
-        ],
-        "pembahasan": "Bimo berbagi bekal dan melindungi kucing dari hujan, menunjukkan sifat penyayang.",
-        "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd4-06",
-        "mapel": "Matematika",
-        "topik": "Data: diagram batang",
-        "level": "prediksi",
-        "stimulus": "Diagram batang hasil panen kebun sekolah: tomat 24 kg, cabai 16 kg, terong 20 kg, bayam 12 kg.",
-        "stem": "Selisih hasil panen tomat dan bayam adalah …",
-        "options": [
-          "12 kg",
-          "10 kg",
-          "36 kg",
-          "8 kg"
-        ],
-        "answer": [
-          0
-        ],
-        "pembahasan": "24 − 12 = 12 kg.",
-        "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd4-07",
-        "mapel": "Matematika",
-        "topik": "Operasi hitung campuran",
-        "level": "lebih-sulit",
-        "stimulus": "Sebuah toko menjual pensil dalam paket isi 6. Ibu membeli 4 paket, lalu memberikan 5 pensil kepada tetangga.",
-        "stem": "Pensil yang tersisa adalah …",
-        "options": [
-          "29",
-          "19",
-          "15",
-          "24"
-        ],
-        "answer": [
-          1
-        ],
-        "pembahasan": "4 × 6 = 24 pensil, dikurangi 5 menjadi 19 pensil.",
-        "sumber_inspirasi": "Gaya Kangaroo Math (internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd4-08",
-        "mapel": "Bahasa Indonesia",
-        "topik": "Kosakata dan makna kata",
-        "level": "prediksi",
-        "stimulus": "Karena jalanan macet, bus yang kami tumpangi merayap pelan menuju terminal.",
-        "stem": "Makna kata 'merayap' pada kalimat tersebut adalah …",
-        "options": [
-          "bergerak sangat lambat",
-          "berlari kencang",
-          "berjalan dengan tangan",
-          "berhenti mendadak"
-        ],
-        "answer": [
-          0
-        ],
-        "pembahasan": "Dalam konteks kemacetan, 'merayap' berarti bergerak sangat lambat.",
-        "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd4-09",
-        "mapel": "Matematika",
-        "topik": "Satuan waktu",
-        "level": "prediksi",
-        "stimulus": "Film kartun mulai pukul 09.15 dan berlangsung selama 50 menit.",
-        "stem": "Film selesai pukul …",
-        "options": [
-          "10.05",
-          "09.65",
-          "09.55",
-          "10.15"
-        ],
-        "answer": [
-          0
-        ],
-        "pembahasan": "09.15 + 50 menit = 10.05.",
-        "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd4-10",
-        "mapel": "Bahasa Indonesia",
-        "topik": "Sebab-akibat",
-        "level": "lebih-sulit",
-        "stimulus": "Hujan deras semalam membuat sungai meluap. Akibatnya, jembatan bambu di desa kami hanyut dan warga harus memutar lewat jalan raya untuk ke pasar.",
-        "stem": "Akibat langsung jembatan hanyut adalah …",
-        "options": [
-          "warga memutar lewat jalan raya ke pasar",
-          "pasar menjadi sepi",
-          "sungai meluap",
-          "hujan turun deras"
-        ],
-        "answer": [
-          0
-        ],
-        "pembahasan": "Rantai sebab-akibat: hujan → sungai meluap → jembatan hanyut → warga memutar jalan. Akibat langsung jembatan hanyut adalah warga memutar.",
-        "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd4-11",
-        "mapel": "Matematika",
-        "topik": "Pola bilangan",
-        "level": "lebih-sulit",
-        "stimulus": "Pola ubin di lantai: 3, 6, 11, 18, 27, …",
-        "stem": "Bilangan berikutnya adalah …",
-        "options": [
-          "36",
-          "38",
-          "40",
-          "45"
-        ],
-        "answer": [
-          1
-        ],
-        "pembahasan": "Selisih bertambah: +3, +5, +7, +9, berikutnya +11, jadi 27 + 11 = 38.",
-        "sumber_inspirasi": "Gaya Kangaroo Math (internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd4-12",
-        "mapel": "Bahasa Indonesia",
-        "topik": "Puisi: perasaan tokoh",
-        "level": "prediksi",
-        "stimulus": "Pagi ini embun menari di daun,\nmentari tersenyum dari balik bukit.\nHatiku ringan seperti kapas,\nmenyambut hari yang baru terbit.",
-        "stem": "Perasaan penyair dalam puisi tersebut adalah …",
-        "options": [
-          "gembira dan bersemangat",
-          "sedih",
-          "marah",
-          "takut"
-        ],
-        "answer": [
-          0
-        ],
-        "pembahasan": "Kata 'tersenyum', 'hati ringan', dan 'menyambut hari' menunjukkan kegembiraan dan semangat.",
-        "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd4-13",
-        "mapel": "Matematika",
-        "topik": "Luas bangun datar",
-        "level": "prediksi",
-        "stimulus": "Sebuah karpet berbentuk persegi dengan sisi 9 m.",
-        "stem": "Luas karpet tersebut adalah …",
-        "options": [
-          "81 m²",
-          "36 m²",
-          "18 m²",
-          "99 m²"
-        ],
-        "answer": [
-          0
-        ],
-        "pembahasan": "Luas persegi = 9 × 9 = 81 m².",
-        "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd4-14",
-        "mapel": "Matematika",
-        "topik": "Penalaran logika",
-        "level": "lebih-sulit",
-        "stimulus": "Tiga bersaudara antre: Dita di depan Raka. Sinta tidak di paling depan. Raka tidak di paling belakang.",
-        "stem": "Urutan antre dari depan adalah …",
-        "options": [
-          "Dita, Sinta, Raka",
-          "Dita, Raka, Sinta",
-          "Raka, Dita, Sinta",
-          "Sinta, Dita, Raka"
-        ],
-        "answer": [
-          1
-        ],
-        "pembahasan": "Dita di depan Raka dan Raka tidak paling belakang, jadi Raka di tengah; Sinta bukan paling depan, jadi Sinta paling belakang. Urutan: Dita, Raka, Sinta.",
-        "sumber_inspirasi": "Gaya Kangaroo Math (internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd4-15",
-        "mapel": "Bahasa Indonesia",
-        "topik": "Evaluasi teks",
-        "level": "lebih-sulit",
-        "stimulus": "Iklan: 'Minum Susu Kuat setiap hari, dijamin jadi juara kelas!'",
-        "stem": "Mengapa klaim iklan tersebut perlu diragukan?",
-        "options": [
-          "Karena prestasi belajar tidak hanya ditentukan minuman",
-          "Karena juara kelas tidak penting",
-          "Karena iklan terlalu pendek",
-          "Karena susu tidak enak"
-        ],
-        "answer": [
-          0
-        ],
-        "pembahasan": "Klaim 'dijamin juara' berlebihan; prestasi dipengaruhi banyak faktor, bukan satu minuman.",
-        "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
-      }
+ "tracks": {
+  "sd4": [
+   {
+    "id": "int-sd4-01",
+    "mapel": "Matematika",
+    "topik": "Bilangan: nilai tempat dan pola",
+    "level": "prediksi",
+    "stimulus": "Di perpustakaan kota, nomor rak buku cerita berurutan: 1.248, 1.258, 1.268, …",
+    "stem": "Nomor rak berikutnya adalah …",
+    "options": [
+     "1.358",
+     "1.288",
+     "1.278",
+     "2.268"
     ],
-    "sd5": [
-      {
-        "id": "int-sd5-01",
-        "mapel": "Matematika",
-        "topik": "Pecahan, desimal, persen",
-        "level": "prediksi",
-        "stimulus": "Dari 40 siswa, 30% mengikuti ekstrakurikuler robotik.",
-        "stem": "Banyak siswa yang mengikuti robotik adalah …",
-        "options": [
-          "12 siswa",
-          "10 siswa",
-          "14 siswa",
-          "30 siswa"
-        ],
-        "answer": [
-          0
-        ],
-        "pembahasan": "30% × 40 = 12 siswa.",
-        "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd5-02",
-        "mapel": "Matematika",
-        "topik": "KPK dan FPB",
-        "level": "prediksi",
-        "stimulus": "Lampu merah berkedip tiap 6 detik dan lampu biru tiap 8 detik. Keduanya berkedip bersama pada awal pengamatan.",
-        "stem": "Keduanya berkedip bersama lagi setelah …",
-        "options": [
-          "24 detik",
-          "14 detik",
-          "2 detik",
-          "48 detik"
-        ],
-        "answer": [
-          0
-        ],
-        "pembahasan": "KPK(6,8) = 24, jadi bersama lagi setelah 24 detik.",
-        "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd5-03",
-        "mapel": "Bahasa Indonesia",
-        "topik": "Teks informasi: ide pokok",
-        "level": "prediksi",
-        "stimulus": "Hutan bakau melindungi pantai dari abrasi. Akarnya yang rapat juga menjadi tempat berlindung anak ikan dan kepiting. Karena itu, penanaman bakau membantu nelayan memperoleh hasil tangkapan yang lebih baik.",
-        "stem": "Ide pokok paragraf tersebut adalah …",
-        "options": [
-          "Nelayan menangkap kepiting",
-          "Anak ikan berlindung di akar",
-          "Abrasi merusak pantai",
-          "Hutan bakau bermanfaat bagi pantai dan kehidupan laut"
-        ],
-        "answer": [
-          3
-        ],
-        "pembahasan": "Seluruh kalimat menjelaskan manfaat bakau bagi pantai dan makhluk laut.",
-        "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd5-04",
-        "mapel": "Matematika",
-        "topik": "Volume dan satuan",
-        "level": "prediksi",
-        "stimulus": "Sebuah akuarium berbentuk balok berukuran 50 cm × 30 cm × 40 cm.",
-        "stem": "Volume akuarium adalah …",
-        "options": [
-          "120.000 cm³",
-          "60.000 cm³",
-          "12.000 cm³",
-          "6.000 cm³"
-        ],
-        "answer": [
-          1
-        ],
-        "pembahasan": "Volume = 50 × 30 × 40 = 60.000 cm³.",
-        "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd5-05",
-        "mapel": "Bahasa Indonesia",
-        "topik": "Teks fiksi: amanat",
-        "level": "prediksi",
-        "stimulus": "Kancil yang cerdik selalu menolong hewan lain tanpa pamrih. Saat ia terjerat perangkap, hewan-hewan yang pernah ditolongnya datang membebaskannya.",
-        "stem": "Amanat cerita tersebut adalah …",
-        "options": [
-          "Hewan harus hidup sendiri",
-          "Kebaikan yang ditanam akan kembali menolong kita",
-          "Perangkap harus dihindari",
-          "Kecerdikan selalu menang"
-        ],
-        "answer": [
-          1
-        ],
-        "pembahasan": "Kancil ditolong karena dulu ia menolong; amanatnya kebaikan berbalas kebaikan.",
-        "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd5-06",
-        "mapel": "Matematika",
-        "topik": "Data: rata-rata",
-        "level": "prediksi",
-        "stimulus": "Nilai kuis Sari: 80, 90, 70, dan 100.",
-        "stem": "Rata-rata nilai Sari adalah …",
-        "options": [
-          "75",
-          "90",
-          "85",
-          "80"
-        ],
-        "answer": [
-          2
-        ],
-        "pembahasan": "(80+90+70+100) : 4 = 340 : 4 = 85.",
-        "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd5-07",
-        "mapel": "Matematika",
-        "topik": "Kecepatan",
-        "level": "lebih-sulit",
-        "stimulus": "Sebuah kereta menempuh 180 km dalam 2 jam 30 menit dengan kecepatan tetap.",
-        "stem": "Kecepatan kereta adalah …",
-        "options": [
-          "60 km/jam",
-          "72 km/jam",
-          "90 km/jam",
-          "80 km/jam"
-        ],
-        "answer": [
-          1
-        ],
-        "pembahasan": "2 jam 30 menit = 2,5 jam; 180 : 2,5 = 72 km/jam.",
-        "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd5-08",
-        "mapel": "Bahasa Indonesia",
-        "topik": "Membaca tabel",
-        "level": "prediksi",
-        "stimulus": "Tabel pengunjung perpustakaan: Senin 45, Selasa 38, Rabu 52, Kamis 40, Jumat 60.",
-        "stem": "Hari dengan pengunjung terbanyak adalah …",
-        "options": [
-          "Kamis",
-          "Rabu",
-          "Senin",
-          "Jumat"
-        ],
-        "answer": [
-          3
-        ],
-        "pembahasan": "Nilai terbesar pada tabel adalah 60 pada hari Jumat.",
-        "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd5-09",
-        "mapel": "Matematika",
-        "topik": "Perbandingan",
-        "level": "prediksi",
-        "stimulus": "Perbandingan kelereng Andi dan Budi adalah 3 : 5. Jumlah kelereng mereka 40 butir.",
-        "stem": "Kelereng Budi adalah …",
-        "options": [
-          "30 butir",
-          "20 butir",
-          "25 butir",
-          "15 butir"
-        ],
-        "answer": [
-          2
-        ],
-        "pembahasan": "Total bagian 8; Budi = 5/8 × 40 = 25 butir.",
-        "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd5-10",
-        "mapel": "Bahasa Indonesia",
-        "topik": "Inferensi teks",
-        "level": "lebih-sulit",
-        "stimulus": "Nia menatap jam dinding berulang kali sambil menggigit ujung pensilnya. Kertas ujiannya masih kosong padahal waktu tinggal sepuluh menit.",
-        "stem": "Kesimpulan yang paling tepat adalah …",
-        "options": [
-          "Nia merasa cemas menghadapi ujian",
-          "Nia menunggu temannya",
-          "Nia sudah selesai ujian",
-          "Nia ingin pulang"
-        ],
-        "answer": [
-          0
-        ],
-        "pembahasan": "Menatap jam, menggigit pensil, dan kertas kosong menunjukkan kecemasan.",
-        "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd5-11",
-        "mapel": "Matematika",
-        "topik": "Penalaran bilangan",
-        "level": "lebih-sulit",
-        "stimulus": "Jumlah dua bilangan adalah 47 dan selisihnya 13.",
-        "stem": "Bilangan yang lebih besar adalah …",
-        "options": [
-          "34",
-          "30",
-          "60",
-          "17"
-        ],
-        "answer": [
-          1
-        ],
-        "pembahasan": "Bilangan besar = (47 + 13) : 2 = 30; bilangan kecil 17.",
-        "sumber_inspirasi": "Gaya Kangaroo Math (internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd5-12",
-        "mapel": "Bahasa Indonesia",
-        "topik": "Makna ungkapan",
-        "level": "prediksi",
-        "stimulus": "Meski baru pindah, Dimas cepat bergaul; ia memang ringan tangan membantu teman.",
-        "stem": "Makna ungkapan 'ringan tangan' pada kalimat itu adalah …",
-        "options": [
-          "suka membantu",
-          "suka memukul",
-          "cepat menulis",
-          "tangannya tidak berat"
-        ],
-        "answer": [
-          0
-        ],
-        "pembahasan": "Dalam konteks membantu teman, 'ringan tangan' berarti suka menolong.",
-        "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd5-13",
-        "mapel": "Matematika",
-        "topik": "Luas gabungan",
-        "level": "lebih-sulit",
-        "stimulus": "Sebuah taman berbentuk L tersusun dari persegi panjang 10 m × 6 m dan persegi 4 m × 4 m yang menempel tanpa tumpang tindih.",
-        "stem": "Luas taman adalah …",
-        "options": [
-          "84 m²",
-          "100 m²",
-          "76 m²",
-          "60 m²"
-        ],
-        "answer": [
-          2
-        ],
-        "pembahasan": "Luas = 10×6 + 4×4 = 60 + 16 = 76 m².",
-        "sumber_inspirasi": "Gaya Kangaroo Math (internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd5-14",
-        "mapel": "Bahasa Indonesia",
-        "topik": "Membandingkan dua teks",
-        "level": "lebih-sulit",
-        "stimulus": "Teks A: 'Belajar kelompok membuat siswa berani bertanya.' Teks B: 'Belajar sendiri membuat siswa fokus tanpa gangguan.'",
-        "stem": "Perbedaan pendapat kedua teks adalah …",
-        "options": [
-          "A menolak belajar sendiri, B menolak bertanya",
-          "Tidak ada perbedaan",
-          "Keduanya menolak belajar kelompok",
-          "A menekankan keberanian bertanya, B menekankan fokus"
-        ],
-        "answer": [
-          3
-        ],
-        "pembahasan": "Teks A menonjolkan manfaat sosial belajar kelompok; Teks B menonjolkan fokus belajar sendiri.",
-        "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd5-15",
-        "mapel": "Matematika",
-        "topik": "Pola dan barisan",
-        "level": "prediksi",
-        "stimulus": "Barisan: 5, 9, 13, 17, …",
-        "stem": "Suku ke-10 barisan tersebut adalah …",
-        "options": [
-          "45",
-          "37",
-          "41",
-          "49"
-        ],
-        "answer": [
-          2
-        ],
-        "pembahasan": "Selisih 4; suku ke-10 = 5 + 9×4 = 41.",
-        "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
-      }
+    "answer": [
+     2
     ],
-    "sd6": [
-      {
-        "id": "int-sd6-01",
-        "mapel": "Matematika",
-        "topik": "Bilangan: operasi campuran",
-        "level": "prediksi",
-        "stimulus": "Hasil dari 48 : 6 + 7 × 3 adalah …",
-        "stem": "",
-        "options": [
-          "24",
-          "29",
-          "45",
-          "57"
-        ],
-        "answer": [
-          1
-        ],
-        "pembahasan": "Perkalian dan pembagian dulu: 48:6=8 dan 7×3=21; 8+21=29.",
-        "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd6-02",
-        "mapel": "Matematika",
-        "topik": "Persen dan diskon",
-        "level": "prediksi",
-        "stimulus": "Sebuah tas seharga Rp250.000 didiskon 20%.",
-        "stem": "Harga yang harus dibayar adalah …",
-        "options": [
-          "Rp230.000",
-          "Rp225.000",
-          "Rp50.000",
-          "Rp200.000"
-        ],
-        "answer": [
-          3
-        ],
-        "pembahasan": "Diskon = 20% × 250.000 = 50.000; bayar 250.000 − 50.000 = Rp200.000.",
-        "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd6-03",
-        "mapel": "Bahasa Indonesia",
-        "topik": "Teks informasi: inferensi",
-        "level": "prediksi",
-        "stimulus": "Sejak jalur sepeda dibuat, jumlah siswa yang bersepeda ke sekolah naik dua kali lipat. Udara di sekitar sekolah pun terasa lebih bersih pada pagi hari.",
-        "stem": "Kesimpulan yang dapat ditarik adalah …",
-        "options": [
-          "Jalur sepeda mendorong siswa bersepeda dan udara lebih bersih",
-          "Udara bersih membuat siswa bersepeda",
-          "Semua siswa wajib bersepeda",
-          "Sekolah melarang kendaraan bermotor"
-        ],
-        "answer": [
-          0
-        ],
-        "pembahasan": "Data kenaikan pesepeda dan udara bersih mendukung kesimpulan tersebut.",
-        "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd6-04",
-        "mapel": "Matematika",
-        "topik": "Geometri: luas segitiga",
-        "level": "prediksi",
-        "stimulus": "Sebuah segitiga alasnya 14 cm dan tingginya 9 cm.",
-        "stem": "Luas segitiga adalah …",
-        "options": [
-          "23 cm²",
-          "63 cm²",
-          "42 cm²",
-          "126 cm²"
-        ],
-        "answer": [
-          1
-        ],
-        "pembahasan": "Luas = ½ × 14 × 9 = 63 cm².",
-        "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd6-05",
-        "mapel": "Bahasa Indonesia",
-        "topik": "Evaluasi teks",
-        "level": "prediksi",
-        "stimulus": "Poster: 'Buang sampah pada tempatnya! Sungai bersih, ikan pun senang.'",
-        "stem": "Tujuan utama poster tersebut adalah …",
-        "options": [
-          "Menjual tempat sampah",
-          "Mengajak menjaga kebersihan sungai",
-          "Mengajarkan cara memancing",
-          "Mengiklankan sungai"
-        ],
-        "answer": [
-          1
-        ],
-        "pembahasan": "Poster berisi ajakan membuang sampah pada tempatnya demi sungai bersih.",
-        "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd6-06",
-        "mapel": "Matematika",
-        "topik": "Data: diagram lingkaran sederhana",
-        "level": "prediksi",
-        "stimulus": "Dari 200 siswa, 25% memilih sepak bola sebagai olahraga favorit.",
-        "stem": "Banyak siswa yang memilih sepak bola adalah …",
-        "options": [
-          "25 siswa",
-          "40 siswa",
-          "50 siswa",
-          "75 siswa"
-        ],
-        "answer": [
-          2
-        ],
-        "pembahasan": "25% × 200 = 50 siswa.",
-        "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd6-07",
-        "mapel": "Matematika",
-        "topik": "FPB dalam soal cerita",
-        "level": "lebih-sulit",
-        "stimulus": "Ibu mempunyai 36 jeruk dan 48 apel. Buah akan dimasukkan ke kantong-kantong dengan isi sama banyak dan komposisi sama, tanpa sisa.",
-        "stem": "Banyak kantong terbanyak yang dapat dibuat adalah …",
-        "options": [
-          "24 kantong",
-          "18 kantong",
-          "12 kantong",
-          "6 kantong"
-        ],
-        "answer": [
-          2
-        ],
-        "pembahasan": "FPB(36,48) = 12, jadi terbanyak 12 kantong (masing-masing 3 jeruk dan 4 apel).",
-        "sumber_inspirasi": "Gaya Kangaroo Math (internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd6-08",
-        "mapel": "Bahasa Indonesia",
-        "topik": "Teks fiksi: konflik",
-        "level": "prediksi",
-        "stimulus": "Raka ingin ikut lomba robotik, tetapi ayahnya memintanya fokus ujian. Raka berjanji belajar lebih giat jika diizinkan ikut lomba sebulan sekali.",
-        "stem": "Konflik dalam cerita adalah …",
-        "options": [
-          "Ayah Raka tidak suka robot",
-          "Raka bertengkar dengan teman",
-          "Raka gagal ujian",
-          "Keinginan Raka ikut lomba berhadapan dengan permintaan ayah fokus ujian"
-        ],
-        "answer": [
-          3
-        ],
-        "pembahasan": "Konfliknya pertentangan keinginan Raka dan permintaan ayahnya.",
-        "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd6-09",
-        "mapel": "Matematika",
-        "topik": "Skala peta",
-        "level": "prediksi",
-        "stimulus": "Jarak dua kota pada peta 4 cm. Skala peta 1 : 2.500.000.",
-        "stem": "Jarak sebenarnya adalah …",
-        "options": [
-          "25 km",
-          "1.000 km",
-          "10 km",
-          "100 km"
-        ],
-        "answer": [
-          3
-        ],
-        "pembahasan": "4 × 2.500.000 cm = 10.000.000 cm = 100 km.",
-        "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd6-10",
-        "mapel": "Bahasa Indonesia",
-        "topik": "Kosakata: kata serapan",
-        "level": "lebih-sulit",
-        "stimulus": "Kata 'analisis' dan 'sistem' dalam teks sains merupakan contoh …",
-        "stem": "",
-        "options": [
-          "kata serapan dari bahasa asing",
-          "peribahasa",
-          "kata ulang",
-          "kata majemuk asli"
-        ],
-        "answer": [
-          0
-        ],
-        "pembahasan": "'Analisis' dan 'sistem' diserap dari bahasa asing (Yunani/Inggris) dan disesuaikan ejaannya.",
-        "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd6-11",
-        "mapel": "Matematika",
-        "topik": "Penalaran: sisa pembagian",
-        "level": "lebih-sulit",
-        "stimulus": "Sebuah bilangan jika dibagi 5 bersisa 3 dan jika dibagi 7 bersisa 4. Bilangan itu kurang dari 40.",
-        "stem": "Bilangan tersebut adalah …",
-        "options": [
-          "32",
-          "18",
-          "23",
-          "38"
-        ],
-        "answer": [
-          1
-        ],
-        "pembahasan": "Bilangan bersisa 3 mod 5: 8,13,18,23,28,33,38. Yang bersisa 4 mod 7 adalah 18 (18=14+4).",
-        "sumber_inspirasi": "Gaya AMC (Amerika Serikat) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd6-12",
-        "mapel": "Bahasa Indonesia",
-        "topik": "Puisi: majas",
-        "level": "prediksi",
-        "stimulus": "'Ombak berkejaran menyapa pantai' adalah contoh majas …",
-        "stem": "",
-        "options": [
-          "hiperbola",
-          "ironi",
-          "personifikasi",
-          "metafora"
-        ],
-        "answer": [
-          2
-        ],
-        "pembahasan": "Ombak diberi sifat manusia (berkejaran, menyapa), jadi personifikasi.",
-        "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd6-13",
-        "mapel": "Matematika",
-        "topik": "Pengukuran: debit sederhana",
-        "level": "lebih-sulit",
-        "stimulus": "Sebuah keran mengisi bak 120 liter dalam 8 menit dengan aliran tetap.",
-        "stem": "Debit keran adalah …",
-        "options": [
-          "15 liter/menit",
-          "20 liter/menit",
-          "960 liter/menit",
-          "12 liter/menit"
-        ],
-        "answer": [
-          0
-        ],
-        "pembahasan": "Debit = 120 : 8 = 15 liter/menit.",
-        "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd6-14",
-        "mapel": "Matematika",
-        "topik": "Geometri: sudut",
-        "level": "prediksi",
-        "stimulus": "Besar sudut pelurus dari sudut 65° adalah …",
-        "stem": "",
-        "options": [
-          "125°",
-          "115°",
-          "25°",
-          "295°"
-        ],
-        "answer": [
-          1
-        ],
-        "pembahasan": "Sudut berpelurus berjumlah 180°; 180 − 65 = 115°.",
-        "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-sd6-15",
-        "mapel": "Bahasa Indonesia",
-        "topik": "Simpulan teks",
-        "level": "lebih-sulit",
-        "stimulus": "Penelitian menunjukkan siswa yang tidur 8–9 jam lebih mudah mengingat pelajaran dibanding yang tidur kurang dari 6 jam. Konsentrasi mereka di kelas juga lebih baik.",
-        "stem": "Simpulan yang tepat adalah …",
-        "options": [
-          "Semua siswa harus tidur di kelas",
-          "Tidur cukup membantu ingatan dan konsentrasi belajar",
-          "Tidur lama membuat malas",
-          "Mengingat pelajaran tidak penting"
-        ],
-        "answer": [
-          1
-        ],
-        "pembahasan": "Dua temuan penelitian sama-sama menunjukkan manfaat tidur cukup bagi belajar.",
-        "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
-      }
+    "pembahasan": "Pola bertambah 10 setiap langkah: 1.268 + 10 = 1.278.",
+    "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd4-02",
+    "mapel": "Matematika",
+    "topik": "Pecahan dan desimal",
+    "level": "prediksi",
+    "stimulus": "Sebuah pizza dipotong menjadi 8 bagian sama besar. Rani memakan 3 potong.",
+    "stem": "Bagian pizza yang dimakan Rani adalah …",
+    "options": [
+     "8/3",
+     "3/8",
+     "3/5",
+     "5/8"
     ],
-    "sma-ipa": [
-      {
-        "id": "int-ipa-01",
-        "mapel": "Bahasa Indonesia",
-        "topik": "Teks informasi jamak dan bagan",
-        "level": "prediksi",
-        "stimulus": "Data kunjungan perpustakaan digital: 2023 sebanyak 12 ribu, 2024 sebanyak 18 ribu, 2025 sebanyak 27 ribu. Kenaikan terbesar terjadi setelah fitur rekomendasi buku diluncurkan pada awal 2025.",
-        "stem": "Kesimpulan yang paling didukung data adalah …",
-        "options": [
-          "Kenaikan 2024–2025 lebih besar daripada 2023–2024",
-          "Kunjungan selalu naik 50% tiap tahun",
-          "Kunjungan 2025 dua kali 2024",
-          "Fitur rekomendasi menurunkan kunjungan"
-        ],
-        "answer": [
-          0
-        ],
-        "pembahasan": "Kenaikan 2023–2024 = 6 ribu; 2024–2025 = 9 ribu, jadi kenaikan terakhir lebih besar.",
-        "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ipa-02",
-        "mapel": "Matematika",
-        "topik": "Aljabar: SPL kontekstual",
-        "level": "prediksi",
-        "stimulus": "Harga 2 buku dan 3 pensil Rp34.000. Harga 1 buku dan 2 pensil Rp20.000.",
-        "stem": "Harga 1 buku adalah …",
-        "options": [
-          "Rp12.000",
-          "Rp6.000",
-          "Rp8.000",
-          "Rp10.000"
-        ],
-        "answer": [
-          2
-        ],
-        "pembahasan": "Dari persamaan: 2b+3p=34 dan b+2p=20 (ribu). Kalikan kedua dengan 2: 2b+4p=40, selisih p=6, lalu b=20−12=8. Jadi Rp8.000.",
-        "sumber_inspirasi": "Gaya GCSE (Inggris) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ipa-03",
-        "mapel": "Fisika",
-        "topik": "Kinematika",
-        "level": "prediksi",
-        "stimulus": "Sebuah mobil bergerak dengan kecepatan tetap 72 km/jam.",
-        "stem": "Kecepatan mobil dalam m/s adalah …",
-        "options": [
-          "15 m/s",
-          "20 m/s",
-          "25 m/s",
-          "36 m/s"
-        ],
-        "answer": [
-          1
-        ],
-        "pembahasan": "72 km/jam = 72 × 1000/3600 = 20 m/s.",
-        "sumber_inspirasi": "Gaya GCSE (Inggris) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ipa-04",
-        "mapel": "Bahasa Inggris",
-        "topik": "Analytical exposition",
-        "level": "prediksi",
-        "stimulus": "School gardens should be part of every curriculum. Students who grow vegetables learn patience, basic science, and healthy eating habits at the same time.",
-        "stem": "The writer's main argument is that school gardens …",
-        "options": [
-          "offer several educational benefits",
-          "are expensive to maintain",
-          "should replace science lessons",
-          "only teach cooking"
-        ],
-        "answer": [
-          0
-        ],
-        "pembahasan": "Pembahasan: penulis menyebut kesabaran, sains dasar, dan kebiasaan makan sehat — beberapa manfaat pendidikan.",
-        "sumber_inspirasi": "Gaya SAT Reading (Amerika Serikat) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ipa-05",
-        "mapel": "Matematika",
-        "topik": "Barisan dan deret",
-        "level": "prediksi",
-        "stimulus": "Barisan geometri: 3, 6, 12, 24, …",
-        "stem": "Suku ke-8 barisan tersebut adalah …",
-        "options": [
-          "768",
-          "192",
-          "384",
-          "128"
-        ],
-        "answer": [
-          2
-        ],
-        "pembahasan": "Rasio 2; suku ke-8 = 3 × 2^7 = 3 × 128 = 384.",
-        "sumber_inspirasi": "Gaya GCSE (Inggris) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ipa-06",
-        "mapel": "Kimia",
-        "topik": "Stoikiometri",
-        "level": "prediksi",
-        "stimulus": "Reaksi: 2H₂ + O₂ → 2H₂O. Tersedia 4 mol H₂ dan oksigen berlebih.",
-        "stem": "Mol H₂O yang terbentuk adalah …",
-        "options": [
-          "4 mol",
-          "8 mol",
-          "6 mol",
-          "2 mol"
-        ],
-        "answer": [
-          0
-        ],
-        "pembahasan": "Perbandingan H₂ : H₂O = 2 : 2 = 1 : 1, jadi 4 mol H₂ menghasilkan 4 mol H₂O.",
-        "sumber_inspirasi": "Gaya GCSE (Inggris) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ipa-07",
-        "mapel": "Bahasa Indonesia",
-        "topik": "Inferensi antarparagraf",
-        "level": "lebih-sulit",
-        "stimulus": "Paragraf 1 memaparkan meningkatnya sampah plastik di sungai. Paragraf 2 menjelaskan bank sampah warga yang mengubah plastik menjadi produk bernilai jual.",
-        "stem": "Hubungan kedua paragraf adalah …",
-        "options": [
-          "Paragraf 2 memberi contoh solusi atas masalah paragraf 1",
-          "Paragraf 2 membantah paragraf 1",
-          "Paragraf 1 adalah simpulan paragraf 2",
-          "Keduanya tidak berhubungan"
-        ],
-        "answer": [
-          0
-        ],
-        "pembahasan": "Paragraf 1 masalah, paragraf 2 solusi; hubungannya masalah–solusi.",
-        "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ipa-08",
-        "mapel": "Bahasa Inggris",
-        "topik": "Procedure text",
-        "level": "prediksi",
-        "stimulus": "To make the herbal drink, first boil two cups of water. Then add sliced ginger and simmer for ten minutes. Finally, strain the drink and add honey.",
-        "stem": "What should be done right after boiling the water?",
-        "options": [
-          "Drink it",
-          "Strain the drink",
-          "Add sliced ginger",
-          "Add honey"
-        ],
-        "answer": [
-          2
-        ],
-        "pembahasan": "Pembahasan: setelah air mendidih, langkah berikutnya 'add sliced ginger'.",
-        "sumber_inspirasi": "Gaya SAT Reading (Amerika Serikat) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ipa-09",
-        "mapel": "Biologi",
-        "topik": "Ekosistem dan data percobaan",
-        "level": "prediksi",
-        "stimulus": "Dalam percobaan, tanaman A diberi pupuk dan tumbuh 12 cm dalam sebulan; tanaman B tanpa pupuk tumbuh 7 cm. Cahaya dan air keduanya sama.",
-        "stem": "Kesimpulan percobaan yang tepat adalah …",
-        "options": [
-          "Cahaya tidak berpengaruh",
-          "Pupuk membantu pertumbuhan pada kondisi percobaan ini",
-          "Pupuk menghambat pertumbuhan",
-          "Tanaman B lebih sehat"
-        ],
-        "answer": [
-          1
-        ],
-        "pembahasan": "Satu-satunya perbedaan perlakuan adalah pupuk dan A tumbuh lebih tinggi, jadi pupuk membantu pertumbuhan dalam kondisi ini.",
-        "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ipa-10",
-        "mapel": "Matematika",
-        "topik": "Data dan peluang",
-        "level": "lebih-sulit",
-        "stimulus": "Sebuah dadu dan sekeping koin dilambungkan bersamaan.",
-        "stem": "Peluang muncul mata dadu genap dan sisi angka adalah …",
-        "options": [
-          "1/3",
-          "1/4",
-          "1/6",
-          "1/2"
-        ],
-        "answer": [
-          1
-        ],
-        "pembahasan": "P(genap)=3/6=1/2; P(angka)=1/2; kejadian bebas, peluang bersama = 1/2 × 1/2 = 1/4.",
-        "sumber_inspirasi": "Gaya AMC (Amerika Serikat) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ipa-11",
-        "mapel": "Fisika",
-        "topik": "Dinamika: hukum Newton",
-        "level": "lebih-sulit",
-        "stimulus": "Benda bermassa 5 kg dipercepat 4 m/s² oleh gaya netto.",
-        "stem": "Besar gaya netto adalah …",
-        "options": [
-          "1,25 N",
-          "20 N",
-          "9 N",
-          "40 N"
-        ],
-        "answer": [
-          1
-        ],
-        "pembahasan": "F = m × a = 5 × 4 = 20 N.",
-        "sumber_inspirasi": "Gaya GCSE (Inggris) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ipa-12",
-        "mapel": "Bahasa Inggris",
-        "topik": "Narrative text",
-        "level": "prediksi",
-        "stimulus": "Maya missed the last bus, so she walked home under the rain. Halfway there, an old neighbour offered her a ride, and she arrived home warm and grateful.",
-        "stem": "How did Maya finally get home?",
-        "options": [
-          "With a neighbour's help",
-          "On foot all the way",
-          "By bus",
-          "By taxi"
-        ],
-        "answer": [
-          0
-        ],
-        "pembahasan": "Pembahasan: tetangga menawarinya tumpangan, jadi ia pulang dengan bantuan tetangga.",
-        "sumber_inspirasi": "Gaya SAT Reading (Amerika Serikat) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ipa-13",
-        "mapel": "Kimia",
-        "topik": "Larutan dan asam-basa",
-        "level": "lebih-sulit",
-        "stimulus": "Larutan A memiliki pH 3 dan larutan B pH 6.",
-        "stem": "Pernyataan yang benar adalah …",
-        "options": [
-          "Keduanya netral",
-          "A lebih basa daripada B",
-          "B lebih asam daripada A",
-          "A lebih asam daripada B"
-        ],
-        "answer": [
-          3
-        ],
-        "pembahasan": "pH lebih kecil berarti lebih asam; pH 3 lebih asam daripada pH 6.",
-        "sumber_inspirasi": "Gaya GCSE (Inggris) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ipa-14",
-        "mapel": "Matematika",
-        "topik": "Trigonometri dasar",
-        "level": "prediksi",
-        "stimulus": "Segitiga siku-siku dengan sisi miring 10 cm dan sudut 30°; sisi di depan sudut 30° adalah …",
-        "stem": "",
-        "options": [
-          "5 cm",
-          "7,5 cm",
-          "5√3 cm",
-          "10√3 cm"
-        ],
-        "answer": [
-          0
-        ],
-        "pembahasan": "Sisi depan = hipotenusa × sin 30° = 10 × ½ = 5 cm.",
-        "sumber_inspirasi": "Gaya GCSE (Inggris) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ipa-15",
-        "mapel": "Bahasa Indonesia",
-        "topik": "Evaluasi teks dan ketepatan bahasa",
-        "level": "lebih-sulit",
-        "stimulus": "Kalimat: 'Para siswa-siswa diharapkan mengumpulkan tugas tepat waktu.'",
-        "stem": "Perbaikan kalimat yang tepat adalah …",
-        "options": [
-          "Siswa-siswa para diharapkan mengumpulkan tugas tepat waktu.",
-          "Para siswa diharapkan mengumpulkan tugas tepat waktu.",
-          "Para siswa-siswa diharapkan kumpul tugas tepat waktu.",
-          "Diharapkan para siswa-siswa mengumpulkan tugasnya tepat waktu."
-        ],
-        "answer": [
-          1
-        ],
-        "pembahasan": "'Para' sudah menunjukkan jamak, jadi 'siswa' tidak perlu diulang.",
-        "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
-      }
+    "answer": [
+     1
     ],
-    "sma-ips": [
-      {
-        "id": "int-ips-01",
-        "mapel": "Bahasa Indonesia",
-        "topik": "Teks informasi jamak dan bagan",
-        "level": "prediksi",
-        "stimulus": "Tingkat pengangguran terbuka turun dari 5,8% (2023) menjadi 5,1% (2024), sementara jumlah pekerja informal naik. Ekonom menilai kualitas pekerjaan masih menjadi tantangan.",
-        "stem": "Kesimpulan yang paling tepat adalah …",
-        "options": [
-          "Pengangguran naik",
-          "Ekonom menolak data",
-          "Pengangguran turun tetapi kualitas pekerjaan masih tantangan",
-          "Semua pekerja sudah formal"
-        ],
-        "answer": [
-          2
-        ],
-        "pembahasan": "Data menunjukkan penurunan pengangguran disertai catatan kualitas pekerjaan.",
-        "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ips-02",
-        "mapel": "Matematika",
-        "topik": "Aljabar: program linear sederhana",
-        "level": "prediksi",
-        "stimulus": "Sebuah kios menjual x roti dan y minuman dengan x + y ≤ 50, x ≥ 0, y ≥ 0. Keuntungan tiap roti Rp2.000 dan tiap minuman Rp3.000.",
-        "stem": "Keuntungan maksimum tercapai bila kios menjual …",
-        "options": [
-          "50 minuman",
-          "25 roti dan 25 minuman",
-          "50 roti",
-          "0 roti dan 0 minuman"
-        ],
-        "answer": [
-          0
-        ],
-        "pembahasan": "Keuntungan per unit minuman lebih besar, jadi seluruh kapasitas 50 diisi minuman: keuntungan Rp150.000, terbesar.",
-        "sumber_inspirasi": "Gaya GCSE (Inggris) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ips-03",
-        "mapel": "Ekonomi",
-        "topik": "Pasar dan inflasi",
-        "level": "prediksi",
-        "stimulus": "Harga beras naik karena panen menurun, sementara permintaan tetap.",
-        "stem": "Kenaikan harga tersebut terutama disebabkan oleh …",
-        "options": [
-          "Kenaikan permintaan",
-          "Penurunan harga barang lain",
-          "Penurunan penawaran",
-          "Kenaikan upah"
-        ],
-        "answer": [
-          2
-        ],
-        "pembahasan": "Panen menurun berarti penawaran berkurang; dengan permintaan tetap, harga naik.",
-        "sumber_inspirasi": "Gaya A-level (Inggris) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ips-04",
-        "mapel": "Bahasa Inggris",
-        "topik": "Analytical exposition",
-        "level": "prediksi",
-        "stimulus": "Public libraries remain essential in the digital age. They provide free internet access, study space, and guidance for people who cannot afford private resources.",
-        "stem": "The text argues that public libraries …",
-        "options": [
-          "should charge high fees",
-          "still serve an important public role",
-          "only lend printed books",
-          "are no longer needed"
-        ],
-        "answer": [
-          1
-        ],
-        "pembahasan": "Pembahasan: teks menegaskan perpustakaan umum tetap penting karena akses dan ruang belajar gratis.",
-        "sumber_inspirasi": "Gaya SAT Reading (Amerika Serikat) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ips-05",
-        "mapel": "Matematika",
-        "topik": "Fungsi dan bunga",
-        "level": "prediksi",
-        "stimulus": "Tabungan Rp1.000.000 berbunga tunggal 6% per tahun.",
-        "stem": "Jumlah tabungan setelah 2 tahun adalah …",
-        "options": [
-          "Rp1.200.000",
-          "Rp1.060.000",
-          "Rp1.120.000",
-          "Rp1.123.600"
-        ],
-        "answer": [
-          2
-        ],
-        "pembahasan": "Bunga tunggal 2 tahun = 2 × 6% × 1.000.000 = 120.000; total Rp1.120.000.",
-        "sumber_inspirasi": "Gaya GCSE (Inggris) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ips-06",
-        "mapel": "Geografi",
-        "topik": "Peta dan skala",
-        "level": "prediksi",
-        "stimulus": "Jarak dua desa pada peta berskala 1 : 50.000 adalah 6 cm.",
-        "stem": "Jarak sebenarnya adalah …",
-        "options": [
-          "3 km",
-          "30 km",
-          "300 m",
-          "300 km"
-        ],
-        "answer": [
-          0
-        ],
-        "pembahasan": "6 × 50.000 cm = 300.000 cm = 3 km.",
-        "sumber_inspirasi": "Gaya GCSE (Inggris) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ips-07",
-        "mapel": "Bahasa Indonesia",
-        "topik": "Inferensi ide pokok",
-        "level": "lebih-sulit",
-        "stimulus": "Pasar tradisional mulai menerima pembayaran digital. Pedagang yang awalnya ragu kini merasakan antrean lebih cepat dan pencatatan penjualan lebih rapi.",
-        "stem": "Gagasan utama teks adalah …",
-        "options": [
-          "Pembayaran digital memberi manfaat bagi pedagang pasar",
-          "Pedagang menolak teknologi",
-          "Pencatatan manual lebih rapi",
-          "Antrean pasar selalu panjang"
-        ],
-        "answer": [
-          0
-        ],
-        "pembahasan": "Teks menekankan manfaat pembayaran digital yang dirasakan pedagang.",
-        "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ips-08",
-        "mapel": "Bahasa Inggris",
-        "topik": "Descriptive text",
-        "level": "prediksi",
-        "stimulus": "The old harbour town is famous for its colourful boats, narrow stone streets, and a lighthouse that has guided sailors for over a century.",
-        "stem": "Which feature is NOT mentioned in the text?",
-        "options": [
-          "A lighthouse",
-          "A modern shopping mall",
-          "Narrow stone streets",
-          "Colourful boats"
-        ],
-        "answer": [
-          1
-        ],
-        "pembahasan": "Pembahasan: mal modern tidak disebut; tiga pilihan lain ada dalam teks.",
-        "sumber_inspirasi": "Gaya SAT Reading (Amerika Serikat) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ips-09",
-        "mapel": "Sosiologi",
-        "topik": "Interaksi dan kelompok sosial",
-        "level": "prediksi",
-        "stimulus": "Kelompok arisan ibu-ibu RT bertemu rutin, saling membantu saat ada anggota sakit, dan memiliki aturan iuran bersama.",
-        "stem": "Kelompok tersebut contoh kelompok sosial karena …",
-        "options": [
-          "Beranggotakan orang asing",
-          "Anggotanya sangat banyak",
-          "Ada interaksi, tujuan, dan aturan bersama",
-          "Tidak pernah bertemu"
-        ],
-        "answer": [
-          2
-        ],
-        "pembahasan": "Ciri kelompok sosial: interaksi, tujuan bersama, dan norma/aturan.",
-        "sumber_inspirasi": "Gaya A-level (Inggris) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ips-10",
-        "mapel": "Matematika",
-        "topik": "Data dan peluang",
-        "level": "lebih-sulit",
-        "stimulus": "Dari 30 siswa, 18 menyukai musik, 15 menyukai olahraga, dan 8 menyukai keduanya.",
-        "stem": "Banyak siswa yang tidak menyukai keduanya adalah …",
-        "options": [
-          "5 siswa",
-          "8 siswa",
-          "13 siswa",
-          "7 siswa"
-        ],
-        "answer": [
-          0
-        ],
-        "pembahasan": "Yang menyukai minimal satu = 18 + 15 − 8 = 25; tidak keduanya = 30 − 25 = 5 siswa.",
-        "sumber_inspirasi": "Gaya AMC (Amerika Serikat) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ips-11",
-        "mapel": "Ekonomi",
-        "topik": "Akuntansi dasar",
-        "level": "lebih-sulit",
-        "stimulus": "Sebuah usaha memiliki aset Rp80 juta dan kewajiban Rp35 juta.",
-        "stem": "Modal pemilik usaha tersebut adalah …",
-        "options": [
-          "Rp80 juta",
-          "Rp45 juta",
-          "Rp115 juta",
-          "Rp35 juta"
-        ],
-        "answer": [
-          1
-        ],
-        "pembahasan": "Modal = aset − kewajiban = 80 − 35 = Rp45 juta.",
-        "sumber_inspirasi": "Gaya A-level (Inggris) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ips-12",
-        "mapel": "Bahasa Inggris",
-        "topik": "Recount text",
-        "level": "prediksi",
-        "stimulus": "Last holiday, our class visited a mangrove forest. We planted seedlings in the morning and interviewed local fishermen in the afternoon.",
-        "stem": "What did the class do in the afternoon?",
-        "options": [
-          "Interviewed fishermen",
-          "Went swimming",
-          "Planted seedlings",
-          "Built a boat"
-        ],
-        "answer": [
-          0
-        ],
-        "pembahasan": "Pembahasan: sore hari mereka mewawancarai nelayan setempat.",
-        "sumber_inspirasi": "Gaya SAT Reading (Amerika Serikat) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ips-13",
-        "mapel": "Sejarah",
-        "topik": "Analisis sumber sejarah",
-        "level": "lebih-sulit",
-        "stimulus": "Dua sumber tentang peristiwa yang sama berbeda angka korban. Sejarawan memeriksa asal-usul, waktu penulisan, dan kepentingan penulis kedua sumber.",
-        "stem": "Langkah sejarawan tersebut disebut …",
-        "options": [
-          "Interpretasi bebas",
-          "Kritik sumber",
-          "Pengabaian sumber",
-          "Historiografi fiksi"
-        ],
-        "answer": [
-          1
-        ],
-        "pembahasan": "Memeriksa keaslian dan kredibilitas sumber adalah kritik sumber (eksternal dan internal).",
-        "sumber_inspirasi": "Gaya A-level (Inggris) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ips-14",
-        "mapel": "Matematika",
-        "topik": "Geometri dan transformasi",
-        "level": "prediksi",
-        "stimulus": "Titik A(2,3) dicerminkan terhadap sumbu-x.",
-        "stem": "Bayangan titik A adalah …",
-        "options": [
-          "(2,-3)",
-          "(-2,3)",
-          "(-2,-3)",
-          "(3,2)"
-        ],
-        "answer": [
-          0
-        ],
-        "pembahasan": "Pencerminan terhadap sumbu-x mengubah tanda ordinat: (2,-3).",
-        "sumber_inspirasi": "Gaya GCSE (Inggris) — adaptasi orisinal"
-      },
-      {
-        "id": "int-ips-15",
-        "mapel": "Bahasa Indonesia",
-        "topik": "Evaluasi teks",
-        "level": "lebih-sulit",
-        "stimulus": "Judul berita: 'Harga Cabai Meroket, Ibu-Ibu Menjerit!' Isi berita hanya menyebut kenaikan Rp2.000 per kg di satu pasar.",
-        "stem": "Penilaian yang tepat terhadap judul adalah …",
-        "options": [
-          "Judul terlalu teknis",
-          "Judul berlebihan dibanding isi berita",
-          "Judul sesuai isi",
-          "Isi berita membuktikan judul"
-        ],
-        "answer": [
-          1
-        ],
-        "pembahasan": "Kenaikan kecil di satu pasar tidak sebanding dengan kata 'meroket' dan 'menjerit'; judul hiperbolis.",
-        "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
-      }
-    ]
-  }
+    "pembahasan": "Dari 8 bagian sama besar, yang dimakan 3, jadi 3/8.",
+    "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd4-03",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Teks informasi: informasi tersurat",
+    "level": "prediksi",
+    "stimulus": "Taman kota dibuka setiap hari pukul 06.00–18.00. Pengunjung dilarang memberi makan burung karena makanan manusia dapat membuat burung sakit. Di dekat danau tersedia tempat sampah khusus botol plastik.",
+    "stem": "Mengapa pengunjung dilarang memberi makan burung?",
+    "options": [
+     "Agar burung mau terbang jauh",
+     "Karena makanan manusia dapat membuat burung sakit",
+     "Karena taman tutup pukul 18.00",
+     "Agar danau tetap jernih"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Alasan tersurat dalam teks: makanan manusia dapat membuat burung sakit.",
+    "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd4-04",
+    "mapel": "Matematika",
+    "topik": "Keliling bangun datar",
+    "level": "prediksi",
+    "stimulus": "Sebuah kebun berbentuk persegi panjang panjangnya 12 m dan lebarnya 7 m. Di sekeliling kebun akan dipasang pagar.",
+    "stem": "Panjang pagar yang dibutuhkan adalah …",
+    "options": [
+     "19 m",
+     "84 m",
+     "26 m",
+     "38 m"
+    ],
+    "answer": [
+     3
+    ],
+    "pembahasan": "Keliling = 2 × (12 + 7) = 2 × 19 = 38 m.",
+    "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd4-05",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Teks fiksi: sifat tokoh",
+    "level": "prediksi",
+    "stimulus": "Setiap pagi, Bimo menyisihkan sebagian bekalnya untuk kucing liar di gerbang sekolah. Ketika hujan, ia memayungi kucing itu dengan jaketnya sampai hujan reda.",
+    "stem": "Sifat Bimo yang paling tepat adalah …",
+    "options": [
+     "pemarah",
+     "pelit",
+     "penyayang",
+     "penakut"
+    ],
+    "answer": [
+     2
+    ],
+    "pembahasan": "Bimo berbagi bekal dan melindungi kucing dari hujan, menunjukkan sifat penyayang.",
+    "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd4-06",
+    "mapel": "Matematika",
+    "topik": "Data: diagram batang",
+    "level": "prediksi",
+    "stimulus": "Diagram batang hasil panen kebun sekolah: tomat 24 kg, cabai 16 kg, terong 20 kg, bayam 12 kg.",
+    "stem": "Selisih hasil panen tomat dan bayam adalah …",
+    "options": [
+     "12 kg",
+     "10 kg",
+     "36 kg",
+     "8 kg"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "24 − 12 = 12 kg.",
+    "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd4-07",
+    "mapel": "Matematika",
+    "topik": "Operasi hitung campuran",
+    "level": "lebih-sulit",
+    "stimulus": "Sebuah toko menjual pensil dalam paket isi 6. Ibu membeli 4 paket, lalu memberikan 5 pensil kepada tetangga.",
+    "stem": "Pensil yang tersisa adalah …",
+    "options": [
+     "29",
+     "19",
+     "15",
+     "24"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "4 × 6 = 24 pensil, dikurangi 5 menjadi 19 pensil.",
+    "sumber_inspirasi": "Gaya Kangaroo Math (internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd4-08",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Kosakata dan makna kata",
+    "level": "prediksi",
+    "stimulus": "Karena jalanan macet, bus yang kami tumpangi merayap pelan menuju terminal.",
+    "stem": "Makna kata 'merayap' pada kalimat tersebut adalah …",
+    "options": [
+     "bergerak sangat lambat",
+     "berlari kencang",
+     "berjalan dengan tangan",
+     "berhenti mendadak"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Dalam konteks kemacetan, 'merayap' berarti bergerak sangat lambat.",
+    "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd4-09",
+    "mapel": "Matematika",
+    "topik": "Satuan waktu",
+    "level": "prediksi",
+    "stimulus": "Film kartun mulai pukul 09.15 dan berlangsung selama 50 menit.",
+    "stem": "Film selesai pukul …",
+    "options": [
+     "10.05",
+     "09.65",
+     "09.55",
+     "10.15"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "09.15 + 50 menit = 10.05.",
+    "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd4-10",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Sebab-akibat",
+    "level": "lebih-sulit",
+    "stimulus": "Hujan deras semalam membuat sungai meluap. Akibatnya, jembatan bambu di desa kami hanyut dan warga harus memutar lewat jalan raya untuk ke pasar.",
+    "stem": "Akibat langsung jembatan hanyut adalah …",
+    "options": [
+     "warga memutar lewat jalan raya ke pasar",
+     "pasar menjadi sepi",
+     "sungai meluap",
+     "hujan turun deras"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Rantai sebab-akibat: hujan → sungai meluap → jembatan hanyut → warga memutar jalan. Akibat langsung jembatan hanyut adalah warga memutar.",
+    "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd4-11",
+    "mapel": "Matematika",
+    "topik": "Pola bilangan",
+    "level": "lebih-sulit",
+    "stimulus": "Pola ubin di lantai: 3, 6, 11, 18, 27, …",
+    "stem": "Bilangan berikutnya adalah …",
+    "options": [
+     "36",
+     "38",
+     "40",
+     "45"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Selisih bertambah: +3, +5, +7, +9, berikutnya +11, jadi 27 + 11 = 38.",
+    "sumber_inspirasi": "Gaya Kangaroo Math (internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd4-12",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Puisi: perasaan tokoh",
+    "level": "prediksi",
+    "stimulus": "Pagi ini embun menari di daun,\nmentari tersenyum dari balik bukit.\nHatiku ringan seperti kapas,\nmenyambut hari yang baru terbit.",
+    "stem": "Perasaan penyair dalam puisi tersebut adalah …",
+    "options": [
+     "gembira dan bersemangat",
+     "sedih",
+     "marah",
+     "takut"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Kata 'tersenyum', 'hati ringan', dan 'menyambut hari' menunjukkan kegembiraan dan semangat.",
+    "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd4-13",
+    "mapel": "Matematika",
+    "topik": "Luas bangun datar",
+    "level": "prediksi",
+    "stimulus": "Sebuah karpet berbentuk persegi dengan sisi 9 m.",
+    "stem": "Luas karpet tersebut adalah …",
+    "options": [
+     "81 m²",
+     "36 m²",
+     "18 m²",
+     "99 m²"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Luas persegi = 9 × 9 = 81 m².",
+    "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd4-14",
+    "mapel": "Matematika",
+    "topik": "Penalaran logika",
+    "level": "lebih-sulit",
+    "stimulus": "Tiga bersaudara antre: Dita di depan Raka. Sinta tidak di paling depan. Raka tidak di paling belakang.",
+    "stem": "Urutan antre dari depan adalah …",
+    "options": [
+     "Dita, Sinta, Raka",
+     "Dita, Raka, Sinta",
+     "Raka, Dita, Sinta",
+     "Sinta, Dita, Raka"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Dita di depan Raka dan Raka tidak paling belakang, jadi Raka di tengah; Sinta bukan paling depan, jadi Sinta paling belakang. Urutan: Dita, Raka, Sinta.",
+    "sumber_inspirasi": "Gaya Kangaroo Math (internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd4-15",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Evaluasi teks",
+    "level": "lebih-sulit",
+    "stimulus": "Iklan: 'Minum Susu Kuat setiap hari, dijamin jadi juara kelas!'",
+    "stem": "Mengapa klaim iklan tersebut perlu diragukan?",
+    "options": [
+     "Karena prestasi belajar tidak hanya ditentukan minuman",
+     "Karena juara kelas tidak penting",
+     "Karena iklan terlalu pendek",
+     "Karena susu tidak enak"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Klaim 'dijamin juara' berlebihan; prestasi dipengaruhi banyak faktor, bukan satu minuman.",
+    "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
+   }
+  ],
+  "sd5": [
+   {
+    "id": "int-sd5-01",
+    "mapel": "Matematika",
+    "topik": "Pecahan, desimal, persen",
+    "level": "prediksi",
+    "stimulus": "Dari 40 siswa, 30% mengikuti ekstrakurikuler robotik.",
+    "stem": "Banyak siswa yang mengikuti robotik adalah …",
+    "options": [
+     "12 siswa",
+     "10 siswa",
+     "14 siswa",
+     "30 siswa"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "30% × 40 = 12 siswa.",
+    "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd5-02",
+    "mapel": "Matematika",
+    "topik": "KPK dan FPB",
+    "level": "prediksi",
+    "stimulus": "Lampu merah berkedip tiap 6 detik dan lampu biru tiap 8 detik. Keduanya berkedip bersama pada awal pengamatan.",
+    "stem": "Keduanya berkedip bersama lagi setelah …",
+    "options": [
+     "24 detik",
+     "14 detik",
+     "2 detik",
+     "48 detik"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "KPK(6,8) = 24, jadi bersama lagi setelah 24 detik.",
+    "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd5-03",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Teks informasi: ide pokok",
+    "level": "prediksi",
+    "stimulus": "Hutan bakau melindungi pantai dari abrasi. Akarnya yang rapat juga menjadi tempat berlindung anak ikan dan kepiting. Karena itu, penanaman bakau membantu nelayan memperoleh hasil tangkapan yang lebih baik.",
+    "stem": "Ide pokok paragraf tersebut adalah …",
+    "options": [
+     "Nelayan menangkap kepiting",
+     "Anak ikan berlindung di akar",
+     "Abrasi merusak pantai",
+     "Hutan bakau bermanfaat bagi pantai dan kehidupan laut"
+    ],
+    "answer": [
+     3
+    ],
+    "pembahasan": "Seluruh kalimat menjelaskan manfaat bakau bagi pantai dan makhluk laut.",
+    "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd5-04",
+    "mapel": "Matematika",
+    "topik": "Volume dan satuan",
+    "level": "prediksi",
+    "stimulus": "Sebuah akuarium berbentuk balok berukuran 50 cm × 30 cm × 40 cm.",
+    "stem": "Volume akuarium adalah …",
+    "options": [
+     "120.000 cm³",
+     "60.000 cm³",
+     "12.000 cm³",
+     "6.000 cm³"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Volume = 50 × 30 × 40 = 60.000 cm³.",
+    "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd5-05",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Teks fiksi: amanat",
+    "level": "prediksi",
+    "stimulus": "Kancil yang cerdik selalu menolong hewan lain tanpa pamrih. Saat ia terjerat perangkap, hewan-hewan yang pernah ditolongnya datang membebaskannya.",
+    "stem": "Amanat cerita tersebut adalah …",
+    "options": [
+     "Hewan harus hidup sendiri",
+     "Kebaikan yang ditanam akan kembali menolong kita",
+     "Perangkap harus dihindari",
+     "Kecerdikan selalu menang"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Kancil ditolong karena dulu ia menolong; amanatnya kebaikan berbalas kebaikan.",
+    "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd5-06",
+    "mapel": "Matematika",
+    "topik": "Data: rata-rata",
+    "level": "prediksi",
+    "stimulus": "Nilai kuis Sari: 80, 90, 70, dan 100.",
+    "stem": "Rata-rata nilai Sari adalah …",
+    "options": [
+     "75",
+     "90",
+     "85",
+     "80"
+    ],
+    "answer": [
+     2
+    ],
+    "pembahasan": "(80+90+70+100) : 4 = 340 : 4 = 85.",
+    "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd5-07",
+    "mapel": "Matematika",
+    "topik": "Kecepatan",
+    "level": "lebih-sulit",
+    "stimulus": "Sebuah kereta menempuh 180 km dalam 2 jam 30 menit dengan kecepatan tetap.",
+    "stem": "Kecepatan kereta adalah …",
+    "options": [
+     "60 km/jam",
+     "72 km/jam",
+     "90 km/jam",
+     "80 km/jam"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "2 jam 30 menit = 2,5 jam; 180 : 2,5 = 72 km/jam.",
+    "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd5-08",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Membaca tabel",
+    "level": "prediksi",
+    "stimulus": "Tabel pengunjung perpustakaan: Senin 45, Selasa 38, Rabu 52, Kamis 40, Jumat 60.",
+    "stem": "Hari dengan pengunjung terbanyak adalah …",
+    "options": [
+     "Kamis",
+     "Rabu",
+     "Senin",
+     "Jumat"
+    ],
+    "answer": [
+     3
+    ],
+    "pembahasan": "Nilai terbesar pada tabel adalah 60 pada hari Jumat.",
+    "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd5-09",
+    "mapel": "Matematika",
+    "topik": "Perbandingan",
+    "level": "prediksi",
+    "stimulus": "Perbandingan kelereng Andi dan Budi adalah 3 : 5. Jumlah kelereng mereka 40 butir.",
+    "stem": "Kelereng Budi adalah …",
+    "options": [
+     "30 butir",
+     "20 butir",
+     "25 butir",
+     "15 butir"
+    ],
+    "answer": [
+     2
+    ],
+    "pembahasan": "Total bagian 8; Budi = 5/8 × 40 = 25 butir.",
+    "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd5-10",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Inferensi teks",
+    "level": "lebih-sulit",
+    "stimulus": "Nia menatap jam dinding berulang kali sambil menggigit ujung pensilnya. Kertas ujiannya masih kosong padahal waktu tinggal sepuluh menit.",
+    "stem": "Kesimpulan yang paling tepat adalah …",
+    "options": [
+     "Nia merasa cemas menghadapi ujian",
+     "Nia menunggu temannya",
+     "Nia sudah selesai ujian",
+     "Nia ingin pulang"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Menatap jam, menggigit pensil, dan kertas kosong menunjukkan kecemasan.",
+    "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd5-11",
+    "mapel": "Matematika",
+    "topik": "Penalaran bilangan",
+    "level": "lebih-sulit",
+    "stimulus": "Jumlah dua bilangan adalah 47 dan selisihnya 13.",
+    "stem": "Bilangan yang lebih besar adalah …",
+    "options": [
+     "34",
+     "30",
+     "60",
+     "17"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Bilangan besar = (47 + 13) : 2 = 30; bilangan kecil 17.",
+    "sumber_inspirasi": "Gaya Kangaroo Math (internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd5-12",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Makna ungkapan",
+    "level": "prediksi",
+    "stimulus": "Meski baru pindah, Dimas cepat bergaul; ia memang ringan tangan membantu teman.",
+    "stem": "Makna ungkapan 'ringan tangan' pada kalimat itu adalah …",
+    "options": [
+     "suka membantu",
+     "suka memukul",
+     "cepat menulis",
+     "tangannya tidak berat"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Dalam konteks membantu teman, 'ringan tangan' berarti suka menolong.",
+    "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd5-13",
+    "mapel": "Matematika",
+    "topik": "Luas gabungan",
+    "level": "lebih-sulit",
+    "stimulus": "Sebuah taman berbentuk L tersusun dari persegi panjang 10 m × 6 m dan persegi 4 m × 4 m yang menempel tanpa tumpang tindih.",
+    "stem": "Luas taman adalah …",
+    "options": [
+     "84 m²",
+     "100 m²",
+     "76 m²",
+     "60 m²"
+    ],
+    "answer": [
+     2
+    ],
+    "pembahasan": "Luas = 10×6 + 4×4 = 60 + 16 = 76 m².",
+    "sumber_inspirasi": "Gaya Kangaroo Math (internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd5-14",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Membandingkan dua teks",
+    "level": "lebih-sulit",
+    "stimulus": "Teks A: 'Belajar kelompok membuat siswa berani bertanya.' Teks B: 'Belajar sendiri membuat siswa fokus tanpa gangguan.'",
+    "stem": "Perbedaan pendapat kedua teks adalah …",
+    "options": [
+     "A menolak belajar sendiri, B menolak bertanya",
+     "Tidak ada perbedaan",
+     "Keduanya menolak belajar kelompok",
+     "A menekankan keberanian bertanya, B menekankan fokus"
+    ],
+    "answer": [
+     3
+    ],
+    "pembahasan": "Teks A menonjolkan manfaat sosial belajar kelompok; Teks B menonjolkan fokus belajar sendiri.",
+    "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd5-15",
+    "mapel": "Matematika",
+    "topik": "Pola dan barisan",
+    "level": "prediksi",
+    "stimulus": "Barisan: 5, 9, 13, 17, …",
+    "stem": "Suku ke-10 barisan tersebut adalah …",
+    "options": [
+     "45",
+     "37",
+     "41",
+     "49"
+    ],
+    "answer": [
+     2
+    ],
+    "pembahasan": "Selisih 4; suku ke-10 = 5 + 9×4 = 41.",
+    "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
+   }
+  ],
+  "sd6": [
+   {
+    "id": "int-sd6-01",
+    "mapel": "Matematika",
+    "topik": "Bilangan: operasi campuran",
+    "level": "prediksi",
+    "stimulus": "Hasil dari 48 : 6 + 7 × 3 adalah …",
+    "stem": "",
+    "options": [
+     "24",
+     "29",
+     "45",
+     "57"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Perkalian dan pembagian dulu: 48:6=8 dan 7×3=21; 8+21=29.",
+    "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd6-02",
+    "mapel": "Matematika",
+    "topik": "Persen dan diskon",
+    "level": "prediksi",
+    "stimulus": "Sebuah tas seharga Rp250.000 didiskon 20%.",
+    "stem": "Harga yang harus dibayar adalah …",
+    "options": [
+     "Rp230.000",
+     "Rp225.000",
+     "Rp50.000",
+     "Rp200.000"
+    ],
+    "answer": [
+     3
+    ],
+    "pembahasan": "Diskon = 20% × 250.000 = 50.000; bayar 250.000 − 50.000 = Rp200.000.",
+    "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd6-03",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Teks informasi: inferensi",
+    "level": "prediksi",
+    "stimulus": "Sejak jalur sepeda dibuat, jumlah siswa yang bersepeda ke sekolah naik dua kali lipat. Udara di sekitar sekolah pun terasa lebih bersih pada pagi hari.",
+    "stem": "Kesimpulan yang dapat ditarik adalah …",
+    "options": [
+     "Jalur sepeda mendorong siswa bersepeda dan udara lebih bersih",
+     "Udara bersih membuat siswa bersepeda",
+     "Semua siswa wajib bersepeda",
+     "Sekolah melarang kendaraan bermotor"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Data kenaikan pesepeda dan udara bersih mendukung kesimpulan tersebut.",
+    "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd6-04",
+    "mapel": "Matematika",
+    "topik": "Geometri: luas segitiga",
+    "level": "prediksi",
+    "stimulus": "Sebuah segitiga alasnya 14 cm dan tingginya 9 cm.",
+    "stem": "Luas segitiga adalah …",
+    "options": [
+     "23 cm²",
+     "63 cm²",
+     "42 cm²",
+     "126 cm²"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Luas = ½ × 14 × 9 = 63 cm².",
+    "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd6-05",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Evaluasi teks",
+    "level": "prediksi",
+    "stimulus": "Poster: 'Buang sampah pada tempatnya! Sungai bersih, ikan pun senang.'",
+    "stem": "Tujuan utama poster tersebut adalah …",
+    "options": [
+     "Menjual tempat sampah",
+     "Mengajak menjaga kebersihan sungai",
+     "Mengajarkan cara memancing",
+     "Mengiklankan sungai"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Poster berisi ajakan membuang sampah pada tempatnya demi sungai bersih.",
+    "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd6-06",
+    "mapel": "Matematika",
+    "topik": "Data: diagram lingkaran sederhana",
+    "level": "prediksi",
+    "stimulus": "Dari 200 siswa, 25% memilih sepak bola sebagai olahraga favorit.",
+    "stem": "Banyak siswa yang memilih sepak bola adalah …",
+    "options": [
+     "25 siswa",
+     "40 siswa",
+     "50 siswa",
+     "75 siswa"
+    ],
+    "answer": [
+     2
+    ],
+    "pembahasan": "25% × 200 = 50 siswa.",
+    "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd6-07",
+    "mapel": "Matematika",
+    "topik": "FPB dalam soal cerita",
+    "level": "lebih-sulit",
+    "stimulus": "Ibu mempunyai 36 jeruk dan 48 apel. Buah akan dimasukkan ke kantong-kantong dengan isi sama banyak dan komposisi sama, tanpa sisa.",
+    "stem": "Banyak kantong terbanyak yang dapat dibuat adalah …",
+    "options": [
+     "24 kantong",
+     "18 kantong",
+     "12 kantong",
+     "6 kantong"
+    ],
+    "answer": [
+     2
+    ],
+    "pembahasan": "FPB(36,48) = 12, jadi terbanyak 12 kantong (masing-masing 3 jeruk dan 4 apel).",
+    "sumber_inspirasi": "Gaya Kangaroo Math (internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd6-08",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Teks fiksi: konflik",
+    "level": "prediksi",
+    "stimulus": "Raka ingin ikut lomba robotik, tetapi ayahnya memintanya fokus ujian. Raka berjanji belajar lebih giat jika diizinkan ikut lomba sebulan sekali.",
+    "stem": "Konflik dalam cerita adalah …",
+    "options": [
+     "Ayah Raka tidak suka robot",
+     "Raka bertengkar dengan teman",
+     "Raka gagal ujian",
+     "Keinginan Raka ikut lomba berhadapan dengan permintaan ayah fokus ujian"
+    ],
+    "answer": [
+     3
+    ],
+    "pembahasan": "Konfliknya pertentangan keinginan Raka dan permintaan ayahnya.",
+    "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd6-09",
+    "mapel": "Matematika",
+    "topik": "Skala peta",
+    "level": "prediksi",
+    "stimulus": "Jarak dua kota pada peta 4 cm. Skala peta 1 : 2.500.000.",
+    "stem": "Jarak sebenarnya adalah …",
+    "options": [
+     "25 km",
+     "1.000 km",
+     "10 km",
+     "100 km"
+    ],
+    "answer": [
+     3
+    ],
+    "pembahasan": "4 × 2.500.000 cm = 10.000.000 cm = 100 km.",
+    "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd6-10",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Kosakata: kata serapan",
+    "level": "lebih-sulit",
+    "stimulus": "Kata 'analisis' dan 'sistem' dalam teks sains merupakan contoh …",
+    "stem": "",
+    "options": [
+     "kata serapan dari bahasa asing",
+     "peribahasa",
+     "kata ulang",
+     "kata majemuk asli"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "'Analisis' dan 'sistem' diserap dari bahasa asing (Yunani/Inggris) dan disesuaikan ejaannya.",
+    "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd6-11",
+    "mapel": "Matematika",
+    "topik": "Penalaran: sisa pembagian",
+    "level": "lebih-sulit",
+    "stimulus": "Sebuah bilangan jika dibagi 5 bersisa 3 dan jika dibagi 7 bersisa 4. Bilangan itu kurang dari 40.",
+    "stem": "Bilangan tersebut adalah …",
+    "options": [
+     "32",
+     "18",
+     "23",
+     "38"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Bilangan bersisa 3 mod 5: 8,13,18,23,28,33,38. Yang bersisa 4 mod 7 adalah 18 (18=14+4).",
+    "sumber_inspirasi": "Gaya AMC (Amerika Serikat) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd6-12",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Puisi: majas",
+    "level": "prediksi",
+    "stimulus": "'Ombak berkejaran menyapa pantai' adalah contoh majas …",
+    "stem": "",
+    "options": [
+     "hiperbola",
+     "ironi",
+     "personifikasi",
+     "metafora"
+    ],
+    "answer": [
+     2
+    ],
+    "pembahasan": "Ombak diberi sifat manusia (berkejaran, menyapa), jadi personifikasi.",
+    "sumber_inspirasi": "Gaya PIRLS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd6-13",
+    "mapel": "Matematika",
+    "topik": "Pengukuran: debit sederhana",
+    "level": "lebih-sulit",
+    "stimulus": "Sebuah keran mengisi bak 120 liter dalam 8 menit dengan aliran tetap.",
+    "stem": "Debit keran adalah …",
+    "options": [
+     "15 liter/menit",
+     "20 liter/menit",
+     "960 liter/menit",
+     "12 liter/menit"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Debit = 120 : 8 = 15 liter/menit.",
+    "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd6-14",
+    "mapel": "Matematika",
+    "topik": "Geometri: sudut",
+    "level": "prediksi",
+    "stimulus": "Besar sudut pelurus dari sudut 65° adalah …",
+    "stem": "",
+    "options": [
+     "125°",
+     "115°",
+     "25°",
+     "295°"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Sudut berpelurus berjumlah 180°; 180 − 65 = 115°.",
+    "sumber_inspirasi": "Gaya TIMSS (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-sd6-15",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Simpulan teks",
+    "level": "lebih-sulit",
+    "stimulus": "Penelitian menunjukkan siswa yang tidur 8–9 jam lebih mudah mengingat pelajaran dibanding yang tidur kurang dari 6 jam. Konsentrasi mereka di kelas juga lebih baik.",
+    "stem": "Simpulan yang tepat adalah …",
+    "options": [
+     "Semua siswa harus tidur di kelas",
+     "Tidur cukup membantu ingatan dan konsentrasi belajar",
+     "Tidur lama membuat malas",
+     "Mengingat pelajaran tidak penting"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Dua temuan penelitian sama-sama menunjukkan manfaat tidur cukup bagi belajar.",
+    "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
+   }
+  ],
+  "smp7": [
+   {
+    "id": "int-smp7-01",
+    "mapel": "Matematika",
+    "topik": "Bilangan: rasio dalam konteks",
+    "level": "prediksi",
+    "stimulus": "Sebuah resep untuk 4 orang memerlukan 2 gelas tepung.",
+    "stem": "Tepung yang diperlukan untuk 8 orang adalah … gelas.",
+    "options": [
+     "3",
+     "4",
+     "2",
+     "6"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Orang bertambah 2 kali lipat, tepung juga 2 kali lipat: 2 × 2 = 4 gelas.",
+    "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp7-02",
+    "mapel": "Matematika",
+    "topik": "Aljabar: pola bilangan",
+    "level": "prediksi",
+    "stimulus": "Pola bilangan: 3, 7, 11, 15, …",
+    "stem": "Suku ke-10 pola itu adalah …",
+    "options": [
+     "35",
+     "39",
+     "47",
+     "43"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Beda tetap 4; suku ke-10 = 3 + 9×4 = 39.",
+    "sumber_inspirasi": "Gaya TIMSS kelas 8 (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp7-03",
+    "mapel": "Matematika",
+    "topik": "Geometri: sudut segitiga",
+    "level": "prediksi",
+    "stimulus": "Segitiga memiliki sudut 55° dan 65°.",
+    "stem": "Sudut ketiga segitiga itu adalah …°.",
+    "options": [
+     "60",
+     "50",
+     "70",
+     "120"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "180 − 55 − 65 = 60.",
+    "sumber_inspirasi": "Gaya TIMSS kelas 8 (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp7-04",
+    "mapel": "Matematika",
+    "topik": "Data: membaca tabel",
+    "level": "prediksi",
+    "stimulus": "Suhu kota selama 4 hari: Senin 28°C, Selasa 30°C, Rabu 29°C, Kamis 31°C.",
+    "stem": "Rata-rata suhu keempat hari itu adalah …°C.",
+    "options": [
+     "29",
+     "28,5",
+     "29,5",
+     "30"
+    ],
+    "answer": [
+     2
+    ],
+    "pembahasan": "(28+30+29+31) : 4 = 118 : 4 = 29,5.",
+    "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp7-05",
+    "mapel": "Matematika",
+    "topik": "Bilangan: persen",
+    "level": "prediksi",
+    "stimulus": "Harga sebuah buku Rp50.000 didiskon 20%.",
+    "stem": "Harga setelah diskon adalah …",
+    "options": [
+     "Rp40.000",
+     "Rp45.000",
+     "Rp30.000",
+     "Rp48.000"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Bayar 80% dari Rp50.000 = Rp40.000.",
+    "sumber_inspirasi": "Gaya GCSE Foundation (Inggris) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp7-06",
+    "mapel": "Matematika",
+    "topik": "Aljabar: persamaan linear",
+    "level": "prediksi",
+    "stimulus": "Sebuah bilangan dikali 3 lalu ditambah 5 hasilnya 26.",
+    "stem": "Bilangan itu adalah …",
+    "options": [
+     "8",
+     "7",
+     "6",
+     "9"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "3x + 5 = 26 → 3x = 21 → x = 7.",
+    "sumber_inspirasi": "Gaya AMC 8 (MAA, Amerika Serikat) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp7-07",
+    "mapel": "Matematika",
+    "topik": "Geometri: keliling dan luas",
+    "level": "prediksi",
+    "stimulus": "Persegi panjang berukuran 7 cm × 5 cm.",
+    "stem": "Luas persegi panjang itu adalah … cm²",
+    "options": [
+     "45",
+     "24",
+     "35",
+     "25"
+    ],
+    "answer": [
+     2
+    ],
+    "pembahasan": "Luas = panjang × lebar = 7 × 5 = 35 cm².",
+    "sumber_inspirasi": "Gaya TIMSS kelas 8 (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp7-08",
+    "mapel": "Matematika",
+    "topik": "Peluang sederhana",
+    "level": "prediksi",
+    "stimulus": "Sebuah dadu adil dilempar satu kali.",
+    "stem": "Peluang muncul mata dadu genap adalah …",
+    "options": [
+     "1/3",
+     "1/2",
+     "2/3",
+     "1/6"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Mata genap ada 3 dari 6 kemungkinan: 3/6 = 1/2.",
+    "sumber_inspirasi": "Gaya Kangaroo Math (internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp7-09",
+    "mapel": "Matematika",
+    "topik": "Bilangan: operasi campuran",
+    "level": "prediksi",
+    "stimulus": "",
+    "stem": "Hasil dari 5 + 3 × 6 adalah …",
+    "options": [
+     "23",
+     "21",
+     "48",
+     "14"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Kali dulu: 5 + 18 = 23.",
+    "sumber_inspirasi": "Gaya Kangaroo Math (internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp7-10",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Membaca: ide pokok teks informasi",
+    "level": "prediksi",
+    "stimulus": "Menanam pohon di halaman sekolah memberi keteduhan, menyaring debu, dan menjadi rumah bagi burung. Karena itu, banyak sekolah mengajak siswa merawat pohon sejak bibit.",
+    "stem": "Ide pokok teks tersebut adalah …",
+    "options": [
+     "Manfaat menanam pohon di sekolah",
+     "Debu yang mengganggu siswa",
+     "Jenis burung di halaman sekolah",
+     "Cara menanam bibit pohon"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Seluruh kalimat menjelaskan manfaat pohon di sekolah.",
+    "sumber_inspirasi": "Gaya PIRLS/PISA membaca (internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp7-11",
+    "mapel": "Matematika",
+    "topik": "Aljabar: fungsi",
+    "level": "lebih-sulit",
+    "stimulus": "Fungsi f(x) = 2x − 3.",
+    "stem": "Nilai f(7) − f(4) adalah …",
+    "options": [
+     "12",
+     "6",
+     "9",
+     "3"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "f(7)=11 dan f(4)=5; selisihnya 6.",
+    "sumber_inspirasi": "Gaya AMC 8 (MAA, Amerika Serikat) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp7-12",
+    "mapel": "Matematika",
+    "topik": "Geometri: Pythagoras",
+    "level": "lebih-sulit",
+    "stimulus": "Segitiga siku-siku memiliki sisi tegak 9 cm dan 12 cm.",
+    "stem": "Panjang sisi miringnya adalah … cm.",
+    "options": [
+     "13",
+     "15",
+     "17",
+     "21"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "√(81+144)=√225=15.",
+    "sumber_inspirasi": "Gaya TIMSS kelas 8 (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp7-13",
+    "mapel": "Matematika",
+    "topik": "Data: mean nilai hilang",
+    "level": "lebih-sulit",
+    "stimulus": "Rata-rata 4 nilai adalah 8. Tiga nilai di antaranya 7, 9, dan 8.",
+    "stem": "Nilai keempat adalah …",
+    "options": [
+     "8",
+     "6",
+     "7",
+     "9"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Jumlah total 32; nilai keempat = 32 − 24 = 8.",
+    "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp7-14",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Membaca: inferensi teks fiksi",
+    "level": "lebih-sulit",
+    "stimulus": "Raka menatap jam dinding untuk ketiga kalinya. Tangannya meremas tiket bus yang mulai lecek, sementara pengumuman keberangkatan belum juga terdengar.",
+    "stem": "Perasaan Raka yang paling tepat disimpulkan adalah …",
+    "options": [
+     "Cemas menunggu keberangkatan",
+     "Mengantuk karena lelah",
+     "Marah kepada petugas",
+     "Gembira akan berlibur"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Menatap jam berulang dan meremas tiket menunjukkan kecemasan menunggu.",
+    "sumber_inspirasi": "Gaya PIRLS/PISA membaca (internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp7-15",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Membaca: evaluasi pernyataan",
+    "level": "lebih-sulit",
+    "stimulus": "Survei di sebuah sekolah menunjukkan 70 dari 100 siswa berangkat dengan sepeda atau berjalan kaki. Sisanya diantar kendaraan bermotor.",
+    "stem": "Pernyataan yang TIDAK sesuai dengan teks adalah …",
+    "options": [
+     "Sebagian besar siswa diantar kendaraan bermotor",
+     "30 siswa diantar kendaraan bermotor",
+     "Survei dilakukan terhadap 100 siswa",
+     "70 siswa berangkat dengan sepeda atau berjalan kaki"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Yang diantar kendaraan bermotor hanya 30 dari 100, bukan sebagian besar.",
+    "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
+   }
+  ],
+  "smp8": [
+   {
+    "id": "int-smp8-01",
+    "mapel": "Matematika",
+    "topik": "Bilangan: rasio dalam konteks",
+    "level": "prediksi",
+    "stimulus": "Sebuah resep untuk 8 orang memerlukan 4 gelas tepung.",
+    "stem": "Tepung yang diperlukan untuk 16 orang adalah … gelas.",
+    "options": [
+     "8",
+     "4",
+     "6",
+     "12"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Orang bertambah 2 kali lipat, tepung juga 2 kali lipat: 4 × 2 = 8 gelas.",
+    "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp8-02",
+    "mapel": "Matematika",
+    "topik": "Aljabar: pola bilangan",
+    "level": "prediksi",
+    "stimulus": "Pola bilangan: 3, 7, 11, 15, …",
+    "stem": "Suku ke-10 pola itu adalah …",
+    "options": [
+     "39",
+     "35",
+     "47",
+     "43"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Beda tetap 4; suku ke-10 = 3 + 9×4 = 39.",
+    "sumber_inspirasi": "Gaya TIMSS kelas 8 (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp8-03",
+    "mapel": "Matematika",
+    "topik": "Geometri: sudut segitiga",
+    "level": "prediksi",
+    "stimulus": "Segitiga memiliki sudut 55° dan 65°.",
+    "stem": "Sudut ketiga segitiga itu adalah …°.",
+    "options": [
+     "50",
+     "70",
+     "120",
+     "60"
+    ],
+    "answer": [
+     3
+    ],
+    "pembahasan": "180 − 55 − 65 = 60.",
+    "sumber_inspirasi": "Gaya TIMSS kelas 8 (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp8-04",
+    "mapel": "Matematika",
+    "topik": "Data: membaca tabel",
+    "level": "prediksi",
+    "stimulus": "Suhu kota selama 4 hari: Senin 28°C, Selasa 30°C, Rabu 29°C, Kamis 31°C.",
+    "stem": "Rata-rata suhu keempat hari itu adalah …°C.",
+    "options": [
+     "30",
+     "29",
+     "29,5",
+     "28,5"
+    ],
+    "answer": [
+     2
+    ],
+    "pembahasan": "(28+30+29+31) : 4 = 118 : 4 = 29,5.",
+    "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp8-05",
+    "mapel": "Matematika",
+    "topik": "Bilangan: persen",
+    "level": "prediksi",
+    "stimulus": "Harga sebuah buku Rp100.000 didiskon 20%.",
+    "stem": "Harga setelah diskon adalah …",
+    "options": [
+     "Rp60.000",
+     "Rp90.000",
+     "Rp96.000",
+     "Rp80.000"
+    ],
+    "answer": [
+     3
+    ],
+    "pembahasan": "Bayar 80% dari Rp100.000 = Rp80.000.",
+    "sumber_inspirasi": "Gaya GCSE Foundation (Inggris) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp8-06",
+    "mapel": "Matematika",
+    "topik": "Aljabar: persamaan linear",
+    "level": "prediksi",
+    "stimulus": "Sebuah bilangan dikali 3 lalu ditambah 5 hasilnya 26.",
+    "stem": "Bilangan itu adalah …",
+    "options": [
+     "7",
+     "9",
+     "6",
+     "8"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "3x + 5 = 26 → 3x = 21 → x = 7.",
+    "sumber_inspirasi": "Gaya AMC 8 (MAA, Amerika Serikat) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp8-07",
+    "mapel": "Matematika",
+    "topik": "Geometri: keliling dan luas",
+    "level": "prediksi",
+    "stimulus": "Persegi panjang berukuran 8 cm × 6 cm.",
+    "stem": "Luas persegi panjang itu adalah … cm²",
+    "options": [
+     "38",
+     "28",
+     "48",
+     "58"
+    ],
+    "answer": [
+     2
+    ],
+    "pembahasan": "Luas = panjang × lebar = 8 × 6 = 48 cm².",
+    "sumber_inspirasi": "Gaya TIMSS kelas 8 (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp8-08",
+    "mapel": "Matematika",
+    "topik": "Peluang sederhana",
+    "level": "prediksi",
+    "stimulus": "Sebuah dadu adil dilempar satu kali.",
+    "stem": "Peluang muncul mata dadu genap adalah …",
+    "options": [
+     "1/6",
+     "2/3",
+     "1/2",
+     "1/3"
+    ],
+    "answer": [
+     2
+    ],
+    "pembahasan": "Mata genap ada 3 dari 6 kemungkinan: 3/6 = 1/2.",
+    "sumber_inspirasi": "Gaya Kangaroo Math (internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp8-09",
+    "mapel": "Matematika",
+    "topik": "Bilangan: operasi campuran",
+    "level": "prediksi",
+    "stimulus": "",
+    "stem": "Hasil dari 6 + 3 × 7 adalah …",
+    "options": [
+     "25",
+     "63",
+     "16",
+     "27"
+    ],
+    "answer": [
+     3
+    ],
+    "pembahasan": "Kali dulu: 6 + 21 = 27.",
+    "sumber_inspirasi": "Gaya Kangaroo Math (internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp8-10",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Membaca: ide pokok teks informasi",
+    "level": "prediksi",
+    "stimulus": "Menanam pohon di halaman sekolah memberi keteduhan, menyaring debu, dan menjadi rumah bagi burung. Karena itu, banyak sekolah mengajak siswa merawat pohon sejak bibit.",
+    "stem": "Ide pokok teks tersebut adalah …",
+    "options": [
+     "Debu yang mengganggu siswa",
+     "Manfaat menanam pohon di sekolah",
+     "Jenis burung di halaman sekolah",
+     "Cara menanam bibit pohon"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Seluruh kalimat menjelaskan manfaat pohon di sekolah.",
+    "sumber_inspirasi": "Gaya PIRLS/PISA membaca (internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp8-11",
+    "mapel": "Matematika",
+    "topik": "Aljabar: fungsi",
+    "level": "lebih-sulit",
+    "stimulus": "Fungsi f(x) = 2x − 3.",
+    "stem": "Nilai f(7) − f(4) adalah …",
+    "options": [
+     "9",
+     "3",
+     "6",
+     "12"
+    ],
+    "answer": [
+     2
+    ],
+    "pembahasan": "f(7)=11 dan f(4)=5; selisihnya 6.",
+    "sumber_inspirasi": "Gaya AMC 8 (MAA, Amerika Serikat) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp8-12",
+    "mapel": "Matematika",
+    "topik": "Geometri: Pythagoras",
+    "level": "lebih-sulit",
+    "stimulus": "Segitiga siku-siku memiliki sisi tegak 9 cm dan 12 cm.",
+    "stem": "Panjang sisi miringnya adalah … cm.",
+    "options": [
+     "21",
+     "15",
+     "17",
+     "13"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "√(81+144)=√225=15.",
+    "sumber_inspirasi": "Gaya TIMSS kelas 8 (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp8-13",
+    "mapel": "Matematika",
+    "topik": "Data: mean nilai hilang",
+    "level": "lebih-sulit",
+    "stimulus": "Rata-rata 4 nilai adalah 8. Tiga nilai di antaranya 7, 9, dan 8.",
+    "stem": "Nilai keempat adalah …",
+    "options": [
+     "8",
+     "9",
+     "7",
+     "6"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Jumlah total 32; nilai keempat = 32 − 24 = 8.",
+    "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp8-14",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Membaca: inferensi teks fiksi",
+    "level": "lebih-sulit",
+    "stimulus": "Raka menatap jam dinding untuk ketiga kalinya. Tangannya meremas tiket bus yang mulai lecek, sementara pengumuman keberangkatan belum juga terdengar.",
+    "stem": "Perasaan Raka yang paling tepat disimpulkan adalah …",
+    "options": [
+     "Marah kepada petugas",
+     "Cemas menunggu keberangkatan",
+     "Gembira akan berlibur",
+     "Mengantuk karena lelah"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Menatap jam berulang dan meremas tiket menunjukkan kecemasan menunggu.",
+    "sumber_inspirasi": "Gaya PIRLS/PISA membaca (internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp8-15",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Membaca: evaluasi pernyataan",
+    "level": "lebih-sulit",
+    "stimulus": "Survei di sebuah sekolah menunjukkan 70 dari 100 siswa berangkat dengan sepeda atau berjalan kaki. Sisanya diantar kendaraan bermotor.",
+    "stem": "Pernyataan yang TIDAK sesuai dengan teks adalah …",
+    "options": [
+     "30 siswa diantar kendaraan bermotor",
+     "Survei dilakukan terhadap 100 siswa",
+     "70 siswa berangkat dengan sepeda atau berjalan kaki",
+     "Sebagian besar siswa diantar kendaraan bermotor"
+    ],
+    "answer": [
+     3
+    ],
+    "pembahasan": "Yang diantar kendaraan bermotor hanya 30 dari 100, bukan sebagian besar.",
+    "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
+   }
+  ],
+  "smp9": [
+   {
+    "id": "int-smp9-01",
+    "mapel": "Matematika",
+    "topik": "Bilangan: rasio dalam konteks",
+    "level": "prediksi",
+    "stimulus": "Sebuah resep untuk 12 orang memerlukan 6 gelas tepung.",
+    "stem": "Tepung yang diperlukan untuk 24 orang adalah … gelas.",
+    "options": [
+     "12",
+     "9",
+     "6",
+     "18"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Orang bertambah 2 kali lipat, tepung juga 2 kali lipat: 6 × 2 = 12 gelas.",
+    "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp9-02",
+    "mapel": "Matematika",
+    "topik": "Aljabar: pola bilangan",
+    "level": "prediksi",
+    "stimulus": "Pola bilangan: 3, 7, 11, 15, …",
+    "stem": "Suku ke-10 pola itu adalah …",
+    "options": [
+     "47",
+     "35",
+     "39",
+     "43"
+    ],
+    "answer": [
+     2
+    ],
+    "pembahasan": "Beda tetap 4; suku ke-10 = 3 + 9×4 = 39.",
+    "sumber_inspirasi": "Gaya TIMSS kelas 8 (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp9-03",
+    "mapel": "Matematika",
+    "topik": "Geometri: sudut segitiga",
+    "level": "prediksi",
+    "stimulus": "Segitiga memiliki sudut 55° dan 65°.",
+    "stem": "Sudut ketiga segitiga itu adalah …°.",
+    "options": [
+     "60",
+     "50",
+     "70",
+     "120"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "180 − 55 − 65 = 60.",
+    "sumber_inspirasi": "Gaya TIMSS kelas 8 (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp9-04",
+    "mapel": "Matematika",
+    "topik": "Data: membaca tabel",
+    "level": "prediksi",
+    "stimulus": "Suhu kota selama 4 hari: Senin 28°C, Selasa 30°C, Rabu 29°C, Kamis 31°C.",
+    "stem": "Rata-rata suhu keempat hari itu adalah …°C.",
+    "options": [
+     "28,5",
+     "29",
+     "30",
+     "29,5"
+    ],
+    "answer": [
+     3
+    ],
+    "pembahasan": "(28+30+29+31) : 4 = 118 : 4 = 29,5.",
+    "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp9-05",
+    "mapel": "Matematika",
+    "topik": "Bilangan: persen",
+    "level": "prediksi",
+    "stimulus": "Harga sebuah buku Rp150.000 didiskon 20%.",
+    "stem": "Harga setelah diskon adalah …",
+    "options": [
+     "Rp144.000",
+     "Rp120.000",
+     "Rp135.000",
+     "Rp90.000"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Bayar 80% dari Rp150.000 = Rp120.000.",
+    "sumber_inspirasi": "Gaya GCSE Foundation (Inggris) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp9-06",
+    "mapel": "Matematika",
+    "topik": "Aljabar: persamaan linear",
+    "level": "prediksi",
+    "stimulus": "Sebuah bilangan dikali 3 lalu ditambah 5 hasilnya 26.",
+    "stem": "Bilangan itu adalah …",
+    "options": [
+     "7",
+     "6",
+     "8",
+     "9"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "3x + 5 = 26 → 3x = 21 → x = 7.",
+    "sumber_inspirasi": "Gaya AMC 8 (MAA, Amerika Serikat) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp9-07",
+    "mapel": "Matematika",
+    "topik": "Geometri: keliling dan luas",
+    "level": "prediksi",
+    "stimulus": "Persegi panjang berukuran 9 cm × 7 cm.",
+    "stem": "Luas persegi panjang itu adalah … cm²",
+    "options": [
+     "32",
+     "63",
+     "53",
+     "73"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Luas = panjang × lebar = 9 × 7 = 63 cm².",
+    "sumber_inspirasi": "Gaya TIMSS kelas 8 (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp9-08",
+    "mapel": "Matematika",
+    "topik": "Peluang sederhana",
+    "level": "prediksi",
+    "stimulus": "Sebuah dadu adil dilempar satu kali.",
+    "stem": "Peluang muncul mata dadu genap adalah …",
+    "options": [
+     "1/6",
+     "1/2",
+     "1/3",
+     "2/3"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Mata genap ada 3 dari 6 kemungkinan: 3/6 = 1/2.",
+    "sumber_inspirasi": "Gaya Kangaroo Math (internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp9-09",
+    "mapel": "Matematika",
+    "topik": "Bilangan: operasi campuran",
+    "level": "prediksi",
+    "stimulus": "",
+    "stem": "Hasil dari 7 + 3 × 8 adalah …",
+    "options": [
+     "80",
+     "31",
+     "29",
+     "18"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Kali dulu: 7 + 24 = 31.",
+    "sumber_inspirasi": "Gaya Kangaroo Math (internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp9-10",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Membaca: ide pokok teks informasi",
+    "level": "prediksi",
+    "stimulus": "Menanam pohon di halaman sekolah memberi keteduhan, menyaring debu, dan menjadi rumah bagi burung. Karena itu, banyak sekolah mengajak siswa merawat pohon sejak bibit.",
+    "stem": "Ide pokok teks tersebut adalah …",
+    "options": [
+     "Jenis burung di halaman sekolah",
+     "Cara menanam bibit pohon",
+     "Debu yang mengganggu siswa",
+     "Manfaat menanam pohon di sekolah"
+    ],
+    "answer": [
+     3
+    ],
+    "pembahasan": "Seluruh kalimat menjelaskan manfaat pohon di sekolah.",
+    "sumber_inspirasi": "Gaya PIRLS/PISA membaca (internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp9-11",
+    "mapel": "Matematika",
+    "topik": "Aljabar: fungsi",
+    "level": "lebih-sulit",
+    "stimulus": "Fungsi f(x) = 2x − 3.",
+    "stem": "Nilai f(7) − f(4) adalah …",
+    "options": [
+     "6",
+     "3",
+     "9",
+     "12"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "f(7)=11 dan f(4)=5; selisihnya 6.",
+    "sumber_inspirasi": "Gaya AMC 8 (MAA, Amerika Serikat) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp9-12",
+    "mapel": "Matematika",
+    "topik": "Geometri: Pythagoras",
+    "level": "lebih-sulit",
+    "stimulus": "Segitiga siku-siku memiliki sisi tegak 9 cm dan 12 cm.",
+    "stem": "Panjang sisi miringnya adalah … cm.",
+    "options": [
+     "17",
+     "21",
+     "13",
+     "15"
+    ],
+    "answer": [
+     3
+    ],
+    "pembahasan": "√(81+144)=√225=15.",
+    "sumber_inspirasi": "Gaya TIMSS kelas 8 (IEA, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp9-13",
+    "mapel": "Matematika",
+    "topik": "Data: mean nilai hilang",
+    "level": "lebih-sulit",
+    "stimulus": "Rata-rata 4 nilai adalah 8. Tiga nilai di antaranya 7, 9, dan 8.",
+    "stem": "Nilai keempat adalah …",
+    "options": [
+     "7",
+     "6",
+     "8",
+     "9"
+    ],
+    "answer": [
+     2
+    ],
+    "pembahasan": "Jumlah total 32; nilai keempat = 32 − 24 = 8.",
+    "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp9-14",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Membaca: inferensi teks fiksi",
+    "level": "lebih-sulit",
+    "stimulus": "Raka menatap jam dinding untuk ketiga kalinya. Tangannya meremas tiket bus yang mulai lecek, sementara pengumuman keberangkatan belum juga terdengar.",
+    "stem": "Perasaan Raka yang paling tepat disimpulkan adalah …",
+    "options": [
+     "Mengantuk karena lelah",
+     "Cemas menunggu keberangkatan",
+     "Gembira akan berlibur",
+     "Marah kepada petugas"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Menatap jam berulang dan meremas tiket menunjukkan kecemasan menunggu.",
+    "sumber_inspirasi": "Gaya PIRLS/PISA membaca (internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-smp9-15",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Membaca: evaluasi pernyataan",
+    "level": "lebih-sulit",
+    "stimulus": "Survei di sebuah sekolah menunjukkan 70 dari 100 siswa berangkat dengan sepeda atau berjalan kaki. Sisanya diantar kendaraan bermotor.",
+    "stem": "Pernyataan yang TIDAK sesuai dengan teks adalah …",
+    "options": [
+     "30 siswa diantar kendaraan bermotor",
+     "Survei dilakukan terhadap 100 siswa",
+     "Sebagian besar siswa diantar kendaraan bermotor",
+     "70 siswa berangkat dengan sepeda atau berjalan kaki"
+    ],
+    "answer": [
+     2
+    ],
+    "pembahasan": "Yang diantar kendaraan bermotor hanya 30 dari 100, bukan sebagian besar.",
+    "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
+   }
+  ],
+  "sma-ipa": [
+   {
+    "id": "int-ipa-01",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Teks informasi jamak dan bagan",
+    "level": "prediksi",
+    "stimulus": "Data kunjungan perpustakaan digital: 2023 sebanyak 12 ribu, 2024 sebanyak 18 ribu, 2025 sebanyak 27 ribu. Kenaikan terbesar terjadi setelah fitur rekomendasi buku diluncurkan pada awal 2025.",
+    "stem": "Kesimpulan yang paling didukung data adalah …",
+    "options": [
+     "Kenaikan 2024–2025 lebih besar daripada 2023–2024",
+     "Kunjungan selalu naik 50% tiap tahun",
+     "Kunjungan 2025 dua kali 2024",
+     "Fitur rekomendasi menurunkan kunjungan"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Kenaikan 2023–2024 = 6 ribu; 2024–2025 = 9 ribu, jadi kenaikan terakhir lebih besar.",
+    "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ipa-02",
+    "mapel": "Matematika",
+    "topik": "Aljabar: SPL kontekstual",
+    "level": "prediksi",
+    "stimulus": "Harga 2 buku dan 3 pensil Rp34.000. Harga 1 buku dan 2 pensil Rp20.000.",
+    "stem": "Harga 1 buku adalah …",
+    "options": [
+     "Rp12.000",
+     "Rp6.000",
+     "Rp8.000",
+     "Rp10.000"
+    ],
+    "answer": [
+     2
+    ],
+    "pembahasan": "Dari persamaan: 2b+3p=34 dan b+2p=20 (ribu). Kalikan kedua dengan 2: 2b+4p=40, selisih p=6, lalu b=20−12=8. Jadi Rp8.000.",
+    "sumber_inspirasi": "Gaya GCSE (Inggris) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ipa-03",
+    "mapel": "Fisika",
+    "topik": "Kinematika",
+    "level": "prediksi",
+    "stimulus": "Sebuah mobil bergerak dengan kecepatan tetap 72 km/jam.",
+    "stem": "Kecepatan mobil dalam m/s adalah …",
+    "options": [
+     "15 m/s",
+     "20 m/s",
+     "25 m/s",
+     "36 m/s"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "72 km/jam = 72 × 1000/3600 = 20 m/s.",
+    "sumber_inspirasi": "Gaya GCSE (Inggris) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ipa-04",
+    "mapel": "Bahasa Inggris",
+    "topik": "Analytical exposition",
+    "level": "prediksi",
+    "stimulus": "School gardens should be part of every curriculum. Students who grow vegetables learn patience, basic science, and healthy eating habits at the same time.",
+    "stem": "The writer's main argument is that school gardens …",
+    "options": [
+     "offer several educational benefits",
+     "are expensive to maintain",
+     "should replace science lessons",
+     "only teach cooking"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Pembahasan: penulis menyebut kesabaran, sains dasar, dan kebiasaan makan sehat — beberapa manfaat pendidikan.",
+    "sumber_inspirasi": "Gaya SAT Reading (Amerika Serikat) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ipa-05",
+    "mapel": "Matematika",
+    "topik": "Barisan dan deret",
+    "level": "prediksi",
+    "stimulus": "Barisan geometri: 3, 6, 12, 24, …",
+    "stem": "Suku ke-8 barisan tersebut adalah …",
+    "options": [
+     "768",
+     "192",
+     "384",
+     "128"
+    ],
+    "answer": [
+     2
+    ],
+    "pembahasan": "Rasio 2; suku ke-8 = 3 × 2^7 = 3 × 128 = 384.",
+    "sumber_inspirasi": "Gaya GCSE (Inggris) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ipa-06",
+    "mapel": "Kimia",
+    "topik": "Stoikiometri",
+    "level": "prediksi",
+    "stimulus": "Reaksi: 2H₂ + O₂ → 2H₂O. Tersedia 4 mol H₂ dan oksigen berlebih.",
+    "stem": "Mol H₂O yang terbentuk adalah …",
+    "options": [
+     "4 mol",
+     "8 mol",
+     "6 mol",
+     "2 mol"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Perbandingan H₂ : H₂O = 2 : 2 = 1 : 1, jadi 4 mol H₂ menghasilkan 4 mol H₂O.",
+    "sumber_inspirasi": "Gaya GCSE (Inggris) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ipa-07",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Inferensi antarparagraf",
+    "level": "lebih-sulit",
+    "stimulus": "Paragraf 1 memaparkan meningkatnya sampah plastik di sungai. Paragraf 2 menjelaskan bank sampah warga yang mengubah plastik menjadi produk bernilai jual.",
+    "stem": "Hubungan kedua paragraf adalah …",
+    "options": [
+     "Paragraf 2 memberi contoh solusi atas masalah paragraf 1",
+     "Paragraf 2 membantah paragraf 1",
+     "Paragraf 1 adalah simpulan paragraf 2",
+     "Keduanya tidak berhubungan"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Paragraf 1 masalah, paragraf 2 solusi; hubungannya masalah–solusi.",
+    "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ipa-08",
+    "mapel": "Bahasa Inggris",
+    "topik": "Procedure text",
+    "level": "prediksi",
+    "stimulus": "To make the herbal drink, first boil two cups of water. Then add sliced ginger and simmer for ten minutes. Finally, strain the drink and add honey.",
+    "stem": "What should be done right after boiling the water?",
+    "options": [
+     "Drink it",
+     "Strain the drink",
+     "Add sliced ginger",
+     "Add honey"
+    ],
+    "answer": [
+     2
+    ],
+    "pembahasan": "Pembahasan: setelah air mendidih, langkah berikutnya 'add sliced ginger'.",
+    "sumber_inspirasi": "Gaya SAT Reading (Amerika Serikat) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ipa-09",
+    "mapel": "Biologi",
+    "topik": "Ekosistem dan data percobaan",
+    "level": "prediksi",
+    "stimulus": "Dalam percobaan, tanaman A diberi pupuk dan tumbuh 12 cm dalam sebulan; tanaman B tanpa pupuk tumbuh 7 cm. Cahaya dan air keduanya sama.",
+    "stem": "Kesimpulan percobaan yang tepat adalah …",
+    "options": [
+     "Cahaya tidak berpengaruh",
+     "Pupuk membantu pertumbuhan pada kondisi percobaan ini",
+     "Pupuk menghambat pertumbuhan",
+     "Tanaman B lebih sehat"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Satu-satunya perbedaan perlakuan adalah pupuk dan A tumbuh lebih tinggi, jadi pupuk membantu pertumbuhan dalam kondisi ini.",
+    "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ipa-10",
+    "mapel": "Matematika",
+    "topik": "Data dan peluang",
+    "level": "lebih-sulit",
+    "stimulus": "Sebuah dadu dan sekeping koin dilambungkan bersamaan.",
+    "stem": "Peluang muncul mata dadu genap dan sisi angka adalah …",
+    "options": [
+     "1/3",
+     "1/4",
+     "1/6",
+     "1/2"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "P(genap)=3/6=1/2; P(angka)=1/2; kejadian bebas, peluang bersama = 1/2 × 1/2 = 1/4.",
+    "sumber_inspirasi": "Gaya AMC (Amerika Serikat) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ipa-11",
+    "mapel": "Fisika",
+    "topik": "Dinamika: hukum Newton",
+    "level": "lebih-sulit",
+    "stimulus": "Benda bermassa 5 kg dipercepat 4 m/s² oleh gaya netto.",
+    "stem": "Besar gaya netto adalah …",
+    "options": [
+     "1,25 N",
+     "20 N",
+     "9 N",
+     "40 N"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "F = m × a = 5 × 4 = 20 N.",
+    "sumber_inspirasi": "Gaya GCSE (Inggris) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ipa-12",
+    "mapel": "Bahasa Inggris",
+    "topik": "Narrative text",
+    "level": "prediksi",
+    "stimulus": "Maya missed the last bus, so she walked home under the rain. Halfway there, an old neighbour offered her a ride, and she arrived home warm and grateful.",
+    "stem": "How did Maya finally get home?",
+    "options": [
+     "With a neighbour's help",
+     "On foot all the way",
+     "By bus",
+     "By taxi"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Pembahasan: tetangga menawarinya tumpangan, jadi ia pulang dengan bantuan tetangga.",
+    "sumber_inspirasi": "Gaya SAT Reading (Amerika Serikat) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ipa-13",
+    "mapel": "Kimia",
+    "topik": "Larutan dan asam-basa",
+    "level": "lebih-sulit",
+    "stimulus": "Larutan A memiliki pH 3 dan larutan B pH 6.",
+    "stem": "Pernyataan yang benar adalah …",
+    "options": [
+     "Keduanya netral",
+     "A lebih basa daripada B",
+     "B lebih asam daripada A",
+     "A lebih asam daripada B"
+    ],
+    "answer": [
+     3
+    ],
+    "pembahasan": "pH lebih kecil berarti lebih asam; pH 3 lebih asam daripada pH 6.",
+    "sumber_inspirasi": "Gaya GCSE (Inggris) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ipa-14",
+    "mapel": "Matematika",
+    "topik": "Trigonometri dasar",
+    "level": "prediksi",
+    "stimulus": "Segitiga siku-siku dengan sisi miring 10 cm dan sudut 30°; sisi di depan sudut 30° adalah …",
+    "stem": "",
+    "options": [
+     "5 cm",
+     "7,5 cm",
+     "5√3 cm",
+     "10√3 cm"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Sisi depan = hipotenusa × sin 30° = 10 × ½ = 5 cm.",
+    "sumber_inspirasi": "Gaya GCSE (Inggris) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ipa-15",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Evaluasi teks dan ketepatan bahasa",
+    "level": "lebih-sulit",
+    "stimulus": "Kalimat: 'Para siswa-siswa diharapkan mengumpulkan tugas tepat waktu.'",
+    "stem": "Perbaikan kalimat yang tepat adalah …",
+    "options": [
+     "Siswa-siswa para diharapkan mengumpulkan tugas tepat waktu.",
+     "Para siswa diharapkan mengumpulkan tugas tepat waktu.",
+     "Para siswa-siswa diharapkan kumpul tugas tepat waktu.",
+     "Diharapkan para siswa-siswa mengumpulkan tugasnya tepat waktu."
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "'Para' sudah menunjukkan jamak, jadi 'siswa' tidak perlu diulang.",
+    "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
+   }
+  ],
+  "sma-ips": [
+   {
+    "id": "int-ips-01",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Teks informasi jamak dan bagan",
+    "level": "prediksi",
+    "stimulus": "Tingkat pengangguran terbuka turun dari 5,8% (2023) menjadi 5,1% (2024), sementara jumlah pekerja informal naik. Ekonom menilai kualitas pekerjaan masih menjadi tantangan.",
+    "stem": "Kesimpulan yang paling tepat adalah …",
+    "options": [
+     "Pengangguran naik",
+     "Ekonom menolak data",
+     "Pengangguran turun tetapi kualitas pekerjaan masih tantangan",
+     "Semua pekerja sudah formal"
+    ],
+    "answer": [
+     2
+    ],
+    "pembahasan": "Data menunjukkan penurunan pengangguran disertai catatan kualitas pekerjaan.",
+    "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ips-02",
+    "mapel": "Matematika",
+    "topik": "Aljabar: program linear sederhana",
+    "level": "prediksi",
+    "stimulus": "Sebuah kios menjual x roti dan y minuman dengan x + y ≤ 50, x ≥ 0, y ≥ 0. Keuntungan tiap roti Rp2.000 dan tiap minuman Rp3.000.",
+    "stem": "Keuntungan maksimum tercapai bila kios menjual …",
+    "options": [
+     "50 minuman",
+     "25 roti dan 25 minuman",
+     "50 roti",
+     "0 roti dan 0 minuman"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Keuntungan per unit minuman lebih besar, jadi seluruh kapasitas 50 diisi minuman: keuntungan Rp150.000, terbesar.",
+    "sumber_inspirasi": "Gaya GCSE (Inggris) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ips-03",
+    "mapel": "Ekonomi",
+    "topik": "Pasar dan inflasi",
+    "level": "prediksi",
+    "stimulus": "Harga beras naik karena panen menurun, sementara permintaan tetap.",
+    "stem": "Kenaikan harga tersebut terutama disebabkan oleh …",
+    "options": [
+     "Kenaikan permintaan",
+     "Penurunan harga barang lain",
+     "Penurunan penawaran",
+     "Kenaikan upah"
+    ],
+    "answer": [
+     2
+    ],
+    "pembahasan": "Panen menurun berarti penawaran berkurang; dengan permintaan tetap, harga naik.",
+    "sumber_inspirasi": "Gaya A-level (Inggris) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ips-04",
+    "mapel": "Bahasa Inggris",
+    "topik": "Analytical exposition",
+    "level": "prediksi",
+    "stimulus": "Public libraries remain essential in the digital age. They provide free internet access, study space, and guidance for people who cannot afford private resources.",
+    "stem": "The text argues that public libraries …",
+    "options": [
+     "should charge high fees",
+     "still serve an important public role",
+     "only lend printed books",
+     "are no longer needed"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Pembahasan: teks menegaskan perpustakaan umum tetap penting karena akses dan ruang belajar gratis.",
+    "sumber_inspirasi": "Gaya SAT Reading (Amerika Serikat) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ips-05",
+    "mapel": "Matematika",
+    "topik": "Fungsi dan bunga",
+    "level": "prediksi",
+    "stimulus": "Tabungan Rp1.000.000 berbunga tunggal 6% per tahun.",
+    "stem": "Jumlah tabungan setelah 2 tahun adalah …",
+    "options": [
+     "Rp1.200.000",
+     "Rp1.060.000",
+     "Rp1.120.000",
+     "Rp1.123.600"
+    ],
+    "answer": [
+     2
+    ],
+    "pembahasan": "Bunga tunggal 2 tahun = 2 × 6% × 1.000.000 = 120.000; total Rp1.120.000.",
+    "sumber_inspirasi": "Gaya GCSE (Inggris) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ips-06",
+    "mapel": "Geografi",
+    "topik": "Peta dan skala",
+    "level": "prediksi",
+    "stimulus": "Jarak dua desa pada peta berskala 1 : 50.000 adalah 6 cm.",
+    "stem": "Jarak sebenarnya adalah …",
+    "options": [
+     "3 km",
+     "30 km",
+     "300 m",
+     "300 km"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "6 × 50.000 cm = 300.000 cm = 3 km.",
+    "sumber_inspirasi": "Gaya GCSE (Inggris) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ips-07",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Inferensi ide pokok",
+    "level": "lebih-sulit",
+    "stimulus": "Pasar tradisional mulai menerima pembayaran digital. Pedagang yang awalnya ragu kini merasakan antrean lebih cepat dan pencatatan penjualan lebih rapi.",
+    "stem": "Gagasan utama teks adalah …",
+    "options": [
+     "Pembayaran digital memberi manfaat bagi pedagang pasar",
+     "Pedagang menolak teknologi",
+     "Pencatatan manual lebih rapi",
+     "Antrean pasar selalu panjang"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Teks menekankan manfaat pembayaran digital yang dirasakan pedagang.",
+    "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ips-08",
+    "mapel": "Bahasa Inggris",
+    "topik": "Descriptive text",
+    "level": "prediksi",
+    "stimulus": "The old harbour town is famous for its colourful boats, narrow stone streets, and a lighthouse that has guided sailors for over a century.",
+    "stem": "Which feature is NOT mentioned in the text?",
+    "options": [
+     "A lighthouse",
+     "A modern shopping mall",
+     "Narrow stone streets",
+     "Colourful boats"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Pembahasan: mal modern tidak disebut; tiga pilihan lain ada dalam teks.",
+    "sumber_inspirasi": "Gaya SAT Reading (Amerika Serikat) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ips-09",
+    "mapel": "Sosiologi",
+    "topik": "Interaksi dan kelompok sosial",
+    "level": "prediksi",
+    "stimulus": "Kelompok arisan ibu-ibu RT bertemu rutin, saling membantu saat ada anggota sakit, dan memiliki aturan iuran bersama.",
+    "stem": "Kelompok tersebut contoh kelompok sosial karena …",
+    "options": [
+     "Beranggotakan orang asing",
+     "Anggotanya sangat banyak",
+     "Ada interaksi, tujuan, dan aturan bersama",
+     "Tidak pernah bertemu"
+    ],
+    "answer": [
+     2
+    ],
+    "pembahasan": "Ciri kelompok sosial: interaksi, tujuan bersama, dan norma/aturan.",
+    "sumber_inspirasi": "Gaya A-level (Inggris) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ips-10",
+    "mapel": "Matematika",
+    "topik": "Data dan peluang",
+    "level": "lebih-sulit",
+    "stimulus": "Dari 30 siswa, 18 menyukai musik, 15 menyukai olahraga, dan 8 menyukai keduanya.",
+    "stem": "Banyak siswa yang tidak menyukai keduanya adalah …",
+    "options": [
+     "5 siswa",
+     "8 siswa",
+     "13 siswa",
+     "7 siswa"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Yang menyukai minimal satu = 18 + 15 − 8 = 25; tidak keduanya = 30 − 25 = 5 siswa.",
+    "sumber_inspirasi": "Gaya AMC (Amerika Serikat) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ips-11",
+    "mapel": "Ekonomi",
+    "topik": "Akuntansi dasar",
+    "level": "lebih-sulit",
+    "stimulus": "Sebuah usaha memiliki aset Rp80 juta dan kewajiban Rp35 juta.",
+    "stem": "Modal pemilik usaha tersebut adalah …",
+    "options": [
+     "Rp80 juta",
+     "Rp45 juta",
+     "Rp115 juta",
+     "Rp35 juta"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Modal = aset − kewajiban = 80 − 35 = Rp45 juta.",
+    "sumber_inspirasi": "Gaya A-level (Inggris) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ips-12",
+    "mapel": "Bahasa Inggris",
+    "topik": "Recount text",
+    "level": "prediksi",
+    "stimulus": "Last holiday, our class visited a mangrove forest. We planted seedlings in the morning and interviewed local fishermen in the afternoon.",
+    "stem": "What did the class do in the afternoon?",
+    "options": [
+     "Interviewed fishermen",
+     "Went swimming",
+     "Planted seedlings",
+     "Built a boat"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Pembahasan: sore hari mereka mewawancarai nelayan setempat.",
+    "sumber_inspirasi": "Gaya SAT Reading (Amerika Serikat) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ips-13",
+    "mapel": "Sejarah",
+    "topik": "Analisis sumber sejarah",
+    "level": "lebih-sulit",
+    "stimulus": "Dua sumber tentang peristiwa yang sama berbeda angka korban. Sejarawan memeriksa asal-usul, waktu penulisan, dan kepentingan penulis kedua sumber.",
+    "stem": "Langkah sejarawan tersebut disebut …",
+    "options": [
+     "Interpretasi bebas",
+     "Kritik sumber",
+     "Pengabaian sumber",
+     "Historiografi fiksi"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Memeriksa keaslian dan kredibilitas sumber adalah kritik sumber (eksternal dan internal).",
+    "sumber_inspirasi": "Gaya A-level (Inggris) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ips-14",
+    "mapel": "Matematika",
+    "topik": "Geometri dan transformasi",
+    "level": "prediksi",
+    "stimulus": "Titik A(2,3) dicerminkan terhadap sumbu-x.",
+    "stem": "Bayangan titik A adalah …",
+    "options": [
+     "(2,-3)",
+     "(-2,3)",
+     "(-2,-3)",
+     "(3,2)"
+    ],
+    "answer": [
+     0
+    ],
+    "pembahasan": "Pencerminan terhadap sumbu-x mengubah tanda ordinat: (2,-3).",
+    "sumber_inspirasi": "Gaya GCSE (Inggris) — adaptasi orisinal"
+   },
+   {
+    "id": "int-ips-15",
+    "mapel": "Bahasa Indonesia",
+    "topik": "Evaluasi teks",
+    "level": "lebih-sulit",
+    "stimulus": "Judul berita: 'Harga Cabai Meroket, Ibu-Ibu Menjerit!' Isi berita hanya menyebut kenaikan Rp2.000 per kg di satu pasar.",
+    "stem": "Penilaian yang tepat terhadap judul adalah …",
+    "options": [
+     "Judul terlalu teknis",
+     "Judul berlebihan dibanding isi berita",
+     "Judul sesuai isi",
+     "Isi berita membuktikan judul"
+    ],
+    "answer": [
+     1
+    ],
+    "pembahasan": "Kenaikan kecil di satu pasar tidak sebanding dengan kata 'meroket' dan 'menjerit'; judul hiperbolis.",
+    "sumber_inspirasi": "Gaya PISA (OECD, internasional) — adaptasi orisinal"
+   }
+  ]
+ }
 }

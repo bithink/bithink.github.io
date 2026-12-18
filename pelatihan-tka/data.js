@@ -13798,6 +13798,13749 @@ window.PELATIHAN = {
     }
    ]
   },
+  "smp7": {
+   "nama": "Pelatihan TKA SMP Kelas 7",
+   "jenjang": "SMP Kelas 7",
+   "sessions": [
+    {
+     "id": "smp7-w01-materi",
+     "pekan": 1,
+     "tanggal": "2026-12-22",
+     "jenis": "materi",
+     "mapel": "Matematika",
+     "topik": "Bilangan bulat, rasional, dan rasio",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Bilangan (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai bilangan bulat, rasional, dan rasio dalam soal kontekstual berjenjang kelas 7.",
+     "materi": "<strong>Bilangan bulat, rasional, dan rasio</strong>. Kerjakan bertahap: pahami yang diketahui dan ditanya, modelkan ke kalimat matematika, hitung, lalu periksa kewajaran dan satuan.<br><em>Fondasi kelas 7: konsep dasar Fase D, stimulus 125-160 kata, soal satu-dua langkah.</em><br><em>Fokus kelas 7: fondasi Fase D menuju TKA kelas 9; stimulus lebih pendek dari format resmi.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Tulis langkah 1 (model), langkah 2 (hitung), langkah 3 (periksa) sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Perbandingan kelereng Bagas dan temannya adalah 6 : 5. Jumlah kelereng mereka 99. Kelereng Bagas ada … butir.",
+       "stimulus": "",
+       "options": [
+        "49 butir",
+        "64 butir",
+        "54 butir",
+        "59 butir"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Satu bagian = 99 : 11 = 9; bagian Bagas = 6 × 9 = 54.",
+       "level": "prediksi",
+       "topik": "Bilangan: rasio dan perbandingan",
+       "mapel": "Matematika",
+       "id": "smp7-w01-latihan-1"
+      },
+      {
+       "stem": "Perbandingan kelereng Nadia dan temannya adalah 4 : 2. Jumlah kelereng mereka 90. Kelereng Nadia ada … butir.",
+       "stimulus": "",
+       "options": [
+        "72 butir",
+        "60 butir",
+        "66 butir",
+        "54 butir"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Satu bagian = 90 : 6 = 15; bagian Nadia = 4 × 15 = 60.",
+       "level": "prediksi",
+       "topik": "Bilangan: rasio dan perbandingan",
+       "mapel": "Matematika",
+       "id": "smp7-w01-latihan-2"
+      },
+      {
+       "stem": "Hasil dari −8 + 12 × 9 adalah …",
+       "stimulus": "",
+       "options": [
+        "90",
+        "100",
+        "120",
+        "110"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Kerjakan kali dulu, perhatikan tanda negatif: hasilnya 100.",
+       "level": "prediksi",
+       "topik": "Bilangan: operasi bilangan bulat",
+       "mapel": "Matematika",
+       "id": "smp7-w01-latihan-3"
+      },
+      {
+       "stem": "Hasil dari −11 + 6 × 9 adalah …",
+       "stimulus": "",
+       "options": [
+        "39",
+        "51",
+        "47",
+        "43"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Kerjakan kali dulu, perhatikan tanda negatif: hasilnya 43.",
+       "level": "prediksi",
+       "topik": "Bilangan: operasi bilangan bulat",
+       "mapel": "Matematika",
+       "id": "smp7-w01-latihan-4"
+      },
+      {
+       "stem": "Estimasi terbaik untuk 6 × Rp40.000 adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp288.000",
+        "Rp264.000",
+        "Rp216.000",
+        "Rp240.000"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Rp40.000 ≈ Rp40.000; 6 × Rp40.000 = Rp240.000.",
+       "level": "lebih-sulit",
+       "topik": "Bilangan: estimasi",
+       "mapel": "Matematika",
+       "id": "smp7-w01-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w01-uji",
+     "pekan": 1,
+     "tanggal": "2026-12-28",
+     "jenis": "uji",
+     "mapel": "Matematika",
+     "topik": "Uji materi: Bilangan bulat, rasional, dan rasio",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Bilangan (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai bilangan bulat, rasional, dan rasio dalam soal kontekstual berjenjang kelas 7.",
+     "materi": "Uji materi pekan 1 (Matematika): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Perbandingan kelereng Bima dan temannya adalah 6 : 3. Jumlah kelereng mereka 81. Kelereng Bima ada … butir.",
+       "stimulus": "",
+       "options": [
+        "64 butir",
+        "49 butir",
+        "54 butir",
+        "59 butir"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Satu bagian = 81 : 9 = 9; bagian Bima = 6 × 9 = 54.",
+       "level": "prediksi",
+       "topik": "Bilangan: rasio dan perbandingan",
+       "mapel": "Matematika",
+       "id": "smp7-w01-uji-1"
+      },
+      {
+       "stem": "Perbandingan kelereng Dewi dan temannya adalah 5 : 7. Jumlah kelereng mereka 168. Kelereng Dewi ada … butir.",
+       "stimulus": "",
+       "options": [
+        "84 butir",
+        "77 butir",
+        "70 butir",
+        "63 butir"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Satu bagian = 168 : 12 = 14; bagian Dewi = 5 × 14 = 70.",
+       "level": "lebih-sulit",
+       "topik": "Bilangan: rasio dan perbandingan",
+       "mapel": "Matematika",
+       "id": "smp7-w01-uji-2"
+      },
+      {
+       "stem": "Perbandingan kelereng Laras dan temannya adalah 8 : 4. Jumlah kelereng mereka 96. Kelereng Laras ada … butir.",
+       "stimulus": "",
+       "options": [
+        "76 butir",
+        "58 butir",
+        "64 butir",
+        "70 butir"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Satu bagian = 96 : 12 = 8; bagian Laras = 8 × 8 = 64.",
+       "level": "prediksi",
+       "topik": "Bilangan: rasio dan perbandingan",
+       "mapel": "Matematika",
+       "id": "smp7-w01-uji-3"
+      },
+      {
+       "stem": "18 permen dan 20 cokelat dibagikan ke beberapa anak sama banyak tanpa sisa. Anak terbanyak yang dapat menerima adalah … anak.",
+       "stimulus": "",
+       "options": [
+        "1 anak",
+        "2 anak",
+        "4 anak",
+        "3 anak"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "FPB(18,20) = 2.",
+       "level": "prediksi",
+       "topik": "Bilangan: FPB terapan",
+       "mapel": "Matematika",
+       "id": "smp7-w01-uji-4"
+      },
+      {
+       "stem": "Perbandingan kelereng Laras dan temannya adalah 6 : 2. Jumlah kelereng mereka 104. Kelereng Laras ada … butir.",
+       "stimulus": "",
+       "options": [
+        "78 butir",
+        "94 butir",
+        "86 butir",
+        "70 butir"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Satu bagian = 104 : 8 = 13; bagian Laras = 6 × 13 = 78.",
+       "level": "prediksi",
+       "topik": "Bilangan: rasio dan perbandingan",
+       "mapel": "Matematika",
+       "id": "smp7-w01-uji-5"
+      },
+      {
+       "stem": "Lampu A berkedip tiap 20 detik dan lampu B tiap 18 detik. Keduanya berkedip bersama lagi setelah … detik.",
+       "stimulus": "",
+       "options": [
+        "180 detik",
+        "216 detik",
+        "198 detik",
+        "162 detik"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "KPK(20,18) = 180.",
+       "level": "lebih-sulit",
+       "topik": "Bilangan: KPK terapan",
+       "mapel": "Matematika",
+       "id": "smp7-w01-uji-6"
+      },
+      {
+       "stem": "Nilai dari 3^3 adalah …",
+       "stimulus": "",
+       "options": [
+        "33",
+        "24",
+        "27",
+        "30"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "3^3 berarti 3 dikalikan sebanyak 3 kali = 27.",
+       "level": "prediksi",
+       "topik": "Bilangan: bilangan berpangkat",
+       "mapel": "Matematika",
+       "id": "smp7-w01-uji-7"
+      },
+      {
+       "stem": "Hasil dari (−7 − 8) × 5 + 7 adalah …",
+       "stimulus": "",
+       "options": [
+        "-68",
+        "-75",
+        "-54",
+        "-61"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Kerjakan kali dulu, perhatikan tanda negatif: hasilnya -68.",
+       "level": "lebih-sulit",
+       "topik": "Bilangan: operasi bilangan bulat",
+       "mapel": "Matematika",
+       "id": "smp7-w01-uji-8"
+      },
+      {
+       "stem": "Estimasi terbaik untuk 14 × Rp20.000 adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp308.000",
+        "Rp336.000",
+        "Rp280.000",
+        "Rp252.000"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Rp20.000 ≈ Rp20.000; 14 × Rp20.000 = Rp280.000.",
+       "level": "prediksi",
+       "topik": "Bilangan: estimasi",
+       "mapel": "Matematika",
+       "id": "smp7-w01-uji-9"
+      },
+      {
+       "stem": "Estimasi terbaik untuk 12 × Rp39.000 adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp576.000",
+        "Rp432.000",
+        "Rp480.000",
+        "Rp528.000"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Rp39.000 ≈ Rp40.000; 12 × Rp40.000 = Rp480.000.",
+       "level": "prediksi",
+       "topik": "Bilangan: estimasi",
+       "mapel": "Matematika",
+       "id": "smp7-w01-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w02-materi",
+     "pekan": 2,
+     "tanggal": "2026-12-29",
+     "jenis": "materi",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Teks informasi: info tersurat dan ide pokok",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal teks informasi: info tersurat dan ide pokok dengan bukti dari teks.",
+     "materi": "<strong>Teks informasi: info tersurat dan ide pokok</strong>. Baca teks utuh dulu, tandai informasi penting, lalu jawab berdasarkan bukti teks — bukan pengetahuan luar. Pernyataan 'hampir benar' adalah jebakan khas soal kompleks.<br><em>Fondasi kelas 7: konsep dasar Fase D, stimulus 125-160 kata, soal satu-dua langkah.</em><br><em>Fokus kelas 7: fondasi Fase D menuju TKA kelas 9; stimulus lebih pendek dari format resmi.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Temukan kalimat bukti di teks sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Tujuan program sanggar tari daerah menurut teks adalah …",
+       "stimulus": "Program sanggar tari daerah diadakan setiap Sabtu di balai warga. Pada bulan pertama, peserta yang tercatat ada 54 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 77 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Dewi, salah seorang pengurus, program ini bertujuan melestarikan tarian tradisional di kalangan anak muda. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama.",
+       "options": [
+        "Mengisi waktu luang pengurus",
+        "Mencari keuntungan dari iuran peserta",
+        "Menggantikan kegiatan belajar di sekolah",
+        "Melestarikan tarian tradisional di kalangan anak muda"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Tujuan itu dinyatakan langsung oleh pengurus dalam teks.",
+       "level": "prediksi",
+       "topik": "Tekstual: tujuan program",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w02-latihan-1"
+      },
+      {
+       "stem": "Ide pokok teks tersebut adalah …",
+       "stimulus": "Program kelas literasi digital lansia diadakan setiap Minggu di aula sekolah. Pada bulan pertama, peserta yang tercatat ada 56 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 86 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Yoga, salah seorang pengurus, program ini bertujuan membantu lansia menggunakan layanan digital dengan aman. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "Cara membuat laporan kegiatan bulanan",
+        "Persaingan antarpeserta program",
+        "Sejarah berdirinya balai warga",
+        "Program kelas literasi digital lansia yang pesertanya terus bertambah"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Seluruh teks membahas program dan pertambahan pesertanya.",
+       "level": "prediksi",
+       "topik": "Inferensial: ide pokok",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w02-latihan-2"
+      },
+      {
+       "stem": "Ide pokok teks tersebut adalah …",
+       "stimulus": "Program sanggar tari daerah diadakan setiap Jumat di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 27 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 59 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Rani, salah seorang pengurus, program ini bertujuan melestarikan tarian tradisional di kalangan anak muda. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "Cara membuat laporan kegiatan bulanan",
+        "Persaingan antarpeserta program",
+        "Program sanggar tari daerah yang pesertanya terus bertambah",
+        "Sejarah berdirinya balai warga"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Seluruh teks membahas program dan pertambahan pesertanya.",
+       "level": "prediksi",
+       "topik": "Inferensial: ide pokok",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w02-latihan-3"
+      },
+      {
+       "stem": "Tujuan program perpustakaan keliling menurut teks adalah …",
+       "stimulus": "Program perpustakaan keliling diadakan setiap Jumat di aula sekolah. Pada bulan pertama, peserta yang tercatat ada 41 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 72 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Maya, salah seorang pengurus, program ini bertujuan mendekatkan buku kepada warga yang jauh dari perpustakaan. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya.",
+       "options": [
+        "Mencari keuntungan dari iuran peserta",
+        "Menggantikan kegiatan belajar di sekolah",
+        "Mengisi waktu luang pengurus",
+        "Mendekatkan buku kepada warga yang jauh dari perpustakaan"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Tujuan itu dinyatakan langsung oleh pengurus dalam teks.",
+       "level": "prediksi",
+       "topik": "Tekstual: tujuan program",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w02-latihan-4"
+      },
+      {
+       "stem": "Jumlah peserta pada bulan kedua adalah … orang.",
+       "stimulus": "Program bank sampah sekolah diadakan setiap Jumat di balai warga. Pada bulan pertama, peserta yang tercatat ada 66 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 88 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Dewi, salah seorang pengurus, program ini bertujuan mengurangi sampah plastik dan melatih memilah sampah. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu.",
+       "options": [
+        "79 orang",
+        "97 orang",
+        "106 orang",
+        "88 orang"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Teks menyebut peserta bulan kedua ada 88 orang.",
+       "level": "lebih-sulit",
+       "topik": "Tekstual: informasi tersurat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w02-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w02-uji",
+     "pekan": 2,
+     "tanggal": "2027-01-04",
+     "jenis": "uji",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Uji materi: Teks informasi: info tersurat dan ide pokok",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal teks informasi: info tersurat dan ide pokok dengan bukti dari teks.",
+     "materi": "Uji materi pekan 2 (Bahasa Indonesia): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Program posyandu remaja diadakan setiap hari …",
+       "stimulus": "Program posyandu remaja diadakan setiap Senin di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 45 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 55 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Bagas, salah seorang pengurus, program ini bertujuan memantau kesehatan dan gizi remaja sejak dini. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata.",
+       "options": [
+        "Rabu",
+        "Senin",
+        "Selasa",
+        "Kamis"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Teks menyebut program diadakan setiap Senin.",
+       "level": "prediksi",
+       "topik": "Tekstual: informasi tersurat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w02-uji-1"
+      },
+      {
+       "stem": "Perbandingan kelereng Bagas dan temannya adalah 6 : 5. Jumlah kelereng mereka 99. Kelereng Bagas ada … butir.",
+       "stimulus": "",
+       "options": [
+        "49 butir",
+        "64 butir",
+        "54 butir",
+        "59 butir"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Satu bagian = 99 : 11 = 9; bagian Bagas = 6 × 9 = 54.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Bilangan: rasio dan perbandingan",
+       "mapel": "Matematika",
+       "id": "smp7-w02-uji-2"
+      },
+      {
+       "stem": "Perbandingan kelereng Nadia dan temannya adalah 4 : 2. Jumlah kelereng mereka 90. Kelereng Nadia ada … butir.",
+       "stimulus": "",
+       "options": [
+        "72 butir",
+        "60 butir",
+        "66 butir",
+        "54 butir"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Satu bagian = 90 : 6 = 15; bagian Nadia = 4 × 15 = 60.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Bilangan: rasio dan perbandingan",
+       "mapel": "Matematika",
+       "id": "smp7-w02-uji-3"
+      },
+      {
+       "stem": "Jumlah peserta pada bulan kedua adalah … orang.",
+       "stimulus": "Program sanggar tari daerah diadakan setiap Sabtu di balai warga. Pada bulan pertama, peserta yang tercatat ada 48 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 65 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Dewi, salah seorang pengurus, program ini bertujuan melestarikan tarian tradisional di kalangan anak muda. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu.",
+       "options": [
+        "65 orang",
+        "77 orang",
+        "71 orang",
+        "59 orang"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Teks menyebut peserta bulan kedua ada 65 orang.",
+       "level": "prediksi",
+       "topik": "Tekstual: informasi tersurat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w02-uji-4"
+      },
+      {
+       "stem": "Jumlah peserta pada bulan kedua adalah … orang.",
+       "stimulus": "Program posyandu remaja diadakan setiap Minggu di aula sekolah. Pada bulan pertama, peserta yang tercatat ada 27 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 61 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Dewi, salah seorang pengurus, program ini bertujuan memantau kesehatan dan gizi remaja sejak dini. Kegiatan dimulai pukul 15.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "61 orang",
+        "67 orang",
+        "73 orang",
+        "55 orang"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Teks menyebut peserta bulan kedua ada 61 orang.",
+       "level": "prediksi",
+       "topik": "Tekstual: informasi tersurat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w02-uji-5"
+      },
+      {
+       "stem": "Tujuan program kebun hidroponik warga menurut teks adalah …",
+       "stimulus": "Program kebun hidroponik warga diadakan setiap Sabtu di taman kota. Pada bulan pertama, peserta yang tercatat ada 67 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 83 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Maya, salah seorang pengurus, program ini bertujuan menyediakan sayuran segar dengan lahan sempit. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari.",
+       "options": [
+        "Mengisi waktu luang pengurus",
+        "Mencari keuntungan dari iuran peserta",
+        "Menyediakan sayuran segar dengan lahan sempit",
+        "Menggantikan kegiatan belajar di sekolah"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Tujuan itu dinyatakan langsung oleh pengurus dalam teks.",
+       "level": "lebih-sulit",
+       "topik": "Tekstual: tujuan program",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w02-uji-6"
+      },
+      {
+       "stem": "Kenaikan jumlah peserta dari bulan pertama ke bulan kedua adalah … orang.",
+       "stimulus": "Program posyandu remaja diadakan setiap Jumat di balai warga. Pada bulan pertama, peserta yang tercatat ada 37 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 69 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Rizki, salah seorang pengurus, program ini bertujuan memantau kesehatan dan gizi remaja sejak dini. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu.",
+       "options": [
+        "32 orang",
+        "29 orang",
+        "35 orang",
+        "38 orang"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "69 − 37 = 32 orang.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: mengolah informasi teks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w02-uji-7"
+      },
+      {
+       "stem": "Program bank sampah sekolah diadakan setiap hari …",
+       "stimulus": "Program bank sampah sekolah diadakan setiap Rabu di taman kota. Pada bulan pertama, peserta yang tercatat ada 57 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 65 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Andi, salah seorang pengurus, program ini bertujuan mengurangi sampah plastik dan melatih memilah sampah. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata.",
+       "options": [
+        "Rabu",
+        "Selasa",
+        "Senin",
+        "Kamis"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Teks menyebut program diadakan setiap Rabu.",
+       "level": "lebih-sulit",
+       "topik": "Tekstual: informasi tersurat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w02-uji-8"
+      },
+      {
+       "stem": "Jumlah peserta pada bulan kedua adalah … orang.",
+       "stimulus": "Program sanggar tari daerah diadakan setiap Rabu di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 47 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 58 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Nadia, salah seorang pengurus, program ini bertujuan melestarikan tarian tradisional di kalangan anak muda. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus.",
+       "options": [
+        "70 orang",
+        "64 orang",
+        "58 orang",
+        "52 orang"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Teks menyebut peserta bulan kedua ada 58 orang.",
+       "level": "prediksi",
+       "topik": "Tekstual: informasi tersurat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w02-uji-9"
+      },
+      {
+       "stem": "Jumlah peserta pada bulan kedua adalah … orang.",
+       "stimulus": "Program sanggar tari daerah diadakan setiap Minggu di taman kota. Pada bulan pertama, peserta yang tercatat ada 22 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 40 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Yoga, salah seorang pengurus, program ini bertujuan melestarikan tarian tradisional di kalangan anak muda. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari.",
+       "options": [
+        "36 orang",
+        "44 orang",
+        "48 orang",
+        "40 orang"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Teks menyebut peserta bulan kedua ada 40 orang.",
+       "level": "prediksi",
+       "topik": "Tekstual: informasi tersurat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w02-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w03-materi",
+     "pekan": 3,
+     "tanggal": "2027-01-06",
+     "jenis": "materi",
+     "mapel": "Matematika",
+     "topik": "Bentuk aljabar dan PLSV/PtLSV",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Aljabar (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai bentuk aljabar dan plsv/ptlsv dalam soal kontekstual berjenjang kelas 7.",
+     "materi": "<strong>Bentuk aljabar dan PLSV/PtLSV</strong>. Kerjakan bertahap: pahami yang diketahui dan ditanya, modelkan ke kalimat matematika, hitung, lalu periksa kewajaran dan satuan.<br><em>Fondasi kelas 7: konsep dasar Fase D, stimulus 125-160 kata, soal satu-dua langkah.</em><br><em>Fokus kelas 7: fondasi Fase D menuju TKA kelas 9; stimulus lebih pendek dari format resmi.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Tulis langkah 1 (model), langkah 2 (hitung), langkah 3 (periksa) sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Jika x = 5, nilai 6x − 10 adalah …",
+       "stimulus": "",
+       "options": [
+        "20",
+        "18",
+        "24",
+        "22"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Substitusikan x = 5: hasilnya 20.",
+       "level": "prediksi",
+       "topik": "Aljabar: substitusi bentuk aljabar",
+       "mapel": "Matematika",
+       "id": "smp7-w03-latihan-1"
+      },
+      {
+       "stem": "Penyelesaian dari 2x + 19 = 33 adalah x = …",
+       "stimulus": "",
+       "options": [
+        "8",
+        "9",
+        "6",
+        "7"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "2x = 14; x = 7.",
+       "level": "prediksi",
+       "topik": "Aljabar: persamaan linear satu variabel",
+       "mapel": "Matematika",
+       "id": "smp7-w03-latihan-2"
+      },
+      {
+       "stem": "Penyelesaian dari 3x + 7 = 43 adalah x = …",
+       "stimulus": "",
+       "options": [
+        "11",
+        "12",
+        "14",
+        "13"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "3x = 36; x = 12.",
+       "level": "prediksi",
+       "topik": "Aljabar: persamaan linear satu variabel",
+       "mapel": "Matematika",
+       "id": "smp7-w03-latihan-3"
+      },
+      {
+       "stem": "Penyelesaian pertidaksamaan 3x − 10 > 30 adalah …",
+       "stimulus": "",
+       "options": [
+        "x > 40/3",
+        "x > 10",
+        "x ≥ 30",
+        "x < 10"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "3x > 40; x > 40/3.",
+       "level": "prediksi",
+       "topik": "Aljabar: pertidaksamaan linear",
+       "mapel": "Matematika",
+       "id": "smp7-w03-latihan-4"
+      },
+      {
+       "stem": "Umur Dewi 2 tahun lebih tua dari 12 kali umur adiknya. Jumlah umur mereka 27 tahun. Umur adik adalah … tahun.",
+       "stimulus": "",
+       "options": [
+        "6 tahun",
+        "4 tahun",
+        "5 tahun",
+        "7 tahun"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Misal adik = x, Dewi = 2x + 12; jumlah 3x + 12 = 27 sehingga x = 5.",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: PLSV kontekstual",
+       "mapel": "Matematika",
+       "id": "smp7-w03-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w03-uji",
+     "pekan": 3,
+     "tanggal": "2027-01-08",
+     "jenis": "uji",
+     "mapel": "Matematika",
+     "topik": "Uji materi: Bentuk aljabar dan PLSV/PtLSV",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Aljabar (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai bentuk aljabar dan plsv/ptlsv dalam soal kontekstual berjenjang kelas 7.",
+     "materi": "Uji materi pekan 3 (Matematika): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Umur Rizki 2 tahun lebih tua dari 8 kali umur adiknya. Jumlah umur mereka 32 tahun. Umur adik adalah … tahun.",
+       "stimulus": "",
+       "options": [
+        "7 tahun",
+        "9 tahun",
+        "8 tahun",
+        "10 tahun"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Misal adik = x, Rizki = 2x + 8; jumlah 3x + 8 = 32 sehingga x = 8.",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: PLSV kontekstual",
+       "mapel": "Matematika",
+       "id": "smp7-w03-uji-1"
+      },
+      {
+       "stem": "Penyelesaian pertidaksamaan 5x − 13 > 65 adalah …",
+       "stimulus": "",
+       "options": [
+        "x < 13",
+        "x ≥ 65",
+        "x > 13",
+        "x > 78/5"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "5x > 78; x > 78/5.",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: pertidaksamaan linear",
+       "mapel": "Matematika",
+       "id": "smp7-w03-uji-2"
+      },
+      {
+       "stem": "Tujuan program sanggar tari daerah menurut teks adalah …",
+       "stimulus": "Program sanggar tari daerah diadakan setiap Sabtu di balai warga. Pada bulan pertama, peserta yang tercatat ada 54 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 77 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Dewi, salah seorang pengurus, program ini bertujuan melestarikan tarian tradisional di kalangan anak muda. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama.",
+       "options": [
+        "Mengisi waktu luang pengurus",
+        "Mencari keuntungan dari iuran peserta",
+        "Menggantikan kegiatan belajar di sekolah",
+        "Melestarikan tarian tradisional di kalangan anak muda"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Tujuan itu dinyatakan langsung oleh pengurus dalam teks.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Tekstual: tujuan program",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w03-uji-3"
+      },
+      {
+       "stem": "Jika x = 4, nilai 8x² − 7x adalah …",
+       "stimulus": "",
+       "options": [
+        "110",
+        "90",
+        "120",
+        "100"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Substitusikan x = 4: hasilnya 100.",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: substitusi bentuk aljabar",
+       "mapel": "Matematika",
+       "id": "smp7-w03-uji-4"
+      },
+      {
+       "stem": "Bentuk paling sederhana dari 7x + 5 + 6x − 5 adalah …",
+       "stimulus": "",
+       "options": [
+        "13",
+        "42x",
+        "13x",
+        "13x + 10"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Gabungkan suku sejenis: 7x + 6x = 13x; 5 − 5 = 0.",
+       "level": "prediksi",
+       "topik": "Aljabar: operasi bentuk aljabar",
+       "mapel": "Matematika",
+       "id": "smp7-w03-uji-5"
+      },
+      {
+       "stem": "Penyelesaian dari 5x + 13 = 78 adalah x = …",
+       "stimulus": "",
+       "options": [
+        "12",
+        "14",
+        "13",
+        "15"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "5x = 65; x = 13.",
+       "level": "prediksi",
+       "topik": "Aljabar: persamaan linear satu variabel",
+       "mapel": "Matematika",
+       "id": "smp7-w03-uji-6"
+      },
+      {
+       "stem": "Ide pokok teks tersebut adalah …",
+       "stimulus": "Program kelas literasi digital lansia diadakan setiap Minggu di aula sekolah. Pada bulan pertama, peserta yang tercatat ada 56 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 86 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Yoga, salah seorang pengurus, program ini bertujuan membantu lansia menggunakan layanan digital dengan aman. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "Cara membuat laporan kegiatan bulanan",
+        "Persaingan antarpeserta program",
+        "Sejarah berdirinya balai warga",
+        "Program kelas literasi digital lansia yang pesertanya terus bertambah"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Seluruh teks membahas program dan pertambahan pesertanya.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Inferensial: ide pokok",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w03-uji-7"
+      },
+      {
+       "stem": "Jika x = 3, nilai 6x − 11 adalah …",
+       "stimulus": "",
+       "options": [
+        "9",
+        "7",
+        "6",
+        "8"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Substitusikan x = 3: hasilnya 7.",
+       "level": "prediksi",
+       "topik": "Aljabar: substitusi bentuk aljabar",
+       "mapel": "Matematika",
+       "id": "smp7-w03-uji-8"
+      },
+      {
+       "stem": "Barisan 6, 11, 16, 21, … Suku ke-10 barisan itu adalah …",
+       "stimulus": "",
+       "options": [
+        "56",
+        "61",
+        "46",
+        "51"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Beda tetap 5; suku ke-10 = 6 + 9 × 5 = 51.",
+       "level": "prediksi",
+       "topik": "Aljabar: pola dan barisan",
+       "mapel": "Matematika",
+       "id": "smp7-w03-uji-9"
+      },
+      {
+       "stem": "Barisan 4, 6, 8, 10, … Suku ke-9 barisan itu adalah …",
+       "stimulus": "",
+       "options": [
+        "18",
+        "22",
+        "24",
+        "20"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Beda tetap 2; suku ke-9 = 4 + 8 × 2 = 20.",
+       "level": "prediksi",
+       "topik": "Aljabar: pola dan barisan",
+       "mapel": "Matematika",
+       "id": "smp7-w03-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w04-materi",
+     "pekan": 4,
+     "tanggal": "2027-01-12",
+     "jenis": "materi",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Teks narasi/fabel: tokoh dan amanat",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal teks narasi/fabel: tokoh dan amanat dengan bukti dari teks.",
+     "materi": "<strong>Teks narasi/fabel: tokoh dan amanat</strong>. Baca teks utuh dulu, tandai informasi penting, lalu jawab berdasarkan bukti teks — bukan pengetahuan luar. Pernyataan 'hampir benar' adalah jebakan khas soal kompleks.<br><em>Fondasi kelas 7: konsep dasar Fase D, stimulus 125-160 kata, soal satu-dua langkah.</em><br><em>Fokus kelas 7: fondasi Fase D menuju TKA kelas 9; stimulus lebih pendek dari format resmi.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Temukan kalimat bukti di teks sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Peristiwa yang paling mungkin terjadi setelah cerita berakhir adalah …",
+       "stimulus": "Sinta dikenal sebagai siswa yang bertanggung jawab. Suatu hari, ia tidak sengaja memecahkan pot tanaman di depan kelas. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Sinta tidak larut dalam kekecewaan. Ia mengaku kepada guru dan mengganti pot itu dari uang sakunya. Maya, sahabatnya, ikut memberi semangat setiap kali Sinta mulai lelah. Usaha yang tekun itu akhirnya berbuah: guru menghargai kejujurannya dan teman-teman meneladaninya. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "Sahabatnya menjauhi tanpa alasan",
+        "Sinta berhenti berusaha selamanya",
+        "Sekolah melarang semua kegiatan siswa",
+        "Teman-teman meneladani sikap bertanggung jawab Sinta"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Keteladanan tokoh wajar diikuti teman-temannya.",
+       "level": "prediksi",
+       "topik": "Inferensial: prediksi lanjutan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w04-latihan-1"
+      },
+      {
+       "stem": "Sifat Bima yang paling menonjol dalam cerita adalah …",
+       "stimulus": "Bima dikenal sebagai siswa yang bertanggung jawab. Suatu hari, ia tidak sengaja memecahkan pot tanaman di depan kelas. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Bima tidak larut dalam kekecewaan. Ia mengaku kepada guru dan mengganti pot itu dari uang sakunya. Galih, sahabatnya, ikut memberi semangat setiap kali Bima mulai lelah. Usaha yang tekun itu akhirnya berbuah: guru menghargai kejujurannya dan teman-teman meneladaninya. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait.",
+       "options": [
+        "peduli",
+        "pantang menyerah",
+        "bertanggung jawab",
+        "jujur"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Tindakan Bima menghadapi masalah menunjukkan sifat bertanggung jawab.",
+       "level": "prediksi",
+       "topik": "Inferensial: tokoh dan sifat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w04-latihan-2"
+      },
+      {
+       "stem": "Peristiwa yang paling mungkin terjadi setelah cerita berakhir adalah …",
+       "stimulus": "Maya dikenal sebagai siswa yang peduli. Suatu hari, ia melihat temannya selalu menyendiri dan tampak murung. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Maya tidak larut dalam kekecewaan. Ia mengajak temannya bergabung dalam kelompok belajar dan mendengarkan ceritanya. Yoga, sahabatnya, ikut memberi semangat setiap kali Maya mulai lelah. Usaha yang tekun itu akhirnya berbuah: temannya kembali ceria dan berani tampil di depan kelas. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui.",
+       "options": [
+        "Sahabatnya menjauhi tanpa alasan",
+        "Maya berhenti berusaha selamanya",
+        "Sekolah melarang semua kegiatan siswa",
+        "Teman-teman meneladani sikap peduli Maya"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Keteladanan tokoh wajar diikuti teman-temannya.",
+       "level": "prediksi",
+       "topik": "Inferensial: prediksi lanjutan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w04-latihan-3"
+      },
+      {
+       "stem": "Sifat Andi yang paling menonjol dalam cerita adalah …",
+       "stimulus": "Andi dikenal sebagai siswa yang jujur. Suatu hari, ia menemukan dompet berisi uang di koridor sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Andi tidak larut dalam kekecewaan. Ia menyerahkan dompet itu kepada guru piket tanpa mengambil isinya. Sinta, sahabatnya, ikut memberi semangat setiap kali Andi mulai lelah. Usaha yang tekun itu akhirnya berbuah: pemilik dompet berterima kasih dan kejujurannya dipuji di upacara. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak.",
+       "options": [
+        "bertanggung jawab",
+        "pantang menyerah",
+        "jujur",
+        "peduli"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Tindakan Andi menghadapi masalah menunjukkan sifat jujur.",
+       "level": "prediksi",
+       "topik": "Inferensial: tokoh dan sifat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w04-latihan-4"
+      },
+      {
+       "stem": "Konflik yang dialami tokoh utama adalah …",
+       "stimulus": "Rizki dikenal sebagai siswa yang jujur. Suatu hari, ia menemukan dompet berisi uang di koridor sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Rizki tidak larut dalam kekecewaan. Ia menyerahkan dompet itu kepada guru piket tanpa mengambil isinya. Yoga, sahabatnya, ikut memberi semangat setiap kali Rizki mulai lelah. Usaha yang tekun itu akhirnya berbuah: pemilik dompet berterima kasih dan kejujurannya dipuji di upacara. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak.",
+       "options": [
+        "Kehilangan seluruh uang sakunya di pasar",
+        "Bertengkar hebat dengan sahabatnya",
+        "Dimarahi guru karena terlambat masuk kelas",
+        "Menemukan dompet berisi uang di koridor sekolah"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Konflik itu dinyatakan pada awal cerita.",
+       "level": "lebih-sulit",
+       "topik": "Tekstual: konflik cerita",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w04-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w04-uji",
+     "pekan": 4,
+     "tanggal": "2027-01-15",
+     "jenis": "uji",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Uji materi: Teks narasi/fabel: tokoh dan amanat",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal teks narasi/fabel: tokoh dan amanat dengan bukti dari teks.",
+     "materi": "Uji materi pekan 4 (Bahasa Indonesia): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Amanat cerita tersebut adalah …",
+       "stimulus": "Putri dikenal sebagai siswa yang jujur. Suatu hari, ia menemukan dompet berisi uang di koridor sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Putri tidak larut dalam kekecewaan. Ia menyerahkan dompet itu kepada guru piket tanpa mengambil isinya. Sinta, sahabatnya, ikut memberi semangat setiap kali Putri mulai lelah. Usaha yang tekun itu akhirnya berbuah: pemilik dompet berterima kasih dan kejujurannya dipuji di upacara. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama.",
+       "options": [
+        "Kita hendaknya bersikap jujur dalam menghadapi masalah",
+        "Kita boleh menyerah saat menghadapi kesulitan",
+        "Kita tidak memerlukan bantuan sahabat",
+        "Keberhasilan datang tanpa usaha"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Cerita meneladankan sikap jujur melalui tokoh Putri.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: amanat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w04-uji-1"
+      },
+      {
+       "stem": "Penyelesaian dari 2x + 19 = 33 adalah x = …",
+       "stimulus": "",
+       "options": [
+        "8",
+        "9",
+        "6",
+        "7"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "2x = 14; x = 7.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Aljabar: persamaan linear satu variabel",
+       "mapel": "Matematika",
+       "id": "smp7-w04-uji-2"
+      },
+      {
+       "stem": "Amanat cerita tersebut adalah …",
+       "stimulus": "Fajar dikenal sebagai siswa yang jujur. Suatu hari, ia menemukan dompet berisi uang di koridor sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Fajar tidak larut dalam kekecewaan. Ia menyerahkan dompet itu kepada guru piket tanpa mengambil isinya. Sinta, sahabatnya, ikut memberi semangat setiap kali Fajar mulai lelah. Usaha yang tekun itu akhirnya berbuah: pemilik dompet berterima kasih dan kejujurannya dipuji di upacara. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti.",
+       "options": [
+        "Keberhasilan datang tanpa usaha",
+        "Kita boleh menyerah saat menghadapi kesulitan",
+        "Kita hendaknya bersikap jujur dalam menghadapi masalah",
+        "Kita tidak memerlukan bantuan sahabat"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Cerita meneladankan sikap jujur melalui tokoh Fajar.",
+       "level": "prediksi",
+       "topik": "Inferensial: amanat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w04-uji-3"
+      },
+      {
+       "stem": "Peristiwa yang paling mungkin terjadi setelah cerita berakhir adalah …",
+       "stimulus": "Dimas dikenal sebagai siswa yang bertanggung jawab. Suatu hari, ia tidak sengaja memecahkan pot tanaman di depan kelas. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Dimas tidak larut dalam kekecewaan. Ia mengaku kepada guru dan mengganti pot itu dari uang sakunya. Fajar, sahabatnya, ikut memberi semangat setiap kali Dimas mulai lelah. Usaha yang tekun itu akhirnya berbuah: guru menghargai kejujurannya dan teman-teman meneladaninya. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya.",
+       "options": [
+        "Sekolah melarang semua kegiatan siswa",
+        "Sahabatnya menjauhi tanpa alasan",
+        "Teman-teman meneladani sikap bertanggung jawab Dimas",
+        "Dimas berhenti berusaha selamanya"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Keteladanan tokoh wajar diikuti teman-temannya.",
+       "level": "prediksi",
+       "topik": "Inferensial: prediksi lanjutan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w04-uji-4"
+      },
+      {
+       "stem": "Keberhasilan Dimas pada akhir cerita terutama disebabkan oleh …",
+       "stimulus": "Dimas dikenal sebagai siswa yang peduli. Suatu hari, ia melihat temannya selalu menyendiri dan tampak murung. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Dimas tidak larut dalam kekecewaan. Ia mengajak temannya bergabung dalam kelompok belajar dan mendengarkan ceritanya. Bima, sahabatnya, ikut memberi semangat setiap kali Dimas mulai lelah. Usaha yang tekun itu akhirnya berbuah: temannya kembali ceria dan berani tampil di depan kelas. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari.",
+       "options": [
+        "Sikap peduli dan usaha yang tekun",
+        "Bantuan orang yang tidak dikenal",
+        "Keputusan guru yang berubah tiba-tiba",
+        "Keberuntungan semata tanpa usaha"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Teks menunjukkan usaha tekun tokoh membuahkan hasil.",
+       "level": "prediksi",
+       "topik": "Inferensial: sebab-akibat peristiwa",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w04-uji-5"
+      },
+      {
+       "stem": "Keberhasilan Bagas pada akhir cerita terutama disebabkan oleh …",
+       "stimulus": "Bagas dikenal sebagai siswa yang bertanggung jawab. Suatu hari, ia tidak sengaja memecahkan pot tanaman di depan kelas. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Bagas tidak larut dalam kekecewaan. Ia mengaku kepada guru dan mengganti pot itu dari uang sakunya. Laras, sahabatnya, ikut memberi semangat setiap kali Bagas mulai lelah. Usaha yang tekun itu akhirnya berbuah: guru menghargai kejujurannya dan teman-teman meneladaninya. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya.",
+       "options": [
+        "Keputusan guru yang berubah tiba-tiba",
+        "Bantuan orang yang tidak dikenal",
+        "Keberuntungan semata tanpa usaha",
+        "Sikap bertanggung jawab dan usaha yang tekun"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Teks menunjukkan usaha tekun tokoh membuahkan hasil.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: sebab-akibat peristiwa",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w04-uji-6"
+      },
+      {
+       "stem": "Keberhasilan Fajar pada akhir cerita terutama disebabkan oleh …",
+       "stimulus": "Fajar dikenal sebagai siswa yang pantang menyerah. Suatu hari, ia gagal terpilih dalam seleksi tim olimpiade sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Fajar tidak larut dalam kekecewaan. Ia berlatih soal setiap sore dan meminta bimbingan guru. Yoga, sahabatnya, ikut memberi semangat setiap kali Fajar mulai lelah. Usaha yang tekun itu akhirnya berbuah: tahun berikutnya ia lolos seleksi dan mewakili sekolahnya. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya.",
+       "options": [
+        "Sikap pantang menyerah dan usaha yang tekun",
+        "Keputusan guru yang berubah tiba-tiba",
+        "Keberuntungan semata tanpa usaha",
+        "Bantuan orang yang tidak dikenal"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Teks menunjukkan usaha tekun tokoh membuahkan hasil.",
+       "level": "prediksi",
+       "topik": "Inferensial: sebab-akibat peristiwa",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w04-uji-7"
+      },
+      {
+       "stem": "Peristiwa yang paling mungkin terjadi setelah cerita berakhir adalah …",
+       "stimulus": "Intan dikenal sebagai siswa yang pantang menyerah. Suatu hari, ia gagal terpilih dalam seleksi tim olimpiade sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Intan tidak larut dalam kekecewaan. Ia berlatih soal setiap sore dan meminta bimbingan guru. Sinta, sahabatnya, ikut memberi semangat setiap kali Intan mulai lelah. Usaha yang tekun itu akhirnya berbuah: tahun berikutnya ia lolos seleksi dan mewakili sekolahnya. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak.",
+       "options": [
+        "Intan berhenti berusaha selamanya",
+        "Sahabatnya menjauhi tanpa alasan",
+        "Sekolah melarang semua kegiatan siswa",
+        "Teman-teman meneladani sikap pantang menyerah Intan"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Keteladanan tokoh wajar diikuti teman-temannya.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: prediksi lanjutan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w04-uji-8"
+      },
+      {
+       "stem": "Jika x = 5, nilai 6x − 10 adalah …",
+       "stimulus": "",
+       "options": [
+        "20",
+        "18",
+        "24",
+        "22"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Substitusikan x = 5: hasilnya 20.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Aljabar: substitusi bentuk aljabar",
+       "mapel": "Matematika",
+       "id": "smp7-w04-uji-9"
+      },
+      {
+       "stem": "Amanat cerita tersebut adalah …",
+       "stimulus": "Nadia dikenal sebagai siswa yang bertanggung jawab. Suatu hari, ia tidak sengaja memecahkan pot tanaman di depan kelas. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Nadia tidak larut dalam kekecewaan. Ia mengaku kepada guru dan mengganti pot itu dari uang sakunya. Bagas, sahabatnya, ikut memberi semangat setiap kali Nadia mulai lelah. Usaha yang tekun itu akhirnya berbuah: guru menghargai kejujurannya dan teman-teman meneladaninya. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang.",
+       "options": [
+        "Kita tidak memerlukan bantuan sahabat",
+        "Kita boleh menyerah saat menghadapi kesulitan",
+        "Kita hendaknya bersikap bertanggung jawab dalam menghadapi masalah",
+        "Keberhasilan datang tanpa usaha"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Cerita meneladankan sikap bertanggung jawab melalui tokoh Nadia.",
+       "level": "prediksi",
+       "topik": "Inferensial: amanat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w04-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w05-materi",
+     "pekan": 5,
+     "tanggal": "2027-01-19",
+     "jenis": "materi",
+     "mapel": "Matematika",
+     "topik": "Sudut dan bangun datar",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Geometri dan Pengukuran (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai sudut dan bangun datar dalam soal kontekstual berjenjang kelas 7.",
+     "materi": "<strong>Sudut dan bangun datar</strong>. Kerjakan bertahap: pahami yang diketahui dan ditanya, modelkan ke kalimat matematika, hitung, lalu periksa kewajaran dan satuan.<br><em>Fondasi kelas 7: konsep dasar Fase D, stimulus 125-160 kata, soal satu-dua langkah.</em><br><em>Fokus kelas 7: fondasi Fase D menuju TKA kelas 9; stimulus lebih pendek dari format resmi.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Tulis langkah 1 (model), langkah 2 (hitung), langkah 3 (periksa) sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Foto berukuran 9 cm × 12 cm diperkecil sebangun dengan lebar menjadi 3 cm. Tinggi foto setelah diperkecil adalah … cm.",
+       "stimulus": "",
+       "options": [
+        "5 cm",
+        "6 cm",
+        "3 cm",
+        "4 cm"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Perbandingan lebar 9:3 = 3:1; tinggi 12 : 3 = 4.",
+       "level": "prediksi",
+       "topik": "Geometri: kesebangunan",
+       "mapel": "Matematika",
+       "id": "smp7-w05-latihan-1"
+      },
+      {
+       "stem": "Segitiga memiliki sudut 70° dan 45°. Sudut ketiga adalah …°.",
+       "stimulus": "",
+       "options": [
+        "59 °",
+        "65 °",
+        "71 °",
+        "77 °"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Jumlah sudut segitiga 180°; 180 − 70 − 45 = 65.",
+       "level": "prediksi",
+       "topik": "Geometri: sudut segitiga",
+       "mapel": "Matematika",
+       "id": "smp7-w05-latihan-2"
+      },
+      {
+       "stem": "Dua segitiga kongruen. Pernyataan yang benar adalah …",
+       "stimulus": "",
+       "options": [
+        "Hanya luasnya yang sama",
+        "Kelilingnya pasti berbeda",
+        "Sisi dan sudut yang bersesuaian sama besar",
+        "Sudutnya sama tetapi sisinya selalu berbeda"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Kongruen berarti bentuk dan ukuran sama persis.",
+       "level": "prediksi",
+       "topik": "Geometri: kekongruenan",
+       "mapel": "Matematika",
+       "id": "smp7-w05-latihan-3"
+      },
+      {
+       "stem": "Segitiga siku-siku dengan sisi tegak 3 cm dan 4 cm. Panjang sisi miringnya adalah … cm.",
+       "stimulus": "",
+       "options": [
+        "7 cm",
+        "4 cm",
+        "5 cm",
+        "6 cm"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "√(3² + 4²) = √25 = 5.",
+       "level": "prediksi",
+       "topik": "Geometri: Teorema Pythagoras",
+       "mapel": "Matematika",
+       "id": "smp7-w05-latihan-4"
+      },
+      {
+       "stem": "Segitiga memiliki sudut 30° dan 80°. Sudut ketiga adalah …°.",
+       "stimulus": "",
+       "options": [
+        "77 °",
+        "63 °",
+        "84 °",
+        "70 °"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Jumlah sudut segitiga 180°; 180 − 30 − 80 = 70.",
+       "level": "lebih-sulit",
+       "topik": "Geometri: sudut segitiga",
+       "mapel": "Matematika",
+       "id": "smp7-w05-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w05-uji",
+     "pekan": 5,
+     "tanggal": "2027-01-22",
+     "jenis": "uji",
+     "mapel": "Matematika",
+     "topik": "Uji materi: Sudut dan bangun datar",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Geometri dan Pengukuran (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai sudut dan bangun datar dalam soal kontekstual berjenjang kelas 7.",
+     "materi": "Uji materi pekan 5 (Matematika): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Segitiga memiliki sudut 45° dan 70°. Sudut ketiga adalah …°.",
+       "stimulus": "",
+       "options": [
+        "65 °",
+        "71 °",
+        "77 °",
+        "59 °"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Jumlah sudut segitiga 180°; 180 − 45 − 70 = 65.",
+       "level": "prediksi",
+       "topik": "Geometri: sudut segitiga",
+       "mapel": "Matematika",
+       "id": "smp7-w05-uji-1"
+      },
+      {
+       "stem": "Dua sudut saling berpelurus. Salah satu sudutnya 70°. Besar sudut lainnya adalah …°.",
+       "stimulus": "",
+       "options": [
+        "121 °",
+        "110 °",
+        "99 °",
+        "132 °"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Berpelurus jumlahnya 180°; 180 − 70 = 110.",
+       "level": "prediksi",
+       "topik": "Geometri: hubungan antarsudut",
+       "mapel": "Matematika",
+       "id": "smp7-w05-uji-2"
+      },
+      {
+       "stem": "Foto berukuran 6 cm × 8 cm diperkecil sebangun dengan lebar menjadi 3 cm. Tinggi foto setelah diperkecil adalah … cm.",
+       "stimulus": "",
+       "options": [
+        "4 cm",
+        "3 cm",
+        "6 cm",
+        "5 cm"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Perbandingan lebar 6:3 = 2:1; tinggi 8 : 2 = 4.",
+       "level": "prediksi",
+       "topik": "Geometri: kesebangunan",
+       "mapel": "Matematika",
+       "id": "smp7-w05-uji-3"
+      },
+      {
+       "stem": "Sifat Bima yang paling menonjol dalam cerita adalah …",
+       "stimulus": "Bima dikenal sebagai siswa yang bertanggung jawab. Suatu hari, ia tidak sengaja memecahkan pot tanaman di depan kelas. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Bima tidak larut dalam kekecewaan. Ia mengaku kepada guru dan mengganti pot itu dari uang sakunya. Galih, sahabatnya, ikut memberi semangat setiap kali Bima mulai lelah. Usaha yang tekun itu akhirnya berbuah: guru menghargai kejujurannya dan teman-teman meneladaninya. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait.",
+       "options": [
+        "peduli",
+        "pantang menyerah",
+        "bertanggung jawab",
+        "jujur"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Tindakan Bima menghadapi masalah menunjukkan sifat bertanggung jawab.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Inferensial: tokoh dan sifat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w05-uji-4"
+      },
+      {
+       "stem": "Segitiga memiliki sudut 40° dan 50°. Sudut ketiga adalah …°.",
+       "stimulus": "",
+       "options": [
+        "81 °",
+        "108 °",
+        "90 °",
+        "99 °"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Jumlah sudut segitiga 180°; 180 − 40 − 50 = 90.",
+       "level": "lebih-sulit",
+       "topik": "Geometri: sudut segitiga",
+       "mapel": "Matematika",
+       "id": "smp7-w05-uji-5"
+      },
+      {
+       "stem": "Peristiwa yang paling mungkin terjadi setelah cerita berakhir adalah …",
+       "stimulus": "Sinta dikenal sebagai siswa yang bertanggung jawab. Suatu hari, ia tidak sengaja memecahkan pot tanaman di depan kelas. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Sinta tidak larut dalam kekecewaan. Ia mengaku kepada guru dan mengganti pot itu dari uang sakunya. Maya, sahabatnya, ikut memberi semangat setiap kali Sinta mulai lelah. Usaha yang tekun itu akhirnya berbuah: guru menghargai kejujurannya dan teman-teman meneladaninya. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "Sahabatnya menjauhi tanpa alasan",
+        "Sinta berhenti berusaha selamanya",
+        "Sekolah melarang semua kegiatan siswa",
+        "Teman-teman meneladani sikap bertanggung jawab Sinta"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Keteladanan tokoh wajar diikuti teman-temannya.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Inferensial: prediksi lanjutan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w05-uji-6"
+      },
+      {
+       "stem": "Tangga sepanjang 10 m bersandar pada dinding. Kaki tangga 6 m dari dinding. Tinggi ujung tangga pada dinding adalah … m.",
+       "stimulus": "",
+       "options": [
+        "10 m",
+        "7 m",
+        "8 m",
+        "9 m"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "√(10² − 6²) = √64 = 8.",
+       "level": "lebih-sulit",
+       "topik": "Geometri: Pythagoras terapan",
+       "mapel": "Matematika",
+       "id": "smp7-w05-uji-7"
+      },
+      {
+       "stem": "Segitiga memiliki sudut 80° dan 30°. Sudut ketiga adalah …°.",
+       "stimulus": "",
+       "options": [
+        "84 °",
+        "70 °",
+        "63 °",
+        "77 °"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Jumlah sudut segitiga 180°; 180 − 80 − 30 = 70.",
+       "level": "lebih-sulit",
+       "topik": "Geometri: sudut segitiga",
+       "mapel": "Matematika",
+       "id": "smp7-w05-uji-8"
+      },
+      {
+       "stem": "Dua sudut saling berpelurus. Salah satu sudutnya 55°. Besar sudut lainnya adalah …°.",
+       "stimulus": "",
+       "options": [
+        "149 °",
+        "125 °",
+        "113 °",
+        "137 °"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Berpelurus jumlahnya 180°; 180 − 55 = 125.",
+       "level": "prediksi",
+       "topik": "Geometri: hubungan antarsudut",
+       "mapel": "Matematika",
+       "id": "smp7-w05-uji-9"
+      },
+      {
+       "stem": "Segitiga memiliki sudut 70° dan 60°. Sudut ketiga adalah …°.",
+       "stimulus": "",
+       "options": [
+        "60 °",
+        "50 °",
+        "55 °",
+        "45 °"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Jumlah sudut segitiga 180°; 180 − 70 − 60 = 50.",
+       "level": "prediksi",
+       "topik": "Geometri: sudut segitiga",
+       "mapel": "Matematika",
+       "id": "smp7-w05-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w06-materi",
+     "pekan": 6,
+     "tanggal": "2027-01-26",
+     "jenis": "materi",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Kosakata konteks dan istilah sederhana",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal kosakata konteks dan istilah sederhana dengan bukti dari teks.",
+     "materi": "<strong>Kosakata konteks dan istilah sederhana</strong>. Baca teks utuh dulu, tandai informasi penting, lalu jawab berdasarkan bukti teks — bukan pengetahuan luar. Pernyataan 'hampir benar' adalah jebakan khas soal kompleks.<br><em>Fondasi kelas 7: konsep dasar Fase D, stimulus 125-160 kata, soal satu-dua langkah.</em><br><em>Fokus kelas 7: fondasi Fase D menuju TKA kelas 9; stimulus lebih pendek dari format resmi.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Temukan kalimat bukti di teks sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Makna 'buah bibir' dalam kalimat 'Kemenangannya menjadi buah bibir' adalah …",
+       "stimulus": "",
+       "options": [
+        "bibir yang merah",
+        "bahan pembicaraan banyak orang",
+        "ucapan yang manis",
+        "buah yang dimakan"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "'Buah bibir' berarti bahan pembicaraan.",
+       "level": "prediksi",
+       "topik": "Inferensial: makna kias dan ungkapan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w06-latihan-1"
+      },
+      {
+       "stem": "Kata 'apresiasi' berarti …",
+       "stimulus": "",
+       "options": [
+        "peniruan karya orang lain",
+        "penjualan karya seni",
+        "penghargaan atau penilaian positif terhadap karya/seseorang",
+        "kritik tajam terhadap karya"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Apresiasi adalah penghargaan/penilaian positif terhadap sesuatu.",
+       "level": "prediksi",
+       "topik": "Tekstual: istilah berbagai bidang",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w06-latihan-2"
+      },
+      {
+       "stem": "Istilah 'vaksinasi' dalam teks kesehatan berarti …",
+       "stimulus": "",
+       "options": [
+        "pemberian vaksin untuk membentuk kekebalan tubuh",
+        "pemberian vitamin setiap hari",
+        "pemeriksaan darah di laboratorium",
+        "pengobatan penyakit dengan operasi"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Vaksinasi adalah pemberian vaksin agar tubuh memiliki kekebalan terhadap penyakit.",
+       "level": "prediksi",
+       "topik": "Tekstual: istilah berbagai bidang",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w06-latihan-3"
+      },
+      {
+       "stem": "Makna kias 'api semangat' adalah …",
+       "stimulus": "",
+       "options": [
+        "cahaya lampu semangat",
+        "kemarahan yang meledak",
+        "semangat yang membara/kuat",
+        "api yang menyala besar"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "'Api' di sini menggambarkan semangat yang kuat membara.",
+       "level": "prediksi",
+       "topik": "Inferensial: makna kias dan ungkapan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w06-latihan-4"
+      },
+      {
+       "stem": "Kata 'digitalisasi' berarti …",
+       "stimulus": "",
+       "options": [
+        "penambahan jumlah komputer di kantor",
+        "pengubahan proses/layanan menjadi berbasis teknologi digital",
+        "penghapusan semua dokumen kertas",
+        "pembuatan akun media sosial"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Digitalisasi adalah peralihan cara kerja menjadi berbasis teknologi digital.",
+       "level": "lebih-sulit",
+       "topik": "Tekstual: istilah berbagai bidang",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w06-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w06-uji",
+     "pekan": 6,
+     "tanggal": "2027-01-29",
+     "jenis": "uji",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Uji materi: Kosakata konteks dan istilah sederhana",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal kosakata konteks dan istilah sederhana dengan bukti dari teks.",
+     "materi": "Uji materi pekan 6 (Bahasa Indonesia): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Ungkapan 'memeras keringat' berarti …",
+       "stimulus": "",
+       "options": [
+        "mengeluarkan keringat dengan diperas",
+        "berolahraga sampai lelah",
+        "bekerja keras",
+        "meminta upah lebih"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "'Memeras keringat' berarti bekerja dengan sangat keras.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: makna kias dan ungkapan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w06-uji-1"
+      },
+      {
+       "stem": "Foto berukuran 9 cm × 12 cm diperkecil sebangun dengan lebar menjadi 3 cm. Tinggi foto setelah diperkecil adalah … cm.",
+       "stimulus": "",
+       "options": [
+        "5 cm",
+        "6 cm",
+        "3 cm",
+        "4 cm"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Perbandingan lebar 9:3 = 3:1; tinggi 12 : 3 = 4.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Geometri: kesebangunan",
+       "mapel": "Matematika",
+       "id": "smp7-w06-uji-2"
+      },
+      {
+       "stem": "Ungkapan 'besar kepala' berarti …",
+       "stimulus": "",
+       "options": [
+        "pemimpin kelompok",
+        "kepalanya besar",
+        "sombong",
+        "pandai berpikir"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "'Besar kepala' berarti sombong atau merasa paling hebat.",
+       "level": "prediksi",
+       "topik": "Inferensial: makna kias dan ungkapan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w06-uji-3"
+      },
+      {
+       "stem": "Istilah 'habitat' berarti …",
+       "stimulus": "",
+       "options": [
+        "tempat hidup alami makhluk hidup",
+        "musim berkembang biak hewan",
+        "kelompok hewan sejenis",
+        "makanan utama hewan"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Habitat adalah lingkungan tempat makhluk hidup tinggal secara alami.",
+       "level": "lebih-sulit",
+       "topik": "Tekstual: istilah berbagai bidang",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w06-uji-4"
+      },
+      {
+       "stem": "Istilah 'inflasi' dalam teks ekonomi berarti …",
+       "stimulus": "",
+       "options": [
+        "naiknya nilai tukar mata uang",
+        "bertambahnya lapangan kerja",
+        "penurunan jumlah penduduk",
+        "kenaikan harga barang secara umum"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Inflasi adalah kenaikan harga barang dan jasa secara umum dan terus-menerus.",
+       "level": "prediksi",
+       "topik": "Tekstual: istilah berbagai bidang",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w06-uji-5"
+      },
+      {
+       "stem": "Segitiga memiliki sudut 70° dan 45°. Sudut ketiga adalah …°.",
+       "stimulus": "",
+       "options": [
+        "59 °",
+        "65 °",
+        "71 °",
+        "77 °"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Jumlah sudut segitiga 180°; 180 − 70 − 45 = 65.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Geometri: sudut segitiga",
+       "mapel": "Matematika",
+       "id": "smp7-w06-uji-6"
+      },
+      {
+       "stem": "Ungkapan 'turun tangan' berarti …",
+       "stimulus": "",
+       "options": [
+        "ikut bertindak langsung menangani",
+        "meminta bantuan orang lain",
+        "menyerah pada keadaan",
+        "tangannya turun ke bawah"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "'Turun tangan' berarti ikut campur bertindak langsung.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: makna kias dan ungkapan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w06-uji-7"
+      },
+      {
+       "stem": "Istilah 'daur ulang' berarti …",
+       "stimulus": "",
+       "options": [
+        "membakar sampah plastik",
+        "membuang sampah ke tempatnya",
+        "mengolah kembali barang bekas menjadi barang berguna",
+        "menimbun sampah di tanah"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Daur ulang adalah mengolah kembali limbah/barang bekas agar dapat digunakan lagi.",
+       "level": "prediksi",
+       "topik": "Tekstual: istilah berbagai bidang",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w06-uji-8"
+      },
+      {
+       "stem": "Kata 'evakuasi' berarti …",
+       "stimulus": "",
+       "options": [
+        "pembangunan tempat pengungsian baru",
+        "pemeriksaan kesehatan warga",
+        "pemindahan penduduk dari daerah berbahaya ke tempat aman",
+        "pembagian bantuan makanan"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Evakuasi adalah pemindahan orang dari tempat berbahaya ke tempat yang aman.",
+       "level": "prediksi",
+       "topik": "Tekstual: istilah berbagai bidang",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w06-uji-9"
+      },
+      {
+       "stem": "Makna ungkapan 'tulang punggung keluarga' adalah …",
+       "stimulus": "",
+       "options": [
+        "tulang belakang manusia",
+        "orang yang menjadi penopang utama nafkah keluarga",
+        "anak tertua dalam keluarga",
+        "kepala keluarga yang galak"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "'Tulang punggung' bermakna kias penopang utama.",
+       "level": "prediksi",
+       "topik": "Inferensial: makna kias dan ungkapan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w06-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w07-materi",
+     "pekan": 7,
+     "tanggal": "2027-02-02",
+     "jenis": "materi",
+     "mapel": "Matematika",
+     "topik": "Data sederhana: tabel dan diagram",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Data dan Peluang (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai data sederhana: tabel dan diagram dalam soal kontekstual berjenjang kelas 7.",
+     "materi": "<strong>Data sederhana: tabel dan diagram</strong>. Kerjakan bertahap: pahami yang diketahui dan ditanya, modelkan ke kalimat matematika, hitung, lalu periksa kewajaran dan satuan.<br><em>Fondasi kelas 7: konsep dasar Fase D, stimulus 125-160 kata, soal satu-dua langkah.</em><br><em>Fokus kelas 7: fondasi Fase D menuju TKA kelas 9; stimulus lebih pendek dari format resmi.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Tulis langkah 1 (model), langkah 2 (hitung), langkah 3 (periksa) sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Modus nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 5, 6, 9, 9, 9.",
+       "options": [
+        "11",
+        "8",
+        "9",
+        "10"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Nilai 9 muncul paling sering.",
+       "level": "prediksi",
+       "topik": "Data: modus",
+       "mapel": "Matematika",
+       "id": "smp7-w07-latihan-1"
+      },
+      {
+       "stem": "Modus nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 5, 5, 5, 9, 10.",
+       "options": [
+        "6",
+        "7",
+        "5",
+        "4"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Nilai 5 muncul paling sering.",
+       "level": "prediksi",
+       "topik": "Data: modus",
+       "mapel": "Matematika",
+       "id": "smp7-w07-latihan-2"
+      },
+      {
+       "stem": "Pengunjung perpustakaan terbanyak terjadi pada hari …",
+       "stimulus": "Pengunjung perpustakaan:\nSenin: 44 siswa\nSelasa: 28 siswa\nRabu: 10 siswa\nKamis: 33 siswa\nJumat: 28 siswa",
+       "options": [
+        "Selasa",
+        "Rabu",
+        "Senin",
+        "Kamis"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Nilai terbesar 44 siswa pada hari Senin.",
+       "level": "prediksi",
+       "topik": "Data: membaca diagram/tabel",
+       "mapel": "Matematika",
+       "id": "smp7-w07-latihan-3"
+      },
+      {
+       "stem": "Rata-rata (mean) nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 6, 7, 7, 8, 9.",
+       "options": [
+        "7",
+        "32/5",
+        "37/5",
+        "42/5"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Jumlah 37 : 5 = 37/5.",
+       "level": "prediksi",
+       "topik": "Data: mean",
+       "mapel": "Matematika",
+       "id": "smp7-w07-latihan-4"
+      },
+      {
+       "stem": "Rata-rata (mean) nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 4, 8, 10, 10, 10.",
+       "options": [
+        "47/5",
+        "10",
+        "42/5",
+        "37/5"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Jumlah 42 : 5 = 42/5.",
+       "level": "lebih-sulit",
+       "topik": "Data: mean",
+       "mapel": "Matematika",
+       "id": "smp7-w07-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w07-uji",
+     "pekan": 7,
+     "tanggal": "2027-02-04",
+     "jenis": "uji",
+     "mapel": "Matematika",
+     "topik": "Uji materi: Data sederhana: tabel dan diagram",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Data dan Peluang (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai data sederhana: tabel dan diagram dalam soal kontekstual berjenjang kelas 7.",
+     "materi": "Uji materi pekan 7 (Matematika): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Rata-rata (mean) nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 4, 5, 6, 7, 9.",
+       "options": [
+        "36/5",
+        "6",
+        "26/5",
+        "31/5"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Jumlah 31 : 5 = 31/5.",
+       "level": "prediksi",
+       "topik": "Data: mean",
+       "mapel": "Matematika",
+       "id": "smp7-w07-uji-1"
+      },
+      {
+       "stem": "Makna 'buah bibir' dalam kalimat 'Kemenangannya menjadi buah bibir' adalah …",
+       "stimulus": "",
+       "options": [
+        "bibir yang merah",
+        "bahan pembicaraan banyak orang",
+        "ucapan yang manis",
+        "buah yang dimakan"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "'Buah bibir' berarti bahan pembicaraan.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Inferensial: makna kias dan ungkapan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w07-uji-2"
+      },
+      {
+       "stem": "Median nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 5, 7, 8, 10, 10.",
+       "options": [
+        "9",
+        "8",
+        "10",
+        "7"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Data terurut [5, 7, 8, 10, 10]; nilai tengahnya 8.",
+       "level": "lebih-sulit",
+       "topik": "Data: median",
+       "mapel": "Matematika",
+       "id": "smp7-w07-uji-3"
+      },
+      {
+       "stem": "Rata-rata lima siswa adalah 8. Nilai siswa kelima adalah …",
+       "stimulus": "Nilai empat siswa: 7, 6, 8, 9.",
+       "options": [
+        "11",
+        "12",
+        "10",
+        "9"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Jumlah lima siswa = 8 × 5 = 40; nilai kelima = 40 − 30 = 10.",
+       "level": "prediksi",
+       "topik": "Data: mean nilai yang hilang",
+       "mapel": "Matematika",
+       "id": "smp7-w07-uji-4"
+      },
+      {
+       "stem": "Kata 'apresiasi' berarti …",
+       "stimulus": "",
+       "options": [
+        "peniruan karya orang lain",
+        "penjualan karya seni",
+        "penghargaan atau penilaian positif terhadap karya/seseorang",
+        "kritik tajam terhadap karya"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Apresiasi adalah penghargaan/penilaian positif terhadap sesuatu.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Tekstual: istilah berbagai bidang",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w07-uji-5"
+      },
+      {
+       "stem": "Median nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 8, 8, 9, 9, 10.",
+       "options": [
+        "9",
+        "10",
+        "11",
+        "8"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Data terurut [8, 8, 9, 9, 10]; nilai tengahnya 9.",
+       "level": "prediksi",
+       "topik": "Data: median",
+       "mapel": "Matematika",
+       "id": "smp7-w07-uji-6"
+      },
+      {
+       "stem": "Pengunjung perpustakaan terbanyak terjadi pada hari …",
+       "stimulus": "Pengunjung perpustakaan:\nSenin: 44 siswa\nSelasa: 26 siswa\nRabu: 42 siswa\nKamis: 19 siswa\nJumat: 32 siswa",
+       "options": [
+        "Kamis",
+        "Senin",
+        "Rabu",
+        "Selasa"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Nilai terbesar 44 siswa pada hari Senin.",
+       "level": "lebih-sulit",
+       "topik": "Data: membaca diagram/tabel",
+       "mapel": "Matematika",
+       "id": "smp7-w07-uji-7"
+      },
+      {
+       "stem": "Median nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 6, 7, 8, 8, 10.",
+       "options": [
+        "10",
+        "8",
+        "9",
+        "7"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Data terurut [6, 7, 8, 8, 10]; nilai tengahnya 8.",
+       "level": "lebih-sulit",
+       "topik": "Data: median",
+       "mapel": "Matematika",
+       "id": "smp7-w07-uji-8"
+      },
+      {
+       "stem": "Modus nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 5, 7, 7, 7, 7.",
+       "options": [
+        "7",
+        "8",
+        "9",
+        "6"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Nilai 7 muncul paling sering.",
+       "level": "prediksi",
+       "topik": "Data: modus",
+       "mapel": "Matematika",
+       "id": "smp7-w07-uji-9"
+      },
+      {
+       "stem": "Jangkauan (range) nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 4, 7, 9, 10, 10.",
+       "options": [
+        "6",
+        "7",
+        "8",
+        "5"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Terbesar 10 − terkecil 4 = 6.",
+       "level": "prediksi",
+       "topik": "Data: jangkauan",
+       "mapel": "Matematika",
+       "id": "smp7-w07-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w08-materi",
+     "pekan": 8,
+     "tanggal": "2027-02-09",
+     "jenis": "materi",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Membandingkan dua teks pendek",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal membandingkan dua teks pendek dengan bukti dari teks.",
+     "materi": "<strong>Membandingkan dua teks pendek</strong>. Baca teks utuh dulu, tandai informasi penting, lalu jawab berdasarkan bukti teks — bukan pengetahuan luar. Pernyataan 'hampir benar' adalah jebakan khas soal kompleks.<br><em>Fondasi kelas 7: konsep dasar Fase D, stimulus 125-160 kata, soal satu-dua langkah.</em><br><em>Fokus kelas 7: fondasi Fase D menuju TKA kelas 9; stimulus lebih pendek dari format resmi.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Temukan kalimat bukti di teks sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Ide pokok teks tersebut adalah …",
+       "stimulus": "Program sanggar tari daerah diadakan setiap Rabu di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 44 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 72 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Maya, salah seorang pengurus, program ini bertujuan melestarikan tarian tradisional di kalangan anak muda. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak.",
+       "options": [
+        "Persaingan antarpeserta program",
+        "Sejarah berdirinya balai warga",
+        "Program sanggar tari daerah yang pesertanya terus bertambah",
+        "Cara membuat laporan kegiatan bulanan"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Seluruh teks membahas program dan pertambahan pesertanya.",
+       "level": "prediksi",
+       "topik": "Inferensial: ide pokok",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w08-latihan-1"
+      },
+      {
+       "stem": "Berdasarkan kedua teks, program yang pesertanya lebih banyak adalah …",
+       "stimulus": "Teks 1: Program sanggar lukis anak diikuti 55 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program klub robotik sekolah diikuti 88 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti.",
+       "options": [
+        "sanggar lukis anak",
+        "tidak dapat ditentukan",
+        "keduanya sama banyak",
+        "klub robotik sekolah"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "sanggar lukis anak diikuti 55 peserta, klub robotik sekolah diikuti 88 peserta.",
+       "level": "prediksi",
+       "topik": "Inferensial: membandingkan teks jamak",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w08-latihan-2"
+      },
+      {
+       "stem": "Tujuan program perpustakaan keliling menurut teks adalah …",
+       "stimulus": "Program perpustakaan keliling diadakan setiap Minggu di taman kota. Pada bulan pertama, peserta yang tercatat ada 23 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 51 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Bagas, salah seorang pengurus, program ini bertujuan mendekatkan buku kepada warga yang jauh dari perpustakaan. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "Mengisi waktu luang pengurus",
+        "Mendekatkan buku kepada warga yang jauh dari perpustakaan",
+        "Mencari keuntungan dari iuran peserta",
+        "Menggantikan kegiatan belajar di sekolah"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Tujuan itu dinyatakan langsung oleh pengurus dalam teks.",
+       "level": "prediksi",
+       "topik": "Tekstual: tujuan program",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w08-latihan-3"
+      },
+      {
+       "stem": "Simpulan yang tepat dari kedua teks adalah …",
+       "stimulus": "Teks 1: Program taman baca keliling diikuti 56 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program kelas musik tradisional diikuti 41 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait.",
+       "options": [
+        "Semua warga wajib mengikuti kedua program",
+        "Program di balai warga selalu lebih baik",
+        "Kegiatan hari Minggu tidak diminati warga",
+        "Warga memiliki pilihan kegiatan pengembangan diri yang beragam"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Kedua teks menunjukkan dua program berbeda yang sama-sama berjalan.",
+       "level": "prediksi",
+       "topik": "Evaluasi: simpulan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w08-latihan-4"
+      },
+      {
+       "stem": "Perbedaan penekanan kedua program adalah …",
+       "stimulus": "Teks 1: Program taman baca keliling diikuti 71 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program bank sampah warga diikuti 81 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui.",
+       "options": [
+        "Program pertama menekankan kedisiplinan, program kedua kreativitas",
+        "Program pertama di dalam ruangan, program kedua di luar ruangan",
+        "Program pertama untuk anak, program kedua untuk dewasa",
+        "Program pertama gratis, program kedua berbayar"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Teks 1 menekankan kedisiplinan dan kerja sama; teks 2 kreativitas dan keberanian tampil.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: perbedaan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w08-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w08-uji",
+     "pekan": 8,
+     "tanggal": "2027-02-12",
+     "jenis": "uji",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Uji materi: Membandingkan dua teks pendek",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal membandingkan dua teks pendek dengan bukti dari teks.",
+     "materi": "Uji materi pekan 8 (Bahasa Indonesia): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Simpulan yang tepat dari kedua teks adalah …",
+       "stimulus": "Teks 1: Program kelas musik tradisional diikuti 83 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program taman baca keliling diikuti 42 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "Program di balai warga selalu lebih baik",
+        "Kegiatan hari Minggu tidak diminati warga",
+        "Warga memiliki pilihan kegiatan pengembangan diri yang beragam",
+        "Semua warga wajib mengikuti kedua program"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Kedua teks menunjukkan dua program berbeda yang sama-sama berjalan.",
+       "level": "prediksi",
+       "topik": "Evaluasi: simpulan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w08-uji-1"
+      },
+      {
+       "stem": "Tujuan program kebun hidroponik warga menurut teks adalah …",
+       "stimulus": "Program kebun hidroponik warga diadakan setiap Minggu di balai warga. Pada bulan pertama, peserta yang tercatat ada 63 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 83 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Bagas, salah seorang pengurus, program ini bertujuan menyediakan sayuran segar dengan lahan sempit. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya.",
+       "options": [
+        "Mengisi waktu luang pengurus",
+        "Menyediakan sayuran segar dengan lahan sempit",
+        "Menggantikan kegiatan belajar di sekolah",
+        "Mencari keuntungan dari iuran peserta"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Tujuan itu dinyatakan langsung oleh pengurus dalam teks.",
+       "level": "prediksi",
+       "topik": "Tekstual: tujuan program",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w08-uji-2"
+      },
+      {
+       "stem": "Simpulan yang tepat dari kedua teks adalah …",
+       "stimulus": "Teks 1: Program kelas musik tradisional diikuti 31 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program klub robotik sekolah diikuti 83 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak.",
+       "options": [
+        "Kegiatan hari Minggu tidak diminati warga",
+        "Warga memiliki pilihan kegiatan pengembangan diri yang beragam",
+        "Program di balai warga selalu lebih baik",
+        "Semua warga wajib mengikuti kedua program"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Kedua teks menunjukkan dua program berbeda yang sama-sama berjalan.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi: simpulan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w08-uji-3"
+      },
+      {
+       "stem": "Program perpustakaan keliling diadakan setiap hari …",
+       "stimulus": "Program perpustakaan keliling diadakan setiap Rabu di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 34 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 57 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Fajar, salah seorang pengurus, program ini bertujuan mendekatkan buku kepada warga yang jauh dari perpustakaan. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "Senin",
+        "Kamis",
+        "Selasa",
+        "Rabu"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Teks menyebut program diadakan setiap Rabu.",
+       "level": "lebih-sulit",
+       "topik": "Tekstual: informasi tersurat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w08-uji-4"
+      },
+      {
+       "stem": "Perbedaan penekanan kedua program adalah …",
+       "stimulus": "Teks 1: Program klub robotik sekolah diikuti 69 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program bank sampah warga diikuti 81 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak.",
+       "options": [
+        "Program pertama gratis, program kedua berbayar",
+        "Program pertama di dalam ruangan, program kedua di luar ruangan",
+        "Program pertama menekankan kedisiplinan, program kedua kreativitas",
+        "Program pertama untuk anak, program kedua untuk dewasa"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Teks 1 menekankan kedisiplinan dan kerja sama; teks 2 kreativitas dan keberanian tampil.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: perbedaan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w08-uji-5"
+      },
+      {
+       "stem": "Perbedaan penekanan kedua program adalah …",
+       "stimulus": "Teks 1: Program bank sampah warga diikuti 65 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program sanggar lukis anak diikuti 72 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "Program pertama di dalam ruangan, program kedua di luar ruangan",
+        "Program pertama untuk anak, program kedua untuk dewasa",
+        "Program pertama gratis, program kedua berbayar",
+        "Program pertama menekankan kedisiplinan, program kedua kreativitas"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Teks 1 menekankan kedisiplinan dan kerja sama; teks 2 kreativitas dan keberanian tampil.",
+       "level": "prediksi",
+       "topik": "Inferensial: perbedaan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w08-uji-6"
+      },
+      {
+       "stem": "Modus nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 5, 5, 5, 9, 10.",
+       "options": [
+        "6",
+        "7",
+        "5",
+        "4"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Nilai 5 muncul paling sering.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Data: modus",
+       "mapel": "Matematika",
+       "id": "smp7-w08-uji-7"
+      },
+      {
+       "stem": "Program sanggar tari daerah diadakan setiap hari …",
+       "stimulus": "Program sanggar tari daerah diadakan setiap Minggu di balai warga. Pada bulan pertama, peserta yang tercatat ada 32 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 44 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Dimas, salah seorang pengurus, program ini bertujuan melestarikan tarian tradisional di kalangan anak muda. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "Minggu",
+        "Senin",
+        "Selasa",
+        "Rabu"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Teks menyebut program diadakan setiap Minggu.",
+       "level": "prediksi",
+       "topik": "Tekstual: informasi tersurat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w08-uji-8"
+      },
+      {
+       "stem": "Tujuan program posyandu remaja menurut teks adalah …",
+       "stimulus": "Program posyandu remaja diadakan setiap Jumat di taman kota. Pada bulan pertama, peserta yang tercatat ada 40 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 75 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Nadia, salah seorang pengurus, program ini bertujuan memantau kesehatan dan gizi remaja sejak dini. Kegiatan dimulai pukul 15.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui.",
+       "options": [
+        "Memantau kesehatan dan gizi remaja sejak dini",
+        "Mengisi waktu luang pengurus",
+        "Mencari keuntungan dari iuran peserta",
+        "Menggantikan kegiatan belajar di sekolah"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Tujuan itu dinyatakan langsung oleh pengurus dalam teks.",
+       "level": "prediksi",
+       "topik": "Tekstual: tujuan program",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w08-uji-9"
+      },
+      {
+       "stem": "Modus nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 5, 6, 9, 9, 9.",
+       "options": [
+        "11",
+        "8",
+        "9",
+        "10"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Nilai 9 muncul paling sering.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Data: modus",
+       "mapel": "Matematika",
+       "id": "smp7-w08-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w09-materi",
+     "pekan": 9,
+     "tanggal": "2027-02-16",
+     "jenis": "materi",
+     "mapel": "Matematika",
+     "topik": "Perbandingan senilai dan berbalik nilai",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Aljabar (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai perbandingan senilai dan berbalik nilai dalam soal kontekstual berjenjang kelas 7.",
+     "materi": "<strong>Perbandingan senilai dan berbalik nilai</strong>. Kerjakan bertahap: pahami yang diketahui dan ditanya, modelkan ke kalimat matematika, hitung, lalu periksa kewajaran dan satuan.<br><em>Fondasi kelas 7: konsep dasar Fase D, stimulus 125-160 kata, soal satu-dua langkah.</em><br><em>Fokus kelas 7: fondasi Fase D menuju TKA kelas 9; stimulus lebih pendek dari format resmi.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Tulis langkah 1 (model), langkah 2 (hitung), langkah 3 (periksa) sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Barisan 3, 9, 27, … Suku ke-5 adalah …",
+       "stimulus": "",
+       "options": [
+        "267",
+        "291",
+        "243",
+        "219"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Rasio tetap 3; suku ke-5 = 3 × 3^4 = 243.",
+       "level": "prediksi",
+       "topik": "Aljabar: barisan geometri",
+       "mapel": "Matematika",
+       "id": "smp7-w09-latihan-1"
+      },
+      {
+       "stem": "Barisan 3, 6, 12, … Suku ke-6 adalah …",
+       "stimulus": "",
+       "options": [
+        "116",
+        "86",
+        "96",
+        "106"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Rasio tetap 2; suku ke-6 = 3 × 2^5 = 96.",
+       "level": "prediksi",
+       "topik": "Aljabar: barisan geometri",
+       "mapel": "Matematika",
+       "id": "smp7-w09-latihan-2"
+      },
+      {
+       "stem": "Barisan aritmetika suku pertama 5 dan beda 4. Jumlah 10 suku pertama adalah …",
+       "stimulus": "",
+       "options": [
+        "276",
+        "253",
+        "207",
+        "230"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "S10 = 10/2 × (2×5 + 9×4) = 230.",
+       "level": "prediksi",
+       "topik": "Aljabar: deret aritmetika",
+       "mapel": "Matematika",
+       "id": "smp7-w09-latihan-3"
+      },
+      {
+       "stem": "Fungsi f(x) = 3x + 1. Nilai f(5) adalah …",
+       "stimulus": "",
+       "options": [
+        "16",
+        "14",
+        "18",
+        "20"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "f(5) = 3 × 5 + 1 = 16.",
+       "level": "prediksi",
+       "topik": "Aljabar: nilai fungsi",
+       "mapel": "Matematika",
+       "id": "smp7-w09-latihan-4"
+      },
+      {
+       "stem": "Domain relasi tersebut adalah …",
+       "stimulus": "Relasi dari A ke B: (2, 4), (5, 10), (7, 14), (8, 16).",
+       "options": [
+        "{5, 7, 8}",
+        "{2, 5, 7}",
+        "{2, 5, 7, 8}",
+        "{4, 10, 14, 16}"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Domain adalah himpunan nilai x (anggota pertama pasangan).",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: relasi dan fungsi",
+       "mapel": "Matematika",
+       "id": "smp7-w09-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w09-uji",
+     "pekan": 9,
+     "tanggal": "2027-02-19",
+     "jenis": "uji",
+     "mapel": "Matematika",
+     "topik": "Uji materi: Perbandingan senilai dan berbalik nilai",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Aljabar (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai perbandingan senilai dan berbalik nilai dalam soal kontekstual berjenjang kelas 7.",
+     "materi": "Uji materi pekan 9 (Matematika): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Barisan 4, 12, 36, … Suku ke-7 adalah …",
+       "stimulus": "",
+       "options": [
+        "2.624",
+        "3.208",
+        "2.916",
+        "3.500"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Rasio tetap 3; suku ke-7 = 4 × 3^6 = 2916.",
+       "level": "prediksi",
+       "topik": "Aljabar: barisan geometri",
+       "mapel": "Matematika",
+       "id": "smp7-w09-uji-1"
+      },
+      {
+       "stem": "Ide pokok teks tersebut adalah …",
+       "stimulus": "Program sanggar tari daerah diadakan setiap Rabu di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 44 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 72 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Maya, salah seorang pengurus, program ini bertujuan melestarikan tarian tradisional di kalangan anak muda. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak.",
+       "options": [
+        "Persaingan antarpeserta program",
+        "Sejarah berdirinya balai warga",
+        "Program sanggar tari daerah yang pesertanya terus bertambah",
+        "Cara membuat laporan kegiatan bulanan"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Seluruh teks membahas program dan pertambahan pesertanya.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Inferensial: ide pokok",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w09-uji-2"
+      },
+      {
+       "stem": "Harga 1 buku dan 1 pensil Rp10.000. Harga 2 buku dan 1 pensil Rp15.000. Harga 1 buku dan 1 pensil adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp9.000",
+        "Rp11.000",
+        "Rp10.000",
+        "Rp12.000"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Selisih kedua struk = harga 1 buku = Rp5.000; pensil = Rp5.000.",
+       "level": "prediksi",
+       "topik": "Aljabar: SPLDV kontekstual",
+       "mapel": "Matematika",
+       "id": "smp7-w09-uji-3"
+      },
+      {
+       "stem": "Berdasarkan kedua teks, program yang pesertanya lebih banyak adalah …",
+       "stimulus": "Teks 1: Program sanggar lukis anak diikuti 55 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program klub robotik sekolah diikuti 88 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti.",
+       "options": [
+        "sanggar lukis anak",
+        "tidak dapat ditentukan",
+        "keduanya sama banyak",
+        "klub robotik sekolah"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "sanggar lukis anak diikuti 55 peserta, klub robotik sekolah diikuti 88 peserta.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Inferensial: membandingkan teks jamak",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w09-uji-4"
+      },
+      {
+       "stem": "Barisan aritmetika suku pertama 4 dan beda 5. Jumlah 10 suku pertama adalah …",
+       "stimulus": "",
+       "options": [
+        "265",
+        "239",
+        "291",
+        "317"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "S10 = 10/2 × (2×4 + 9×5) = 265.",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: deret aritmetika",
+       "mapel": "Matematika",
+       "id": "smp7-w09-uji-5"
+      },
+      {
+       "stem": "Barisan aritmetika suku pertama 8 dan beda 3. Jumlah 8 suku pertama adalah …",
+       "stimulus": "",
+       "options": [
+        "133",
+        "163",
+        "178",
+        "148"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "S8 = 8/2 × (2×8 + 7×3) = 148.",
+       "level": "prediksi",
+       "topik": "Aljabar: deret aritmetika",
+       "mapel": "Matematika",
+       "id": "smp7-w09-uji-6"
+      },
+      {
+       "stem": "Harga 1 buku dan 1 pensil Rp13.000. Harga 2 buku dan 1 pensil Rp19.000. Harga 1 buku adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp6.600",
+        "Rp6.000",
+        "Rp5.400",
+        "Rp7.200"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Selisih kedua struk = harga 1 buku = Rp6.000; pensil = Rp7.000.",
+       "level": "prediksi",
+       "topik": "Aljabar: SPLDV kontekstual",
+       "mapel": "Matematika",
+       "id": "smp7-w09-uji-7"
+      },
+      {
+       "stem": "Barisan 6, 12, 24, … Suku ke-6 adalah …",
+       "stimulus": "",
+       "options": [
+        "230",
+        "211",
+        "173",
+        "192"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Rasio tetap 2; suku ke-6 = 6 × 2^5 = 192.",
+       "level": "prediksi",
+       "topik": "Aljabar: barisan geometri",
+       "mapel": "Matematika",
+       "id": "smp7-w09-uji-8"
+      },
+      {
+       "stem": "Fungsi f(x) = 2x + 1. Nilai f(2) adalah …",
+       "stimulus": "",
+       "options": [
+        "5",
+        "7",
+        "6",
+        "4"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "f(2) = 2 × 2 + 1 = 5.",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: nilai fungsi",
+       "mapel": "Matematika",
+       "id": "smp7-w09-uji-9"
+      },
+      {
+       "stem": "Harga 1 buku dan 1 pensil Rp14.000. Harga 2 buku dan 1 pensil Rp23.000. Harga 1 pensil adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp5.000",
+        "Rp5.500",
+        "Rp4.500",
+        "Rp6.000"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Selisih kedua struk = harga 1 buku = Rp9.000; pensil = Rp5.000.",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: SPLDV kontekstual",
+       "mapel": "Matematika",
+       "id": "smp7-w09-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w10-materi",
+     "pekan": 10,
+     "tanggal": "2027-02-23",
+     "jenis": "materi",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Evaluasi: kesesuaian pernyataan dengan teks",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal evaluasi: kesesuaian pernyataan dengan teks dengan bukti dari teks.",
+     "materi": "<strong>Evaluasi: kesesuaian pernyataan dengan teks</strong>. Baca teks utuh dulu, tandai informasi penting, lalu jawab berdasarkan bukti teks — bukan pengetahuan luar. Pernyataan 'hampir benar' adalah jebakan khas soal kompleks.<br><em>Fondasi kelas 7: konsep dasar Fase D, stimulus 125-160 kata, soal satu-dua langkah.</em><br><em>Fokus kelas 7: fondasi Fase D menuju TKA kelas 9; stimulus lebih pendek dari format resmi.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Temukan kalimat bukti di teks sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Sikap yang relevan ditiru dari teks untuk kehidupan sehari-hari adalah …",
+       "stimulus": "Program kelas literasi digital lansia diadakan setiap Rabu di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 57 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 67 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Dimas, salah seorang pengurus, program ini bertujuan membantu lansia menggunakan layanan digital dengan aman. Kegiatan dimulai pukul 15.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya.",
+       "options": [
+        "Hanya mengikuti kegiatan yang berbayar",
+        "Menunggu orang lain memulai kegiatan",
+        "Berpartisipasi aktif dan mengajak orang lain dalam kegiatan bermanfaat",
+        "Menghindari kegiatan bersama warga"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Teks menunjukkan partisipasi dan ajakan membuat program berkembang.",
+       "level": "prediksi",
+       "topik": "Evaluasi: relevansi keseharian",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w10-latihan-1"
+      },
+      {
+       "stem": "Sikap penulis terhadap program dalam teks adalah …",
+       "stimulus": "Program bank sampah sekolah diadakan setiap Jumat di balai warga. Pada bulan pertama, peserta yang tercatat ada 66 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 77 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Maya, salah seorang pengurus, program ini bertujuan mengurangi sampah plastik dan melatih memilah sampah. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu.",
+       "options": [
+        "Netral tanpa menyebut manfaat sama sekali",
+        "Meragukan keberadaan program tersebut",
+        "Menolak, ditandai kritik terhadap pengurus",
+        "Mendukung, ditandai penyampaian manfaat dan perkembangan program"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Penulis menyampaikan tujuan, manfaat, dan pertambahan peserta secara positif.",
+       "level": "prediksi",
+       "topik": "Evaluasi: keberpihakan penulis",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w10-latihan-2"
+      },
+      {
+       "stem": "Sikap penulis terhadap program dalam teks adalah …",
+       "stimulus": "Program perpustakaan keliling diadakan setiap Minggu di balai warga. Pada bulan pertama, peserta yang tercatat ada 25 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 54 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Rizki, salah seorang pengurus, program ini bertujuan mendekatkan buku kepada warga yang jauh dari perpustakaan. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata.",
+       "options": [
+        "Netral tanpa menyebut manfaat sama sekali",
+        "Meragukan keberadaan program tersebut",
+        "Mendukung, ditandai penyampaian manfaat dan perkembangan program",
+        "Menolak, ditandai kritik terhadap pengurus"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Penulis menyampaikan tujuan, manfaat, dan pertambahan peserta secara positif.",
+       "level": "prediksi",
+       "topik": "Evaluasi: keberpihakan penulis",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w10-latihan-3"
+      },
+      {
+       "stem": "Sikap penulis terhadap program dalam teks adalah …",
+       "stimulus": "Program kebun hidroponik warga diadakan setiap Sabtu di balai warga. Pada bulan pertama, peserta yang tercatat ada 33 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 63 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Galih, salah seorang pengurus, program ini bertujuan menyediakan sayuran segar dengan lahan sempit. Kegiatan dimulai pukul 15.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang.",
+       "options": [
+        "Mendukung, ditandai penyampaian manfaat dan perkembangan program",
+        "Menolak, ditandai kritik terhadap pengurus",
+        "Netral tanpa menyebut manfaat sama sekali",
+        "Meragukan keberadaan program tersebut"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Penulis menyampaikan tujuan, manfaat, dan pertambahan peserta secara positif.",
+       "level": "prediksi",
+       "topik": "Evaluasi: keberpihakan penulis",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w10-latihan-4"
+      },
+      {
+       "stem": "Sikap penulis terhadap program dalam teks adalah …",
+       "stimulus": "Program kebun hidroponik warga diadakan setiap Senin di taman kota. Pada bulan pertama, peserta yang tercatat ada 53 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 85 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Dimas, salah seorang pengurus, program ini bertujuan menyediakan sayuran segar dengan lahan sempit. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus.",
+       "options": [
+        "Mendukung, ditandai penyampaian manfaat dan perkembangan program",
+        "Meragukan keberadaan program tersebut",
+        "Netral tanpa menyebut manfaat sama sekali",
+        "Menolak, ditandai kritik terhadap pengurus"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Penulis menyampaikan tujuan, manfaat, dan pertambahan peserta secara positif.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi: keberpihakan penulis",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w10-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w10-uji",
+     "pekan": 10,
+     "tanggal": "2027-02-26",
+     "jenis": "uji",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Uji materi: Evaluasi: kesesuaian pernyataan dengan teks",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal evaluasi: kesesuaian pernyataan dengan teks dengan bukti dari teks.",
+     "materi": "Uji materi pekan 10 (Bahasa Indonesia): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Simpulan yang tepat dari teks adalah …",
+       "stimulus": "Program sanggar tari daerah diadakan setiap Rabu di balai warga. Pada bulan pertama, peserta yang tercatat ada 58 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 78 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Bima, salah seorang pengurus, program ini bertujuan melestarikan tarian tradisional di kalangan anak muda. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang.",
+       "options": [
+        "Program tersebut tidak memberi manfaat apa pun",
+        "Peserta program hanya berasal dari satu keluarga",
+        "Program sanggar tari daerah akan segera dihentikan",
+        "Program sanggar tari daerah diminati dan bermanfaat bagi peserta"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Peserta bertambah dari 58 menjadi 78 orang dan manfaatnya dinyatakan jelas.",
+       "level": "prediksi",
+       "topik": "Evaluasi: simpulan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w10-uji-1"
+      },
+      {
+       "stem": "Sikap penulis terhadap program dalam teks adalah …",
+       "stimulus": "Program sanggar tari daerah diadakan setiap Minggu di taman kota. Pada bulan pertama, peserta yang tercatat ada 49 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 69 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Dewi, salah seorang pengurus, program ini bertujuan melestarikan tarian tradisional di kalangan anak muda. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang.",
+       "options": [
+        "Netral tanpa menyebut manfaat sama sekali",
+        "Menolak, ditandai kritik terhadap pengurus",
+        "Mendukung, ditandai penyampaian manfaat dan perkembangan program",
+        "Meragukan keberadaan program tersebut"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Penulis menyampaikan tujuan, manfaat, dan pertambahan peserta secara positif.",
+       "level": "prediksi",
+       "topik": "Evaluasi: keberpihakan penulis",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w10-uji-2"
+      },
+      {
+       "stem": "Sikap yang relevan ditiru dari teks untuk kehidupan sehari-hari adalah …",
+       "stimulus": "Program bank sampah sekolah diadakan setiap Minggu di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 65 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 78 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Galih, salah seorang pengurus, program ini bertujuan mengurangi sampah plastik dan melatih memilah sampah. Kegiatan dimulai pukul 15.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung.",
+       "options": [
+        "Hanya mengikuti kegiatan yang berbayar",
+        "Menghindari kegiatan bersama warga",
+        "Menunggu orang lain memulai kegiatan",
+        "Berpartisipasi aktif dan mengajak orang lain dalam kegiatan bermanfaat"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Teks menunjukkan partisipasi dan ajakan membuat program berkembang.",
+       "level": "prediksi",
+       "topik": "Evaluasi: relevansi keseharian",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w10-uji-3"
+      },
+      {
+       "stem": "Sikap penulis terhadap program dalam teks adalah …",
+       "stimulus": "Program bank sampah sekolah diadakan setiap Jumat di aula sekolah. Pada bulan pertama, peserta yang tercatat ada 69 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 82 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Laras, salah seorang pengurus, program ini bertujuan mengurangi sampah plastik dan melatih memilah sampah. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti.",
+       "options": [
+        "Meragukan keberadaan program tersebut",
+        "Netral tanpa menyebut manfaat sama sekali",
+        "Mendukung, ditandai penyampaian manfaat dan perkembangan program",
+        "Menolak, ditandai kritik terhadap pengurus"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Penulis menyampaikan tujuan, manfaat, dan pertambahan peserta secara positif.",
+       "level": "prediksi",
+       "topik": "Evaluasi: keberpihakan penulis",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w10-uji-4"
+      },
+      {
+       "stem": "Barisan 3, 9, 27, … Suku ke-5 adalah …",
+       "stimulus": "",
+       "options": [
+        "267",
+        "291",
+        "243",
+        "219"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Rasio tetap 3; suku ke-5 = 3 × 3^4 = 243.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Aljabar: barisan geometri",
+       "mapel": "Matematika",
+       "id": "smp7-w10-uji-5"
+      },
+      {
+       "stem": "Pernyataan yang TIDAK sesuai dengan teks adalah …",
+       "stimulus": "Program kelas literasi digital lansia diadakan setiap Rabu di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 68 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 87 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Rani, salah seorang pengurus, program ini bertujuan membantu lansia menggunakan layanan digital dengan aman. Kegiatan dimulai pukul 15.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui.",
+       "options": [
+        "Peserta bulan pertama ada 68 orang",
+        "Peserta program berkurang menjadi 65 orang pada bulan kedua",
+        "Program diadakan setiap Rabu",
+        "Peserta bulan kedua ada 87 orang"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Teks menyebut peserta justru bertambah dari 68 menjadi 87 orang.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi: kesesuaian informasi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w10-uji-6"
+      },
+      {
+       "stem": "Simpulan yang tepat dari teks adalah …",
+       "stimulus": "Program posyandu remaja diadakan setiap Sabtu di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 25 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 48 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Galih, salah seorang pengurus, program ini bertujuan memantau kesehatan dan gizi remaja sejak dini. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "Program posyandu remaja diminati dan bermanfaat bagi peserta",
+        "Program tersebut tidak memberi manfaat apa pun",
+        "Program posyandu remaja akan segera dihentikan",
+        "Peserta program hanya berasal dari satu keluarga"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Peserta bertambah dari 25 menjadi 48 orang dan manfaatnya dinyatakan jelas.",
+       "level": "prediksi",
+       "topik": "Evaluasi: simpulan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w10-uji-7"
+      },
+      {
+       "stem": "Sikap yang relevan ditiru dari teks untuk kehidupan sehari-hari adalah …",
+       "stimulus": "Program bank sampah sekolah diadakan setiap Rabu di balai warga. Pada bulan pertama, peserta yang tercatat ada 59 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 82 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Fajar, salah seorang pengurus, program ini bertujuan mengurangi sampah plastik dan melatih memilah sampah. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu.",
+       "options": [
+        "Berpartisipasi aktif dan mengajak orang lain dalam kegiatan bermanfaat",
+        "Menunggu orang lain memulai kegiatan",
+        "Menghindari kegiatan bersama warga",
+        "Hanya mengikuti kegiatan yang berbayar"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Teks menunjukkan partisipasi dan ajakan membuat program berkembang.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi: relevansi keseharian",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w10-uji-8"
+      },
+      {
+       "stem": "Barisan 3, 6, 12, … Suku ke-6 adalah …",
+       "stimulus": "",
+       "options": [
+        "116",
+        "86",
+        "96",
+        "106"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Rasio tetap 2; suku ke-6 = 3 × 2^5 = 96.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Aljabar: barisan geometri",
+       "mapel": "Matematika",
+       "id": "smp7-w10-uji-9"
+      },
+      {
+       "stem": "Pernyataan yang TIDAK sesuai dengan teks adalah …",
+       "stimulus": "Program perpustakaan keliling diadakan setiap Rabu di balai warga. Pada bulan pertama, peserta yang tercatat ada 24 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 55 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Rizki, salah seorang pengurus, program ini bertujuan mendekatkan buku kepada warga yang jauh dari perpustakaan. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus.",
+       "options": [
+        "Peserta program berkurang menjadi 21 orang pada bulan kedua",
+        "Peserta bulan pertama ada 24 orang",
+        "Peserta bulan kedua ada 55 orang",
+        "Program diadakan setiap Rabu"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Teks menyebut peserta justru bertambah dari 24 menjadi 55 orang.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi: kesesuaian informasi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w10-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w11-materi",
+     "pekan": 11,
+     "tanggal": "2027-03-02",
+     "jenis": "materi",
+     "mapel": "Matematika",
+     "topik": "Keliling dan luas bangun datar",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Geometri dan Pengukuran (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai keliling dan luas bangun datar dalam soal kontekstual berjenjang kelas 7.",
+     "materi": "<strong>Keliling dan luas bangun datar</strong>. Kerjakan bertahap: pahami yang diketahui dan ditanya, modelkan ke kalimat matematika, hitung, lalu periksa kewajaran dan satuan.<br><em>Fondasi kelas 7: konsep dasar Fase D, stimulus 125-160 kata, soal satu-dua langkah.</em><br><em>Fokus kelas 7: fondasi Fase D menuju TKA kelas 9; stimulus lebih pendek dari format resmi.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Tulis langkah 1 (model), langkah 2 (hitung), langkah 3 (periksa) sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Keliling lingkaran berjari-jari 14 cm adalah … cm",
+       "stimulus": "",
+       "options": [
+        "176",
+        "88",
+        "44",
+        "616"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Keliling = 2πr = 88 cm.",
+       "level": "prediksi",
+       "topik": "Geometri: keliling lingkaran",
+       "mapel": "Matematika",
+       "id": "smp7-w11-latihan-1"
+      },
+      {
+       "stem": "Titik P(-4, 1) ditranslasikan oleh (2, 4). Bayangannya adalah …",
+       "stimulus": "",
+       "options": [
+        "P'(4, -1)",
+        "P'(-2, 5)",
+        "P'(-6, -3)",
+        "P'(0, 3)"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Tambahkan vektor translasi: (-4+2, 1+4).",
+       "level": "prediksi",
+       "topik": "Geometri: translasi",
+       "mapel": "Matematika",
+       "id": "smp7-w11-latihan-2"
+      },
+      {
+       "stem": "Titik P(-2, 3) dicerminkan terhadap sumbu-x. Bayangannya adalah …",
+       "stimulus": "",
+       "options": [
+        "P'(2, 3)",
+        "P'(2, -3)",
+        "P'(3, -2)",
+        "P'(-2, -3)"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Refleksi terhadap sumbu-x mengubah tanda satu koordinat.",
+       "level": "prediksi",
+       "topik": "Geometri: refleksi",
+       "mapel": "Matematika",
+       "id": "smp7-w11-latihan-3"
+      },
+      {
+       "stem": "Banyak sisi pada prisma segitiga adalah …",
+       "stimulus": "",
+       "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Prisma segitiga memiliki 5 sisi.",
+       "level": "prediksi",
+       "topik": "Geometri: jaring-jaring bangun ruang",
+       "mapel": "Matematika",
+       "id": "smp7-w11-latihan-4"
+      },
+      {
+       "stem": "Luas lingkaran berjari-jari 10 cm adalah … cm²",
+       "stimulus": "",
+       "options": [
+        "157",
+        "314",
+        "628",
+        "440/7"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Luas = πr² = 314 cm².",
+       "level": "lebih-sulit",
+       "topik": "Geometri: luas lingkaran",
+       "mapel": "Matematika",
+       "id": "smp7-w11-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w11-uji",
+     "pekan": 11,
+     "tanggal": "2027-03-05",
+     "jenis": "uji",
+     "mapel": "Matematika",
+     "topik": "Uji materi: Keliling dan luas bangun datar",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Geometri dan Pengukuran (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai keliling dan luas bangun datar dalam soal kontekstual berjenjang kelas 7.",
+     "materi": "Uji materi pekan 11 (Matematika): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Sikap yang relevan ditiru dari teks untuk kehidupan sehari-hari adalah …",
+       "stimulus": "Program kelas literasi digital lansia diadakan setiap Rabu di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 57 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 67 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Dimas, salah seorang pengurus, program ini bertujuan membantu lansia menggunakan layanan digital dengan aman. Kegiatan dimulai pukul 15.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya.",
+       "options": [
+        "Hanya mengikuti kegiatan yang berbayar",
+        "Menunggu orang lain memulai kegiatan",
+        "Berpartisipasi aktif dan mengajak orang lain dalam kegiatan bermanfaat",
+        "Menghindari kegiatan bersama warga"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Teks menunjukkan partisipasi dan ajakan membuat program berkembang.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Evaluasi: relevansi keseharian",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w11-uji-1"
+      },
+      {
+       "stem": "Keliling lingkaran berjari-jari 10 cm adalah … cm",
+       "stimulus": "",
+       "options": [
+        "314/5",
+        "2200/7",
+        "157/5",
+        "628/5"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Keliling = 2πr = 314/5 cm.",
+       "level": "prediksi",
+       "topik": "Geometri: keliling lingkaran",
+       "mapel": "Matematika",
+       "id": "smp7-w11-uji-2"
+      },
+      {
+       "stem": "Sebuah taman persegi panjang 11 m × 9 m memiliki kolam persegi bersisi 2 m di tengahnya. Luas taman di luar kolam adalah … m².",
+       "stimulus": "",
+       "options": [
+        "115 m²",
+        "85 m²",
+        "95 m²",
+        "105 m²"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Luas taman 99 − luas kolam 4 = 95.",
+       "level": "lebih-sulit",
+       "topik": "Geometri: luas gabungan",
+       "mapel": "Matematika",
+       "id": "smp7-w11-uji-3"
+      },
+      {
+       "stem": "Volume prisma segitiga dengan alas segitiga 9 cm, tinggi segitiga 7 cm, dan panjang prisma 5 cm adalah … cm³",
+       "stimulus": "",
+       "options": [
+        "315 cm³",
+        "283 cm³",
+        "379 cm³",
+        "347 cm³"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Luas alas segitiga × panjang prisma = 315/2 cm³.",
+       "level": "prediksi",
+       "topik": "Geometri: volume prisma",
+       "mapel": "Matematika",
+       "id": "smp7-w11-uji-4"
+      },
+      {
+       "stem": "Banyak sisi pada limas segi empat adalah …",
+       "stimulus": "",
+       "options": [
+        "7",
+        "6",
+        "4",
+        "5"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Limas segi empat memiliki 5 sisi.",
+       "level": "prediksi",
+       "topik": "Geometri: jaring-jaring bangun ruang",
+       "mapel": "Matematika",
+       "id": "smp7-w11-uji-5"
+      },
+      {
+       "stem": "Sikap penulis terhadap program dalam teks adalah …",
+       "stimulus": "Program bank sampah sekolah diadakan setiap Jumat di balai warga. Pada bulan pertama, peserta yang tercatat ada 66 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 77 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Maya, salah seorang pengurus, program ini bertujuan mengurangi sampah plastik dan melatih memilah sampah. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu.",
+       "options": [
+        "Netral tanpa menyebut manfaat sama sekali",
+        "Meragukan keberadaan program tersebut",
+        "Menolak, ditandai kritik terhadap pengurus",
+        "Mendukung, ditandai penyampaian manfaat dan perkembangan program"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Penulis menyampaikan tujuan, manfaat, dan pertambahan peserta secara positif.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Evaluasi: keberpihakan penulis",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w11-uji-6"
+      },
+      {
+       "stem": "Keliling lingkaran berjari-jari 21 cm adalah … cm",
+       "stimulus": "",
+       "options": [
+        "66",
+        "264",
+        "132",
+        "1386"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Keliling = 2πr = 132 cm.",
+       "level": "prediksi",
+       "topik": "Geometri: keliling lingkaran",
+       "mapel": "Matematika",
+       "id": "smp7-w11-uji-7"
+      },
+      {
+       "stem": "Volume limas beralas persegi panjang 6 cm × 6 cm dan tinggi 6 cm adalah … cm³",
+       "stimulus": "",
+       "options": [
+        "36",
+        "216",
+        "72",
+        "144"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Volume limas = ⅓ × luas alas × tinggi = 72.",
+       "level": "lebih-sulit",
+       "topik": "Geometri: volume limas",
+       "mapel": "Matematika",
+       "id": "smp7-w11-uji-8"
+      },
+      {
+       "stem": "Titik P(6, 4) dicerminkan terhadap sumbu-x. Bayangannya adalah …",
+       "stimulus": "",
+       "options": [
+        "P'(6, -4)",
+        "P'(-6, 4)",
+        "P'(-6, -4)",
+        "P'(4, 6)"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Refleksi terhadap sumbu-x mengubah tanda satu koordinat.",
+       "level": "prediksi",
+       "topik": "Geometri: refleksi",
+       "mapel": "Matematika",
+       "id": "smp7-w11-uji-9"
+      },
+      {
+       "stem": "Sebuah taman persegi panjang 8 m × 5 m memiliki kolam persegi bersisi 2 m di tengahnya. Luas taman di luar kolam adalah … m².",
+       "stimulus": "",
+       "options": [
+        "40 m²",
+        "36 m²",
+        "32 m²",
+        "44 m²"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Luas taman 40 − luas kolam 4 = 36.",
+       "level": "lebih-sulit",
+       "topik": "Geometri: luas gabungan",
+       "mapel": "Matematika",
+       "id": "smp7-w11-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w12-materi",
+     "pekan": 12,
+     "tanggal": "2027-03-09",
+     "jenis": "materi",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Puisi dan perasaan tokoh",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal puisi dan perasaan tokoh dengan bukti dari teks.",
+     "materi": "<strong>Puisi dan perasaan tokoh</strong>. Baca teks utuh dulu, tandai informasi penting, lalu jawab berdasarkan bukti teks — bukan pengetahuan luar. Pernyataan 'hampir benar' adalah jebakan khas soal kompleks.<br><em>Fondasi kelas 7: konsep dasar Fase D, stimulus 125-160 kata, soal satu-dua langkah.</em><br><em>Fokus kelas 7: fondasi Fase D menuju TKA kelas 9; stimulus lebih pendek dari format resmi.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Temukan kalimat bukti di teks sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Perasaan Yoga pada akhir cerita kemungkinan besar adalah …",
+       "stimulus": "Yoga dikenal sebagai siswa yang peduli. Suatu hari, ia melihat temannya selalu menyendiri dan tampak murung. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Yoga tidak larut dalam kekecewaan. Ia mengajak temannya bergabung dalam kelompok belajar dan mendengarkan ceritanya. Andi, sahabatnya, ikut memberi semangat setiap kali Yoga mulai lelah. Usaha yang tekun itu akhirnya berbuah: temannya kembali ceria dan berani tampil di depan kelas. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui.",
+       "options": [
+        "lega dan bangga",
+        "takut dan bingung",
+        "marah dan kecewa",
+        "sedih dan menyesal"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Setelah temannya kembali ceria dan berani tampil di depan kelas, Yoga wajar merasa lega dan bangga.",
+       "level": "prediksi",
+       "topik": "Evaluasi-apresiasi: perasaan tokoh",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w12-latihan-1"
+      },
+      {
+       "stem": "Citraan yang paling kuat dalam puisi tersebut adalah …",
+       "stimulus": "Buku Tua\nDi rak berdebu kau menunggu,\nhalamanmu menguning dimakan waktu.\nNamun kata-katamu tetap hidup,\nmenemani siapa pun yang membukamu.",
+       "options": [
+        "citraan penciuman",
+        "citraan penglihatan (visual)",
+        "citraan perabaan",
+        "citraan pengecapan"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Puisi didominasi gambaran yang dapat dilihat mata.",
+       "level": "prediksi",
+       "topik": "Inferensial: citraan puisi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w12-latihan-2"
+      },
+      {
+       "stem": "Perasaan Rani pada akhir cerita kemungkinan besar adalah …",
+       "stimulus": "Rani dikenal sebagai siswa yang jujur. Suatu hari, ia menemukan dompet berisi uang di koridor sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Rani tidak larut dalam kekecewaan. Ia menyerahkan dompet itu kepada guru piket tanpa mengambil isinya. Rizki, sahabatnya, ikut memberi semangat setiap kali Rani mulai lelah. Usaha yang tekun itu akhirnya berbuah: pemilik dompet berterima kasih dan kejujurannya dipuji di upacara. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama.",
+       "options": [
+        "takut dan bingung",
+        "lega dan bangga",
+        "sedih dan menyesal",
+        "marah dan kecewa"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Setelah pemilik dompet berterima kasih dan kejujurannya dipuji di upacara, Rani wajar merasa lega dan bangga.",
+       "level": "prediksi",
+       "topik": "Evaluasi-apresiasi: perasaan tokoh",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w12-latihan-3"
+      },
+      {
+       "stem": "Perasaan Yoga pada akhir cerita kemungkinan besar adalah …",
+       "stimulus": "Yoga dikenal sebagai siswa yang jujur. Suatu hari, ia menemukan dompet berisi uang di koridor sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Yoga tidak larut dalam kekecewaan. Ia menyerahkan dompet itu kepada guru piket tanpa mengambil isinya. Andi, sahabatnya, ikut memberi semangat setiap kali Yoga mulai lelah. Usaha yang tekun itu akhirnya berbuah: pemilik dompet berterima kasih dan kejujurannya dipuji di upacara. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui.",
+       "options": [
+        "takut dan bingung",
+        "lega dan bangga",
+        "marah dan kecewa",
+        "sedih dan menyesal"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Setelah pemilik dompet berterima kasih dan kejujurannya dipuji di upacara, Yoga wajar merasa lega dan bangga.",
+       "level": "prediksi",
+       "topik": "Evaluasi-apresiasi: perasaan tokoh",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w12-latihan-4"
+      },
+      {
+       "stem": "Citraan yang paling kuat dalam puisi tersebut adalah …",
+       "stimulus": "Pahlawan Tanpa Nama\nIa bangun sebelum fajar,\nmenyapu jalan yang lengang.\nTak ada tepuk tangan untuknya,\nnamun kota bersih karenanya.",
+       "options": [
+        "citraan perabaan",
+        "citraan penciuman",
+        "citraan penglihatan (visual)",
+        "citraan pengecapan"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Puisi didominasi gambaran yang dapat dilihat mata.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: citraan puisi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w12-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan. Pekan ini jendela async (Nyepi+Lebaran): kerjakan kapan saja pada 9-15 Mar 2027."
+    },
+    {
+     "id": "smp7-w12-uji",
+     "pekan": 12,
+     "tanggal": "2027-03-12",
+     "jenis": "uji",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Uji materi: Puisi dan perasaan tokoh",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal puisi dan perasaan tokoh dengan bukti dari teks.",
+     "materi": "Uji materi pekan 12 (Bahasa Indonesia): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Perasaan Rizki pada akhir cerita kemungkinan besar adalah …",
+       "stimulus": "Rizki dikenal sebagai siswa yang bertanggung jawab. Suatu hari, ia tidak sengaja memecahkan pot tanaman di depan kelas. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Rizki tidak larut dalam kekecewaan. Ia mengaku kepada guru dan mengganti pot itu dari uang sakunya. Bagas, sahabatnya, ikut memberi semangat setiap kali Rizki mulai lelah. Usaha yang tekun itu akhirnya berbuah: guru menghargai kejujurannya dan teman-teman meneladaninya. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata.",
+       "options": [
+        "takut dan bingung",
+        "lega dan bangga",
+        "sedih dan menyesal",
+        "marah dan kecewa"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Setelah guru menghargai kejujurannya dan teman-teman meneladaninya, Rizki wajar merasa lega dan bangga.",
+       "level": "prediksi",
+       "topik": "Evaluasi-apresiasi: perasaan tokoh",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w12-uji-1"
+      },
+      {
+       "stem": "Perasaan yang dominan terasa dalam puisi tersebut adalah …",
+       "stimulus": "Pahlawan Tanpa Nama\nIa bangun sebelum fajar,\nmenyapu jalan yang lengang.\nTak ada tepuk tangan untuknya,\nnamun kota bersih karenanya.",
+       "options": [
+        "tenang dan menghargai",
+        "kecewa dan putus asa",
+        "marah dan memberontak",
+        "takut dan terancam"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Pilihan kata puisi menunjukkan suasana tenang dan penghargaan.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi-apresiasi: respons emosional",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w12-uji-2"
+      },
+      {
+       "stem": "Keliling lingkaran berjari-jari 14 cm adalah … cm",
+       "stimulus": "",
+       "options": [
+        "176",
+        "88",
+        "44",
+        "616"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Keliling = 2πr = 88 cm.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Geometri: keliling lingkaran",
+       "mapel": "Matematika",
+       "id": "smp7-w12-uji-3"
+      },
+      {
+       "stem": "Isi puisi tersebut adalah …",
+       "stimulus": "Senja di Pelabuhan\nPerahu pulang membawa hari,\nombak kecil menepuk dermaga.\nNelayan tersenyum menatap langit,\nlelahnya luruh bersama jingga.",
+       "options": [
+        "ketakutan menghadapi badai",
+        "ketenangan dan syukur nelayan sepulang melaut",
+        "kemarahan nelayan pada ombak besar",
+        "keramaian pasar ikan pagi hari"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Baris-baris puisi menggambarkan hal tersebut.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi-apresiasi: isi puisi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w12-uji-4"
+      },
+      {
+       "stem": "Titik P(-4, 1) ditranslasikan oleh (2, 4). Bayangannya adalah …",
+       "stimulus": "",
+       "options": [
+        "P'(4, -1)",
+        "P'(-2, 5)",
+        "P'(-6, -3)",
+        "P'(0, 3)"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Tambahkan vektor translasi: (-4+2, 1+4).",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Geometri: translasi",
+       "mapel": "Matematika",
+       "id": "smp7-w12-uji-5"
+      },
+      {
+       "stem": "Citraan yang paling kuat dalam puisi tersebut adalah …",
+       "stimulus": "Senja di Pelabuhan\nPerahu pulang membawa hari,\nombak kecil menepuk dermaga.\nNelayan tersenyum menatap langit,\nlelahnya luruh bersama jingga.",
+       "options": [
+        "citraan perabaan",
+        "citraan pengecapan",
+        "citraan penglihatan (visual)",
+        "citraan penciuman"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Puisi didominasi gambaran yang dapat dilihat mata.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: citraan puisi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w12-uji-6"
+      },
+      {
+       "stem": "Perasaan Yoga pada akhir cerita kemungkinan besar adalah …",
+       "stimulus": "Yoga dikenal sebagai siswa yang pantang menyerah. Suatu hari, ia gagal terpilih dalam seleksi tim olimpiade sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Yoga tidak larut dalam kekecewaan. Ia berlatih soal setiap sore dan meminta bimbingan guru. Intan, sahabatnya, ikut memberi semangat setiap kali Yoga mulai lelah. Usaha yang tekun itu akhirnya berbuah: tahun berikutnya ia lolos seleksi dan mewakili sekolahnya. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait.",
+       "options": [
+        "takut dan bingung",
+        "lega dan bangga",
+        "sedih dan menyesal",
+        "marah dan kecewa"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Setelah tahun berikutnya ia lolos seleksi dan mewakili sekolahnya, Yoga wajar merasa lega dan bangga.",
+       "level": "prediksi",
+       "topik": "Evaluasi-apresiasi: perasaan tokoh",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w12-uji-7"
+      },
+      {
+       "stem": "Isi puisi tersebut adalah …",
+       "stimulus": "Hujan di Kota\nGedung-gedung basah berkilau,\nlampu jalan berpendar di aspal.\nOrang bergegas menutup payung,\nkota tetap berdenyut tak kenal lelah.",
+       "options": [
+        "kesibukan kota yang terus berjalan meski hujan",
+        "keheningan desa saat hujan",
+        "kegembiraan anak bermain hujan",
+        "kesedihan karena banjir besar"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Baris-baris puisi menggambarkan hal tersebut.",
+       "level": "prediksi",
+       "topik": "Evaluasi-apresiasi: isi puisi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w12-uji-8"
+      },
+      {
+       "stem": "Perasaan Putri pada akhir cerita kemungkinan besar adalah …",
+       "stimulus": "Putri dikenal sebagai siswa yang bertanggung jawab. Suatu hari, ia tidak sengaja memecahkan pot tanaman di depan kelas. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Putri tidak larut dalam kekecewaan. Ia mengaku kepada guru dan mengganti pot itu dari uang sakunya. Sinta, sahabatnya, ikut memberi semangat setiap kali Putri mulai lelah. Usaha yang tekun itu akhirnya berbuah: guru menghargai kejujurannya dan teman-teman meneladaninya. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama.",
+       "options": [
+        "lega dan bangga",
+        "takut dan bingung",
+        "marah dan kecewa",
+        "sedih dan menyesal"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Setelah guru menghargai kejujurannya dan teman-teman meneladaninya, Putri wajar merasa lega dan bangga.",
+       "level": "prediksi",
+       "topik": "Evaluasi-apresiasi: perasaan tokoh",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w12-uji-9"
+      },
+      {
+       "stem": "Citraan yang paling kuat dalam puisi tersebut adalah …",
+       "stimulus": "Hujan di Kota\nGedung-gedung basah berkilau,\nlampu jalan berpendar di aspal.\nOrang bergegas menutup payung,\nkota tetap berdenyut tak kenal lelah.",
+       "options": [
+        "citraan penciuman",
+        "citraan perabaan",
+        "citraan pengecapan",
+        "citraan penglihatan (visual)"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Puisi didominasi gambaran yang dapat dilihat mata.",
+       "level": "prediksi",
+       "topik": "Inferensial: citraan puisi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w12-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan. Pekan ini jendela async (Nyepi+Lebaran): kerjakan kapan saja pada 9-15 Mar 2027."
+    },
+    {
+     "id": "smp7-w13-materi",
+     "pekan": 13,
+     "tanggal": "2027-03-16",
+     "jenis": "materi",
+     "mapel": "Matematika",
+     "topik": "Rasio, skala, dan laju sederhana",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Data dan Peluang, Bilangan (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai rasio, skala, dan laju sederhana dalam soal kontekstual berjenjang kelas 7.",
+     "materi": "<strong>Rasio, skala, dan laju sederhana</strong>. Kerjakan bertahap: pahami yang diketahui dan ditanya, modelkan ke kalimat matematika, hitung, lalu periksa kewajaran dan satuan.<br><em>Fondasi kelas 7: konsep dasar Fase D, stimulus 125-160 kata, soal satu-dua langkah.</em><br><em>Fokus kelas 7: fondasi Fase D menuju TKA kelas 9; stimulus lebih pendek dari format resmi.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Tulis langkah 1 (model), langkah 2 (hitung), langkah 3 (periksa) sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Jarak dua kota pada peta berskala 1 : 1.000.000 adalah 5 cm. Jarak sebenarnya adalah … km.",
+       "stimulus": "",
+       "options": [
+        "60 km",
+        "45 km",
+        "50 km",
+        "55 km"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "5 × 1.000.000 cm = 5.000.000 cm = 50 km.",
+       "level": "prediksi",
+       "topik": "Bilangan: skala peta",
+       "mapel": "Matematika",
+       "id": "smp7-w13-latihan-1"
+      },
+      {
+       "stem": "Sebuah koin dilempar 50 kali dan sisi angka muncul 18 kali. Frekuensi relatif munculnya sisi angka adalah …",
+       "stimulus": "",
+       "options": [
+        "9/16",
+        "9/25",
+        "16/25",
+        "1/2"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Frekuensi relatif = 18/50 = 9/25.",
+       "level": "prediksi",
+       "topik": "Data dan Peluang: frekuensi relatif",
+       "mapel": "Matematika",
+       "id": "smp7-w13-latihan-2"
+      },
+      {
+       "stem": "Campuran sirup dan air berbanding 5 : 3. Jika sirup yang dipakai 35 gelas, air yang dibutuhkan adalah … gelas.",
+       "stimulus": "",
+       "options": [
+        "21 gelas",
+        "25 gelas",
+        "19 gelas",
+        "23 gelas"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Satu bagian = 7 gelas; air = 3 × 7 = 21.",
+       "level": "prediksi",
+       "topik": "Bilangan: perbandingan senilai",
+       "mapel": "Matematika",
+       "id": "smp7-w13-latihan-3"
+      },
+      {
+       "stem": "Campuran sirup dan air berbanding 4 : 5. Jika sirup yang dipakai 28 gelas, air yang dibutuhkan adalah … gelas.",
+       "stimulus": "",
+       "options": [
+        "35 gelas",
+        "31 gelas",
+        "39 gelas",
+        "43 gelas"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Satu bagian = 7 gelas; air = 5 × 7 = 35.",
+       "level": "prediksi",
+       "topik": "Bilangan: perbandingan senilai",
+       "mapel": "Matematika",
+       "id": "smp7-w13-latihan-4"
+      },
+      {
+       "stem": "Sebuah koin dilempar 50 kali dan sisi angka muncul 26 kali. Frekuensi relatif munculnya sisi angka adalah …",
+       "stimulus": "",
+       "options": [
+        "12/25",
+        "13/25",
+        "13/12",
+        "1/2"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Frekuensi relatif = 26/50 = 13/25.",
+       "level": "lebih-sulit",
+       "topik": "Data dan Peluang: frekuensi relatif",
+       "mapel": "Matematika",
+       "id": "smp7-w13-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w13-uji",
+     "pekan": 13,
+     "tanggal": "2027-03-19",
+     "jenis": "uji",
+     "mapel": "Matematika",
+     "topik": "Uji materi: Rasio, skala, dan laju sederhana",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Data dan Peluang, Bilangan (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai rasio, skala, dan laju sederhana dalam soal kontekstual berjenjang kelas 7.",
+     "materi": "Uji materi pekan 13 (Matematika): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Citraan yang paling kuat dalam puisi tersebut adalah …",
+       "stimulus": "Buku Tua\nDi rak berdebu kau menunggu,\nhalamanmu menguning dimakan waktu.\nNamun kata-katamu tetap hidup,\nmenemani siapa pun yang membukamu.",
+       "options": [
+        "citraan penciuman",
+        "citraan penglihatan (visual)",
+        "citraan perabaan",
+        "citraan pengecapan"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Puisi didominasi gambaran yang dapat dilihat mata.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Inferensial: citraan puisi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w13-uji-1"
+      },
+      {
+       "stem": "Sebuah bus melaju 60 km/jam selama 4 jam. Jarak yang ditempuh adalah … km",
+       "stimulus": "",
+       "options": [
+        "240",
+        "260",
+        "15",
+        "220"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Jarak = kecepatan × waktu = 60 × 4 = 240 km.",
+       "level": "prediksi",
+       "topik": "Bilangan: laju perubahan",
+       "mapel": "Matematika",
+       "id": "smp7-w13-uji-2"
+      },
+      {
+       "stem": "Dalam kantong ada 2 kelereng merah dari 16 kelereng. Peluang terambil kelereng merah adalah …",
+       "stimulus": "",
+       "options": [
+        "7/8",
+        "1/7",
+        "1/16",
+        "1/8"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Peluang = 2/16 = 1/8.",
+       "level": "prediksi",
+       "topik": "Data dan Peluang: peluang kejadian tunggal",
+       "mapel": "Matematika",
+       "id": "smp7-w13-uji-3"
+      },
+      {
+       "stem": "Jarak dua kota pada peta berskala 1 : 1.000.000 adalah 4 cm. Jarak sebenarnya adalah … km.",
+       "stimulus": "",
+       "options": [
+        "40 km",
+        "48 km",
+        "44 km",
+        "36 km"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "4 × 1.000.000 cm = 4.000.000 cm = 40 km.",
+       "level": "lebih-sulit",
+       "topik": "Bilangan: skala peta",
+       "mapel": "Matematika",
+       "id": "smp7-w13-uji-4"
+      },
+      {
+       "stem": "Perasaan Yoga pada akhir cerita kemungkinan besar adalah …",
+       "stimulus": "Yoga dikenal sebagai siswa yang peduli. Suatu hari, ia melihat temannya selalu menyendiri dan tampak murung. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Yoga tidak larut dalam kekecewaan. Ia mengajak temannya bergabung dalam kelompok belajar dan mendengarkan ceritanya. Andi, sahabatnya, ikut memberi semangat setiap kali Yoga mulai lelah. Usaha yang tekun itu akhirnya berbuah: temannya kembali ceria dan berani tampil di depan kelas. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui.",
+       "options": [
+        "lega dan bangga",
+        "takut dan bingung",
+        "marah dan kecewa",
+        "sedih dan menyesal"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Setelah temannya kembali ceria dan berani tampil di depan kelas, Yoga wajar merasa lega dan bangga.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Evaluasi-apresiasi: perasaan tokoh",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w13-uji-5"
+      },
+      {
+       "stem": "Campuran sirup dan air berbanding 4 : 2. Jika sirup yang dipakai 32 gelas, air yang dibutuhkan adalah … gelas.",
+       "stimulus": "",
+       "options": [
+        "20 gelas",
+        "14 gelas",
+        "16 gelas",
+        "18 gelas"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Satu bagian = 8 gelas; air = 2 × 8 = 16.",
+       "level": "prediksi",
+       "topik": "Bilangan: perbandingan senilai",
+       "mapel": "Matematika",
+       "id": "smp7-w13-uji-6"
+      },
+      {
+       "stem": "Sebuah koin dilempar 100 kali dan sisi angka muncul 79 kali. Frekuensi relatif munculnya sisi angka adalah …",
+       "stimulus": "",
+       "options": [
+        "1/2",
+        "21/100",
+        "79/100",
+        "79/21"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Frekuensi relatif = 79/100 = 79/100.",
+       "level": "lebih-sulit",
+       "topik": "Data dan Peluang: frekuensi relatif",
+       "mapel": "Matematika",
+       "id": "smp7-w13-uji-7"
+      },
+      {
+       "stem": "Sebuah bus melaju 60 km/jam selama 5/2 jam. Jarak yang ditempuh adalah … km",
+       "stimulus": "",
+       "options": [
+        "150",
+        "170",
+        "24",
+        "130"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Jarak = kecepatan × waktu = 60 × 5/2 = 150 km.",
+       "level": "prediksi",
+       "topik": "Bilangan: laju perubahan",
+       "mapel": "Matematika",
+       "id": "smp7-w13-uji-8"
+      },
+      {
+       "stem": "Campuran sirup dan air berbanding 4 : 2. Jika sirup yang dipakai 16 gelas, air yang dibutuhkan adalah … gelas.",
+       "stimulus": "",
+       "options": [
+        "9 gelas",
+        "8 gelas",
+        "7 gelas",
+        "10 gelas"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Satu bagian = 4 gelas; air = 2 × 4 = 8.",
+       "level": "prediksi",
+       "topik": "Bilangan: perbandingan senilai",
+       "mapel": "Matematika",
+       "id": "smp7-w13-uji-9"
+      },
+      {
+       "stem": "Sebuah koin dilempar 200 kali dan sisi angka muncul 43 kali. Frekuensi relatif munculnya sisi angka adalah …",
+       "stimulus": "",
+       "options": [
+        "43/157",
+        "43/200",
+        "1/2",
+        "157/200"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Frekuensi relatif = 43/200 = 43/200.",
+       "level": "lebih-sulit",
+       "topik": "Data dan Peluang: frekuensi relatif",
+       "mapel": "Matematika",
+       "id": "smp7-w13-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w14-materi",
+     "pekan": 14,
+     "tanggal": "2027-03-23",
+     "jenis": "materi",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Teks jamak dan simpulan sederhana",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal teks jamak dan simpulan sederhana dengan bukti dari teks.",
+     "materi": "<strong>Teks jamak dan simpulan sederhana</strong>. Baca teks utuh dulu, tandai informasi penting, lalu jawab berdasarkan bukti teks — bukan pengetahuan luar. Pernyataan 'hampir benar' adalah jebakan khas soal kompleks.<br><em>Fondasi kelas 7: konsep dasar Fase D, stimulus 125-160 kata, soal satu-dua langkah.</em><br><em>Fokus kelas 7: fondasi Fase D menuju TKA kelas 9; stimulus lebih pendek dari format resmi.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Temukan kalimat bukti di teks sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Berdasarkan kedua teks, program yang pesertanya lebih banyak adalah …",
+       "stimulus": "Teks 1: Program sanggar lukis anak diikuti 62 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program bank sampah warga diikuti 82 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus.",
+       "options": [
+        "bank sampah warga",
+        "tidak dapat ditentukan",
+        "sanggar lukis anak",
+        "keduanya sama banyak"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "sanggar lukis anak diikuti 62 peserta, bank sampah warga diikuti 82 peserta.",
+       "level": "prediksi",
+       "topik": "Inferensial: membandingkan teks jamak",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w14-latihan-1"
+      },
+      {
+       "stem": "Berdasarkan kedua teks, program yang pesertanya lebih banyak adalah …",
+       "stimulus": "Teks 1: Program bank sampah warga diikuti 83 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program sanggar lukis anak diikuti 86 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan.",
+       "options": [
+        "bank sampah warga",
+        "keduanya sama banyak",
+        "sanggar lukis anak",
+        "tidak dapat ditentukan"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "bank sampah warga diikuti 83 peserta, sanggar lukis anak diikuti 86 peserta.",
+       "level": "prediksi",
+       "topik": "Inferensial: membandingkan teks jamak",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w14-latihan-2"
+      },
+      {
+       "stem": "Simpulan yang tepat dari kedua teks adalah …",
+       "stimulus": "Teks 1: Program sanggar lukis anak diikuti 47 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program bank sampah warga diikuti 38 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan.",
+       "options": [
+        "Semua warga wajib mengikuti kedua program",
+        "Warga memiliki pilihan kegiatan pengembangan diri yang beragam",
+        "Kegiatan hari Minggu tidak diminati warga",
+        "Program di balai warga selalu lebih baik"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Kedua teks menunjukkan dua program berbeda yang sama-sama berjalan.",
+       "level": "prediksi",
+       "topik": "Evaluasi: simpulan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w14-latihan-3"
+      },
+      {
+       "stem": "Berdasarkan kedua teks, program yang pesertanya lebih banyak adalah …",
+       "stimulus": "Teks 1: Program taman baca keliling diikuti 71 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program kelas musik tradisional diikuti 78 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang.",
+       "options": [
+        "taman baca keliling",
+        "keduanya sama banyak",
+        "tidak dapat ditentukan",
+        "kelas musik tradisional"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "taman baca keliling diikuti 71 peserta, kelas musik tradisional diikuti 78 peserta.",
+       "level": "prediksi",
+       "topik": "Inferensial: membandingkan teks jamak",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w14-latihan-4"
+      },
+      {
+       "stem": "Perbedaan penekanan kedua program adalah …",
+       "stimulus": "Teks 1: Program kelas musik tradisional diikuti 47 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program sanggar lukis anak diikuti 80 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama.",
+       "options": [
+        "Program pertama di dalam ruangan, program kedua di luar ruangan",
+        "Program pertama menekankan kedisiplinan, program kedua kreativitas",
+        "Program pertama untuk anak, program kedua untuk dewasa",
+        "Program pertama gratis, program kedua berbayar"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Teks 1 menekankan kedisiplinan dan kerja sama; teks 2 kreativitas dan keberanian tampil.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: perbedaan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w14-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w14-uji",
+     "pekan": 14,
+     "tanggal": "2027-03-24",
+     "jenis": "uji",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Uji materi: Teks jamak dan simpulan sederhana",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal teks jamak dan simpulan sederhana dengan bukti dari teks.",
+     "materi": "Uji materi pekan 14 (Bahasa Indonesia): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Perbedaan penekanan kedua program adalah …",
+       "stimulus": "Teks 1: Program klub robotik sekolah diikuti 40 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program sanggar lukis anak diikuti 29 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti.",
+       "options": [
+        "Program pertama untuk anak, program kedua untuk dewasa",
+        "Program pertama gratis, program kedua berbayar",
+        "Program pertama di dalam ruangan, program kedua di luar ruangan",
+        "Program pertama menekankan kedisiplinan, program kedua kreativitas"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Teks 1 menekankan kedisiplinan dan kerja sama; teks 2 kreativitas dan keberanian tampil.",
+       "level": "prediksi",
+       "topik": "Inferensial: perbedaan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w14-uji-1"
+      },
+      {
+       "stem": "Sebuah koin dilempar 50 kali dan sisi angka muncul 18 kali. Frekuensi relatif munculnya sisi angka adalah …",
+       "stimulus": "",
+       "options": [
+        "9/16",
+        "9/25",
+        "16/25",
+        "1/2"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Frekuensi relatif = 18/50 = 9/25.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Data dan Peluang: frekuensi relatif",
+       "mapel": "Matematika",
+       "id": "smp7-w14-uji-2"
+      },
+      {
+       "stem": "Persamaan kedua program dalam teks adalah …",
+       "stimulus": "Teks 1: Program bank sampah warga diikuti 34 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program kelas musik tradisional diikuti 89 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan.",
+       "options": [
+        "Diadakan pada hari yang sama",
+        "Sama-sama kegiatan pengembangan diri yang terorganisasi",
+        "Bertempat di lokasi yang sama",
+        "Jumlah pesertanya sama"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Keduanya program terorganisasi dengan pengurus dan jadwal tetap, meski hari, tempat, dan jumlah peserta berbeda.",
+       "level": "prediksi",
+       "topik": "Inferensial: persamaan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w14-uji-3"
+      },
+      {
+       "stem": "Sikap yang relevan ditiru dari teks untuk kehidupan sehari-hari adalah …",
+       "stimulus": "Program bank sampah sekolah diadakan setiap Sabtu di taman kota. Pada bulan pertama, peserta yang tercatat ada 22 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 52 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Rani, salah seorang pengurus, program ini bertujuan mengurangi sampah plastik dan melatih memilah sampah. Kegiatan dimulai pukul 15.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "Berpartisipasi aktif dan mengajak orang lain dalam kegiatan bermanfaat",
+        "Hanya mengikuti kegiatan yang berbayar",
+        "Menunggu orang lain memulai kegiatan",
+        "Menghindari kegiatan bersama warga"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Teks menunjukkan partisipasi dan ajakan membuat program berkembang.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi: relevansi keseharian",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w14-uji-4"
+      },
+      {
+       "stem": "Sikap penulis terhadap program dalam teks adalah …",
+       "stimulus": "Program perpustakaan keliling diadakan setiap Rabu di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 44 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 50 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Rani, salah seorang pengurus, program ini bertujuan mendekatkan buku kepada warga yang jauh dari perpustakaan. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya.",
+       "options": [
+        "Netral tanpa menyebut manfaat sama sekali",
+        "Mendukung, ditandai penyampaian manfaat dan perkembangan program",
+        "Menolak, ditandai kritik terhadap pengurus",
+        "Meragukan keberadaan program tersebut"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Penulis menyampaikan tujuan, manfaat, dan pertambahan peserta secara positif.",
+       "level": "prediksi",
+       "topik": "Evaluasi: keberpihakan penulis",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w14-uji-5"
+      },
+      {
+       "stem": "Jarak dua kota pada peta berskala 1 : 1.000.000 adalah 5 cm. Jarak sebenarnya adalah … km.",
+       "stimulus": "",
+       "options": [
+        "60 km",
+        "45 km",
+        "50 km",
+        "55 km"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "5 × 1.000.000 cm = 5.000.000 cm = 50 km.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Bilangan: skala peta",
+       "mapel": "Matematika",
+       "id": "smp7-w14-uji-6"
+      },
+      {
+       "stem": "Persamaan kedua program dalam teks adalah …",
+       "stimulus": "Teks 1: Program taman baca keliling diikuti 44 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program kelas musik tradisional diikuti 51 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama.",
+       "options": [
+        "Jumlah pesertanya sama",
+        "Sama-sama kegiatan pengembangan diri yang terorganisasi",
+        "Diadakan pada hari yang sama",
+        "Bertempat di lokasi yang sama"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Keduanya program terorganisasi dengan pengurus dan jadwal tetap, meski hari, tempat, dan jumlah peserta berbeda.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: persamaan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w14-uji-7"
+      },
+      {
+       "stem": "Perbedaan penekanan kedua program adalah …",
+       "stimulus": "Teks 1: Program sanggar lukis anak diikuti 35 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program taman baca keliling diikuti 63 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait.",
+       "options": [
+        "Program pertama di dalam ruangan, program kedua di luar ruangan",
+        "Program pertama menekankan kedisiplinan, program kedua kreativitas",
+        "Program pertama gratis, program kedua berbayar",
+        "Program pertama untuk anak, program kedua untuk dewasa"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Teks 1 menekankan kedisiplinan dan kerja sama; teks 2 kreativitas dan keberanian tampil.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: perbedaan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w14-uji-8"
+      },
+      {
+       "stem": "Simpulan yang tepat dari teks adalah …",
+       "stimulus": "Program bank sampah sekolah diadakan setiap Minggu di aula sekolah. Pada bulan pertama, peserta yang tercatat ada 59 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 88 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Andi, salah seorang pengurus, program ini bertujuan mengurangi sampah plastik dan melatih memilah sampah. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata.",
+       "options": [
+        "Program bank sampah sekolah akan segera dihentikan",
+        "Program tersebut tidak memberi manfaat apa pun",
+        "Peserta program hanya berasal dari satu keluarga",
+        "Program bank sampah sekolah diminati dan bermanfaat bagi peserta"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Peserta bertambah dari 59 menjadi 88 orang dan manfaatnya dinyatakan jelas.",
+       "level": "prediksi",
+       "topik": "Evaluasi: simpulan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w14-uji-9"
+      },
+      {
+       "stem": "Simpulan yang tepat dari teks adalah …",
+       "stimulus": "Program sanggar tari daerah diadakan setiap Sabtu di aula sekolah. Pada bulan pertama, peserta yang tercatat ada 29 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 39 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Galih, salah seorang pengurus, program ini bertujuan melestarikan tarian tradisional di kalangan anak muda. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan.",
+       "options": [
+        "Peserta program hanya berasal dari satu keluarga",
+        "Program sanggar tari daerah akan segera dihentikan",
+        "Program tersebut tidak memberi manfaat apa pun",
+        "Program sanggar tari daerah diminati dan bermanfaat bagi peserta"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Peserta bertambah dari 29 menjadi 39 orang dan manfaatnya dinyatakan jelas.",
+       "level": "prediksi",
+       "topik": "Evaluasi: simpulan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w14-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w15-materi",
+     "pekan": 15,
+     "tanggal": "2027-03-30",
+     "jenis": "materi",
+     "mapel": "Matematika",
+     "topik": "Penalaran campuran fondasi kelas 7",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Bilangan, Aljabar, Geometri dan Pengukuran, Data dan Peluang (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai penalaran campuran fondasi kelas 7 dalam soal kontekstual berjenjang kelas 7.",
+     "materi": "<strong>Penalaran campuran fondasi kelas 7</strong>. Kerjakan bertahap: pahami yang diketahui dan ditanya, modelkan ke kalimat matematika, hitung, lalu periksa kewajaran dan satuan.<br><em>Fondasi kelas 7: konsep dasar Fase D, stimulus 125-160 kata, soal satu-dua langkah.</em><br><em>Fokus kelas 7: fondasi Fase D menuju TKA kelas 9; stimulus lebih pendek dari format resmi.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Tulis langkah 1 (model), langkah 2 (hitung), langkah 3 (periksa) sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Campuran sirup dan air berbanding 4 : 2. Jika sirup yang dipakai 28 gelas, air yang dibutuhkan adalah … gelas.",
+       "stimulus": "",
+       "options": [
+        "14 gelas",
+        "15 gelas",
+        "16 gelas",
+        "13 gelas"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Satu bagian = 7 gelas; air = 2 × 7 = 14.",
+       "level": "prediksi",
+       "topik": "Bilangan: perbandingan senilai",
+       "mapel": "Matematika",
+       "id": "smp7-w15-latihan-1"
+      },
+      {
+       "stem": "Sebuah koin dilempar 200 kali dan sisi angka muncul 125 kali. Frekuensi relatif munculnya sisi angka adalah …",
+       "stimulus": "",
+       "options": [
+        "1/2",
+        "5/8",
+        "5/3",
+        "3/8"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Frekuensi relatif = 125/200 = 5/8.",
+       "level": "prediksi",
+       "topik": "Data dan Peluang: frekuensi relatif",
+       "mapel": "Matematika",
+       "id": "smp7-w15-latihan-2"
+      },
+      {
+       "stem": "Barisan 2, 6, 10, 14, … Suku ke-8 barisan itu adalah …",
+       "stimulus": "",
+       "options": [
+        "30",
+        "27",
+        "36",
+        "33"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Beda tetap 4; suku ke-8 = 2 + 7 × 4 = 30.",
+       "level": "prediksi",
+       "topik": "Aljabar: pola dan barisan",
+       "mapel": "Matematika",
+       "id": "smp7-w15-latihan-3"
+      },
+      {
+       "stem": "Perbandingan kelereng Andi dan temannya adalah 5 : 6. Jumlah kelereng mereka 88. Kelereng Andi ada … butir.",
+       "stimulus": "",
+       "options": [
+        "40 butir",
+        "36 butir",
+        "44 butir",
+        "48 butir"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Satu bagian = 88 : 11 = 8; bagian Andi = 5 × 8 = 40.",
+       "level": "prediksi",
+       "topik": "Bilangan: rasio dan perbandingan",
+       "mapel": "Matematika",
+       "id": "smp7-w15-latihan-4"
+      },
+      {
+       "stem": "Perbandingan kelereng Bima dan temannya adalah 7 : 5. Jumlah kelereng mereka 192. Kelereng Bima ada … butir.",
+       "stimulus": "",
+       "options": [
+        "101 butir",
+        "134 butir",
+        "123 butir",
+        "112 butir"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Satu bagian = 192 : 12 = 16; bagian Bima = 7 × 16 = 112.",
+       "level": "lebih-sulit",
+       "topik": "Bilangan: rasio dan perbandingan",
+       "mapel": "Matematika",
+       "id": "smp7-w15-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp7-w15-uji",
+     "pekan": 15,
+     "tanggal": "2027-04-02",
+     "jenis": "uji",
+     "mapel": "Matematika",
+     "topik": "Uji materi: Penalaran campuran fondasi kelas 7",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Bilangan, Aljabar, Geometri dan Pengukuran, Data dan Peluang (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai penalaran campuran fondasi kelas 7 dalam soal kontekstual berjenjang kelas 7.",
+     "materi": "Uji materi pekan 15 (Matematika): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Banyak sisi pada balok adalah …",
+       "stimulus": "",
+       "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Balok memiliki 6 sisi.",
+       "level": "lebih-sulit",
+       "topik": "Geometri: jaring-jaring bangun ruang",
+       "mapel": "Matematika",
+       "id": "smp7-w15-uji-1"
+      },
+      {
+       "stem": "Berdasarkan kedua teks, program yang pesertanya lebih banyak adalah …",
+       "stimulus": "Teks 1: Program bank sampah warga diikuti 83 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program sanggar lukis anak diikuti 86 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan.",
+       "options": [
+        "bank sampah warga",
+        "keduanya sama banyak",
+        "sanggar lukis anak",
+        "tidak dapat ditentukan"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "bank sampah warga diikuti 83 peserta, sanggar lukis anak diikuti 86 peserta.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Inferensial: membandingkan teks jamak",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w15-uji-2"
+      },
+      {
+       "stem": "Penyelesaian pertidaksamaan 5x − 6 > 30 adalah …",
+       "stimulus": "",
+       "options": [
+        "x ≥ 30",
+        "x > 6",
+        "x < 6",
+        "x > 36/5"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "5x > 36; x > 36/5.",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: pertidaksamaan linear",
+       "mapel": "Matematika",
+       "id": "smp7-w15-uji-3"
+      },
+      {
+       "stem": "Estimasi terbaik untuk 7 × Rp35.000 adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp308.000",
+        "Rp280.000",
+        "Rp252.000",
+        "Rp336.000"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Rp35.000 ≈ Rp40.000; 7 × Rp40.000 = Rp280.000.",
+       "level": "prediksi",
+       "topik": "Bilangan: estimasi",
+       "mapel": "Matematika",
+       "id": "smp7-w15-uji-4"
+      },
+      {
+       "stem": "Berdasarkan kedua teks, program yang pesertanya lebih banyak adalah …",
+       "stimulus": "Teks 1: Program sanggar lukis anak diikuti 62 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program bank sampah warga diikuti 82 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus.",
+       "options": [
+        "bank sampah warga",
+        "tidak dapat ditentukan",
+        "sanggar lukis anak",
+        "keduanya sama banyak"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "sanggar lukis anak diikuti 62 peserta, bank sampah warga diikuti 82 peserta.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Inferensial: membandingkan teks jamak",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp7-w15-uji-5"
+      },
+      {
+       "stem": "Pengunjung perpustakaan terbanyak terjadi pada hari …",
+       "stimulus": "Pengunjung perpustakaan:\nSenin: 10 siswa\nSelasa: 10 siswa\nRabu: 29 siswa\nKamis: 17 siswa\nJumat: 15 siswa",
+       "options": [
+        "Senin",
+        "Rabu",
+        "Kamis",
+        "Selasa"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Nilai terbesar 29 siswa pada hari Rabu.",
+       "level": "prediksi",
+       "topik": "Data: membaca diagram/tabel",
+       "mapel": "Matematika",
+       "id": "smp7-w15-uji-6"
+      },
+      {
+       "stem": "Sebuah bus melaju 60 km/jam selama 3 jam. Jarak yang ditempuh adalah … km",
+       "stimulus": "",
+       "options": [
+        "160",
+        "20",
+        "180",
+        "200"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Jarak = kecepatan × waktu = 60 × 3 = 180 km.",
+       "level": "prediksi",
+       "topik": "Bilangan: laju perubahan",
+       "mapel": "Matematika",
+       "id": "smp7-w15-uji-7"
+      },
+      {
+       "stem": "Bentuk paling sederhana dari 5x + 6 + 4x − 6 adalah …",
+       "stimulus": "",
+       "options": [
+        "9x",
+        "9",
+        "20x",
+        "9x + 12"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Gabungkan suku sejenis: 5x + 4x = 9x; 6 − 6 = 0.",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: operasi bentuk aljabar",
+       "mapel": "Matematika",
+       "id": "smp7-w15-uji-8"
+      },
+      {
+       "stem": "Sebuah taman persegi panjang 14 m × 6 m memiliki kolam persegi bersisi 5 m di tengahnya. Luas taman di luar kolam adalah … m².",
+       "stimulus": "",
+       "options": [
+        "59 m²",
+        "71 m²",
+        "53 m²",
+        "65 m²"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Luas taman 84 − luas kolam 25 = 59.",
+       "level": "prediksi",
+       "topik": "Geometri: luas gabungan",
+       "mapel": "Matematika",
+       "id": "smp7-w15-uji-9"
+      },
+      {
+       "stem": "Pengunjung perpustakaan terbanyak terjadi pada hari …",
+       "stimulus": "Pengunjung perpustakaan:\nSenin: 12 siswa\nSelasa: 12 siswa\nRabu: 31 siswa\nKamis: 37 siswa\nJumat: 41 siswa",
+       "options": [
+        "Rabu",
+        "Senin",
+        "Selasa",
+        "Jumat"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Nilai terbesar 41 siswa pada hari Jumat.",
+       "level": "prediksi",
+       "topik": "Data: membaca diagram/tabel",
+       "mapel": "Matematika",
+       "id": "smp7-w15-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    }
+   ]
+  },
+  "smp8": {
+   "nama": "Pelatihan TKA SMP Kelas 8",
+   "jenjang": "SMP Kelas 8",
+   "sessions": [
+    {
+     "id": "smp8-w01-materi",
+     "pekan": 1,
+     "tanggal": "2026-12-22",
+     "jenis": "materi",
+     "mapel": "Matematika",
+     "topik": "Bilangan rasional, pangkat, dan persen bertingkat",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Bilangan (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai bilangan rasional, pangkat, dan persen bertingkat dalam soal kontekstual berjenjang kelas 8.",
+     "materi": "<strong>Bilangan rasional, pangkat, dan persen bertingkat</strong>. Kerjakan bertahap: pahami yang diketahui dan ditanya, modelkan ke kalimat matematika, hitung, lalu periksa kewajaran dan satuan.<br><em>Penguatan kelas 8: stimulus 165-200 kata, teks jamak mulai, soal dua langkah.</em><br><em>Fokus kelas 8: penguatan dan teks jamak; stimulus mendekati format resmi kelas 9.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Tulis langkah 1 (model), langkah 2 (hitung), langkah 3 (periksa) sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Perbandingan kelereng Dewi dan temannya adalah 2 : 3. Jumlah kelereng mereka 80. Kelereng Dewi ada … butir.",
+       "stimulus": "",
+       "options": [
+        "29 butir",
+        "35 butir",
+        "38 butir",
+        "32 butir"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Satu bagian = 80 : 5 = 16; bagian Dewi = 2 × 16 = 32.",
+       "level": "prediksi",
+       "topik": "Bilangan: rasio dan perbandingan",
+       "mapel": "Matematika",
+       "id": "smp8-w01-latihan-1"
+      },
+      {
+       "stem": "Hasil dari −17 + 9 × 4 adalah …",
+       "stimulus": "",
+       "options": [
+        "19",
+        "23",
+        "17",
+        "21"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Kerjakan kali dulu, perhatikan tanda negatif: hasilnya 19.",
+       "level": "prediksi",
+       "topik": "Bilangan: operasi bilangan bulat",
+       "mapel": "Matematika",
+       "id": "smp8-w01-latihan-2"
+      },
+      {
+       "stem": "Hasil dari −17 + 11 × 3 adalah …",
+       "stimulus": "",
+       "options": [
+        "20",
+        "18",
+        "14",
+        "16"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Kerjakan kali dulu, perhatikan tanda negatif: hasilnya 16.",
+       "level": "prediksi",
+       "topik": "Bilangan: operasi bilangan bulat",
+       "mapel": "Matematika",
+       "id": "smp8-w01-latihan-3"
+      },
+      {
+       "stem": "Perbandingan kelereng Andi dan temannya adalah 6 : 8. Jumlah kelereng mereka 182. Kelereng Andi ada … butir.",
+       "stimulus": "",
+       "options": [
+        "94 butir",
+        "78 butir",
+        "70 butir",
+        "86 butir"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Satu bagian = 182 : 14 = 13; bagian Andi = 6 × 13 = 78.",
+       "level": "prediksi",
+       "topik": "Bilangan: rasio dan perbandingan",
+       "mapel": "Matematika",
+       "id": "smp8-w01-latihan-4"
+      },
+      {
+       "stem": "Hasil dari 4^2 × 4^3 adalah …",
+       "stimulus": "",
+       "options": [
+        "922",
+        "1.228",
+        "1.024",
+        "1.126"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "4^2 × 4^3 = 4^5 = 1.024.",
+       "level": "lebih-sulit",
+       "topik": "Bilangan: sifat pangkat",
+       "mapel": "Matematika",
+       "id": "smp8-w01-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w01-uji",
+     "pekan": 1,
+     "tanggal": "2026-12-28",
+     "jenis": "uji",
+     "mapel": "Matematika",
+     "topik": "Uji materi: Bilangan rasional, pangkat, dan persen bertingkat",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Bilangan (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai bilangan rasional, pangkat, dan persen bertingkat dalam soal kontekstual berjenjang kelas 8.",
+     "materi": "Uji materi pekan 1 (Matematika): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Sepatu seharga Rp150.000 didiskon 40%. Harga yang dibayar adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp108.000",
+        "Rp81.000",
+        "Rp99.000",
+        "Rp90.000"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Bayar = 60% × Rp150.000 = Rp90.000.",
+       "level": "prediksi",
+       "topik": "Bilangan: persen dan diskon",
+       "mapel": "Matematika",
+       "id": "smp8-w01-uji-1"
+      },
+      {
+       "stem": "Sebuah tas seharga Rp400.000 didiskon 25%, lalu kasir memberi diskon tambahan 10% dari harga setelah diskon pertama. Harga yang dibayar Intan adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp270.000",
+        "Rp297.000",
+        "Rp324.000",
+        "Rp243.000"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Setelah diskon 25%: Rp300.000; diskon lagi 10% menjadi Rp270.000 (bukan diskon 35%).",
+       "level": "lebih-sulit",
+       "topik": "Bilangan: persen bertingkat",
+       "mapel": "Matematika",
+       "id": "smp8-w01-uji-2"
+      },
+      {
+       "stem": "Sepatu seharga Rp80.000 didiskon 25%. Harga yang dibayar adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp72.000",
+        "Rp60.000",
+        "Rp54.000",
+        "Rp66.000"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Bayar = 75% × Rp80.000 = Rp60.000.",
+       "level": "prediksi",
+       "topik": "Bilangan: persen dan diskon",
+       "mapel": "Matematika",
+       "id": "smp8-w01-uji-3"
+      },
+      {
+       "stem": "Hasil dari 1/8 + 4/6 dalam bentuk paling sederhana adalah …",
+       "stimulus": "",
+       "options": [
+        "2/3",
+        "23/24",
+        "19/24",
+        "11/12"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Samakan penyebut/sederhanakan: hasilnya 19/24.",
+       "level": "prediksi",
+       "topik": "Bilangan: operasi pecahan",
+       "mapel": "Matematika",
+       "id": "smp8-w01-uji-4"
+      },
+      {
+       "stem": "Lampu A berkedip tiap 12 detik dan lampu B tiap 18 detik. Keduanya berkedip bersama lagi setelah … detik.",
+       "stimulus": "",
+       "options": [
+        "36 detik",
+        "40 detik",
+        "44 detik",
+        "32 detik"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "KPK(12,18) = 36.",
+       "level": "lebih-sulit",
+       "topik": "Bilangan: KPK terapan",
+       "mapel": "Matematika",
+       "id": "smp8-w01-uji-5"
+      },
+      {
+       "stem": "Estimasi terbaik untuk 12 × Rp23.000 adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp264.000",
+        "Rp240.000",
+        "Rp216.000",
+        "Rp288.000"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Rp23.000 ≈ Rp20.000; 12 × Rp20.000 = Rp240.000.",
+       "level": "prediksi",
+       "topik": "Bilangan: estimasi",
+       "mapel": "Matematika",
+       "id": "smp8-w01-uji-6"
+      },
+      {
+       "stem": "Hasil dari (−17 − 8) × 9 + 17 adalah …",
+       "stimulus": "",
+       "options": [
+        "-208",
+        "-229",
+        "-166",
+        "-187"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Kerjakan kali dulu, perhatikan tanda negatif: hasilnya -208.",
+       "level": "lebih-sulit",
+       "topik": "Bilangan: operasi bilangan bulat",
+       "mapel": "Matematika",
+       "id": "smp8-w01-uji-7"
+      },
+      {
+       "stem": "Hasil dari 1/2 + 1/4 dalam bentuk paling sederhana adalah …",
+       "stimulus": "",
+       "options": [
+        "5/4",
+        "3/4",
+        "1/4",
+        "1"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Samakan penyebut/sederhanakan: hasilnya 3/4.",
+       "level": "prediksi",
+       "topik": "Bilangan: operasi pecahan",
+       "mapel": "Matematika",
+       "id": "smp8-w01-uji-8"
+      },
+      {
+       "stem": "Hasil dari −3 + 5 × 6 adalah …",
+       "stimulus": "",
+       "options": [
+        "30",
+        "33",
+        "24",
+        "27"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Kerjakan kali dulu, perhatikan tanda negatif: hasilnya 27.",
+       "level": "prediksi",
+       "topik": "Bilangan: operasi bilangan bulat",
+       "mapel": "Matematika",
+       "id": "smp8-w01-uji-9"
+      },
+      {
+       "stem": "Estimasi terbaik untuk 12 × Rp35.000 adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp528.000",
+        "Rp576.000",
+        "Rp480.000",
+        "Rp432.000"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Rp35.000 ≈ Rp40.000; 12 × Rp40.000 = Rp480.000.",
+       "level": "prediksi",
+       "topik": "Bilangan: estimasi",
+       "mapel": "Matematika",
+       "id": "smp8-w01-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w02-materi",
+     "pekan": 2,
+     "tanggal": "2026-12-29",
+     "jenis": "materi",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Teks berita/eksplanasi: ide pokok dan rincian",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal teks berita/eksplanasi: ide pokok dan rincian dengan bukti dari teks.",
+     "materi": "<strong>Teks berita/eksplanasi: ide pokok dan rincian</strong>. Baca teks utuh dulu, tandai informasi penting, lalu jawab berdasarkan bukti teks — bukan pengetahuan luar. Pernyataan 'hampir benar' adalah jebakan khas soal kompleks.<br><em>Penguatan kelas 8: stimulus 165-200 kata, teks jamak mulai, soal dua langkah.</em><br><em>Fokus kelas 8: penguatan dan teks jamak; stimulus mendekati format resmi kelas 9.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Temukan kalimat bukti di teks sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Jumlah peserta pada bulan kedua adalah … orang.",
+       "stimulus": "Program perpustakaan keliling diadakan setiap Senin di taman kota. Pada bulan pertama, peserta yang tercatat ada 27 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 51 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Nadia, salah seorang pengurus, program ini bertujuan mendekatkan buku kepada warga yang jauh dari perpustakaan. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung.",
+       "options": [
+        "56 orang",
+        "46 orang",
+        "61 orang",
+        "51 orang"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Teks menyebut peserta bulan kedua ada 51 orang.",
+       "level": "prediksi",
+       "topik": "Tekstual: informasi tersurat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w02-latihan-1"
+      },
+      {
+       "stem": "Kenaikan jumlah peserta dari bulan pertama ke bulan kedua adalah … orang.",
+       "stimulus": "Program posyandu remaja diadakan setiap Jumat di aula sekolah. Pada bulan pertama, peserta yang tercatat ada 26 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 31 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Intan, salah seorang pengurus, program ini bertujuan memantau kesehatan dan gizi remaja sejak dini. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu.",
+       "options": [
+        "6 orang",
+        "4 orang",
+        "5 orang",
+        "7 orang"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "31 − 26 = 5 orang.",
+       "level": "prediksi",
+       "topik": "Inferensial: mengolah informasi teks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w02-latihan-2"
+      },
+      {
+       "stem": "Kenaikan jumlah peserta dari bulan pertama ke bulan kedua adalah … orang.",
+       "stimulus": "Program bank sampah sekolah diadakan setiap Rabu di balai warga. Pada bulan pertama, peserta yang tercatat ada 50 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 66 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Andi, salah seorang pengurus, program ini bertujuan mengurangi sampah plastik dan melatih memilah sampah. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait.",
+       "options": [
+        "16 orang",
+        "14 orang",
+        "20 orang",
+        "18 orang"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "66 − 50 = 16 orang.",
+       "level": "prediksi",
+       "topik": "Inferensial: mengolah informasi teks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w02-latihan-3"
+      },
+      {
+       "stem": "Tujuan program bank sampah sekolah menurut teks adalah …",
+       "stimulus": "Program bank sampah sekolah diadakan setiap Minggu di aula sekolah. Pada bulan pertama, peserta yang tercatat ada 37 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 59 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Rani, salah seorang pengurus, program ini bertujuan mengurangi sampah plastik dan melatih memilah sampah. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait.",
+       "options": [
+        "Menggantikan kegiatan belajar di sekolah",
+        "Mengurangi sampah plastik dan melatih memilah sampah",
+        "Mencari keuntungan dari iuran peserta",
+        "Mengisi waktu luang pengurus"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Tujuan itu dinyatakan langsung oleh pengurus dalam teks.",
+       "level": "prediksi",
+       "topik": "Tekstual: tujuan program",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w02-latihan-4"
+      },
+      {
+       "stem": "Program sanggar tari daerah diadakan setiap hari …",
+       "stimulus": "Program sanggar tari daerah diadakan setiap Minggu di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 44 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 71 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Nadia, salah seorang pengurus, program ini bertujuan melestarikan tarian tradisional di kalangan anak muda. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung.",
+       "options": [
+        "Selasa",
+        "Rabu",
+        "Senin",
+        "Minggu"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Teks menyebut program diadakan setiap Minggu.",
+       "level": "lebih-sulit",
+       "topik": "Tekstual: informasi tersurat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w02-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w02-uji",
+     "pekan": 2,
+     "tanggal": "2027-01-04",
+     "jenis": "uji",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Uji materi: Teks berita/eksplanasi: ide pokok dan rincian",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal teks berita/eksplanasi: ide pokok dan rincian dengan bukti dari teks.",
+     "materi": "Uji materi pekan 2 (Bahasa Indonesia): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Program perpustakaan keliling diadakan setiap hari …",
+       "stimulus": "Program perpustakaan keliling diadakan setiap Sabtu di taman kota. Pada bulan pertama, peserta yang tercatat ada 35 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 41 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Bagas, salah seorang pengurus, program ini bertujuan mendekatkan buku kepada warga yang jauh dari perpustakaan. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari.",
+       "options": [
+        "Selasa",
+        "Senin",
+        "Rabu",
+        "Sabtu"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Teks menyebut program diadakan setiap Sabtu.",
+       "level": "prediksi",
+       "topik": "Tekstual: informasi tersurat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w02-uji-1"
+      },
+      {
+       "stem": "Hasil dari −17 + 9 × 4 adalah …",
+       "stimulus": "",
+       "options": [
+        "19",
+        "23",
+        "17",
+        "21"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Kerjakan kali dulu, perhatikan tanda negatif: hasilnya 19.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Bilangan: operasi bilangan bulat",
+       "mapel": "Matematika",
+       "id": "smp8-w02-uji-2"
+      },
+      {
+       "stem": "Tujuan program kelas literasi digital lansia menurut teks adalah …",
+       "stimulus": "Program kelas literasi digital lansia diadakan setiap Minggu di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 63 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 74 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Sinta, salah seorang pengurus, program ini bertujuan membantu lansia menggunakan layanan digital dengan aman. Kegiatan dimulai pukul 15.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya.",
+       "options": [
+        "Menggantikan kegiatan belajar di sekolah",
+        "Membantu lansia menggunakan layanan digital dengan aman",
+        "Mengisi waktu luang pengurus",
+        "Mencari keuntungan dari iuran peserta"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Tujuan itu dinyatakan langsung oleh pengurus dalam teks.",
+       "level": "prediksi",
+       "topik": "Tekstual: tujuan program",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w02-uji-3"
+      },
+      {
+       "stem": "Program bank sampah sekolah diadakan setiap hari …",
+       "stimulus": "Program bank sampah sekolah diadakan setiap Senin di taman kota. Pada bulan pertama, peserta yang tercatat ada 63 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 82 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Rani, salah seorang pengurus, program ini bertujuan mengurangi sampah plastik dan melatih memilah sampah. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata.",
+       "options": [
+        "Kamis",
+        "Selasa",
+        "Senin",
+        "Rabu"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Teks menyebut program diadakan setiap Senin.",
+       "level": "lebih-sulit",
+       "topik": "Tekstual: informasi tersurat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w02-uji-4"
+      },
+      {
+       "stem": "Ide pokok teks tersebut adalah …",
+       "stimulus": "Program perpustakaan keliling diadakan setiap Jumat di aula sekolah. Pada bulan pertama, peserta yang tercatat ada 52 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 78 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Dimas, salah seorang pengurus, program ini bertujuan mendekatkan buku kepada warga yang jauh dari perpustakaan. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata.",
+       "options": [
+        "Program perpustakaan keliling yang pesertanya terus bertambah",
+        "Cara membuat laporan kegiatan bulanan",
+        "Persaingan antarpeserta program",
+        "Sejarah berdirinya balai warga"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Seluruh teks membahas program dan pertambahan pesertanya.",
+       "level": "prediksi",
+       "topik": "Inferensial: ide pokok",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w02-uji-5"
+      },
+      {
+       "stem": "Perbandingan kelereng Dewi dan temannya adalah 2 : 3. Jumlah kelereng mereka 80. Kelereng Dewi ada … butir.",
+       "stimulus": "",
+       "options": [
+        "29 butir",
+        "35 butir",
+        "38 butir",
+        "32 butir"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Satu bagian = 80 : 5 = 16; bagian Dewi = 2 × 16 = 32.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Bilangan: rasio dan perbandingan",
+       "mapel": "Matematika",
+       "id": "smp8-w02-uji-6"
+      },
+      {
+       "stem": "Tujuan program kelas literasi digital lansia menurut teks adalah …",
+       "stimulus": "Program kelas literasi digital lansia diadakan setiap Minggu di balai warga. Pada bulan pertama, peserta yang tercatat ada 53 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 58 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Andi, salah seorang pengurus, program ini bertujuan membantu lansia menggunakan layanan digital dengan aman. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung.",
+       "options": [
+        "Membantu lansia menggunakan layanan digital dengan aman",
+        "Mencari keuntungan dari iuran peserta",
+        "Menggantikan kegiatan belajar di sekolah",
+        "Mengisi waktu luang pengurus"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Tujuan itu dinyatakan langsung oleh pengurus dalam teks.",
+       "level": "prediksi",
+       "topik": "Tekstual: tujuan program",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w02-uji-7"
+      },
+      {
+       "stem": "Kenaikan jumlah peserta dari bulan pertama ke bulan kedua adalah … orang.",
+       "stimulus": "Program bank sampah sekolah diadakan setiap Rabu di balai warga. Pada bulan pertama, peserta yang tercatat ada 26 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 34 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Dimas, salah seorang pengurus, program ini bertujuan mengurangi sampah plastik dan melatih memilah sampah. Kegiatan dimulai pukul 15.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata.",
+       "options": [
+        "8 orang",
+        "7 orang",
+        "9 orang",
+        "10 orang"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "34 − 26 = 8 orang.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: mengolah informasi teks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w02-uji-8"
+      },
+      {
+       "stem": "Ide pokok teks tersebut adalah …",
+       "stimulus": "Program perpustakaan keliling diadakan setiap Rabu di taman kota. Pada bulan pertama, peserta yang tercatat ada 61 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 86 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Putri, salah seorang pengurus, program ini bertujuan mendekatkan buku kepada warga yang jauh dari perpustakaan. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait.",
+       "options": [
+        "Program perpustakaan keliling yang pesertanya terus bertambah",
+        "Persaingan antarpeserta program",
+        "Sejarah berdirinya balai warga",
+        "Cara membuat laporan kegiatan bulanan"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Seluruh teks membahas program dan pertambahan pesertanya.",
+       "level": "prediksi",
+       "topik": "Inferensial: ide pokok",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w02-uji-9"
+      },
+      {
+       "stem": "Tujuan program perpustakaan keliling menurut teks adalah …",
+       "stimulus": "Program perpustakaan keliling diadakan setiap Minggu di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 23 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 45 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Sinta, salah seorang pengurus, program ini bertujuan mendekatkan buku kepada warga yang jauh dari perpustakaan. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti.",
+       "options": [
+        "Menggantikan kegiatan belajar di sekolah",
+        "Mendekatkan buku kepada warga yang jauh dari perpustakaan",
+        "Mencari keuntungan dari iuran peserta",
+        "Mengisi waktu luang pengurus"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Tujuan itu dinyatakan langsung oleh pengurus dalam teks.",
+       "level": "lebih-sulit",
+       "topik": "Tekstual: tujuan program",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w02-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w03-materi",
+     "pekan": 3,
+     "tanggal": "2027-01-06",
+     "jenis": "materi",
+     "mapel": "Matematika",
+     "topik": "Pola, barisan, dan relasi-fungsi",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Aljabar (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai pola, barisan, dan relasi-fungsi dalam soal kontekstual berjenjang kelas 8.",
+     "materi": "<strong>Pola, barisan, dan relasi-fungsi</strong>. Kerjakan bertahap: pahami yang diketahui dan ditanya, modelkan ke kalimat matematika, hitung, lalu periksa kewajaran dan satuan.<br><em>Penguatan kelas 8: stimulus 165-200 kata, teks jamak mulai, soal dua langkah.</em><br><em>Fokus kelas 8: penguatan dan teks jamak; stimulus mendekati format resmi kelas 9.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Tulis langkah 1 (model), langkah 2 (hitung), langkah 3 (periksa) sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Barisan 6, 12, 18, 24, … Suku ke-9 barisan itu adalah …",
+       "stimulus": "",
+       "options": [
+        "49",
+        "54",
+        "59",
+        "64"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Beda tetap 6; suku ke-9 = 6 + 8 × 6 = 54.",
+       "level": "prediksi",
+       "topik": "Aljabar: pola dan barisan",
+       "mapel": "Matematika",
+       "id": "smp8-w03-latihan-1"
+      },
+      {
+       "stem": "Jika x = 4, nilai 10x − 6 adalah …",
+       "stimulus": "",
+       "options": [
+        "31",
+        "37",
+        "40",
+        "34"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Substitusikan x = 4: hasilnya 34.",
+       "level": "prediksi",
+       "topik": "Aljabar: substitusi bentuk aljabar",
+       "mapel": "Matematika",
+       "id": "smp8-w03-latihan-2"
+      },
+      {
+       "stem": "Barisan 5, 11, 17, 23, … Suku ke-20 barisan itu adalah …",
+       "stimulus": "",
+       "options": [
+        "131",
+        "119",
+        "107",
+        "143"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Beda tetap 6; suku ke-20 = 5 + 19 × 6 = 119.",
+       "level": "prediksi",
+       "topik": "Aljabar: pola dan barisan",
+       "mapel": "Matematika",
+       "id": "smp8-w03-latihan-3"
+      },
+      {
+       "stem": "Jika x = 4, nilai 7x − 2 adalah …",
+       "stimulus": "",
+       "options": [
+        "29",
+        "26",
+        "23",
+        "32"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Substitusikan x = 4: hasilnya 26.",
+       "level": "prediksi",
+       "topik": "Aljabar: substitusi bentuk aljabar",
+       "mapel": "Matematika",
+       "id": "smp8-w03-latihan-4"
+      },
+      {
+       "stem": "Penyelesaian pertidaksamaan 4x − 9 > 36 adalah …",
+       "stimulus": "",
+       "options": [
+        "x < 9",
+        "x ≥ 36",
+        "x > 9",
+        "x > 45/4"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "4x > 45; x > 45/4.",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: pertidaksamaan linear",
+       "mapel": "Matematika",
+       "id": "smp8-w03-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w03-uji",
+     "pekan": 3,
+     "tanggal": "2027-01-08",
+     "jenis": "uji",
+     "mapel": "Matematika",
+     "topik": "Uji materi: Pola, barisan, dan relasi-fungsi",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Aljabar (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai pola, barisan, dan relasi-fungsi dalam soal kontekstual berjenjang kelas 8.",
+     "materi": "Uji materi pekan 3 (Matematika): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Umur Fajar 2 tahun lebih tua dari 8 kali umur adiknya. Jumlah umur mereka 32 tahun. Umur adik adalah … tahun.",
+       "stimulus": "",
+       "options": [
+        "8 tahun",
+        "7 tahun",
+        "10 tahun",
+        "9 tahun"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Misal adik = x, Fajar = 2x + 8; jumlah 3x + 8 = 32 sehingga x = 8.",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: PLSV kontekstual",
+       "mapel": "Matematika",
+       "id": "smp8-w03-uji-1"
+      },
+      {
+       "stem": "Umur Rizki 6 tahun lebih tua dari 8 kali umur adiknya. Jumlah umur mereka 78 tahun. Umur adik adalah … tahun.",
+       "stimulus": "",
+       "options": [
+        "9 tahun",
+        "11 tahun",
+        "12 tahun",
+        "10 tahun"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Misal adik = x, Rizki = 6x + 8; jumlah 7x + 8 = 78 sehingga x = 10.",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: PLSV kontekstual",
+       "mapel": "Matematika",
+       "id": "smp8-w03-uji-2"
+      },
+      {
+       "stem": "Barisan 6, 9, 12, 15, … Suku ke-8 barisan itu adalah …",
+       "stimulus": "",
+       "options": [
+        "33",
+        "30",
+        "27",
+        "24"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Beda tetap 3; suku ke-8 = 6 + 7 × 3 = 27.",
+       "level": "prediksi",
+       "topik": "Aljabar: pola dan barisan",
+       "mapel": "Matematika",
+       "id": "smp8-w03-uji-3"
+      },
+      {
+       "stem": "Barisan 6, 8, 10, 12, … Suku ke-15 barisan itu adalah …",
+       "stimulus": "",
+       "options": [
+        "34",
+        "31",
+        "37",
+        "40"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Beda tetap 2; suku ke-15 = 6 + 14 × 2 = 34.",
+       "level": "prediksi",
+       "topik": "Aljabar: pola dan barisan",
+       "mapel": "Matematika",
+       "id": "smp8-w03-uji-4"
+      },
+      {
+       "stem": "Jika x = 4, nilai 8x − 2 adalah …",
+       "stimulus": "",
+       "options": [
+        "30",
+        "33",
+        "36",
+        "27"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Substitusikan x = 4: hasilnya 30.",
+       "level": "prediksi",
+       "topik": "Aljabar: substitusi bentuk aljabar",
+       "mapel": "Matematika",
+       "id": "smp8-w03-uji-5"
+      },
+      {
+       "stem": "Jumlah peserta pada bulan kedua adalah … orang.",
+       "stimulus": "Program perpustakaan keliling diadakan setiap Senin di taman kota. Pada bulan pertama, peserta yang tercatat ada 27 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 51 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Nadia, salah seorang pengurus, program ini bertujuan mendekatkan buku kepada warga yang jauh dari perpustakaan. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung.",
+       "options": [
+        "56 orang",
+        "46 orang",
+        "61 orang",
+        "51 orang"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Teks menyebut peserta bulan kedua ada 51 orang.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Tekstual: informasi tersurat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w03-uji-6"
+      },
+      {
+       "stem": "Umur Maya 3 tahun lebih tua dari 7 kali umur adiknya. Jumlah umur mereka 31 tahun. Umur adik adalah … tahun.",
+       "stimulus": "",
+       "options": [
+        "7 tahun",
+        "8 tahun",
+        "6 tahun",
+        "5 tahun"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Misal adik = x, Maya = 3x + 7; jumlah 4x + 7 = 31 sehingga x = 6.",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: PLSV kontekstual",
+       "mapel": "Matematika",
+       "id": "smp8-w03-uji-7"
+      },
+      {
+       "stem": "Barisan 9, 16, 23, 30, … Suku ke-8 barisan itu adalah …",
+       "stimulus": "",
+       "options": [
+        "70",
+        "58",
+        "52",
+        "64"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Beda tetap 7; suku ke-8 = 9 + 7 × 7 = 58.",
+       "level": "prediksi",
+       "topik": "Aljabar: pola dan barisan",
+       "mapel": "Matematika",
+       "id": "smp8-w03-uji-8"
+      },
+      {
+       "stem": "Kenaikan jumlah peserta dari bulan pertama ke bulan kedua adalah … orang.",
+       "stimulus": "Program posyandu remaja diadakan setiap Jumat di aula sekolah. Pada bulan pertama, peserta yang tercatat ada 26 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 31 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Intan, salah seorang pengurus, program ini bertujuan memantau kesehatan dan gizi remaja sejak dini. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu.",
+       "options": [
+        "6 orang",
+        "4 orang",
+        "5 orang",
+        "7 orang"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "31 − 26 = 5 orang.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Inferensial: mengolah informasi teks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w03-uji-9"
+      },
+      {
+       "stem": "Barisan 8, 15, 22, 29, … Suku ke-15 barisan itu adalah …",
+       "stimulus": "",
+       "options": [
+        "106",
+        "117",
+        "128",
+        "95"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Beda tetap 7; suku ke-15 = 8 + 14 × 7 = 106.",
+       "level": "prediksi",
+       "topik": "Aljabar: pola dan barisan",
+       "mapel": "Matematika",
+       "id": "smp8-w03-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w04-materi",
+     "pekan": 4,
+     "tanggal": "2027-01-12",
+     "jenis": "materi",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Teks fiksi: konflik dan sebab peristiwa",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal teks fiksi: konflik dan sebab peristiwa dengan bukti dari teks.",
+     "materi": "<strong>Teks fiksi: konflik dan sebab peristiwa</strong>. Baca teks utuh dulu, tandai informasi penting, lalu jawab berdasarkan bukti teks — bukan pengetahuan luar. Pernyataan 'hampir benar' adalah jebakan khas soal kompleks.<br><em>Penguatan kelas 8: stimulus 165-200 kata, teks jamak mulai, soal dua langkah.</em><br><em>Fokus kelas 8: penguatan dan teks jamak; stimulus mendekati format resmi kelas 9.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Temukan kalimat bukti di teks sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Peristiwa yang paling mungkin terjadi setelah cerita berakhir adalah …",
+       "stimulus": "Galih dikenal sebagai siswa yang jujur. Suatu hari, ia menemukan dompet berisi uang di koridor sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Galih tidak larut dalam kekecewaan. Ia menyerahkan dompet itu kepada guru piket tanpa mengambil isinya. Sinta, sahabatnya, ikut memberi semangat setiap kali Galih mulai lelah. Usaha yang tekun itu akhirnya berbuah: pemilik dompet berterima kasih dan kejujurannya dipuji di upacara. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang.",
+       "options": [
+        "Galih berhenti berusaha selamanya",
+        "Sahabatnya menjauhi tanpa alasan",
+        "Teman-teman meneladani sikap jujur Galih",
+        "Sekolah melarang semua kegiatan siswa"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Keteladanan tokoh wajar diikuti teman-temannya.",
+       "level": "prediksi",
+       "topik": "Inferensial: prediksi lanjutan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w04-latihan-1"
+      },
+      {
+       "stem": "Amanat cerita tersebut adalah …",
+       "stimulus": "Maya dikenal sebagai siswa yang jujur. Suatu hari, ia menemukan dompet berisi uang di koridor sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Maya tidak larut dalam kekecewaan. Ia menyerahkan dompet itu kepada guru piket tanpa mengambil isinya. Rizki, sahabatnya, ikut memberi semangat setiap kali Maya mulai lelah. Usaha yang tekun itu akhirnya berbuah: pemilik dompet berterima kasih dan kejujurannya dipuji di upacara. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti.",
+       "options": [
+        "Keberhasilan datang tanpa usaha",
+        "Kita hendaknya bersikap jujur dalam menghadapi masalah",
+        "Kita tidak memerlukan bantuan sahabat",
+        "Kita boleh menyerah saat menghadapi kesulitan"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Cerita meneladankan sikap jujur melalui tokoh Maya.",
+       "level": "prediksi",
+       "topik": "Inferensial: amanat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w04-latihan-2"
+      },
+      {
+       "stem": "Peristiwa yang paling mungkin terjadi setelah cerita berakhir adalah …",
+       "stimulus": "Dewi dikenal sebagai siswa yang pantang menyerah. Suatu hari, ia gagal terpilih dalam seleksi tim olimpiade sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Dewi tidak larut dalam kekecewaan. Ia berlatih soal setiap sore dan meminta bimbingan guru. Fajar, sahabatnya, ikut memberi semangat setiap kali Dewi mulai lelah. Usaha yang tekun itu akhirnya berbuah: tahun berikutnya ia lolos seleksi dan mewakili sekolahnya. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui.",
+       "options": [
+        "Teman-teman meneladani sikap pantang menyerah Dewi",
+        "Sahabatnya menjauhi tanpa alasan",
+        "Dewi berhenti berusaha selamanya",
+        "Sekolah melarang semua kegiatan siswa"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Keteladanan tokoh wajar diikuti teman-temannya.",
+       "level": "prediksi",
+       "topik": "Inferensial: prediksi lanjutan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w04-latihan-3"
+      },
+      {
+       "stem": "Konflik yang dialami tokoh utama adalah …",
+       "stimulus": "Bagas dikenal sebagai siswa yang pantang menyerah. Suatu hari, ia gagal terpilih dalam seleksi tim olimpiade sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Bagas tidak larut dalam kekecewaan. Ia berlatih soal setiap sore dan meminta bimbingan guru. Putri, sahabatnya, ikut memberi semangat setiap kali Bagas mulai lelah. Usaha yang tekun itu akhirnya berbuah: tahun berikutnya ia lolos seleksi dan mewakili sekolahnya. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari.",
+       "options": [
+        "Kehilangan seluruh uang sakunya di pasar",
+        "Gagal terpilih dalam seleksi tim olimpiade sekolah",
+        "Dimarahi guru karena terlambat masuk kelas",
+        "Bertengkar hebat dengan sahabatnya"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Konflik itu dinyatakan pada awal cerita.",
+       "level": "prediksi",
+       "topik": "Tekstual: konflik cerita",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w04-latihan-4"
+      },
+      {
+       "stem": "Peristiwa yang paling mungkin terjadi setelah cerita berakhir adalah …",
+       "stimulus": "Andi dikenal sebagai siswa yang bertanggung jawab. Suatu hari, ia tidak sengaja memecahkan pot tanaman di depan kelas. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Andi tidak larut dalam kekecewaan. Ia mengaku kepada guru dan mengganti pot itu dari uang sakunya. Sinta, sahabatnya, ikut memberi semangat setiap kali Andi mulai lelah. Usaha yang tekun itu akhirnya berbuah: guru menghargai kejujurannya dan teman-teman meneladaninya. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari.",
+       "options": [
+        "Sahabatnya menjauhi tanpa alasan",
+        "Sekolah melarang semua kegiatan siswa",
+        "Andi berhenti berusaha selamanya",
+        "Teman-teman meneladani sikap bertanggung jawab Andi"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Keteladanan tokoh wajar diikuti teman-temannya.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: prediksi lanjutan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w04-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w04-uji",
+     "pekan": 4,
+     "tanggal": "2027-01-15",
+     "jenis": "uji",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Uji materi: Teks fiksi: konflik dan sebab peristiwa",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal teks fiksi: konflik dan sebab peristiwa dengan bukti dari teks.",
+     "materi": "Uji materi pekan 4 (Bahasa Indonesia): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Jika x = 4, nilai 10x − 6 adalah …",
+       "stimulus": "",
+       "options": [
+        "31",
+        "37",
+        "40",
+        "34"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Substitusikan x = 4: hasilnya 34.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Aljabar: substitusi bentuk aljabar",
+       "mapel": "Matematika",
+       "id": "smp8-w04-uji-1"
+      },
+      {
+       "stem": "Sifat Putri yang paling menonjol dalam cerita adalah …",
+       "stimulus": "Putri dikenal sebagai siswa yang pantang menyerah. Suatu hari, ia gagal terpilih dalam seleksi tim olimpiade sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Putri tidak larut dalam kekecewaan. Ia berlatih soal setiap sore dan meminta bimbingan guru. Maya, sahabatnya, ikut memberi semangat setiap kali Putri mulai lelah. Usaha yang tekun itu akhirnya berbuah: tahun berikutnya ia lolos seleksi dan mewakili sekolahnya. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "pantang menyerah",
+        "peduli",
+        "bertanggung jawab",
+        "jujur"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Tindakan Putri menghadapi masalah menunjukkan sifat pantang menyerah.",
+       "level": "prediksi",
+       "topik": "Inferensial: tokoh dan sifat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w04-uji-2"
+      },
+      {
+       "stem": "Amanat cerita tersebut adalah …",
+       "stimulus": "Galih dikenal sebagai siswa yang bertanggung jawab. Suatu hari, ia tidak sengaja memecahkan pot tanaman di depan kelas. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Galih tidak larut dalam kekecewaan. Ia mengaku kepada guru dan mengganti pot itu dari uang sakunya. Fajar, sahabatnya, ikut memberi semangat setiap kali Galih mulai lelah. Usaha yang tekun itu akhirnya berbuah: guru menghargai kejujurannya dan teman-teman meneladaninya. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "Kita tidak memerlukan bantuan sahabat",
+        "Kita hendaknya bersikap bertanggung jawab dalam menghadapi masalah",
+        "Keberhasilan datang tanpa usaha",
+        "Kita boleh menyerah saat menghadapi kesulitan"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Cerita meneladankan sikap bertanggung jawab melalui tokoh Galih.",
+       "level": "prediksi",
+       "topik": "Inferensial: amanat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w04-uji-3"
+      },
+      {
+       "stem": "Keberhasilan Fajar pada akhir cerita terutama disebabkan oleh …",
+       "stimulus": "Fajar dikenal sebagai siswa yang bertanggung jawab. Suatu hari, ia tidak sengaja memecahkan pot tanaman di depan kelas. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Fajar tidak larut dalam kekecewaan. Ia mengaku kepada guru dan mengganti pot itu dari uang sakunya. Galih, sahabatnya, ikut memberi semangat setiap kali Fajar mulai lelah. Usaha yang tekun itu akhirnya berbuah: guru menghargai kejujurannya dan teman-teman meneladaninya. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak.",
+       "options": [
+        "Sikap bertanggung jawab dan usaha yang tekun",
+        "Bantuan orang yang tidak dikenal",
+        "Keputusan guru yang berubah tiba-tiba",
+        "Keberuntungan semata tanpa usaha"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Teks menunjukkan usaha tekun tokoh membuahkan hasil.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: sebab-akibat peristiwa",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w04-uji-4"
+      },
+      {
+       "stem": "Sifat Rizki yang paling menonjol dalam cerita adalah …",
+       "stimulus": "Rizki dikenal sebagai siswa yang bertanggung jawab. Suatu hari, ia tidak sengaja memecahkan pot tanaman di depan kelas. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Rizki tidak larut dalam kekecewaan. Ia mengaku kepada guru dan mengganti pot itu dari uang sakunya. Fajar, sahabatnya, ikut memberi semangat setiap kali Rizki mulai lelah. Usaha yang tekun itu akhirnya berbuah: guru menghargai kejujurannya dan teman-teman meneladaninya. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus.",
+       "options": [
+        "peduli",
+        "jujur",
+        "bertanggung jawab",
+        "pantang menyerah"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Tindakan Rizki menghadapi masalah menunjukkan sifat bertanggung jawab.",
+       "level": "prediksi",
+       "topik": "Inferensial: tokoh dan sifat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w04-uji-5"
+      },
+      {
+       "stem": "Sifat Dewi yang paling menonjol dalam cerita adalah …",
+       "stimulus": "Dewi dikenal sebagai siswa yang jujur. Suatu hari, ia menemukan dompet berisi uang di koridor sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Dewi tidak larut dalam kekecewaan. Ia menyerahkan dompet itu kepada guru piket tanpa mengambil isinya. Intan, sahabatnya, ikut memberi semangat setiap kali Dewi mulai lelah. Usaha yang tekun itu akhirnya berbuah: pemilik dompet berterima kasih dan kejujurannya dipuji di upacara. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama.",
+       "options": [
+        "pantang menyerah",
+        "jujur",
+        "peduli",
+        "bertanggung jawab"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Tindakan Dewi menghadapi masalah menunjukkan sifat jujur.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: tokoh dan sifat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w04-uji-6"
+      },
+      {
+       "stem": "Barisan 6, 12, 18, 24, … Suku ke-9 barisan itu adalah …",
+       "stimulus": "",
+       "options": [
+        "49",
+        "54",
+        "59",
+        "64"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Beda tetap 6; suku ke-9 = 6 + 8 × 6 = 54.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Aljabar: pola dan barisan",
+       "mapel": "Matematika",
+       "id": "smp8-w04-uji-7"
+      },
+      {
+       "stem": "Peristiwa yang paling mungkin terjadi setelah cerita berakhir adalah …",
+       "stimulus": "Laras dikenal sebagai siswa yang bertanggung jawab. Suatu hari, ia tidak sengaja memecahkan pot tanaman di depan kelas. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Laras tidak larut dalam kekecewaan. Ia mengaku kepada guru dan mengganti pot itu dari uang sakunya. Bagas, sahabatnya, ikut memberi semangat setiap kali Laras mulai lelah. Usaha yang tekun itu akhirnya berbuah: guru menghargai kejujurannya dan teman-teman meneladaninya. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "Teman-teman meneladani sikap bertanggung jawab Laras",
+        "Sekolah melarang semua kegiatan siswa",
+        "Laras berhenti berusaha selamanya",
+        "Sahabatnya menjauhi tanpa alasan"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Keteladanan tokoh wajar diikuti teman-temannya.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: prediksi lanjutan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w04-uji-8"
+      },
+      {
+       "stem": "Keberhasilan Yoga pada akhir cerita terutama disebabkan oleh …",
+       "stimulus": "Yoga dikenal sebagai siswa yang pantang menyerah. Suatu hari, ia gagal terpilih dalam seleksi tim olimpiade sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Yoga tidak larut dalam kekecewaan. Ia berlatih soal setiap sore dan meminta bimbingan guru. Galih, sahabatnya, ikut memberi semangat setiap kali Yoga mulai lelah. Usaha yang tekun itu akhirnya berbuah: tahun berikutnya ia lolos seleksi dan mewakili sekolahnya. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu.",
+       "options": [
+        "Bantuan orang yang tidak dikenal",
+        "Keberuntungan semata tanpa usaha",
+        "Keputusan guru yang berubah tiba-tiba",
+        "Sikap pantang menyerah dan usaha yang tekun"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Teks menunjukkan usaha tekun tokoh membuahkan hasil.",
+       "level": "prediksi",
+       "topik": "Inferensial: sebab-akibat peristiwa",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w04-uji-9"
+      },
+      {
+       "stem": "Sifat Dimas yang paling menonjol dalam cerita adalah …",
+       "stimulus": "Dimas dikenal sebagai siswa yang bertanggung jawab. Suatu hari, ia tidak sengaja memecahkan pot tanaman di depan kelas. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Dimas tidak larut dalam kekecewaan. Ia mengaku kepada guru dan mengganti pot itu dari uang sakunya. Rizki, sahabatnya, ikut memberi semangat setiap kali Dimas mulai lelah. Usaha yang tekun itu akhirnya berbuah: guru menghargai kejujurannya dan teman-teman meneladaninya. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak.",
+       "options": [
+        "jujur",
+        "pantang menyerah",
+        "peduli",
+        "bertanggung jawab"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Tindakan Dimas menghadapi masalah menunjukkan sifat bertanggung jawab.",
+       "level": "prediksi",
+       "topik": "Inferensial: tokoh dan sifat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w04-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w05-materi",
+     "pekan": 5,
+     "tanggal": "2027-01-19",
+     "jenis": "materi",
+     "mapel": "Matematika",
+     "topik": "Pythagoras dan sudut garis sejajar",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Geometri dan Pengukuran (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai pythagoras dan sudut garis sejajar dalam soal kontekstual berjenjang kelas 8.",
+     "materi": "<strong>Pythagoras dan sudut garis sejajar</strong>. Kerjakan bertahap: pahami yang diketahui dan ditanya, modelkan ke kalimat matematika, hitung, lalu periksa kewajaran dan satuan.<br><em>Penguatan kelas 8: stimulus 165-200 kata, teks jamak mulai, soal dua langkah.</em><br><em>Fokus kelas 8: penguatan dan teks jamak; stimulus mendekati format resmi kelas 9.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Tulis langkah 1 (model), langkah 2 (hitung), langkah 3 (periksa) sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Dua sudut saling berpelurus. Salah satu sudutnya 125°. Besar sudut lainnya adalah …°.",
+       "stimulus": "",
+       "options": [
+        "55 °",
+        "49 °",
+        "67 °",
+        "61 °"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Berpelurus jumlahnya 180°; 180 − 125 = 55.",
+       "level": "prediksi",
+       "topik": "Geometri: hubungan antarsudut",
+       "mapel": "Matematika",
+       "id": "smp8-w05-latihan-1"
+      },
+      {
+       "stem": "Dua segitiga kongruen. Pernyataan yang benar adalah …",
+       "stimulus": "",
+       "options": [
+        "Sudutnya sama tetapi sisinya selalu berbeda",
+        "Sisi dan sudut yang bersesuaian sama besar",
+        "Hanya luasnya yang sama",
+        "Kelilingnya pasti berbeda"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Kongruen berarti bentuk dan ukuran sama persis.",
+       "level": "prediksi",
+       "topik": "Geometri: kekongruenan",
+       "mapel": "Matematika",
+       "id": "smp8-w05-latihan-2"
+      },
+      {
+       "stem": "Foto berukuran 15 cm × 20 cm diperkecil sebangun dengan lebar menjadi 3 cm. Tinggi foto setelah diperkecil adalah … cm.",
+       "stimulus": "",
+       "options": [
+        "3 cm",
+        "5 cm",
+        "4 cm",
+        "6 cm"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Perbandingan lebar 15:3 = 5:1; tinggi 20 : 5 = 4.",
+       "level": "prediksi",
+       "topik": "Geometri: kesebangunan",
+       "mapel": "Matematika",
+       "id": "smp8-w05-latihan-3"
+      },
+      {
+       "stem": "Segitiga siku-siku dengan sisi tegak 12 cm dan 16 cm. Panjang sisi miringnya adalah … cm.",
+       "stimulus": "",
+       "options": [
+        "24 cm",
+        "22 cm",
+        "18 cm",
+        "20 cm"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "√(12² + 16²) = √400 = 20.",
+       "level": "prediksi",
+       "topik": "Geometri: Teorema Pythagoras",
+       "mapel": "Matematika",
+       "id": "smp8-w05-latihan-4"
+      },
+      {
+       "stem": "Segitiga memiliki sudut 60° dan 70°. Sudut ketiga adalah …°.",
+       "stimulus": "",
+       "options": [
+        "45 °",
+        "60 °",
+        "50 °",
+        "55 °"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Jumlah sudut segitiga 180°; 180 − 60 − 70 = 50.",
+       "level": "lebih-sulit",
+       "topik": "Geometri: sudut segitiga",
+       "mapel": "Matematika",
+       "id": "smp8-w05-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w05-uji",
+     "pekan": 5,
+     "tanggal": "2027-01-22",
+     "jenis": "uji",
+     "mapel": "Matematika",
+     "topik": "Uji materi: Pythagoras dan sudut garis sejajar",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Geometri dan Pengukuran (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai pythagoras dan sudut garis sejajar dalam soal kontekstual berjenjang kelas 8.",
+     "materi": "Uji materi pekan 5 (Matematika): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Segitiga siku-siku dengan sisi tegak 9 cm dan 12 cm. Panjang sisi miringnya adalah … cm.",
+       "stimulus": "",
+       "options": [
+        "19 cm",
+        "17 cm",
+        "13 cm",
+        "15 cm"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "√(9² + 12²) = √225 = 15.",
+       "level": "prediksi",
+       "topik": "Geometri: Teorema Pythagoras",
+       "mapel": "Matematika",
+       "id": "smp8-w05-uji-1"
+      },
+      {
+       "stem": "Segitiga memiliki sudut 40° dan 50°. Sudut ketiga adalah …°.",
+       "stimulus": "",
+       "options": [
+        "81 °",
+        "90 °",
+        "108 °",
+        "99 °"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Jumlah sudut segitiga 180°; 180 − 40 − 50 = 90.",
+       "level": "prediksi",
+       "topik": "Geometri: sudut segitiga",
+       "mapel": "Matematika",
+       "id": "smp8-w05-uji-2"
+      },
+      {
+       "stem": "Dua sudut saling berpelurus. Salah satu sudutnya 35°. Besar sudut lainnya adalah …°.",
+       "stimulus": "",
+       "options": [
+        "173 °",
+        "159 °",
+        "145 °",
+        "131 °"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Berpelurus jumlahnya 180°; 180 − 35 = 145.",
+       "level": "prediksi",
+       "topik": "Geometri: hubungan antarsudut",
+       "mapel": "Matematika",
+       "id": "smp8-w05-uji-3"
+      },
+      {
+       "stem": "Segitiga memiliki sudut 70° dan 45°. Sudut ketiga adalah …°.",
+       "stimulus": "",
+       "options": [
+        "65 °",
+        "59 °",
+        "77 °",
+        "71 °"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Jumlah sudut segitiga 180°; 180 − 70 − 45 = 65.",
+       "level": "prediksi",
+       "topik": "Geometri: sudut segitiga",
+       "mapel": "Matematika",
+       "id": "smp8-w05-uji-4"
+      },
+      {
+       "stem": "Dua sudut saling berpelurus. Salah satu sudutnya 80°. Besar sudut lainnya adalah …°.",
+       "stimulus": "",
+       "options": [
+        "90 °",
+        "100 °",
+        "120 °",
+        "110 °"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Berpelurus jumlahnya 180°; 180 − 80 = 100.",
+       "level": "lebih-sulit",
+       "topik": "Geometri: hubungan antarsudut",
+       "mapel": "Matematika",
+       "id": "smp8-w05-uji-5"
+      },
+      {
+       "stem": "Amanat cerita tersebut adalah …",
+       "stimulus": "Maya dikenal sebagai siswa yang jujur. Suatu hari, ia menemukan dompet berisi uang di koridor sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Maya tidak larut dalam kekecewaan. Ia menyerahkan dompet itu kepada guru piket tanpa mengambil isinya. Rizki, sahabatnya, ikut memberi semangat setiap kali Maya mulai lelah. Usaha yang tekun itu akhirnya berbuah: pemilik dompet berterima kasih dan kejujurannya dipuji di upacara. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti.",
+       "options": [
+        "Keberhasilan datang tanpa usaha",
+        "Kita hendaknya bersikap jujur dalam menghadapi masalah",
+        "Kita tidak memerlukan bantuan sahabat",
+        "Kita boleh menyerah saat menghadapi kesulitan"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Cerita meneladankan sikap jujur melalui tokoh Maya.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Inferensial: amanat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w05-uji-6"
+      },
+      {
+       "stem": "Peristiwa yang paling mungkin terjadi setelah cerita berakhir adalah …",
+       "stimulus": "Galih dikenal sebagai siswa yang jujur. Suatu hari, ia menemukan dompet berisi uang di koridor sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Galih tidak larut dalam kekecewaan. Ia menyerahkan dompet itu kepada guru piket tanpa mengambil isinya. Sinta, sahabatnya, ikut memberi semangat setiap kali Galih mulai lelah. Usaha yang tekun itu akhirnya berbuah: pemilik dompet berterima kasih dan kejujurannya dipuji di upacara. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang.",
+       "options": [
+        "Galih berhenti berusaha selamanya",
+        "Sahabatnya menjauhi tanpa alasan",
+        "Teman-teman meneladani sikap jujur Galih",
+        "Sekolah melarang semua kegiatan siswa"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Keteladanan tokoh wajar diikuti teman-temannya.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Inferensial: prediksi lanjutan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w05-uji-7"
+      },
+      {
+       "stem": "Tangga sepanjang 15 m bersandar pada dinding. Kaki tangga 9 m dari dinding. Tinggi ujung tangga pada dinding adalah … m.",
+       "stimulus": "",
+       "options": [
+        "13 m",
+        "14 m",
+        "12 m",
+        "11 m"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "√(15² − 9²) = √144 = 12.",
+       "level": "lebih-sulit",
+       "topik": "Geometri: Pythagoras terapan",
+       "mapel": "Matematika",
+       "id": "smp8-w05-uji-8"
+      },
+      {
+       "stem": "Dua sudut saling berpelurus. Salah satu sudutnya 70°. Besar sudut lainnya adalah …°.",
+       "stimulus": "",
+       "options": [
+        "121 °",
+        "110 °",
+        "99 °",
+        "132 °"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Berpelurus jumlahnya 180°; 180 − 70 = 110.",
+       "level": "lebih-sulit",
+       "topik": "Geometri: hubungan antarsudut",
+       "mapel": "Matematika",
+       "id": "smp8-w05-uji-9"
+      },
+      {
+       "stem": "Foto berukuran 6 cm × 8 cm diperkecil sebangun dengan lebar menjadi 3 cm. Tinggi foto setelah diperkecil adalah … cm.",
+       "stimulus": "",
+       "options": [
+        "6 cm",
+        "5 cm",
+        "3 cm",
+        "4 cm"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Perbandingan lebar 6:3 = 2:1; tinggi 8 : 2 = 4.",
+       "level": "prediksi",
+       "topik": "Geometri: kesebangunan",
+       "mapel": "Matematika",
+       "id": "smp8-w05-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w06-materi",
+     "pekan": 6,
+     "tanggal": "2027-01-26",
+     "jenis": "materi",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Istilah bidang dan makna kias",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal istilah bidang dan makna kias dengan bukti dari teks.",
+     "materi": "<strong>Istilah bidang dan makna kias</strong>. Baca teks utuh dulu, tandai informasi penting, lalu jawab berdasarkan bukti teks — bukan pengetahuan luar. Pernyataan 'hampir benar' adalah jebakan khas soal kompleks.<br><em>Penguatan kelas 8: stimulus 165-200 kata, teks jamak mulai, soal dua langkah.</em><br><em>Fokus kelas 8: penguatan dan teks jamak; stimulus mendekati format resmi kelas 9.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Temukan kalimat bukti di teks sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Istilah 'vaksinasi' dalam teks kesehatan berarti …",
+       "stimulus": "",
+       "options": [
+        "pengobatan penyakit dengan operasi",
+        "pemeriksaan darah di laboratorium",
+        "pemberian vaksin untuk membentuk kekebalan tubuh",
+        "pemberian vitamin setiap hari"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Vaksinasi adalah pemberian vaksin agar tubuh memiliki kekebalan terhadap penyakit.",
+       "level": "prediksi",
+       "topik": "Tekstual: istilah berbagai bidang",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w06-latihan-1"
+      },
+      {
+       "stem": "Ungkapan 'besar kepala' berarti …",
+       "stimulus": "",
+       "options": [
+        "sombong",
+        "pemimpin kelompok",
+        "pandai berpikir",
+        "kepalanya besar"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "'Besar kepala' berarti sombong atau merasa paling hebat.",
+       "level": "prediksi",
+       "topik": "Inferensial: makna kias dan ungkapan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w06-latihan-2"
+      },
+      {
+       "stem": "Ungkapan 'mata pencaharian' berarti …",
+       "stimulus": "",
+       "options": [
+        "penglihatan yang tajam",
+        "pekerjaan untuk memenuhi kebutuhan hidup",
+        "mata yang mencari sesuatu",
+        "tempat mencari pekerjaan"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "'Mata pencaharian' adalah pekerjaan/sumber nafkah.",
+       "level": "prediksi",
+       "topik": "Inferensial: makna kias dan ungkapan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w06-latihan-3"
+      },
+      {
+       "stem": "Istilah 'mitigasi' dalam teks kebencanaan berarti …",
+       "stimulus": "",
+       "options": [
+        "upaya mengurangi risiko dan dampak bencana",
+        "pembangunan kembali rumah rusak",
+        "peringatan cuaca dari pemerintah",
+        "bantuan setelah bencana terjadi"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Mitigasi adalah upaya mengurangi risiko/dampak sebelum bencana terjadi.",
+       "level": "prediksi",
+       "topik": "Tekstual: istilah berbagai bidang",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w06-latihan-4"
+      },
+      {
+       "stem": "Makna 'ringan mulut' adalah …",
+       "stimulus": "",
+       "options": [
+        "mulutnya ringan",
+        "mudah berkata-kata/ramah menyapa",
+        "suka berbohong",
+        "pendiam dan pemalu"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "'Ringan mulut' berarti mudah berbicara dan ramah.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: makna kias dan ungkapan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w06-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w06-uji",
+     "pekan": 6,
+     "tanggal": "2027-01-29",
+     "jenis": "uji",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Uji materi: Istilah bidang dan makna kias",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal istilah bidang dan makna kias dengan bukti dari teks.",
+     "materi": "Uji materi pekan 6 (Bahasa Indonesia): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Kata 'konservasi' dalam teks lingkungan berarti …",
+       "stimulus": "",
+       "options": [
+        "pembangunan gedung baru",
+        "penebangan hutan besar-besaran",
+        "pelestarian atau perlindungan alam",
+        "perdagangan hasil hutan"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Konservasi berarti usaha pelestarian dan perlindungan sumber daya alam.",
+       "level": "prediksi",
+       "topik": "Tekstual: istilah berbagai bidang",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w06-uji-1"
+      },
+      {
+       "stem": "Makna kias 'api semangat' adalah …",
+       "stimulus": "",
+       "options": [
+        "semangat yang membara/kuat",
+        "api yang menyala besar",
+        "cahaya lampu semangat",
+        "kemarahan yang meledak"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "'Api' di sini menggambarkan semangat yang kuat membara.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: makna kias dan ungkapan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w06-uji-2"
+      },
+      {
+       "stem": "Dua sudut saling berpelurus. Salah satu sudutnya 125°. Besar sudut lainnya adalah …°.",
+       "stimulus": "",
+       "options": [
+        "55 °",
+        "49 °",
+        "67 °",
+        "61 °"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Berpelurus jumlahnya 180°; 180 − 125 = 55.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Geometri: hubungan antarsudut",
+       "mapel": "Matematika",
+       "id": "smp8-w06-uji-3"
+      },
+      {
+       "stem": "Kata 'apresiasi' berarti …",
+       "stimulus": "",
+       "options": [
+        "penjualan karya seni",
+        "peniruan karya orang lain",
+        "kritik tajam terhadap karya",
+        "penghargaan atau penilaian positif terhadap karya/seseorang"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Apresiasi adalah penghargaan/penilaian positif terhadap sesuatu.",
+       "level": "prediksi",
+       "topik": "Tekstual: istilah berbagai bidang",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w06-uji-4"
+      },
+      {
+       "stem": "Istilah 'daur ulang' berarti …",
+       "stimulus": "",
+       "options": [
+        "menimbun sampah di tanah",
+        "mengolah kembali barang bekas menjadi barang berguna",
+        "membakar sampah plastik",
+        "membuang sampah ke tempatnya"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Daur ulang adalah mengolah kembali limbah/barang bekas agar dapat digunakan lagi.",
+       "level": "prediksi",
+       "topik": "Tekstual: istilah berbagai bidang",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w06-uji-5"
+      },
+      {
+       "stem": "Istilah 'habitat' berarti …",
+       "stimulus": "",
+       "options": [
+        "musim berkembang biak hewan",
+        "kelompok hewan sejenis",
+        "tempat hidup alami makhluk hidup",
+        "makanan utama hewan"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Habitat adalah lingkungan tempat makhluk hidup tinggal secara alami.",
+       "level": "prediksi",
+       "topik": "Tekstual: istilah berbagai bidang",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w06-uji-6"
+      },
+      {
+       "stem": "Ungkapan 'memeras keringat' berarti …",
+       "stimulus": "",
+       "options": [
+        "mengeluarkan keringat dengan diperas",
+        "bekerja keras",
+        "berolahraga sampai lelah",
+        "meminta upah lebih"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "'Memeras keringat' berarti bekerja dengan sangat keras.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: makna kias dan ungkapan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w06-uji-7"
+      },
+      {
+       "stem": "Dua segitiga kongruen. Pernyataan yang benar adalah …",
+       "stimulus": "",
+       "options": [
+        "Sudutnya sama tetapi sisinya selalu berbeda",
+        "Sisi dan sudut yang bersesuaian sama besar",
+        "Hanya luasnya yang sama",
+        "Kelilingnya pasti berbeda"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Kongruen berarti bentuk dan ukuran sama persis.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Geometri: kekongruenan",
+       "mapel": "Matematika",
+       "id": "smp8-w06-uji-8"
+      },
+      {
+       "stem": "Makna 'buah bibir' dalam kalimat 'Kemenangannya menjadi buah bibir' adalah …",
+       "stimulus": "",
+       "options": [
+        "bibir yang merah",
+        "buah yang dimakan",
+        "bahan pembicaraan banyak orang",
+        "ucapan yang manis"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "'Buah bibir' berarti bahan pembicaraan.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: makna kias dan ungkapan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w06-uji-9"
+      },
+      {
+       "stem": "Ungkapan 'turun tangan' berarti …",
+       "stimulus": "",
+       "options": [
+        "ikut bertindak langsung menangani",
+        "tangannya turun ke bawah",
+        "menyerah pada keadaan",
+        "meminta bantuan orang lain"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "'Turun tangan' berarti ikut campur bertindak langsung.",
+       "level": "prediksi",
+       "topik": "Inferensial: makna kias dan ungkapan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w06-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w07-materi",
+     "pekan": 7,
+     "tanggal": "2027-02-02",
+     "jenis": "materi",
+     "mapel": "Matematika",
+     "topik": "Statistika: mean, median, modus, jangkauan",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Data dan Peluang (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai statistika: mean, median, modus, jangkauan dalam soal kontekstual berjenjang kelas 8.",
+     "materi": "<strong>Statistika: mean, median, modus, jangkauan</strong>. Kerjakan bertahap: pahami yang diketahui dan ditanya, modelkan ke kalimat matematika, hitung, lalu periksa kewajaran dan satuan.<br><em>Penguatan kelas 8: stimulus 165-200 kata, teks jamak mulai, soal dua langkah.</em><br><em>Fokus kelas 8: penguatan dan teks jamak; stimulus mendekati format resmi kelas 9.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Tulis langkah 1 (model), langkah 2 (hitung), langkah 3 (periksa) sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Modus nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 6, 9, 9, 9, 9.",
+       "options": [
+        "10",
+        "9",
+        "11",
+        "8"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Nilai 9 muncul paling sering.",
+       "level": "prediksi",
+       "topik": "Data: modus",
+       "mapel": "Matematika",
+       "id": "smp8-w07-latihan-1"
+      },
+      {
+       "stem": "Modus nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 8, 8, 8, 8, 8.",
+       "options": [
+        "8",
+        "9",
+        "7",
+        "10"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Nilai 8 muncul paling sering.",
+       "level": "prediksi",
+       "topik": "Data: modus",
+       "mapel": "Matematika",
+       "id": "smp8-w07-latihan-2"
+      },
+      {
+       "stem": "Median nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 6, 6, 9, 10, 10.",
+       "options": [
+        "8",
+        "11",
+        "9",
+        "10"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Data terurut [6, 6, 9, 10, 10]; nilai tengahnya 9.",
+       "level": "prediksi",
+       "topik": "Data: median",
+       "mapel": "Matematika",
+       "id": "smp8-w07-latihan-3"
+      },
+      {
+       "stem": "Median nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 5, 5, 6, 8, 10.",
+       "options": [
+        "5",
+        "7",
+        "8",
+        "6"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Data terurut [5, 5, 6, 8, 10]; nilai tengahnya 6.",
+       "level": "prediksi",
+       "topik": "Data: median",
+       "mapel": "Matematika",
+       "id": "smp8-w07-latihan-4"
+      },
+      {
+       "stem": "Rata-rata (mean) nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 5, 8, 8, 9, 9.",
+       "options": [
+        "8",
+        "39/5",
+        "34/5",
+        "44/5"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Jumlah 39 : 5 = 39/5.",
+       "level": "lebih-sulit",
+       "topik": "Data: mean",
+       "mapel": "Matematika",
+       "id": "smp8-w07-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w07-uji",
+     "pekan": 7,
+     "tanggal": "2027-02-04",
+     "jenis": "uji",
+     "mapel": "Matematika",
+     "topik": "Uji materi: Statistika: mean, median, modus, jangkauan",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Data dan Peluang (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai statistika: mean, median, modus, jangkauan dalam soal kontekstual berjenjang kelas 8.",
+     "materi": "Uji materi pekan 7 (Matematika): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Rata-rata (mean) nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 4, 6, 8, 10, 10.",
+       "options": [
+        "43/5",
+        "8",
+        "38/5",
+        "33/5"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Jumlah 38 : 5 = 38/5.",
+       "level": "prediksi",
+       "topik": "Data: mean",
+       "mapel": "Matematika",
+       "id": "smp8-w07-uji-1"
+      },
+      {
+       "stem": "Modus nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 5, 5, 5, 5, 10.",
+       "options": [
+        "5",
+        "4",
+        "6",
+        "7"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Nilai 5 muncul paling sering.",
+       "level": "lebih-sulit",
+       "topik": "Data: modus",
+       "mapel": "Matematika",
+       "id": "smp8-w07-uji-2"
+      },
+      {
+       "stem": "Jangkauan (range) nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 6, 7, 7, 9, 10.",
+       "options": [
+        "6",
+        "5",
+        "4",
+        "3"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Terbesar 10 − terkecil 6 = 4.",
+       "level": "lebih-sulit",
+       "topik": "Data: jangkauan",
+       "mapel": "Matematika",
+       "id": "smp8-w07-uji-3"
+      },
+      {
+       "stem": "Median nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 5, 6, 9, 9, 10.",
+       "options": [
+        "8",
+        "11",
+        "9",
+        "10"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Data terurut [5, 6, 9, 9, 10]; nilai tengahnya 9.",
+       "level": "prediksi",
+       "topik": "Data: median",
+       "mapel": "Matematika",
+       "id": "smp8-w07-uji-4"
+      },
+      {
+       "stem": "Rata-rata (mean) nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 4, 4, 5, 9, 10.",
+       "options": [
+        "5",
+        "32/5",
+        "27/5",
+        "37/5"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Jumlah 32 : 5 = 32/5.",
+       "level": "prediksi",
+       "topik": "Data: mean",
+       "mapel": "Matematika",
+       "id": "smp8-w07-uji-5"
+      },
+      {
+       "stem": "Pengunjung perpustakaan terbanyak terjadi pada hari …",
+       "stimulus": "Pengunjung perpustakaan:\nSenin: 17 siswa\nSelasa: 38 siswa\nRabu: 40 siswa\nKamis: 44 siswa\nJumat: 39 siswa",
+       "options": [
+        "Selasa",
+        "Rabu",
+        "Senin",
+        "Kamis"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Nilai terbesar 44 siswa pada hari Kamis.",
+       "level": "prediksi",
+       "topik": "Data: membaca diagram/tabel",
+       "mapel": "Matematika",
+       "id": "smp8-w07-uji-6"
+      },
+      {
+       "stem": "Jangkauan (range) nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 4, 5, 5, 8, 9.",
+       "options": [
+        "7",
+        "5",
+        "6",
+        "4"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Terbesar 9 − terkecil 4 = 5.",
+       "level": "lebih-sulit",
+       "topik": "Data: jangkauan",
+       "mapel": "Matematika",
+       "id": "smp8-w07-uji-7"
+      },
+      {
+       "stem": "Jangkauan (range) nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 5, 6, 6, 7, 9.",
+       "options": [
+        "6",
+        "4",
+        "3",
+        "5"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Terbesar 9 − terkecil 5 = 4.",
+       "level": "prediksi",
+       "topik": "Data: jangkauan",
+       "mapel": "Matematika",
+       "id": "smp8-w07-uji-8"
+      },
+      {
+       "stem": "Istilah 'vaksinasi' dalam teks kesehatan berarti …",
+       "stimulus": "",
+       "options": [
+        "pengobatan penyakit dengan operasi",
+        "pemeriksaan darah di laboratorium",
+        "pemberian vaksin untuk membentuk kekebalan tubuh",
+        "pemberian vitamin setiap hari"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Vaksinasi adalah pemberian vaksin agar tubuh memiliki kekebalan terhadap penyakit.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Tekstual: istilah berbagai bidang",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w07-uji-9"
+      },
+      {
+       "stem": "Ungkapan 'besar kepala' berarti …",
+       "stimulus": "",
+       "options": [
+        "sombong",
+        "pemimpin kelompok",
+        "pandai berpikir",
+        "kepalanya besar"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "'Besar kepala' berarti sombong atau merasa paling hebat.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Inferensial: makna kias dan ungkapan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w07-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w08-materi",
+     "pekan": 8,
+     "tanggal": "2027-02-09",
+     "jenis": "materi",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Teks jamak: persamaan dan perbedaan",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal teks jamak: persamaan dan perbedaan dengan bukti dari teks.",
+     "materi": "<strong>Teks jamak: persamaan dan perbedaan</strong>. Baca teks utuh dulu, tandai informasi penting, lalu jawab berdasarkan bukti teks — bukan pengetahuan luar. Pernyataan 'hampir benar' adalah jebakan khas soal kompleks.<br><em>Penguatan kelas 8: stimulus 165-200 kata, teks jamak mulai, soal dua langkah.</em><br><em>Fokus kelas 8: penguatan dan teks jamak; stimulus mendekati format resmi kelas 9.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Temukan kalimat bukti di teks sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Tujuan program posyandu remaja menurut teks adalah …",
+       "stimulus": "Program posyandu remaja diadakan setiap Minggu di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 43 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 54 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Bagas, salah seorang pengurus, program ini bertujuan memantau kesehatan dan gizi remaja sejak dini. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "Mencari keuntungan dari iuran peserta",
+        "Menggantikan kegiatan belajar di sekolah",
+        "Mengisi waktu luang pengurus",
+        "Memantau kesehatan dan gizi remaja sejak dini"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Tujuan itu dinyatakan langsung oleh pengurus dalam teks.",
+       "level": "prediksi",
+       "topik": "Tekstual: tujuan program",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w08-latihan-1"
+      },
+      {
+       "stem": "Simpulan yang tepat dari kedua teks adalah …",
+       "stimulus": "Teks 1: Program taman baca keliling diikuti 76 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program klub robotik sekolah diikuti 81 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang.",
+       "options": [
+        "Program di balai warga selalu lebih baik",
+        "Kegiatan hari Minggu tidak diminati warga",
+        "Warga memiliki pilihan kegiatan pengembangan diri yang beragam",
+        "Semua warga wajib mengikuti kedua program"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Kedua teks menunjukkan dua program berbeda yang sama-sama berjalan.",
+       "level": "prediksi",
+       "topik": "Evaluasi: simpulan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w08-latihan-2"
+      },
+      {
+       "stem": "Berdasarkan kedua teks, program yang pesertanya lebih banyak adalah …",
+       "stimulus": "Teks 1: Program kelas musik tradisional diikuti 78 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program taman baca keliling diikuti 28 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama.",
+       "options": [
+        "kelas musik tradisional",
+        "keduanya sama banyak",
+        "tidak dapat ditentukan",
+        "taman baca keliling"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "kelas musik tradisional diikuti 78 peserta, taman baca keliling diikuti 28 peserta.",
+       "level": "prediksi",
+       "topik": "Inferensial: membandingkan teks jamak",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w08-latihan-3"
+      },
+      {
+       "stem": "Ide pokok teks tersebut adalah …",
+       "stimulus": "Program kelas literasi digital lansia diadakan setiap Rabu di taman kota. Pada bulan pertama, peserta yang tercatat ada 33 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 56 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Fajar, salah seorang pengurus, program ini bertujuan membantu lansia menggunakan layanan digital dengan aman. Kegiatan dimulai pukul 15.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu.",
+       "options": [
+        "Sejarah berdirinya balai warga",
+        "Persaingan antarpeserta program",
+        "Program kelas literasi digital lansia yang pesertanya terus bertambah",
+        "Cara membuat laporan kegiatan bulanan"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Seluruh teks membahas program dan pertambahan pesertanya.",
+       "level": "prediksi",
+       "topik": "Inferensial: ide pokok",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w08-latihan-4"
+      },
+      {
+       "stem": "Program sanggar tari daerah diadakan setiap hari …",
+       "stimulus": "Program sanggar tari daerah diadakan setiap Sabtu di aula sekolah. Pada bulan pertama, peserta yang tercatat ada 45 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 78 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Yoga, salah seorang pengurus, program ini bertujuan melestarikan tarian tradisional di kalangan anak muda. Kegiatan dimulai pukul 15.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung.",
+       "options": [
+        "Selasa",
+        "Senin",
+        "Sabtu",
+        "Rabu"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Teks menyebut program diadakan setiap Sabtu.",
+       "level": "lebih-sulit",
+       "topik": "Tekstual: informasi tersurat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w08-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w08-uji",
+     "pekan": 8,
+     "tanggal": "2027-02-12",
+     "jenis": "uji",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Uji materi: Teks jamak: persamaan dan perbedaan",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal teks jamak: persamaan dan perbedaan dengan bukti dari teks.",
+     "materi": "Uji materi pekan 8 (Bahasa Indonesia): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Persamaan kedua program dalam teks adalah …",
+       "stimulus": "Teks 1: Program sanggar lukis anak diikuti 39 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program taman baca keliling diikuti 44 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu.",
+       "options": [
+        "Jumlah pesertanya sama",
+        "Diadakan pada hari yang sama",
+        "Sama-sama kegiatan pengembangan diri yang terorganisasi",
+        "Bertempat di lokasi yang sama"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Keduanya program terorganisasi dengan pengurus dan jadwal tetap, meski hari, tempat, dan jumlah peserta berbeda.",
+       "level": "prediksi",
+       "topik": "Inferensial: persamaan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w08-uji-1"
+      },
+      {
+       "stem": "Modus nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 6, 9, 9, 9, 9.",
+       "options": [
+        "10",
+        "9",
+        "11",
+        "8"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Nilai 9 muncul paling sering.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Data: modus",
+       "mapel": "Matematika",
+       "id": "smp8-w08-uji-2"
+      },
+      {
+       "stem": "Berdasarkan kedua teks, program yang pesertanya lebih banyak adalah …",
+       "stimulus": "Teks 1: Program sanggar lukis anak diikuti 34 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program kelas musik tradisional diikuti 72 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu.",
+       "options": [
+        "keduanya sama banyak",
+        "sanggar lukis anak",
+        "tidak dapat ditentukan",
+        "kelas musik tradisional"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "sanggar lukis anak diikuti 34 peserta, kelas musik tradisional diikuti 72 peserta.",
+       "level": "prediksi",
+       "topik": "Inferensial: membandingkan teks jamak",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w08-uji-3"
+      },
+      {
+       "stem": "Ide pokok teks tersebut adalah …",
+       "stimulus": "Program posyandu remaja diadakan setiap Sabtu di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 34 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 51 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Bagas, salah seorang pengurus, program ini bertujuan memantau kesehatan dan gizi remaja sejak dini. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang.",
+       "options": [
+        "Persaingan antarpeserta program",
+        "Program posyandu remaja yang pesertanya terus bertambah",
+        "Sejarah berdirinya balai warga",
+        "Cara membuat laporan kegiatan bulanan"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Seluruh teks membahas program dan pertambahan pesertanya.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: ide pokok",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w08-uji-4"
+      },
+      {
+       "stem": "Berdasarkan kedua teks, program yang pesertanya lebih banyak adalah …",
+       "stimulus": "Teks 1: Program klub robotik sekolah diikuti 84 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program sanggar lukis anak diikuti 76 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung.",
+       "options": [
+        "klub robotik sekolah",
+        "keduanya sama banyak",
+        "tidak dapat ditentukan",
+        "sanggar lukis anak"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "klub robotik sekolah diikuti 84 peserta, sanggar lukis anak diikuti 76 peserta.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: membandingkan teks jamak",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w08-uji-5"
+      },
+      {
+       "stem": "Modus nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 8, 8, 8, 8, 8.",
+       "options": [
+        "8",
+        "9",
+        "7",
+        "10"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Nilai 8 muncul paling sering.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Data: modus",
+       "mapel": "Matematika",
+       "id": "smp8-w08-uji-6"
+      },
+      {
+       "stem": "Simpulan yang tepat dari kedua teks adalah …",
+       "stimulus": "Teks 1: Program bank sampah warga diikuti 62 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program kelas musik tradisional diikuti 34 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "Program di balai warga selalu lebih baik",
+        "Warga memiliki pilihan kegiatan pengembangan diri yang beragam",
+        "Kegiatan hari Minggu tidak diminati warga",
+        "Semua warga wajib mengikuti kedua program"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Kedua teks menunjukkan dua program berbeda yang sama-sama berjalan.",
+       "level": "prediksi",
+       "topik": "Evaluasi: simpulan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w08-uji-7"
+      },
+      {
+       "stem": "Perbedaan penekanan kedua program adalah …",
+       "stimulus": "Teks 1: Program bank sampah warga diikuti 62 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program taman baca keliling diikuti 59 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya.",
+       "options": [
+        "Program pertama di dalam ruangan, program kedua di luar ruangan",
+        "Program pertama menekankan kedisiplinan, program kedua kreativitas",
+        "Program pertama untuk anak, program kedua untuk dewasa",
+        "Program pertama gratis, program kedua berbayar"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Teks 1 menekankan kedisiplinan dan kerja sama; teks 2 kreativitas dan keberanian tampil.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: perbedaan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w08-uji-8"
+      },
+      {
+       "stem": "Simpulan yang tepat dari kedua teks adalah …",
+       "stimulus": "Teks 1: Program taman baca keliling diikuti 33 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program sanggar lukis anak diikuti 55 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama.",
+       "options": [
+        "Program di balai warga selalu lebih baik",
+        "Semua warga wajib mengikuti kedua program",
+        "Warga memiliki pilihan kegiatan pengembangan diri yang beragam",
+        "Kegiatan hari Minggu tidak diminati warga"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Kedua teks menunjukkan dua program berbeda yang sama-sama berjalan.",
+       "level": "prediksi",
+       "topik": "Evaluasi: simpulan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w08-uji-9"
+      },
+      {
+       "stem": "Berdasarkan kedua teks, program yang pesertanya lebih banyak adalah …",
+       "stimulus": "Teks 1: Program taman baca keliling diikuti 78 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program klub robotik sekolah diikuti 28 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "klub robotik sekolah",
+        "keduanya sama banyak",
+        "tidak dapat ditentukan",
+        "taman baca keliling"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "taman baca keliling diikuti 78 peserta, klub robotik sekolah diikuti 28 peserta.",
+       "level": "prediksi",
+       "topik": "Inferensial: membandingkan teks jamak",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w08-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w09-materi",
+     "pekan": 9,
+     "tanggal": "2027-02-16",
+     "jenis": "materi",
+     "mapel": "Matematika",
+     "topik": "SPLDV dan fungsi linear",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Aljabar (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai spldv dan fungsi linear dalam soal kontekstual berjenjang kelas 8.",
+     "materi": "<strong>SPLDV dan fungsi linear</strong>. Kerjakan bertahap: pahami yang diketahui dan ditanya, modelkan ke kalimat matematika, hitung, lalu periksa kewajaran dan satuan.<br><em>Penguatan kelas 8: stimulus 165-200 kata, teks jamak mulai, soal dua langkah.</em><br><em>Fokus kelas 8: penguatan dan teks jamak; stimulus mendekati format resmi kelas 9.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Tulis langkah 1 (model), langkah 2 (hitung), langkah 3 (periksa) sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Fungsi f(x) = 6x + 8. Nilai f(4) adalah …",
+       "stimulus": "",
+       "options": [
+        "29",
+        "35",
+        "32",
+        "38"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "f(4) = 6 × 4 + 8 = 32.",
+       "level": "prediksi",
+       "topik": "Aljabar: nilai fungsi",
+       "mapel": "Matematika",
+       "id": "smp8-w09-latihan-1"
+      },
+      {
+       "stem": "Harga 1 buku dan 1 pensil Rp11.000. Harga 2 buku dan 1 pensil Rp13.000. Harga 1 buku adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp2.000",
+        "Rp1.800",
+        "Rp2.200",
+        "Rp2.400"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Selisih kedua struk = harga 1 buku = Rp2.000; pensil = Rp9.000.",
+       "level": "prediksi",
+       "topik": "Aljabar: SPLDV kontekstual",
+       "mapel": "Matematika",
+       "id": "smp8-w09-latihan-2"
+      },
+      {
+       "stem": "Fungsi f(x) = 5x + 5. Nilai f(5) adalah …",
+       "stimulus": "",
+       "options": [
+        "27",
+        "33",
+        "30",
+        "36"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "f(5) = 5 × 5 + 5 = 30.",
+       "level": "prediksi",
+       "topik": "Aljabar: nilai fungsi",
+       "mapel": "Matematika",
+       "id": "smp8-w09-latihan-3"
+      },
+      {
+       "stem": "Harga 1 buku dan 1 pensil Rp6.000. Harga 2 buku dan 1 pensil Rp8.000. Harga 1 buku dan 1 pensil adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp5.400",
+        "Rp7.200",
+        "Rp6.600",
+        "Rp6.000"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Selisih kedua struk = harga 1 buku = Rp2.000; pensil = Rp4.000.",
+       "level": "prediksi",
+       "topik": "Aljabar: SPLDV kontekstual",
+       "mapel": "Matematika",
+       "id": "smp8-w09-latihan-4"
+      },
+      {
+       "stem": "Domain relasi tersebut adalah …",
+       "stimulus": "Relasi dari A ke B: (3, 6), (4, 8), (6, 12), (8, 16).",
+       "options": [
+        "{3, 4, 6}",
+        "{4, 6, 8}",
+        "{3, 4, 6, 8}",
+        "{6, 8, 12, 16}"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Domain adalah himpunan nilai x (anggota pertama pasangan).",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: relasi dan fungsi",
+       "mapel": "Matematika",
+       "id": "smp8-w09-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w09-uji",
+     "pekan": 9,
+     "tanggal": "2027-02-19",
+     "jenis": "uji",
+     "mapel": "Matematika",
+     "topik": "Uji materi: SPLDV dan fungsi linear",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Aljabar (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai spldv dan fungsi linear dalam soal kontekstual berjenjang kelas 8.",
+     "materi": "Uji materi pekan 9 (Matematika): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Fungsi f(x) = 2x + 7. Nilai f(7) adalah …",
+       "stimulus": "",
+       "options": [
+        "21",
+        "23",
+        "25",
+        "19"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "f(7) = 2 × 7 + 7 = 21.",
+       "level": "prediksi",
+       "topik": "Aljabar: nilai fungsi",
+       "mapel": "Matematika",
+       "id": "smp8-w09-uji-1"
+      },
+      {
+       "stem": "Barisan 6, 18, 54, … Suku ke-7 adalah …",
+       "stimulus": "",
+       "options": [
+        "5.248",
+        "3.937",
+        "4.374",
+        "4.811"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Rasio tetap 3; suku ke-7 = 6 × 3^6 = 4374.",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: barisan geometri",
+       "mapel": "Matematika",
+       "id": "smp8-w09-uji-2"
+      },
+      {
+       "stem": "Domain relasi tersebut adalah …",
+       "stimulus": "Relasi dari A ke B: (1, 2), (3, 6), (4, 8), (6, 12).",
+       "options": [
+        "{1, 3, 4, 6}",
+        "{2, 6, 8, 12}",
+        "{3, 4, 6}",
+        "{1, 3, 4}"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Domain adalah himpunan nilai x (anggota pertama pasangan).",
+       "level": "prediksi",
+       "topik": "Aljabar: relasi dan fungsi",
+       "mapel": "Matematika",
+       "id": "smp8-w09-uji-3"
+      },
+      {
+       "stem": "Tujuan program posyandu remaja menurut teks adalah …",
+       "stimulus": "Program posyandu remaja diadakan setiap Minggu di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 43 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 54 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Bagas, salah seorang pengurus, program ini bertujuan memantau kesehatan dan gizi remaja sejak dini. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "Mencari keuntungan dari iuran peserta",
+        "Menggantikan kegiatan belajar di sekolah",
+        "Mengisi waktu luang pengurus",
+        "Memantau kesehatan dan gizi remaja sejak dini"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Tujuan itu dinyatakan langsung oleh pengurus dalam teks.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Tekstual: tujuan program",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w09-uji-4"
+      },
+      {
+       "stem": "Barisan aritmetika suku pertama 8 dan beda 2. Jumlah 8 suku pertama adalah …",
+       "stimulus": "",
+       "options": [
+        "120",
+        "132",
+        "144",
+        "108"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "S8 = 8/2 × (2×8 + 7×2) = 120.",
+       "level": "prediksi",
+       "topik": "Aljabar: deret aritmetika",
+       "mapel": "Matematika",
+       "id": "smp8-w09-uji-5"
+      },
+      {
+       "stem": "Simpulan yang tepat dari kedua teks adalah …",
+       "stimulus": "Teks 1: Program taman baca keliling diikuti 76 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program klub robotik sekolah diikuti 81 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang.",
+       "options": [
+        "Program di balai warga selalu lebih baik",
+        "Kegiatan hari Minggu tidak diminati warga",
+        "Warga memiliki pilihan kegiatan pengembangan diri yang beragam",
+        "Semua warga wajib mengikuti kedua program"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Kedua teks menunjukkan dua program berbeda yang sama-sama berjalan.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Evaluasi: simpulan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w09-uji-6"
+      },
+      {
+       "stem": "Barisan 6, 12, 24, … Suku ke-7 adalah …",
+       "stimulus": "",
+       "options": [
+        "384",
+        "346",
+        "460",
+        "422"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Rasio tetap 2; suku ke-7 = 6 × 2^6 = 384.",
+       "level": "prediksi",
+       "topik": "Aljabar: barisan geometri",
+       "mapel": "Matematika",
+       "id": "smp8-w09-uji-7"
+      },
+      {
+       "stem": "Harga 1 buku dan 1 pensil Rp5.000. Harga 2 buku dan 1 pensil Rp8.000. Harga 1 buku dan 1 pensil adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp4.500",
+        "Rp6.000",
+        "Rp5.000",
+        "Rp5.500"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Selisih kedua struk = harga 1 buku = Rp3.000; pensil = Rp2.000.",
+       "level": "prediksi",
+       "topik": "Aljabar: SPLDV kontekstual",
+       "mapel": "Matematika",
+       "id": "smp8-w09-uji-8"
+      },
+      {
+       "stem": "Barisan 3, 6, 12, … Suku ke-7 adalah …",
+       "stimulus": "",
+       "options": [
+        "192",
+        "230",
+        "173",
+        "211"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Rasio tetap 2; suku ke-7 = 3 × 2^6 = 192.",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: barisan geometri",
+       "mapel": "Matematika",
+       "id": "smp8-w09-uji-9"
+      },
+      {
+       "stem": "Barisan aritmetika suku pertama 5 dan beda 2. Jumlah 12 suku pertama adalah …",
+       "stimulus": "",
+       "options": [
+        "192",
+        "173",
+        "211",
+        "230"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "S12 = 12/2 × (2×5 + 11×2) = 192.",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: deret aritmetika",
+       "mapel": "Matematika",
+       "id": "smp8-w09-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w10-materi",
+     "pekan": 10,
+     "tanggal": "2027-02-23",
+     "jenis": "materi",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Evaluasi kredibilitas dan relevansi",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal evaluasi kredibilitas dan relevansi dengan bukti dari teks.",
+     "materi": "<strong>Evaluasi kredibilitas dan relevansi</strong>. Baca teks utuh dulu, tandai informasi penting, lalu jawab berdasarkan bukti teks — bukan pengetahuan luar. Pernyataan 'hampir benar' adalah jebakan khas soal kompleks.<br><em>Penguatan kelas 8: stimulus 165-200 kata, teks jamak mulai, soal dua langkah.</em><br><em>Fokus kelas 8: penguatan dan teks jamak; stimulus mendekati format resmi kelas 9.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Temukan kalimat bukti di teks sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Sikap penulis terhadap program dalam teks adalah …",
+       "stimulus": "Program perpustakaan keliling diadakan setiap Jumat di balai warga. Pada bulan pertama, peserta yang tercatat ada 47 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 81 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Yoga, salah seorang pengurus, program ini bertujuan mendekatkan buku kepada warga yang jauh dari perpustakaan. Kegiatan dimulai pukul 15.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak.",
+       "options": [
+        "Menolak, ditandai kritik terhadap pengurus",
+        "Meragukan keberadaan program tersebut",
+        "Netral tanpa menyebut manfaat sama sekali",
+        "Mendukung, ditandai penyampaian manfaat dan perkembangan program"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Penulis menyampaikan tujuan, manfaat, dan pertambahan peserta secara positif.",
+       "level": "prediksi",
+       "topik": "Evaluasi: keberpihakan penulis",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w10-latihan-1"
+      },
+      {
+       "stem": "Sikap penulis terhadap program dalam teks adalah …",
+       "stimulus": "Program kelas literasi digital lansia diadakan setiap Sabtu di balai warga. Pada bulan pertama, peserta yang tercatat ada 22 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 48 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Galih, salah seorang pengurus, program ini bertujuan membantu lansia menggunakan layanan digital dengan aman. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang.",
+       "options": [
+        "Netral tanpa menyebut manfaat sama sekali",
+        "Mendukung, ditandai penyampaian manfaat dan perkembangan program",
+        "Meragukan keberadaan program tersebut",
+        "Menolak, ditandai kritik terhadap pengurus"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Penulis menyampaikan tujuan, manfaat, dan pertambahan peserta secara positif.",
+       "level": "prediksi",
+       "topik": "Evaluasi: keberpihakan penulis",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w10-latihan-2"
+      },
+      {
+       "stem": "Sikap penulis terhadap program dalam teks adalah …",
+       "stimulus": "Program perpustakaan keliling diadakan setiap Jumat di balai warga. Pada bulan pertama, peserta yang tercatat ada 24 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 42 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Intan, salah seorang pengurus, program ini bertujuan mendekatkan buku kepada warga yang jauh dari perpustakaan. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung.",
+       "options": [
+        "Meragukan keberadaan program tersebut",
+        "Netral tanpa menyebut manfaat sama sekali",
+        "Mendukung, ditandai penyampaian manfaat dan perkembangan program",
+        "Menolak, ditandai kritik terhadap pengurus"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Penulis menyampaikan tujuan, manfaat, dan pertambahan peserta secara positif.",
+       "level": "prediksi",
+       "topik": "Evaluasi: keberpihakan penulis",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w10-latihan-3"
+      },
+      {
+       "stem": "Simpulan yang tepat dari teks adalah …",
+       "stimulus": "Program perpustakaan keliling diadakan setiap Sabtu di balai warga. Pada bulan pertama, peserta yang tercatat ada 61 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 84 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Sinta, salah seorang pengurus, program ini bertujuan mendekatkan buku kepada warga yang jauh dari perpustakaan. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "Program perpustakaan keliling akan segera dihentikan",
+        "Program perpustakaan keliling diminati dan bermanfaat bagi peserta",
+        "Program tersebut tidak memberi manfaat apa pun",
+        "Peserta program hanya berasal dari satu keluarga"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Peserta bertambah dari 61 menjadi 84 orang dan manfaatnya dinyatakan jelas.",
+       "level": "prediksi",
+       "topik": "Evaluasi: simpulan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w10-latihan-4"
+      },
+      {
+       "stem": "Pernyataan yang TIDAK sesuai dengan teks adalah …",
+       "stimulus": "Program kebun hidroponik warga diadakan setiap Jumat di aula sekolah. Pada bulan pertama, peserta yang tercatat ada 47 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 80 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Maya, salah seorang pengurus, program ini bertujuan menyediakan sayuran segar dengan lahan sempit. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti.",
+       "options": [
+        "Program diadakan setiap Jumat",
+        "Peserta program berkurang menjadi 44 orang pada bulan kedua",
+        "Peserta bulan kedua ada 80 orang",
+        "Peserta bulan pertama ada 47 orang"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Teks menyebut peserta justru bertambah dari 47 menjadi 80 orang.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi: kesesuaian informasi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w10-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w10-uji",
+     "pekan": 10,
+     "tanggal": "2027-02-26",
+     "jenis": "uji",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Uji materi: Evaluasi kredibilitas dan relevansi",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal evaluasi kredibilitas dan relevansi dengan bukti dari teks.",
+     "materi": "Uji materi pekan 10 (Bahasa Indonesia): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Sikap yang relevan ditiru dari teks untuk kehidupan sehari-hari adalah …",
+       "stimulus": "Program kebun hidroponik warga diadakan setiap Minggu di balai warga. Pada bulan pertama, peserta yang tercatat ada 31 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 45 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Bima, salah seorang pengurus, program ini bertujuan menyediakan sayuran segar dengan lahan sempit. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus.",
+       "options": [
+        "Berpartisipasi aktif dan mengajak orang lain dalam kegiatan bermanfaat",
+        "Menghindari kegiatan bersama warga",
+        "Hanya mengikuti kegiatan yang berbayar",
+        "Menunggu orang lain memulai kegiatan"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Teks menunjukkan partisipasi dan ajakan membuat program berkembang.",
+       "level": "prediksi",
+       "topik": "Evaluasi: relevansi keseharian",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w10-uji-1"
+      },
+      {
+       "stem": "Harga 1 buku dan 1 pensil Rp11.000. Harga 2 buku dan 1 pensil Rp13.000. Harga 1 buku adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp2.000",
+        "Rp1.800",
+        "Rp2.200",
+        "Rp2.400"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Selisih kedua struk = harga 1 buku = Rp2.000; pensil = Rp9.000.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Aljabar: SPLDV kontekstual",
+       "mapel": "Matematika",
+       "id": "smp8-w10-uji-2"
+      },
+      {
+       "stem": "Sikap yang relevan ditiru dari teks untuk kehidupan sehari-hari adalah …",
+       "stimulus": "Program kebun hidroponik warga diadakan setiap Minggu di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 46 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 70 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Putri, salah seorang pengurus, program ini bertujuan menyediakan sayuran segar dengan lahan sempit. Kegiatan dimulai pukul 15.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan.",
+       "options": [
+        "Menghindari kegiatan bersama warga",
+        "Menunggu orang lain memulai kegiatan",
+        "Berpartisipasi aktif dan mengajak orang lain dalam kegiatan bermanfaat",
+        "Hanya mengikuti kegiatan yang berbayar"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Teks menunjukkan partisipasi dan ajakan membuat program berkembang.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi: relevansi keseharian",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w10-uji-3"
+      },
+      {
+       "stem": "Simpulan yang tepat dari teks adalah …",
+       "stimulus": "Program bank sampah sekolah diadakan setiap Minggu di taman kota. Pada bulan pertama, peserta yang tercatat ada 48 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 74 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Bagas, salah seorang pengurus, program ini bertujuan mengurangi sampah plastik dan melatih memilah sampah. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus.",
+       "options": [
+        "Program tersebut tidak memberi manfaat apa pun",
+        "Program bank sampah sekolah diminati dan bermanfaat bagi peserta",
+        "Peserta program hanya berasal dari satu keluarga",
+        "Program bank sampah sekolah akan segera dihentikan"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Peserta bertambah dari 48 menjadi 74 orang dan manfaatnya dinyatakan jelas.",
+       "level": "prediksi",
+       "topik": "Evaluasi: simpulan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w10-uji-4"
+      },
+      {
+       "stem": "Sikap penulis terhadap program dalam teks adalah …",
+       "stimulus": "Program posyandu remaja diadakan setiap Jumat di balai warga. Pada bulan pertama, peserta yang tercatat ada 28 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 34 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Dimas, salah seorang pengurus, program ini bertujuan memantau kesehatan dan gizi remaja sejak dini. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti.",
+       "options": [
+        "Meragukan keberadaan program tersebut",
+        "Netral tanpa menyebut manfaat sama sekali",
+        "Menolak, ditandai kritik terhadap pengurus",
+        "Mendukung, ditandai penyampaian manfaat dan perkembangan program"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Penulis menyampaikan tujuan, manfaat, dan pertambahan peserta secara positif.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi: keberpihakan penulis",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w10-uji-5"
+      },
+      {
+       "stem": "Pernyataan yang TIDAK sesuai dengan teks adalah …",
+       "stimulus": "Program perpustakaan keliling diadakan setiap Sabtu di aula sekolah. Pada bulan pertama, peserta yang tercatat ada 29 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 63 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Laras, salah seorang pengurus, program ini bertujuan mendekatkan buku kepada warga yang jauh dari perpustakaan. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu.",
+       "options": [
+        "Program diadakan setiap Sabtu",
+        "Peserta program berkurang menjadi 26 orang pada bulan kedua",
+        "Peserta bulan kedua ada 63 orang",
+        "Peserta bulan pertama ada 29 orang"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Teks menyebut peserta justru bertambah dari 29 menjadi 63 orang.",
+       "level": "prediksi",
+       "topik": "Evaluasi: kesesuaian informasi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w10-uji-6"
+      },
+      {
+       "stem": "Fungsi f(x) = 6x + 8. Nilai f(4) adalah …",
+       "stimulus": "",
+       "options": [
+        "29",
+        "35",
+        "32",
+        "38"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "f(4) = 6 × 4 + 8 = 32.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Aljabar: nilai fungsi",
+       "mapel": "Matematika",
+       "id": "smp8-w10-uji-7"
+      },
+      {
+       "stem": "Sikap penulis terhadap program dalam teks adalah …",
+       "stimulus": "Program kebun hidroponik warga diadakan setiap Minggu di taman kota. Pada bulan pertama, peserta yang tercatat ada 53 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 81 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Fajar, salah seorang pengurus, program ini bertujuan menyediakan sayuran segar dengan lahan sempit. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui.",
+       "options": [
+        "Menolak, ditandai kritik terhadap pengurus",
+        "Netral tanpa menyebut manfaat sama sekali",
+        "Meragukan keberadaan program tersebut",
+        "Mendukung, ditandai penyampaian manfaat dan perkembangan program"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Penulis menyampaikan tujuan, manfaat, dan pertambahan peserta secara positif.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi: keberpihakan penulis",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w10-uji-8"
+      },
+      {
+       "stem": "Sikap yang relevan ditiru dari teks untuk kehidupan sehari-hari adalah …",
+       "stimulus": "Program kebun hidroponik warga diadakan setiap Sabtu di aula sekolah. Pada bulan pertama, peserta yang tercatat ada 41 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 63 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Intan, salah seorang pengurus, program ini bertujuan menyediakan sayuran segar dengan lahan sempit. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari.",
+       "options": [
+        "Menunggu orang lain memulai kegiatan",
+        "Berpartisipasi aktif dan mengajak orang lain dalam kegiatan bermanfaat",
+        "Hanya mengikuti kegiatan yang berbayar",
+        "Menghindari kegiatan bersama warga"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Teks menunjukkan partisipasi dan ajakan membuat program berkembang.",
+       "level": "prediksi",
+       "topik": "Evaluasi: relevansi keseharian",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w10-uji-9"
+      },
+      {
+       "stem": "Pernyataan yang TIDAK sesuai dengan teks adalah …",
+       "stimulus": "Program posyandu remaja diadakan setiap Minggu di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 52 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 79 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Dewi, salah seorang pengurus, program ini bertujuan memantau kesehatan dan gizi remaja sejak dini. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui.",
+       "options": [
+        "Peserta bulan kedua ada 79 orang",
+        "Peserta program berkurang menjadi 49 orang pada bulan kedua",
+        "Program diadakan setiap Minggu",
+        "Peserta bulan pertama ada 52 orang"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Teks menyebut peserta justru bertambah dari 52 menjadi 79 orang.",
+       "level": "prediksi",
+       "topik": "Evaluasi: kesesuaian informasi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w10-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w11-materi",
+     "pekan": 11,
+     "tanggal": "2027-03-02",
+     "jenis": "materi",
+     "mapel": "Matematika",
+     "topik": "Lingkaran dan bangun ruang sisi datar",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Geometri dan Pengukuran (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai lingkaran dan bangun ruang sisi datar dalam soal kontekstual berjenjang kelas 8.",
+     "materi": "<strong>Lingkaran dan bangun ruang sisi datar</strong>. Kerjakan bertahap: pahami yang diketahui dan ditanya, modelkan ke kalimat matematika, hitung, lalu periksa kewajaran dan satuan.<br><em>Penguatan kelas 8: stimulus 165-200 kata, teks jamak mulai, soal dua langkah.</em><br><em>Fokus kelas 8: penguatan dan teks jamak; stimulus mendekati format resmi kelas 9.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Tulis langkah 1 (model), langkah 2 (hitung), langkah 3 (periksa) sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Volume prisma segitiga dengan alas segitiga 8 cm, tinggi segitiga 7 cm, dan panjang prisma 3 cm adalah … cm³",
+       "stimulus": "",
+       "options": [
+        "84 cm³",
+        "92 cm³",
+        "100 cm³",
+        "76 cm³"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Luas alas segitiga × panjang prisma = 84 cm³.",
+       "level": "prediksi",
+       "topik": "Geometri: volume prisma",
+       "mapel": "Matematika",
+       "id": "smp8-w11-latihan-1"
+      },
+      {
+       "stem": "Sebuah taman persegi panjang 8 m × 6 m memiliki kolam persegi bersisi 3 m di tengahnya. Luas taman di luar kolam adalah … m².",
+       "stimulus": "",
+       "options": [
+        "35 m²",
+        "43 m²",
+        "47 m²",
+        "39 m²"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Luas taman 48 − luas kolam 9 = 39.",
+       "level": "prediksi",
+       "topik": "Geometri: luas gabungan",
+       "mapel": "Matematika",
+       "id": "smp8-w11-latihan-2"
+      },
+      {
+       "stem": "Volume prisma segitiga dengan alas segitiga 4 cm, tinggi segitiga 5 cm, dan panjang prisma 3 cm adalah … cm³",
+       "stimulus": "",
+       "options": [
+        "33 cm³",
+        "36 cm³",
+        "27 cm³",
+        "30 cm³"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Luas alas segitiga × panjang prisma = 30 cm³.",
+       "level": "prediksi",
+       "topik": "Geometri: volume prisma",
+       "mapel": "Matematika",
+       "id": "smp8-w11-latihan-3"
+      },
+      {
+       "stem": "Sebuah taman persegi panjang 7 m × 5 m memiliki kolam persegi bersisi 5 m di tengahnya. Luas taman di luar kolam adalah … m².",
+       "stimulus": "",
+       "options": [
+        "10 m²",
+        "12 m²",
+        "9 m²",
+        "11 m²"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Luas taman 35 − luas kolam 25 = 10.",
+       "level": "prediksi",
+       "topik": "Geometri: luas gabungan",
+       "mapel": "Matematika",
+       "id": "smp8-w11-latihan-4"
+      },
+      {
+       "stem": "Volume limas beralas persegi panjang 10 cm × 5 cm dan tinggi 6 cm adalah … cm³",
+       "stimulus": "",
+       "options": [
+        "300",
+        "200",
+        "100",
+        "50"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Volume limas = ⅓ × luas alas × tinggi = 100.",
+       "level": "lebih-sulit",
+       "topik": "Geometri: volume limas",
+       "mapel": "Matematika",
+       "id": "smp8-w11-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w11-uji",
+     "pekan": 11,
+     "tanggal": "2027-03-05",
+     "jenis": "uji",
+     "mapel": "Matematika",
+     "topik": "Uji materi: Lingkaran dan bangun ruang sisi datar",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Geometri dan Pengukuran (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai lingkaran dan bangun ruang sisi datar dalam soal kontekstual berjenjang kelas 8.",
+     "materi": "Uji materi pekan 11 (Matematika): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Sebuah taman persegi panjang 9 m × 7 m memiliki kolam persegi bersisi 3 m di tengahnya. Luas taman di luar kolam adalah … m².",
+       "stimulus": "",
+       "options": [
+        "49 m²",
+        "54 m²",
+        "64 m²",
+        "59 m²"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Luas taman 63 − luas kolam 9 = 54.",
+       "level": "prediksi",
+       "topik": "Geometri: luas gabungan",
+       "mapel": "Matematika",
+       "id": "smp8-w11-uji-1"
+      },
+      {
+       "stem": "Sebuah taman persegi panjang 14 m × 6 m memiliki kolam persegi bersisi 3 m di tengahnya. Luas taman di luar kolam adalah … m².",
+       "stimulus": "",
+       "options": [
+        "75 m²",
+        "91 m²",
+        "67 m²",
+        "83 m²"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Luas taman 84 − luas kolam 9 = 75.",
+       "level": "lebih-sulit",
+       "topik": "Geometri: luas gabungan",
+       "mapel": "Matematika",
+       "id": "smp8-w11-uji-2"
+      },
+      {
+       "stem": "Sebuah taman persegi panjang 11 m × 8 m memiliki kolam persegi bersisi 3 m di tengahnya. Luas taman di luar kolam adalah … m².",
+       "stimulus": "",
+       "options": [
+        "87 m²",
+        "79 m²",
+        "95 m²",
+        "71 m²"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Luas taman 88 − luas kolam 9 = 79.",
+       "level": "prediksi",
+       "topik": "Geometri: luas gabungan",
+       "mapel": "Matematika",
+       "id": "smp8-w11-uji-3"
+      },
+      {
+       "stem": "Banyak sisi pada prisma segitiga adalah …",
+       "stimulus": "",
+       "options": [
+        "6",
+        "7",
+        "4",
+        "5"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Prisma segitiga memiliki 5 sisi.",
+       "level": "prediksi",
+       "topik": "Geometri: jaring-jaring bangun ruang",
+       "mapel": "Matematika",
+       "id": "smp8-w11-uji-4"
+      },
+      {
+       "stem": "Sikap penulis terhadap program dalam teks adalah …",
+       "stimulus": "Program kelas literasi digital lansia diadakan setiap Sabtu di balai warga. Pada bulan pertama, peserta yang tercatat ada 22 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 48 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Galih, salah seorang pengurus, program ini bertujuan membantu lansia menggunakan layanan digital dengan aman. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang.",
+       "options": [
+        "Netral tanpa menyebut manfaat sama sekali",
+        "Mendukung, ditandai penyampaian manfaat dan perkembangan program",
+        "Meragukan keberadaan program tersebut",
+        "Menolak, ditandai kritik terhadap pengurus"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Penulis menyampaikan tujuan, manfaat, dan pertambahan peserta secara positif.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Evaluasi: keberpihakan penulis",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w11-uji-5"
+      },
+      {
+       "stem": "Sikap penulis terhadap program dalam teks adalah …",
+       "stimulus": "Program perpustakaan keliling diadakan setiap Jumat di balai warga. Pada bulan pertama, peserta yang tercatat ada 47 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 81 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Yoga, salah seorang pengurus, program ini bertujuan mendekatkan buku kepada warga yang jauh dari perpustakaan. Kegiatan dimulai pukul 15.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak.",
+       "options": [
+        "Menolak, ditandai kritik terhadap pengurus",
+        "Meragukan keberadaan program tersebut",
+        "Netral tanpa menyebut manfaat sama sekali",
+        "Mendukung, ditandai penyampaian manfaat dan perkembangan program"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Penulis menyampaikan tujuan, manfaat, dan pertambahan peserta secara positif.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Evaluasi: keberpihakan penulis",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w11-uji-6"
+      },
+      {
+       "stem": "Volume limas beralas persegi panjang 5 cm × 5 cm dan tinggi 3 cm adalah … cm³",
+       "stimulus": "",
+       "options": [
+        "25/2",
+        "75",
+        "50",
+        "25"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Volume limas = ⅓ × luas alas × tinggi = 25.",
+       "level": "lebih-sulit",
+       "topik": "Geometri: volume limas",
+       "mapel": "Matematika",
+       "id": "smp8-w11-uji-7"
+      },
+      {
+       "stem": "Keliling lingkaran berjari-jari 20 cm adalah … cm",
+       "stimulus": "",
+       "options": [
+        "8800/7",
+        "314/5",
+        "1256/5",
+        "628/5"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Keliling = 2πr = 628/5 cm.",
+       "level": "prediksi",
+       "topik": "Geometri: keliling lingkaran",
+       "mapel": "Matematika",
+       "id": "smp8-w11-uji-8"
+      },
+      {
+       "stem": "Titik P(-4, 1) ditranslasikan oleh (2, 5). Bayangannya adalah …",
+       "stimulus": "",
+       "options": [
+        "P'(-6, -4)",
+        "P'(1, 3)",
+        "P'(-2, 6)",
+        "P'(4, -1)"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Tambahkan vektor translasi: (-4+2, 1+5).",
+       "level": "prediksi",
+       "topik": "Geometri: translasi",
+       "mapel": "Matematika",
+       "id": "smp8-w11-uji-9"
+      },
+      {
+       "stem": "Sebuah taman persegi panjang 13 m × 9 m memiliki kolam persegi bersisi 3 m di tengahnya. Luas taman di luar kolam adalah … m².",
+       "stimulus": "",
+       "options": [
+        "119 m²",
+        "97 m²",
+        "130 m²",
+        "108 m²"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Luas taman 117 − luas kolam 9 = 108.",
+       "level": "lebih-sulit",
+       "topik": "Geometri: luas gabungan",
+       "mapel": "Matematika",
+       "id": "smp8-w11-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w12-materi",
+     "pekan": 12,
+     "tanggal": "2027-03-09",
+     "jenis": "materi",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Puisi: citraan dan apresiasi",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal puisi: citraan dan apresiasi dengan bukti dari teks.",
+     "materi": "<strong>Puisi: citraan dan apresiasi</strong>. Baca teks utuh dulu, tandai informasi penting, lalu jawab berdasarkan bukti teks — bukan pengetahuan luar. Pernyataan 'hampir benar' adalah jebakan khas soal kompleks.<br><em>Penguatan kelas 8: stimulus 165-200 kata, teks jamak mulai, soal dua langkah.</em><br><em>Fokus kelas 8: penguatan dan teks jamak; stimulus mendekati format resmi kelas 9.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Temukan kalimat bukti di teks sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Isi puisi tersebut adalah …",
+       "stimulus": "Buku Tua\nDi rak berdebu kau menunggu,\nhalamanmu menguning dimakan waktu.\nNamun kata-katamu tetap hidup,\nmenemani siapa pun yang membukamu.",
+       "options": [
+        "keinginan membuang buku lama",
+        "nilai buku yang tetap hidup meski tua",
+        "kesulitan membaca buku tebal",
+        "perpustakaan yang sepi pengunjung"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Baris-baris puisi menggambarkan hal tersebut.",
+       "level": "prediksi",
+       "topik": "Evaluasi-apresiasi: isi puisi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w12-latihan-1"
+      },
+      {
+       "stem": "Perasaan Putri pada akhir cerita kemungkinan besar adalah …",
+       "stimulus": "Putri dikenal sebagai siswa yang bertanggung jawab. Suatu hari, ia tidak sengaja memecahkan pot tanaman di depan kelas. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Putri tidak larut dalam kekecewaan. Ia mengaku kepada guru dan mengganti pot itu dari uang sakunya. Bagas, sahabatnya, ikut memberi semangat setiap kali Putri mulai lelah. Usaha yang tekun itu akhirnya berbuah: guru menghargai kejujurannya dan teman-teman meneladaninya. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang.",
+       "options": [
+        "lega dan bangga",
+        "marah dan kecewa",
+        "sedih dan menyesal",
+        "takut dan bingung"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Setelah guru menghargai kejujurannya dan teman-teman meneladaninya, Putri wajar merasa lega dan bangga.",
+       "level": "prediksi",
+       "topik": "Evaluasi-apresiasi: perasaan tokoh",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w12-latihan-2"
+      },
+      {
+       "stem": "Citraan yang paling kuat dalam puisi tersebut adalah …",
+       "stimulus": "Senja di Pelabuhan\nPerahu pulang membawa hari,\nombak kecil menepuk dermaga.\nNelayan tersenyum menatap langit,\nlelahnya luruh bersama jingga.",
+       "options": [
+        "citraan pengecapan",
+        "citraan perabaan",
+        "citraan penglihatan (visual)",
+        "citraan penciuman"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Puisi didominasi gambaran yang dapat dilihat mata.",
+       "level": "prediksi",
+       "topik": "Inferensial: citraan puisi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w12-latihan-3"
+      },
+      {
+       "stem": "Citraan yang paling kuat dalam puisi tersebut adalah …",
+       "stimulus": "Hujan di Kota\nGedung-gedung basah berkilau,\nlampu jalan berpendar di aspal.\nOrang bergegas menutup payung,\nkota tetap berdenyut tak kenal lelah.",
+       "options": [
+        "citraan penglihatan (visual)",
+        "citraan perabaan",
+        "citraan pengecapan",
+        "citraan penciuman"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Puisi didominasi gambaran yang dapat dilihat mata.",
+       "level": "prediksi",
+       "topik": "Inferensial: citraan puisi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w12-latihan-4"
+      },
+      {
+       "stem": "Citraan yang paling kuat dalam puisi tersebut adalah …",
+       "stimulus": "Buku Tua\nDi rak berdebu kau menunggu,\nhalamanmu menguning dimakan waktu.\nNamun kata-katamu tetap hidup,\nmenemani siapa pun yang membukamu.",
+       "options": [
+        "citraan penciuman",
+        "citraan pengecapan",
+        "citraan perabaan",
+        "citraan penglihatan (visual)"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Puisi didominasi gambaran yang dapat dilihat mata.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: citraan puisi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w12-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan. Pekan ini jendela async (Nyepi+Lebaran): kerjakan kapan saja pada 9-15 Mar 2027."
+    },
+    {
+     "id": "smp8-w12-uji",
+     "pekan": 12,
+     "tanggal": "2027-03-12",
+     "jenis": "uji",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Uji materi: Puisi: citraan dan apresiasi",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal puisi: citraan dan apresiasi dengan bukti dari teks.",
+     "materi": "Uji materi pekan 12 (Bahasa Indonesia): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Perasaan yang dominan terasa dalam puisi tersebut adalah …",
+       "stimulus": "Pahlawan Tanpa Nama\nIa bangun sebelum fajar,\nmenyapu jalan yang lengang.\nTak ada tepuk tangan untuknya,\nnamun kota bersih karenanya.",
+       "options": [
+        "marah dan memberontak",
+        "tenang dan menghargai",
+        "kecewa dan putus asa",
+        "takut dan terancam"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Pilihan kata puisi menunjukkan suasana tenang dan penghargaan.",
+       "level": "prediksi",
+       "topik": "Evaluasi-apresiasi: respons emosional",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w12-uji-1"
+      },
+      {
+       "stem": "Perasaan yang dominan terasa dalam puisi tersebut adalah …",
+       "stimulus": "Buku Tua\nDi rak berdebu kau menunggu,\nhalamanmu menguning dimakan waktu.\nNamun kata-katamu tetap hidup,\nmenemani siapa pun yang membukamu.",
+       "options": [
+        "marah dan memberontak",
+        "kecewa dan putus asa",
+        "takut dan terancam",
+        "tenang dan menghargai"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Pilihan kata puisi menunjukkan suasana tenang dan penghargaan.",
+       "level": "prediksi",
+       "topik": "Evaluasi-apresiasi: respons emosional",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w12-uji-2"
+      },
+      {
+       "stem": "Isi puisi tersebut adalah …",
+       "stimulus": "Hujan di Kota\nGedung-gedung basah berkilau,\nlampu jalan berpendar di aspal.\nOrang bergegas menutup payung,\nkota tetap berdenyut tak kenal lelah.",
+       "options": [
+        "kegembiraan anak bermain hujan",
+        "kesedihan karena banjir besar",
+        "keheningan desa saat hujan",
+        "kesibukan kota yang terus berjalan meski hujan"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Baris-baris puisi menggambarkan hal tersebut.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi-apresiasi: isi puisi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w12-uji-3"
+      },
+      {
+       "stem": "Perasaan Laras pada akhir cerita kemungkinan besar adalah …",
+       "stimulus": "Laras dikenal sebagai siswa yang pantang menyerah. Suatu hari, ia gagal terpilih dalam seleksi tim olimpiade sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Laras tidak larut dalam kekecewaan. Ia berlatih soal setiap sore dan meminta bimbingan guru. Galih, sahabatnya, ikut memberi semangat setiap kali Laras mulai lelah. Usaha yang tekun itu akhirnya berbuah: tahun berikutnya ia lolos seleksi dan mewakili sekolahnya. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti.",
+       "options": [
+        "takut dan bingung",
+        "sedih dan menyesal",
+        "lega dan bangga",
+        "marah dan kecewa"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Setelah tahun berikutnya ia lolos seleksi dan mewakili sekolahnya, Laras wajar merasa lega dan bangga.",
+       "level": "prediksi",
+       "topik": "Evaluasi-apresiasi: perasaan tokoh",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w12-uji-4"
+      },
+      {
+       "stem": "Sebuah taman persegi panjang 8 m × 6 m memiliki kolam persegi bersisi 3 m di tengahnya. Luas taman di luar kolam adalah … m².",
+       "stimulus": "",
+       "options": [
+        "35 m²",
+        "43 m²",
+        "47 m²",
+        "39 m²"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Luas taman 48 − luas kolam 9 = 39.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Geometri: luas gabungan",
+       "mapel": "Matematika",
+       "id": "smp8-w12-uji-5"
+      },
+      {
+       "stem": "Volume prisma segitiga dengan alas segitiga 8 cm, tinggi segitiga 7 cm, dan panjang prisma 3 cm adalah … cm³",
+       "stimulus": "",
+       "options": [
+        "84 cm³",
+        "92 cm³",
+        "100 cm³",
+        "76 cm³"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Luas alas segitiga × panjang prisma = 84 cm³.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Geometri: volume prisma",
+       "mapel": "Matematika",
+       "id": "smp8-w12-uji-6"
+      },
+      {
+       "stem": "Perasaan yang dominan terasa dalam puisi tersebut adalah …",
+       "stimulus": "Hujan di Kota\nGedung-gedung basah berkilau,\nlampu jalan berpendar di aspal.\nOrang bergegas menutup payung,\nkota tetap berdenyut tak kenal lelah.",
+       "options": [
+        "marah dan memberontak",
+        "kecewa dan putus asa",
+        "takut dan terancam",
+        "tenang dan menghargai"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Pilihan kata puisi menunjukkan suasana tenang dan penghargaan.",
+       "level": "prediksi",
+       "topik": "Evaluasi-apresiasi: respons emosional",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w12-uji-7"
+      },
+      {
+       "stem": "Perasaan Laras pada akhir cerita kemungkinan besar adalah …",
+       "stimulus": "Laras dikenal sebagai siswa yang pantang menyerah. Suatu hari, ia gagal terpilih dalam seleksi tim olimpiade sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Laras tidak larut dalam kekecewaan. Ia berlatih soal setiap sore dan meminta bimbingan guru. Rani, sahabatnya, ikut memberi semangat setiap kali Laras mulai lelah. Usaha yang tekun itu akhirnya berbuah: tahun berikutnya ia lolos seleksi dan mewakili sekolahnya. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait.",
+       "options": [
+        "lega dan bangga",
+        "takut dan bingung",
+        "marah dan kecewa",
+        "sedih dan menyesal"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Setelah tahun berikutnya ia lolos seleksi dan mewakili sekolahnya, Laras wajar merasa lega dan bangga.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi-apresiasi: perasaan tokoh",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w12-uji-8"
+      },
+      {
+       "stem": "Perasaan Rizki pada akhir cerita kemungkinan besar adalah …",
+       "stimulus": "Rizki dikenal sebagai siswa yang jujur. Suatu hari, ia menemukan dompet berisi uang di koridor sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Rizki tidak larut dalam kekecewaan. Ia menyerahkan dompet itu kepada guru piket tanpa mengambil isinya. Galih, sahabatnya, ikut memberi semangat setiap kali Rizki mulai lelah. Usaha yang tekun itu akhirnya berbuah: pemilik dompet berterima kasih dan kejujurannya dipuji di upacara. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung.",
+       "options": [
+        "marah dan kecewa",
+        "lega dan bangga",
+        "sedih dan menyesal",
+        "takut dan bingung"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Setelah pemilik dompet berterima kasih dan kejujurannya dipuji di upacara, Rizki wajar merasa lega dan bangga.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi-apresiasi: perasaan tokoh",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w12-uji-9"
+      },
+      {
+       "stem": "Isi puisi tersebut adalah …",
+       "stimulus": "Pahlawan Tanpa Nama\nIa bangun sebelum fajar,\nmenyapu jalan yang lengang.\nTak ada tepuk tangan untuknya,\nnamun kota bersih karenanya.",
+       "options": [
+        "keberanian prajurit di medan perang",
+        "kemeriahan perayaan hari pahlawan",
+        "kesibukan petugas di kantor",
+        "penghargaan pada pekerja sederhana yang berjasa"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Baris-baris puisi menggambarkan hal tersebut.",
+       "level": "prediksi",
+       "topik": "Evaluasi-apresiasi: isi puisi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w12-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan. Pekan ini jendela async (Nyepi+Lebaran): kerjakan kapan saja pada 9-15 Mar 2027."
+    },
+    {
+     "id": "smp8-w13-materi",
+     "pekan": 13,
+     "tanggal": "2027-03-16",
+     "jenis": "materi",
+     "mapel": "Matematika",
+     "topik": "Peluang dasar dan frekuensi relatif",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Data dan Peluang, Bilangan (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai peluang dasar dan frekuensi relatif dalam soal kontekstual berjenjang kelas 8.",
+     "materi": "<strong>Peluang dasar dan frekuensi relatif</strong>. Kerjakan bertahap: pahami yang diketahui dan ditanya, modelkan ke kalimat matematika, hitung, lalu periksa kewajaran dan satuan.<br><em>Penguatan kelas 8: stimulus 165-200 kata, teks jamak mulai, soal dua langkah.</em><br><em>Fokus kelas 8: penguatan dan teks jamak; stimulus mendekati format resmi kelas 9.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Tulis langkah 1 (model), langkah 2 (hitung), langkah 3 (periksa) sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Sebuah bus melaju 40 km/jam selama 7/2 jam. Jarak yang ditempuh adalah … km",
+       "stimulus": "",
+       "options": [
+        "80/7",
+        "160",
+        "120",
+        "140"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Jarak = kecepatan × waktu = 40 × 7/2 = 140 km.",
+       "level": "prediksi",
+       "topik": "Bilangan: laju perubahan",
+       "mapel": "Matematika",
+       "id": "smp8-w13-latihan-1"
+      },
+      {
+       "stem": "Sebuah koin dilempar 50 kali dan sisi angka muncul 38 kali. Frekuensi relatif munculnya sisi angka adalah …",
+       "stimulus": "",
+       "options": [
+        "1/2",
+        "19/25",
+        "19/6",
+        "6/25"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Frekuensi relatif = 38/50 = 19/25.",
+       "level": "prediksi",
+       "topik": "Data dan Peluang: frekuensi relatif",
+       "mapel": "Matematika",
+       "id": "smp8-w13-latihan-2"
+      },
+      {
+       "stem": "Sebuah bus melaju 50 km/jam selama 3 jam. Jarak yang ditempuh adalah … km",
+       "stimulus": "",
+       "options": [
+        "130",
+        "50/3",
+        "150",
+        "170"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Jarak = kecepatan × waktu = 50 × 3 = 150 km.",
+       "level": "prediksi",
+       "topik": "Bilangan: laju perubahan",
+       "mapel": "Matematika",
+       "id": "smp8-w13-latihan-3"
+      },
+      {
+       "stem": "Campuran sirup dan air berbanding 5 : 3. Jika sirup yang dipakai 15 gelas, air yang dibutuhkan adalah … gelas.",
+       "stimulus": "",
+       "options": [
+        "8 gelas",
+        "11 gelas",
+        "10 gelas",
+        "9 gelas"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Satu bagian = 3 gelas; air = 3 × 3 = 9.",
+       "level": "prediksi",
+       "topik": "Bilangan: perbandingan senilai",
+       "mapel": "Matematika",
+       "id": "smp8-w13-latihan-4"
+      },
+      {
+       "stem": "Jarak dua kota pada peta berskala 1 : 500.000 adalah 7 cm. Jarak sebenarnya adalah … km.",
+       "stimulus": "",
+       "options": [
+        "31 km",
+        "39 km",
+        "43 km",
+        "35 km"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "7 × 500.000 cm = 3.500.000 cm = 35 km.",
+       "level": "lebih-sulit",
+       "topik": "Bilangan: skala peta",
+       "mapel": "Matematika",
+       "id": "smp8-w13-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w13-uji",
+     "pekan": 13,
+     "tanggal": "2027-03-19",
+     "jenis": "uji",
+     "mapel": "Matematika",
+     "topik": "Uji materi: Peluang dasar dan frekuensi relatif",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Data dan Peluang, Bilangan (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai peluang dasar dan frekuensi relatif dalam soal kontekstual berjenjang kelas 8.",
+     "materi": "Uji materi pekan 13 (Matematika): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Dalam kantong ada 5 kelereng merah dari 11 kelereng. Peluang terambil kelereng merah adalah …",
+       "stimulus": "",
+       "options": [
+        "6/11",
+        "5/6",
+        "1/11",
+        "5/11"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Peluang = 5/11 = 5/11.",
+       "level": "prediksi",
+       "topik": "Data dan Peluang: peluang kejadian tunggal",
+       "mapel": "Matematika",
+       "id": "smp8-w13-uji-1"
+      },
+      {
+       "stem": "Isi puisi tersebut adalah …",
+       "stimulus": "Buku Tua\nDi rak berdebu kau menunggu,\nhalamanmu menguning dimakan waktu.\nNamun kata-katamu tetap hidup,\nmenemani siapa pun yang membukamu.",
+       "options": [
+        "keinginan membuang buku lama",
+        "nilai buku yang tetap hidup meski tua",
+        "kesulitan membaca buku tebal",
+        "perpustakaan yang sepi pengunjung"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Baris-baris puisi menggambarkan hal tersebut.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Evaluasi-apresiasi: isi puisi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w13-uji-2"
+      },
+      {
+       "stem": "Sebuah bus melaju 80 km/jam selama 5/2 jam. Jarak yang ditempuh adalah … km",
+       "stimulus": "",
+       "options": [
+        "220",
+        "200",
+        "32",
+        "180"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Jarak = kecepatan × waktu = 80 × 5/2 = 200 km.",
+       "level": "lebih-sulit",
+       "topik": "Bilangan: laju perubahan",
+       "mapel": "Matematika",
+       "id": "smp8-w13-uji-3"
+      },
+      {
+       "stem": "Dalam kantong ada 2 kelereng merah dari 13 kelereng. Peluang terambil kelereng merah adalah …",
+       "stimulus": "",
+       "options": [
+        "2/13",
+        "11/13",
+        "1/13",
+        "2/11"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Peluang = 2/13 = 2/13.",
+       "level": "prediksi",
+       "topik": "Data dan Peluang: peluang kejadian tunggal",
+       "mapel": "Matematika",
+       "id": "smp8-w13-uji-4"
+      },
+      {
+       "stem": "Jarak dua kota pada peta berskala 1 : 200.000 adalah 12 cm. Jarak sebenarnya adalah … km.",
+       "stimulus": "",
+       "options": [
+        "28 km",
+        "24 km",
+        "22 km",
+        "26 km"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "12 × 200.000 cm = 2.400.000 cm = 24 km.",
+       "level": "lebih-sulit",
+       "topik": "Bilangan: skala peta",
+       "mapel": "Matematika",
+       "id": "smp8-w13-uji-5"
+      },
+      {
+       "stem": "Perasaan Putri pada akhir cerita kemungkinan besar adalah …",
+       "stimulus": "Putri dikenal sebagai siswa yang bertanggung jawab. Suatu hari, ia tidak sengaja memecahkan pot tanaman di depan kelas. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Putri tidak larut dalam kekecewaan. Ia mengaku kepada guru dan mengganti pot itu dari uang sakunya. Bagas, sahabatnya, ikut memberi semangat setiap kali Putri mulai lelah. Usaha yang tekun itu akhirnya berbuah: guru menghargai kejujurannya dan teman-teman meneladaninya. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang.",
+       "options": [
+        "lega dan bangga",
+        "marah dan kecewa",
+        "sedih dan menyesal",
+        "takut dan bingung"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Setelah guru menghargai kejujurannya dan teman-teman meneladaninya, Putri wajar merasa lega dan bangga.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Evaluasi-apresiasi: perasaan tokoh",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w13-uji-6"
+      },
+      {
+       "stem": "Campuran sirup dan air berbanding 4 : 5. Jika sirup yang dipakai 24 gelas, air yang dibutuhkan adalah … gelas.",
+       "stimulus": "",
+       "options": [
+        "36 gelas",
+        "33 gelas",
+        "27 gelas",
+        "30 gelas"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Satu bagian = 6 gelas; air = 5 × 6 = 30.",
+       "level": "prediksi",
+       "topik": "Bilangan: perbandingan senilai",
+       "mapel": "Matematika",
+       "id": "smp8-w13-uji-7"
+      },
+      {
+       "stem": "Sebuah bus melaju 60 km/jam selama 4 jam. Jarak yang ditempuh adalah … km",
+       "stimulus": "",
+       "options": [
+        "220",
+        "15",
+        "240",
+        "260"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Jarak = kecepatan × waktu = 60 × 4 = 240 km.",
+       "level": "lebih-sulit",
+       "topik": "Bilangan: laju perubahan",
+       "mapel": "Matematika",
+       "id": "smp8-w13-uji-8"
+      },
+      {
+       "stem": "Jarak dua kota pada peta berskala 1 : 100.000 adalah 7 cm. Jarak sebenarnya adalah … km.",
+       "stimulus": "",
+       "options": [
+        "6 km",
+        "9 km",
+        "8 km",
+        "7 km"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "7 × 100.000 cm = 700.000 cm = 7 km.",
+       "level": "prediksi",
+       "topik": "Bilangan: skala peta",
+       "mapel": "Matematika",
+       "id": "smp8-w13-uji-9"
+      },
+      {
+       "stem": "Dalam kantong ada 8 kelereng merah dari 12 kelereng. Peluang terambil kelereng merah adalah …",
+       "stimulus": "",
+       "options": [
+        "2",
+        "1/3",
+        "2/3",
+        "1/12"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Peluang = 8/12 = 2/3.",
+       "level": "prediksi",
+       "topik": "Data dan Peluang: peluang kejadian tunggal",
+       "mapel": "Matematika",
+       "id": "smp8-w13-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w14-materi",
+     "pekan": 14,
+     "tanggal": "2027-03-23",
+     "jenis": "materi",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Teks ulasan jamak dan keberpihakan",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal teks ulasan jamak dan keberpihakan dengan bukti dari teks.",
+     "materi": "<strong>Teks ulasan jamak dan keberpihakan</strong>. Baca teks utuh dulu, tandai informasi penting, lalu jawab berdasarkan bukti teks — bukan pengetahuan luar. Pernyataan 'hampir benar' adalah jebakan khas soal kompleks.<br><em>Penguatan kelas 8: stimulus 165-200 kata, teks jamak mulai, soal dua langkah.</em><br><em>Fokus kelas 8: penguatan dan teks jamak; stimulus mendekati format resmi kelas 9.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Temukan kalimat bukti di teks sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Persamaan kedua program dalam teks adalah …",
+       "stimulus": "Teks 1: Program sanggar lukis anak diikuti 46 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program kelas musik tradisional diikuti 38 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus.",
+       "options": [
+        "Sama-sama kegiatan pengembangan diri yang terorganisasi",
+        "Jumlah pesertanya sama",
+        "Bertempat di lokasi yang sama",
+        "Diadakan pada hari yang sama"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Keduanya program terorganisasi dengan pengurus dan jadwal tetap, meski hari, tempat, dan jumlah peserta berbeda.",
+       "level": "prediksi",
+       "topik": "Inferensial: persamaan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w14-latihan-1"
+      },
+      {
+       "stem": "Sikap penulis terhadap program dalam teks adalah …",
+       "stimulus": "Program sanggar tari daerah diadakan setiap Rabu di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 67 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 83 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Fajar, salah seorang pengurus, program ini bertujuan melestarikan tarian tradisional di kalangan anak muda. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya.",
+       "options": [
+        "Netral tanpa menyebut manfaat sama sekali",
+        "Mendukung, ditandai penyampaian manfaat dan perkembangan program",
+        "Menolak, ditandai kritik terhadap pengurus",
+        "Meragukan keberadaan program tersebut"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Penulis menyampaikan tujuan, manfaat, dan pertambahan peserta secara positif.",
+       "level": "prediksi",
+       "topik": "Evaluasi: keberpihakan penulis",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w14-latihan-2"
+      },
+      {
+       "stem": "Sikap yang relevan ditiru dari teks untuk kehidupan sehari-hari adalah …",
+       "stimulus": "Program posyandu remaja diadakan setiap Rabu di aula sekolah. Pada bulan pertama, peserta yang tercatat ada 58 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 87 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Andi, salah seorang pengurus, program ini bertujuan memantau kesehatan dan gizi remaja sejak dini. Kegiatan dimulai pukul 15.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya.",
+       "options": [
+        "Menghindari kegiatan bersama warga",
+        "Hanya mengikuti kegiatan yang berbayar",
+        "Berpartisipasi aktif dan mengajak orang lain dalam kegiatan bermanfaat",
+        "Menunggu orang lain memulai kegiatan"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Teks menunjukkan partisipasi dan ajakan membuat program berkembang.",
+       "level": "prediksi",
+       "topik": "Evaluasi: relevansi keseharian",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w14-latihan-3"
+      },
+      {
+       "stem": "Persamaan kedua program dalam teks adalah …",
+       "stimulus": "Teks 1: Program sanggar lukis anak diikuti 81 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program bank sampah warga diikuti 51 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari.",
+       "options": [
+        "Jumlah pesertanya sama",
+        "Diadakan pada hari yang sama",
+        "Sama-sama kegiatan pengembangan diri yang terorganisasi",
+        "Bertempat di lokasi yang sama"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Keduanya program terorganisasi dengan pengurus dan jadwal tetap, meski hari, tempat, dan jumlah peserta berbeda.",
+       "level": "prediksi",
+       "topik": "Inferensial: persamaan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w14-latihan-4"
+      },
+      {
+       "stem": "Simpulan yang tepat dari teks adalah …",
+       "stimulus": "Program kebun hidroponik warga diadakan setiap Senin di taman kota. Pada bulan pertama, peserta yang tercatat ada 29 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 61 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Rani, salah seorang pengurus, program ini bertujuan menyediakan sayuran segar dengan lahan sempit. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama.",
+       "options": [
+        "Program tersebut tidak memberi manfaat apa pun",
+        "Peserta program hanya berasal dari satu keluarga",
+        "Program kebun hidroponik warga akan segera dihentikan",
+        "Program kebun hidroponik warga diminati dan bermanfaat bagi peserta"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Peserta bertambah dari 29 menjadi 61 orang dan manfaatnya dinyatakan jelas.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi: simpulan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w14-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w14-uji",
+     "pekan": 14,
+     "tanggal": "2027-03-24",
+     "jenis": "uji",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Uji materi: Teks ulasan jamak dan keberpihakan",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal teks ulasan jamak dan keberpihakan dengan bukti dari teks.",
+     "materi": "Uji materi pekan 14 (Bahasa Indonesia): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Sikap penulis terhadap program dalam teks adalah …",
+       "stimulus": "Program kelas literasi digital lansia diadakan setiap Jumat di taman kota. Pada bulan pertama, peserta yang tercatat ada 45 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 75 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Fajar, salah seorang pengurus, program ini bertujuan membantu lansia menggunakan layanan digital dengan aman. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui.",
+       "options": [
+        "Meragukan keberadaan program tersebut",
+        "Netral tanpa menyebut manfaat sama sekali",
+        "Mendukung, ditandai penyampaian manfaat dan perkembangan program",
+        "Menolak, ditandai kritik terhadap pengurus"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Penulis menyampaikan tujuan, manfaat, dan pertambahan peserta secara positif.",
+       "level": "prediksi",
+       "topik": "Evaluasi: keberpihakan penulis",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w14-uji-1"
+      },
+      {
+       "stem": "Sebuah koin dilempar 50 kali dan sisi angka muncul 38 kali. Frekuensi relatif munculnya sisi angka adalah …",
+       "stimulus": "",
+       "options": [
+        "1/2",
+        "19/25",
+        "19/6",
+        "6/25"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Frekuensi relatif = 38/50 = 19/25.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Data dan Peluang: frekuensi relatif",
+       "mapel": "Matematika",
+       "id": "smp8-w14-uji-2"
+      },
+      {
+       "stem": "Simpulan yang tepat dari teks adalah …",
+       "stimulus": "Program bank sampah sekolah diadakan setiap Minggu di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 33 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 54 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Laras, salah seorang pengurus, program ini bertujuan mengurangi sampah plastik dan melatih memilah sampah. Kegiatan dimulai pukul 15.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung.",
+       "options": [
+        "Program tersebut tidak memberi manfaat apa pun",
+        "Program bank sampah sekolah diminati dan bermanfaat bagi peserta",
+        "Peserta program hanya berasal dari satu keluarga",
+        "Program bank sampah sekolah akan segera dihentikan"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Peserta bertambah dari 33 menjadi 54 orang dan manfaatnya dinyatakan jelas.",
+       "level": "prediksi",
+       "topik": "Evaluasi: simpulan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w14-uji-3"
+      },
+      {
+       "stem": "Sebuah bus melaju 40 km/jam selama 7/2 jam. Jarak yang ditempuh adalah … km",
+       "stimulus": "",
+       "options": [
+        "80/7",
+        "160",
+        "120",
+        "140"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Jarak = kecepatan × waktu = 40 × 7/2 = 140 km.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Bilangan: laju perubahan",
+       "mapel": "Matematika",
+       "id": "smp8-w14-uji-4"
+      },
+      {
+       "stem": "Persamaan kedua program dalam teks adalah …",
+       "stimulus": "Teks 1: Program kelas musik tradisional diikuti 65 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program bank sampah warga diikuti 52 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan.",
+       "options": [
+        "Sama-sama kegiatan pengembangan diri yang terorganisasi",
+        "Jumlah pesertanya sama",
+        "Diadakan pada hari yang sama",
+        "Bertempat di lokasi yang sama"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Keduanya program terorganisasi dengan pengurus dan jadwal tetap, meski hari, tempat, dan jumlah peserta berbeda.",
+       "level": "prediksi",
+       "topik": "Inferensial: persamaan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w14-uji-5"
+      },
+      {
+       "stem": "Sikap penulis terhadap program dalam teks adalah …",
+       "stimulus": "Program kelas literasi digital lansia diadakan setiap Jumat di aula sekolah. Pada bulan pertama, peserta yang tercatat ada 65 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 82 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Andi, salah seorang pengurus, program ini bertujuan membantu lansia menggunakan layanan digital dengan aman. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait.",
+       "options": [
+        "Netral tanpa menyebut manfaat sama sekali",
+        "Menolak, ditandai kritik terhadap pengurus",
+        "Mendukung, ditandai penyampaian manfaat dan perkembangan program",
+        "Meragukan keberadaan program tersebut"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Penulis menyampaikan tujuan, manfaat, dan pertambahan peserta secara positif.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi: keberpihakan penulis",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w14-uji-6"
+      },
+      {
+       "stem": "Berdasarkan kedua teks, program yang pesertanya lebih banyak adalah …",
+       "stimulus": "Teks 1: Program sanggar lukis anak diikuti 29 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program bank sampah warga diikuti 84 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama.",
+       "options": [
+        "bank sampah warga",
+        "sanggar lukis anak",
+        "tidak dapat ditentukan",
+        "keduanya sama banyak"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "sanggar lukis anak diikuti 29 peserta, bank sampah warga diikuti 84 peserta.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: membandingkan teks jamak",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w14-uji-7"
+      },
+      {
+       "stem": "Simpulan yang tepat dari kedua teks adalah …",
+       "stimulus": "Teks 1: Program sanggar lukis anak diikuti 79 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program taman baca keliling diikuti 27 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "Warga memiliki pilihan kegiatan pengembangan diri yang beragam",
+        "Program di balai warga selalu lebih baik",
+        "Semua warga wajib mengikuti kedua program",
+        "Kegiatan hari Minggu tidak diminati warga"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Kedua teks menunjukkan dua program berbeda yang sama-sama berjalan.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi: simpulan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w14-uji-8"
+      },
+      {
+       "stem": "Perbedaan penekanan kedua program adalah …",
+       "stimulus": "Teks 1: Program sanggar lukis anak diikuti 38 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program klub robotik sekolah diikuti 78 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang.",
+       "options": [
+        "Program pertama menekankan kedisiplinan, program kedua kreativitas",
+        "Program pertama gratis, program kedua berbayar",
+        "Program pertama di dalam ruangan, program kedua di luar ruangan",
+        "Program pertama untuk anak, program kedua untuk dewasa"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Teks 1 menekankan kedisiplinan dan kerja sama; teks 2 kreativitas dan keberanian tampil.",
+       "level": "prediksi",
+       "topik": "Inferensial: perbedaan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w14-uji-9"
+      },
+      {
+       "stem": "Sikap yang relevan ditiru dari teks untuk kehidupan sehari-hari adalah …",
+       "stimulus": "Program bank sampah sekolah diadakan setiap Jumat di taman kota. Pada bulan pertama, peserta yang tercatat ada 40 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 55 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Yoga, salah seorang pengurus, program ini bertujuan mengurangi sampah plastik dan melatih memilah sampah. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama.",
+       "options": [
+        "Berpartisipasi aktif dan mengajak orang lain dalam kegiatan bermanfaat",
+        "Hanya mengikuti kegiatan yang berbayar",
+        "Menunggu orang lain memulai kegiatan",
+        "Menghindari kegiatan bersama warga"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Teks menunjukkan partisipasi dan ajakan membuat program berkembang.",
+       "level": "prediksi",
+       "topik": "Evaluasi: relevansi keseharian",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w14-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w15-materi",
+     "pekan": 15,
+     "tanggal": "2027-03-30",
+     "jenis": "materi",
+     "mapel": "Matematika",
+     "topik": "Penalaran campuran kelas 8",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Bilangan, Aljabar, Geometri dan Pengukuran, Data dan Peluang (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai penalaran campuran kelas 8 dalam soal kontekstual berjenjang kelas 8.",
+     "materi": "<strong>Penalaran campuran kelas 8</strong>. Kerjakan bertahap: pahami yang diketahui dan ditanya, modelkan ke kalimat matematika, hitung, lalu periksa kewajaran dan satuan.<br><em>Penguatan kelas 8: stimulus 165-200 kata, teks jamak mulai, soal dua langkah.</em><br><em>Fokus kelas 8: penguatan dan teks jamak; stimulus mendekati format resmi kelas 9.</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Tulis langkah 1 (model), langkah 2 (hitung), langkah 3 (periksa) sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Modus nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 7, 8, 8, 8, 10.",
+       "options": [
+        "9",
+        "8",
+        "7",
+        "10"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Nilai 8 muncul paling sering.",
+       "level": "prediksi",
+       "topik": "Data: modus",
+       "mapel": "Matematika",
+       "id": "smp8-w15-latihan-1"
+      },
+      {
+       "stem": "Jangkauan (range) nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 4, 5, 5, 6, 8.",
+       "options": [
+        "4",
+        "5",
+        "6",
+        "3"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Terbesar 8 − terkecil 4 = 4.",
+       "level": "prediksi",
+       "topik": "Data: jangkauan",
+       "mapel": "Matematika",
+       "id": "smp8-w15-latihan-2"
+      },
+      {
+       "stem": "18 permen dan 12 cokelat dibagikan ke beberapa anak sama banyak tanpa sisa. Anak terbanyak yang dapat menerima adalah … anak.",
+       "stimulus": "",
+       "options": [
+        "5 anak",
+        "8 anak",
+        "6 anak",
+        "7 anak"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "FPB(18,12) = 6.",
+       "level": "prediksi",
+       "topik": "Bilangan: FPB terapan",
+       "mapel": "Matematika",
+       "id": "smp8-w15-latihan-3"
+      },
+      {
+       "stem": "Harga 1 buku dan 1 pensil Rp9.000. Harga 2 buku dan 1 pensil Rp13.000. Harga 1 buku adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp4.400",
+        "Rp4.000",
+        "Rp3.600",
+        "Rp4.800"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Selisih kedua struk = harga 1 buku = Rp4.000; pensil = Rp5.000.",
+       "level": "prediksi",
+       "topik": "Aljabar: SPLDV kontekstual",
+       "mapel": "Matematika",
+       "id": "smp8-w15-latihan-4"
+      },
+      {
+       "stem": "Pengunjung perpustakaan terbanyak terjadi pada hari …",
+       "stimulus": "Pengunjung perpustakaan:\nSenin: 44 siswa\nSelasa: 12 siswa\nRabu: 29 siswa\nKamis: 17 siswa\nJumat: 45 siswa",
+       "options": [
+        "Selasa",
+        "Senin",
+        "Rabu",
+        "Jumat"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Nilai terbesar 45 siswa pada hari Jumat.",
+       "level": "lebih-sulit",
+       "topik": "Data: membaca diagram/tabel",
+       "mapel": "Matematika",
+       "id": "smp8-w15-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp8-w15-uji",
+     "pekan": 15,
+     "tanggal": "2027-04-02",
+     "jenis": "uji",
+     "mapel": "Matematika",
+     "topik": "Uji materi: Penalaran campuran kelas 8",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Bilangan, Aljabar, Geometri dan Pengukuran, Data dan Peluang (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai penalaran campuran kelas 8 dalam soal kontekstual berjenjang kelas 8.",
+     "materi": "Uji materi pekan 15 (Matematika): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Sebuah koin dilempar 200 kali dan sisi angka muncul 117 kali. Frekuensi relatif munculnya sisi angka adalah …",
+       "stimulus": "",
+       "options": [
+        "117/200",
+        "83/200",
+        "1/2",
+        "117/83"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Frekuensi relatif = 117/200 = 117/200.",
+       "level": "prediksi",
+       "topik": "Data dan Peluang: frekuensi relatif",
+       "mapel": "Matematika",
+       "id": "smp8-w15-uji-1"
+      },
+      {
+       "stem": "Sikap penulis terhadap program dalam teks adalah …",
+       "stimulus": "Program sanggar tari daerah diadakan setiap Rabu di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 67 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 83 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Fajar, salah seorang pengurus, program ini bertujuan melestarikan tarian tradisional di kalangan anak muda. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya.",
+       "options": [
+        "Netral tanpa menyebut manfaat sama sekali",
+        "Mendukung, ditandai penyampaian manfaat dan perkembangan program",
+        "Menolak, ditandai kritik terhadap pengurus",
+        "Meragukan keberadaan program tersebut"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Penulis menyampaikan tujuan, manfaat, dan pertambahan peserta secara positif.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Evaluasi: keberpihakan penulis",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w15-uji-2"
+      },
+      {
+       "stem": "Jarak dua kota pada peta berskala 1 : 1.000.000 adalah 2 cm. Jarak sebenarnya adalah … km.",
+       "stimulus": "",
+       "options": [
+        "22 km",
+        "20 km",
+        "18 km",
+        "24 km"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "2 × 1.000.000 cm = 2.000.000 cm = 20 km.",
+       "level": "prediksi",
+       "topik": "Bilangan: skala peta",
+       "mapel": "Matematika",
+       "id": "smp8-w15-uji-3"
+      },
+      {
+       "stem": "Lampu A berkedip tiap 36 detik dan lampu B tiap 20 detik. Keduanya berkedip bersama lagi setelah … detik.",
+       "stimulus": "",
+       "options": [
+        "180 detik",
+        "216 detik",
+        "198 detik",
+        "162 detik"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "KPK(36,20) = 180.",
+       "level": "lebih-sulit",
+       "topik": "Bilangan: KPK terapan",
+       "mapel": "Matematika",
+       "id": "smp8-w15-uji-4"
+      },
+      {
+       "stem": "Persamaan kedua program dalam teks adalah …",
+       "stimulus": "Teks 1: Program sanggar lukis anak diikuti 46 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program kelas musik tradisional diikuti 38 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus.",
+       "options": [
+        "Sama-sama kegiatan pengembangan diri yang terorganisasi",
+        "Jumlah pesertanya sama",
+        "Bertempat di lokasi yang sama",
+        "Diadakan pada hari yang sama"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Keduanya program terorganisasi dengan pengurus dan jadwal tetap, meski hari, tempat, dan jumlah peserta berbeda.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Inferensial: persamaan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp8-w15-uji-5"
+      },
+      {
+       "stem": "Bentuk paling sederhana dari 2x + 2 + 8x − 2 adalah …",
+       "stimulus": "",
+       "options": [
+        "10x + 4",
+        "10x",
+        "10",
+        "16x"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Gabungkan suku sejenis: 2x + 8x = 10x; 2 − 2 = 0.",
+       "level": "prediksi",
+       "topik": "Aljabar: operasi bentuk aljabar",
+       "mapel": "Matematika",
+       "id": "smp8-w15-uji-6"
+      },
+      {
+       "stem": "Harga 1 buku dan 1 pensil Rp11.000. Harga 2 buku dan 1 pensil Rp20.000. Harga 1 pensil adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp2.200",
+        "Rp2.400",
+        "Rp2.000",
+        "Rp1.800"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Selisih kedua struk = harga 1 buku = Rp9.000; pensil = Rp2.000.",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: SPLDV kontekstual",
+       "mapel": "Matematika",
+       "id": "smp8-w15-uji-7"
+      },
+      {
+       "stem": "Titik P(-2, -5) ditranslasikan oleh (5, 3). Bayangannya adalah …",
+       "stimulus": "",
+       "options": [
+        "P'(-7, -8)",
+        "P'(1, 0)",
+        "P'(3, -2)",
+        "P'(2, 5)"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Tambahkan vektor translasi: (-2+5, -5+3).",
+       "level": "lebih-sulit",
+       "topik": "Geometri: translasi",
+       "mapel": "Matematika",
+       "id": "smp8-w15-uji-8"
+      },
+      {
+       "stem": "Penyelesaian dari 7x + 17 = 94 adalah x = …",
+       "stimulus": "",
+       "options": [
+        "10",
+        "12",
+        "13",
+        "11"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "7x = 77; x = 11.",
+       "level": "prediksi",
+       "topik": "Aljabar: persamaan linear satu variabel",
+       "mapel": "Matematika",
+       "id": "smp8-w15-uji-9"
+      },
+      {
+       "stem": "Estimasi terbaik untuk 9 × Rp25.000 adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp198.000",
+        "Rp180.000",
+        "Rp162.000",
+        "Rp216.000"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Rp25.000 ≈ Rp20.000; 9 × Rp20.000 = Rp180.000.",
+       "level": "prediksi",
+       "topik": "Bilangan: estimasi",
+       "mapel": "Matematika",
+       "id": "smp8-w15-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    }
+   ]
+  },
+  "smp9": {
+   "nama": "Pelatihan TKA SMP Kelas 9",
+   "jenjang": "SMP Kelas 9",
+   "sessions": [
+    {
+     "id": "smp9-w01-materi",
+     "pekan": 1,
+     "tanggal": "2026-12-22",
+     "jenis": "materi",
+     "mapel": "Matematika",
+     "topik": "Bilangan real: pangkat, akar, notasi ilmiah",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Bilangan (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai bilangan real: pangkat, akar, notasi ilmiah dalam soal kontekstual berjenjang kelas 9.",
+     "materi": "<strong>Bilangan real: pangkat, akar, notasi ilmiah</strong>. Kerjakan bertahap: pahami yang diketahui dan ditanya, modelkan ke kalimat matematika, hitung, lalu periksa kewajaran dan satuan.<br><em>Intensif kelas 9 menuju TKA akhir Mar 2027: stimulus 200-250 kata sesuai kerangka resmi, latihan berwaktu 2,5 menit/soal, strategi lewati-tandai-kembali.</em><br><em>Fokus kelas 9: intensif menuju TKA SMP akhir Maret 2027 (BI + Matematika 30 soal/75 menit per mata uji).</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Tulis langkah 1 (model), langkah 2 (hitung), langkah 3 (periksa) sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Nilai dari 2^3 adalah …",
+       "stimulus": "",
+       "options": [
+        "10",
+        "8",
+        "9",
+        "7"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "2^3 berarti 2 dikalikan sebanyak 3 kali = 8.",
+       "level": "prediksi",
+       "topik": "Bilangan: bilangan berpangkat",
+       "mapel": "Matematika",
+       "id": "smp9-w01-latihan-1"
+      },
+      {
+       "stem": "Sepatu seharga Rp150.000 didiskon 10%. Harga yang dibayar adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp121.500",
+        "Rp162.000",
+        "Rp148.500",
+        "Rp135.000"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Bayar = 90% × Rp150.000 = Rp135.000.",
+       "level": "prediksi",
+       "topik": "Bilangan: persen dan diskon",
+       "mapel": "Matematika",
+       "id": "smp9-w01-latihan-2"
+      },
+      {
+       "stem": "Estimasi terbaik untuk 6 × Rp38.000 adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp240.000",
+        "Rp288.000",
+        "Rp216.000",
+        "Rp264.000"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Rp38.000 ≈ Rp40.000; 6 × Rp40.000 = Rp240.000.",
+       "level": "prediksi",
+       "topik": "Bilangan: estimasi",
+       "mapel": "Matematika",
+       "id": "smp9-w01-latihan-3"
+      },
+      {
+       "stem": "Estimasi terbaik untuk 12 × Rp19.000 adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp240.000",
+        "Rp264.000",
+        "Rp288.000",
+        "Rp216.000"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Rp19.000 ≈ Rp20.000; 12 × Rp20.000 = Rp240.000.",
+       "level": "prediksi",
+       "topik": "Bilangan: estimasi",
+       "mapel": "Matematika",
+       "id": "smp9-w01-latihan-4"
+      },
+      {
+       "stem": "Perbandingan kelereng Rani dan temannya adalah 3 : 6. Jumlah kelereng mereka 117. Kelereng Rani ada … butir.",
+       "stimulus": "",
+       "options": [
+        "35 butir",
+        "39 butir",
+        "43 butir",
+        "47 butir"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Satu bagian = 117 : 9 = 13; bagian Rani = 3 × 13 = 39.",
+       "level": "lebih-sulit",
+       "topik": "Bilangan: rasio dan perbandingan",
+       "mapel": "Matematika",
+       "id": "smp9-w01-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w01-uji",
+     "pekan": 1,
+     "tanggal": "2026-12-28",
+     "jenis": "uji",
+     "mapel": "Matematika",
+     "topik": "Uji materi: Bilangan real: pangkat, akar, notasi ilmiah",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Bilangan (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai bilangan real: pangkat, akar, notasi ilmiah dalam soal kontekstual berjenjang kelas 9.",
+     "materi": "Uji materi pekan 1 (Matematika): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Hasil dari 1/2 × 12/11 dalam bentuk paling sederhana adalah …",
+       "stimulus": "",
+       "options": [
+        "6/11",
+        "83/132",
+        "1/22",
+        "23/22"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Samakan penyebut/sederhanakan: hasilnya 6/11.",
+       "level": "lebih-sulit",
+       "topik": "Bilangan: operasi pecahan",
+       "mapel": "Matematika",
+       "id": "smp9-w01-uji-1"
+      },
+      {
+       "stem": "Nilai dari 4^4 adalah …",
+       "stimulus": "",
+       "options": [
+        "282",
+        "308",
+        "230",
+        "256"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "4^4 berarti 4 dikalikan sebanyak 4 kali = 256.",
+       "level": "prediksi",
+       "topik": "Bilangan: bilangan berpangkat",
+       "mapel": "Matematika",
+       "id": "smp9-w01-uji-2"
+      },
+      {
+       "stem": "Hasil dari 5^2 × 5^3 adalah …",
+       "stimulus": "",
+       "options": [
+        "3.437",
+        "2.813",
+        "3.749",
+        "3.125"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "5^2 × 5^3 = 5^5 = 3.125.",
+       "level": "lebih-sulit",
+       "topik": "Bilangan: sifat pangkat",
+       "mapel": "Matematika",
+       "id": "smp9-w01-uji-3"
+      },
+      {
+       "stem": "Bentuk notasi ilmiah dari 12.000 adalah …",
+       "stimulus": "",
+       "options": [
+        "1,2 × 10^3",
+        "0,12 × 10^4",
+        "12 × 10^4",
+        "1,2 × 10^4"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Geser koma sampai satu angka di depan: 1,2 × 10^4.",
+       "level": "prediksi",
+       "topik": "Bilangan: notasi ilmiah",
+       "mapel": "Matematika",
+       "id": "smp9-w01-uji-4"
+      },
+      {
+       "stem": "Hasil dari −14 + 15 × 9 adalah …",
+       "stimulus": "",
+       "options": [
+        "145",
+        "109",
+        "133",
+        "121"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Kerjakan kali dulu, perhatikan tanda negatif: hasilnya 121.",
+       "level": "prediksi",
+       "topik": "Bilangan: operasi bilangan bulat",
+       "mapel": "Matematika",
+       "id": "smp9-w01-uji-5"
+      },
+      {
+       "stem": "Nilai √36 + √49 adalah …",
+       "stimulus": "",
+       "options": [
+        "12",
+        "15",
+        "13",
+        "14"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "√36 = 6 dan √49 = 7; jumlahnya 13.",
+       "level": "prediksi",
+       "topik": "Bilangan: bentuk akar",
+       "mapel": "Matematika",
+       "id": "smp9-w01-uji-6"
+      },
+      {
+       "stem": "Hasil dari 5/6 + 5/8 dalam bentuk paling sederhana adalah …",
+       "stimulus": "",
+       "options": [
+        "31/24",
+        "19/12",
+        "35/24",
+        "13/8"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Samakan penyebut/sederhanakan: hasilnya 35/24.",
+       "level": "prediksi",
+       "topik": "Bilangan: operasi pecahan",
+       "mapel": "Matematika",
+       "id": "smp9-w01-uji-7"
+      },
+      {
+       "stem": "Bentuk notasi ilmiah dari 360.000 adalah …",
+       "stimulus": "",
+       "options": [
+        "3,6 × 10^5",
+        "0,36 × 10^5",
+        "3,6 × 10^4",
+        "36 × 10^5"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Geser koma sampai satu angka di depan: 3,6 × 10^5.",
+       "level": "lebih-sulit",
+       "topik": "Bilangan: notasi ilmiah",
+       "mapel": "Matematika",
+       "id": "smp9-w01-uji-8"
+      },
+      {
+       "stem": "Estimasi terbaik untuk 14 × Rp27.000 adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp378.000",
+        "Rp504.000",
+        "Rp420.000",
+        "Rp462.000"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Rp27.000 ≈ Rp30.000; 14 × Rp30.000 = Rp420.000.",
+       "level": "prediksi",
+       "topik": "Bilangan: estimasi",
+       "mapel": "Matematika",
+       "id": "smp9-w01-uji-9"
+      },
+      {
+       "stem": "30 permen dan 20 cokelat dibagikan ke beberapa anak sama banyak tanpa sisa. Anak terbanyak yang dapat menerima adalah … anak.",
+       "stimulus": "",
+       "options": [
+        "11 anak",
+        "9 anak",
+        "10 anak",
+        "12 anak"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "FPB(30,20) = 10.",
+       "level": "prediksi",
+       "topik": "Bilangan: FPB terapan",
+       "mapel": "Matematika",
+       "id": "smp9-w01-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w02-materi",
+     "pekan": 2,
+     "tanggal": "2026-12-29",
+     "jenis": "materi",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Teks informasi 200-250 kata: tekstual tuntas",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal teks informasi 200-250 kata: tekstual tuntas dengan bukti dari teks.",
+     "materi": "<strong>Teks informasi 200-250 kata: tekstual tuntas</strong>. Baca teks utuh dulu, tandai informasi penting, lalu jawab berdasarkan bukti teks — bukan pengetahuan luar. Pernyataan 'hampir benar' adalah jebakan khas soal kompleks.<br><em>Intensif kelas 9 menuju TKA akhir Mar 2027: stimulus 200-250 kata sesuai kerangka resmi, latihan berwaktu 2,5 menit/soal, strategi lewati-tandai-kembali.</em><br><em>Fokus kelas 9: intensif menuju TKA SMP akhir Maret 2027 (BI + Matematika 30 soal/75 menit per mata uji).</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Temukan kalimat bukti di teks sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Ide pokok teks tersebut adalah …",
+       "stimulus": "Program bank sampah sekolah diadakan setiap Jumat di taman kota. Pada bulan pertama, peserta yang tercatat ada 35 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 53 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Yoga, salah seorang pengurus, program ini bertujuan mengurangi sampah plastik dan melatih memilah sampah. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "Program bank sampah sekolah yang pesertanya terus bertambah",
+        "Cara membuat laporan kegiatan bulanan",
+        "Sejarah berdirinya balai warga",
+        "Persaingan antarpeserta program"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Seluruh teks membahas program dan pertambahan pesertanya.",
+       "level": "prediksi",
+       "topik": "Inferensial: ide pokok",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w02-latihan-1"
+      },
+      {
+       "stem": "Tujuan program kebun hidroponik warga menurut teks adalah …",
+       "stimulus": "Program kebun hidroponik warga diadakan setiap Senin di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 27 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 40 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Yoga, salah seorang pengurus, program ini bertujuan menyediakan sayuran segar dengan lahan sempit. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu.",
+       "options": [
+        "Menyediakan sayuran segar dengan lahan sempit",
+        "Mencari keuntungan dari iuran peserta",
+        "Mengisi waktu luang pengurus",
+        "Menggantikan kegiatan belajar di sekolah"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Tujuan itu dinyatakan langsung oleh pengurus dalam teks.",
+       "level": "prediksi",
+       "topik": "Tekstual: tujuan program",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w02-latihan-2"
+      },
+      {
+       "stem": "Jumlah peserta pada bulan kedua adalah … orang.",
+       "stimulus": "Program kelas literasi digital lansia diadakan setiap Minggu di taman kota. Pada bulan pertama, peserta yang tercatat ada 37 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 46 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Laras, salah seorang pengurus, program ini bertujuan membantu lansia menggunakan layanan digital dengan aman. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait.",
+       "options": [
+        "41 orang",
+        "51 orang",
+        "46 orang",
+        "56 orang"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Teks menyebut peserta bulan kedua ada 46 orang.",
+       "level": "prediksi",
+       "topik": "Tekstual: informasi tersurat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w02-latihan-3"
+      },
+      {
+       "stem": "Kenaikan jumlah peserta dari bulan pertama ke bulan kedua adalah … orang.",
+       "stimulus": "Program kelas literasi digital lansia diadakan setiap Minggu di balai warga. Pada bulan pertama, peserta yang tercatat ada 26 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 61 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Galih, salah seorang pengurus, program ini bertujuan membantu lansia menggunakan layanan digital dengan aman. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "31 orang",
+        "39 orang",
+        "43 orang",
+        "35 orang"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "61 − 26 = 35 orang.",
+       "level": "prediksi",
+       "topik": "Inferensial: mengolah informasi teks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w02-latihan-4"
+      },
+      {
+       "stem": "Ide pokok teks tersebut adalah …",
+       "stimulus": "Program perpustakaan keliling diadakan setiap Jumat di taman kota. Pada bulan pertama, peserta yang tercatat ada 64 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 72 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Intan, salah seorang pengurus, program ini bertujuan mendekatkan buku kepada warga yang jauh dari perpustakaan. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "Cara membuat laporan kegiatan bulanan",
+        "Sejarah berdirinya balai warga",
+        "Program perpustakaan keliling yang pesertanya terus bertambah",
+        "Persaingan antarpeserta program"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Seluruh teks membahas program dan pertambahan pesertanya.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: ide pokok",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w02-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w02-uji",
+     "pekan": 2,
+     "tanggal": "2027-01-04",
+     "jenis": "uji",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Uji materi: Teks informasi 200-250 kata: tekstual tuntas",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal teks informasi 200-250 kata: tekstual tuntas dengan bukti dari teks.",
+     "materi": "Uji materi pekan 2 (Bahasa Indonesia): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Sepatu seharga Rp150.000 didiskon 10%. Harga yang dibayar adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp121.500",
+        "Rp162.000",
+        "Rp148.500",
+        "Rp135.000"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Bayar = 90% × Rp150.000 = Rp135.000.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Bilangan: persen dan diskon",
+       "mapel": "Matematika",
+       "id": "smp9-w02-uji-1"
+      },
+      {
+       "stem": "Kenaikan jumlah peserta dari bulan pertama ke bulan kedua adalah … orang.",
+       "stimulus": "Program perpustakaan keliling diadakan setiap Senin di balai warga. Pada bulan pertama, peserta yang tercatat ada 63 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 96 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Dewi, salah seorang pengurus, program ini bertujuan mendekatkan buku kepada warga yang jauh dari perpustakaan. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak.",
+       "options": [
+        "36 orang",
+        "30 orang",
+        "39 orang",
+        "33 orang"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "96 − 63 = 33 orang.",
+       "level": "prediksi",
+       "topik": "Inferensial: mengolah informasi teks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w02-uji-2"
+      },
+      {
+       "stem": "Tujuan program bank sampah sekolah menurut teks adalah …",
+       "stimulus": "Program bank sampah sekolah diadakan setiap Minggu di balai warga. Pada bulan pertama, peserta yang tercatat ada 54 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 87 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Nadia, salah seorang pengurus, program ini bertujuan mengurangi sampah plastik dan melatih memilah sampah. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya.",
+       "options": [
+        "Menggantikan kegiatan belajar di sekolah",
+        "Mengurangi sampah plastik dan melatih memilah sampah",
+        "Mencari keuntungan dari iuran peserta",
+        "Mengisi waktu luang pengurus"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Tujuan itu dinyatakan langsung oleh pengurus dalam teks.",
+       "level": "prediksi",
+       "topik": "Tekstual: tujuan program",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w02-uji-3"
+      },
+      {
+       "stem": "Kenaikan jumlah peserta dari bulan pertama ke bulan kedua adalah … orang.",
+       "stimulus": "Program sanggar tari daerah diadakan setiap Jumat di aula sekolah. Pada bulan pertama, peserta yang tercatat ada 67 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 93 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Sinta, salah seorang pengurus, program ini bertujuan melestarikan tarian tradisional di kalangan anak muda. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "23 orang",
+        "26 orang",
+        "29 orang",
+        "32 orang"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "93 − 67 = 26 orang.",
+       "level": "prediksi",
+       "topik": "Inferensial: mengolah informasi teks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w02-uji-4"
+      },
+      {
+       "stem": "Program kelas literasi digital lansia diadakan setiap hari …",
+       "stimulus": "Program kelas literasi digital lansia diadakan setiap Sabtu di balai warga. Pada bulan pertama, peserta yang tercatat ada 23 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 43 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Yoga, salah seorang pengurus, program ini bertujuan membantu lansia menggunakan layanan digital dengan aman. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung.",
+       "options": [
+        "Rabu",
+        "Sabtu",
+        "Selasa",
+        "Senin"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Teks menyebut program diadakan setiap Sabtu.",
+       "level": "lebih-sulit",
+       "topik": "Tekstual: informasi tersurat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w02-uji-5"
+      },
+      {
+       "stem": "Program bank sampah sekolah diadakan setiap hari …",
+       "stimulus": "Program bank sampah sekolah diadakan setiap Senin di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 60 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 77 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Sinta, salah seorang pengurus, program ini bertujuan mengurangi sampah plastik dan melatih memilah sampah. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu.",
+       "options": [
+        "Rabu",
+        "Senin",
+        "Selasa",
+        "Kamis"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Teks menyebut program diadakan setiap Senin.",
+       "level": "lebih-sulit",
+       "topik": "Tekstual: informasi tersurat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w02-uji-6"
+      },
+      {
+       "stem": "Jumlah peserta pada bulan kedua adalah … orang.",
+       "stimulus": "Program perpustakaan keliling diadakan setiap Senin di balai warga. Pada bulan pertama, peserta yang tercatat ada 27 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 57 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Bagas, salah seorang pengurus, program ini bertujuan mendekatkan buku kepada warga yang jauh dari perpustakaan. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari.",
+       "options": [
+        "57 orang",
+        "51 orang",
+        "69 orang",
+        "63 orang"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Teks menyebut peserta bulan kedua ada 57 orang.",
+       "level": "prediksi",
+       "topik": "Tekstual: informasi tersurat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w02-uji-7"
+      },
+      {
+       "stem": "Nilai dari 2^3 adalah …",
+       "stimulus": "",
+       "options": [
+        "10",
+        "8",
+        "9",
+        "7"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "2^3 berarti 2 dikalikan sebanyak 3 kali = 8.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Bilangan: bilangan berpangkat",
+       "mapel": "Matematika",
+       "id": "smp9-w02-uji-8"
+      },
+      {
+       "stem": "Tujuan program perpustakaan keliling menurut teks adalah …",
+       "stimulus": "Program perpustakaan keliling diadakan setiap Jumat di balai warga. Pada bulan pertama, peserta yang tercatat ada 21 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 48 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Intan, salah seorang pengurus, program ini bertujuan mendekatkan buku kepada warga yang jauh dari perpustakaan. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang.",
+       "options": [
+        "Menggantikan kegiatan belajar di sekolah",
+        "Mengisi waktu luang pengurus",
+        "Mencari keuntungan dari iuran peserta",
+        "Mendekatkan buku kepada warga yang jauh dari perpustakaan"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Tujuan itu dinyatakan langsung oleh pengurus dalam teks.",
+       "level": "prediksi",
+       "topik": "Tekstual: tujuan program",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w02-uji-9"
+      },
+      {
+       "stem": "Program posyandu remaja diadakan setiap hari …",
+       "stimulus": "Program posyandu remaja diadakan setiap Minggu di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 57 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 63 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Putri, salah seorang pengurus, program ini bertujuan memantau kesehatan dan gizi remaja sejak dini. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang.",
+       "options": [
+        "Senin",
+        "Selasa",
+        "Minggu",
+        "Rabu"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Teks menyebut program diadakan setiap Minggu.",
+       "level": "lebih-sulit",
+       "topik": "Tekstual: informasi tersurat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w02-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w03-materi",
+     "pekan": 3,
+     "tanggal": "2027-01-06",
+     "jenis": "materi",
+     "mapel": "Matematika",
+     "topik": "PLSV/PtLSV dan barisan-deret",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Aljabar (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai plsv/ptlsv dan barisan-deret dalam soal kontekstual berjenjang kelas 9.",
+     "materi": "<strong>PLSV/PtLSV dan barisan-deret</strong>. Kerjakan bertahap: pahami yang diketahui dan ditanya, modelkan ke kalimat matematika, hitung, lalu periksa kewajaran dan satuan.<br><em>Intensif kelas 9 menuju TKA akhir Mar 2027: stimulus 200-250 kata sesuai kerangka resmi, latihan berwaktu 2,5 menit/soal, strategi lewati-tandai-kembali.</em><br><em>Fokus kelas 9: intensif menuju TKA SMP akhir Maret 2027 (BI + Matematika 30 soal/75 menit per mata uji).</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Tulis langkah 1 (model), langkah 2 (hitung), langkah 3 (periksa) sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Penyelesaian pertidaksamaan 3x − 10 > 30 adalah …",
+       "stimulus": "",
+       "options": [
+        "x < 10",
+        "x > 40/3",
+        "x > 10",
+        "x ≥ 30"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "3x > 40; x > 40/3.",
+       "level": "prediksi",
+       "topik": "Aljabar: pertidaksamaan linear",
+       "mapel": "Matematika",
+       "id": "smp9-w03-latihan-1"
+      },
+      {
+       "stem": "Jika x = 4, nilai 8x − 4 adalah …",
+       "stimulus": "",
+       "options": [
+        "34",
+        "31",
+        "28",
+        "25"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Substitusikan x = 4: hasilnya 28.",
+       "level": "prediksi",
+       "topik": "Aljabar: substitusi bentuk aljabar",
+       "mapel": "Matematika",
+       "id": "smp9-w03-latihan-2"
+      },
+      {
+       "stem": "Penyelesaian dari 7x + 3 = 87 adalah x = …",
+       "stimulus": "",
+       "options": [
+        "14",
+        "11",
+        "13",
+        "12"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "7x = 84; x = 12.",
+       "level": "prediksi",
+       "topik": "Aljabar: persamaan linear satu variabel",
+       "mapel": "Matematika",
+       "id": "smp9-w03-latihan-3"
+      },
+      {
+       "stem": "Barisan 3, 8, 13, 18, … Suku ke-16 barisan itu adalah …",
+       "stimulus": "",
+       "options": [
+        "78",
+        "86",
+        "94",
+        "70"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Beda tetap 5; suku ke-16 = 3 + 15 × 5 = 78.",
+       "level": "prediksi",
+       "topik": "Aljabar: pola dan barisan",
+       "mapel": "Matematika",
+       "id": "smp9-w03-latihan-4"
+      },
+      {
+       "stem": "Bentuk paling sederhana dari 8x + 8 + 7x − 8 adalah …",
+       "stimulus": "",
+       "options": [
+        "15x",
+        "15",
+        "56x",
+        "15x + 16"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Gabungkan suku sejenis: 8x + 7x = 15x; 8 − 8 = 0.",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: operasi bentuk aljabar",
+       "mapel": "Matematika",
+       "id": "smp9-w03-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w03-uji",
+     "pekan": 3,
+     "tanggal": "2027-01-08",
+     "jenis": "uji",
+     "mapel": "Matematika",
+     "topik": "Uji materi: PLSV/PtLSV dan barisan-deret",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Aljabar (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai plsv/ptlsv dan barisan-deret dalam soal kontekstual berjenjang kelas 9.",
+     "materi": "Uji materi pekan 3 (Matematika): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Bentuk paling sederhana dari 9x + 9 + 6x − 9 adalah …",
+       "stimulus": "",
+       "options": [
+        "15x",
+        "54x",
+        "15",
+        "15x + 18"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Gabungkan suku sejenis: 9x + 6x = 15x; 9 − 9 = 0.",
+       "level": "prediksi",
+       "topik": "Aljabar: operasi bentuk aljabar",
+       "mapel": "Matematika",
+       "id": "smp9-w03-uji-1"
+      },
+      {
+       "stem": "Ide pokok teks tersebut adalah …",
+       "stimulus": "Program bank sampah sekolah diadakan setiap Jumat di taman kota. Pada bulan pertama, peserta yang tercatat ada 35 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 53 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Yoga, salah seorang pengurus, program ini bertujuan mengurangi sampah plastik dan melatih memilah sampah. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "Program bank sampah sekolah yang pesertanya terus bertambah",
+        "Cara membuat laporan kegiatan bulanan",
+        "Sejarah berdirinya balai warga",
+        "Persaingan antarpeserta program"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Seluruh teks membahas program dan pertambahan pesertanya.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Inferensial: ide pokok",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w03-uji-2"
+      },
+      {
+       "stem": "Barisan 8, 13, 18, 23, … Suku ke-26 barisan itu adalah …",
+       "stimulus": "",
+       "options": [
+        "120",
+        "133",
+        "146",
+        "159"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Beda tetap 5; suku ke-26 = 8 + 25 × 5 = 133.",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: pola dan barisan",
+       "mapel": "Matematika",
+       "id": "smp9-w03-uji-3"
+      },
+      {
+       "stem": "Penyelesaian dari 5x + 19 = 74 adalah x = …",
+       "stimulus": "",
+       "options": [
+        "10",
+        "11",
+        "12",
+        "13"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "5x = 55; x = 11.",
+       "level": "prediksi",
+       "topik": "Aljabar: persamaan linear satu variabel",
+       "mapel": "Matematika",
+       "id": "smp9-w03-uji-4"
+      },
+      {
+       "stem": "Umur Putri 3 tahun lebih tua dari 14 kali umur adiknya. Jumlah umur mereka 38 tahun. Umur adik adalah … tahun.",
+       "stimulus": "",
+       "options": [
+        "5 tahun",
+        "6 tahun",
+        "7 tahun",
+        "8 tahun"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Misal adik = x, Putri = 3x + 14; jumlah 4x + 14 = 38 sehingga x = 6.",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: PLSV kontekstual",
+       "mapel": "Matematika",
+       "id": "smp9-w03-uji-5"
+      },
+      {
+       "stem": "Bentuk paling sederhana dari 4x + 8 + 5x − 8 adalah …",
+       "stimulus": "",
+       "options": [
+        "9x",
+        "20x",
+        "9x + 16",
+        "9"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Gabungkan suku sejenis: 4x + 5x = 9x; 8 − 8 = 0.",
+       "level": "prediksi",
+       "topik": "Aljabar: operasi bentuk aljabar",
+       "mapel": "Matematika",
+       "id": "smp9-w03-uji-6"
+      },
+      {
+       "stem": "Tujuan program kebun hidroponik warga menurut teks adalah …",
+       "stimulus": "Program kebun hidroponik warga diadakan setiap Senin di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 27 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 40 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Yoga, salah seorang pengurus, program ini bertujuan menyediakan sayuran segar dengan lahan sempit. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu.",
+       "options": [
+        "Menyediakan sayuran segar dengan lahan sempit",
+        "Mencari keuntungan dari iuran peserta",
+        "Mengisi waktu luang pengurus",
+        "Menggantikan kegiatan belajar di sekolah"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Tujuan itu dinyatakan langsung oleh pengurus dalam teks.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Tekstual: tujuan program",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w03-uji-7"
+      },
+      {
+       "stem": "Penyelesaian pertidaksamaan 6x − 9 > 54 adalah …",
+       "stimulus": "",
+       "options": [
+        "x ≥ 54",
+        "x < 9",
+        "x > 9",
+        "x > 21/2"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "6x > 63; x > 21/2.",
+       "level": "prediksi",
+       "topik": "Aljabar: pertidaksamaan linear",
+       "mapel": "Matematika",
+       "id": "smp9-w03-uji-8"
+      },
+      {
+       "stem": "Barisan 2, 4, 6, 8, … Suku ke-50 barisan itu adalah …",
+       "stimulus": "",
+       "options": [
+        "90",
+        "110",
+        "120",
+        "100"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Beda tetap 2; suku ke-50 = 2 + 49 × 2 = 100.",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: pola dan barisan",
+       "mapel": "Matematika",
+       "id": "smp9-w03-uji-9"
+      },
+      {
+       "stem": "Penyelesaian dari 5x + 19 = 54 adalah x = …",
+       "stimulus": "",
+       "options": [
+        "9",
+        "7",
+        "6",
+        "8"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "5x = 35; x = 7.",
+       "level": "prediksi",
+       "topik": "Aljabar: persamaan linear satu variabel",
+       "mapel": "Matematika",
+       "id": "smp9-w03-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w04-materi",
+     "pekan": 4,
+     "tanggal": "2027-01-12",
+     "jenis": "materi",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Cerpen realisme: inferensi tokoh dan nilai",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal cerpen realisme: inferensi tokoh dan nilai dengan bukti dari teks.",
+     "materi": "<strong>Cerpen realisme: inferensi tokoh dan nilai</strong>. Baca teks utuh dulu, tandai informasi penting, lalu jawab berdasarkan bukti teks — bukan pengetahuan luar. Pernyataan 'hampir benar' adalah jebakan khas soal kompleks.<br><em>Intensif kelas 9 menuju TKA akhir Mar 2027: stimulus 200-250 kata sesuai kerangka resmi, latihan berwaktu 2,5 menit/soal, strategi lewati-tandai-kembali.</em><br><em>Fokus kelas 9: intensif menuju TKA SMP akhir Maret 2027 (BI + Matematika 30 soal/75 menit per mata uji).</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Temukan kalimat bukti di teks sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Keberhasilan Rizki pada akhir cerita terutama disebabkan oleh …",
+       "stimulus": "Rizki dikenal sebagai siswa yang peduli. Suatu hari, ia melihat temannya selalu menyendiri dan tampak murung. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Rizki tidak larut dalam kekecewaan. Ia mengajak temannya bergabung dalam kelompok belajar dan mendengarkan ceritanya. Galih, sahabatnya, ikut memberi semangat setiap kali Rizki mulai lelah. Usaha yang tekun itu akhirnya berbuah: temannya kembali ceria dan berani tampil di depan kelas. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus.",
+       "options": [
+        "Keberuntungan semata tanpa usaha",
+        "Keputusan guru yang berubah tiba-tiba",
+        "Sikap peduli dan usaha yang tekun",
+        "Bantuan orang yang tidak dikenal"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Teks menunjukkan usaha tekun tokoh membuahkan hasil.",
+       "level": "prediksi",
+       "topik": "Inferensial: sebab-akibat peristiwa",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w04-latihan-1"
+      },
+      {
+       "stem": "Sifat Rani yang paling menonjol dalam cerita adalah …",
+       "stimulus": "Rani dikenal sebagai siswa yang pantang menyerah. Suatu hari, ia gagal terpilih dalam seleksi tim olimpiade sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Rani tidak larut dalam kekecewaan. Ia berlatih soal setiap sore dan meminta bimbingan guru. Laras, sahabatnya, ikut memberi semangat setiap kali Rani mulai lelah. Usaha yang tekun itu akhirnya berbuah: tahun berikutnya ia lolos seleksi dan mewakili sekolahnya. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata.",
+       "options": [
+        "jujur",
+        "peduli",
+        "pantang menyerah",
+        "bertanggung jawab"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Tindakan Rani menghadapi masalah menunjukkan sifat pantang menyerah.",
+       "level": "prediksi",
+       "topik": "Inferensial: tokoh dan sifat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w04-latihan-2"
+      },
+      {
+       "stem": "Amanat cerita tersebut adalah …",
+       "stimulus": "Bima dikenal sebagai siswa yang bertanggung jawab. Suatu hari, ia tidak sengaja memecahkan pot tanaman di depan kelas. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Bima tidak larut dalam kekecewaan. Ia mengaku kepada guru dan mengganti pot itu dari uang sakunya. Andi, sahabatnya, ikut memberi semangat setiap kali Bima mulai lelah. Usaha yang tekun itu akhirnya berbuah: guru menghargai kejujurannya dan teman-teman meneladaninya. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari.",
+       "options": [
+        "Kita boleh menyerah saat menghadapi kesulitan",
+        "Kita hendaknya bersikap bertanggung jawab dalam menghadapi masalah",
+        "Keberhasilan datang tanpa usaha",
+        "Kita tidak memerlukan bantuan sahabat"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Cerita meneladankan sikap bertanggung jawab melalui tokoh Bima.",
+       "level": "prediksi",
+       "topik": "Inferensial: amanat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w04-latihan-3"
+      },
+      {
+       "stem": "Amanat cerita tersebut adalah …",
+       "stimulus": "Galih dikenal sebagai siswa yang peduli. Suatu hari, ia melihat temannya selalu menyendiri dan tampak murung. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Galih tidak larut dalam kekecewaan. Ia mengajak temannya bergabung dalam kelompok belajar dan mendengarkan ceritanya. Intan, sahabatnya, ikut memberi semangat setiap kali Galih mulai lelah. Usaha yang tekun itu akhirnya berbuah: temannya kembali ceria dan berani tampil di depan kelas. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama.",
+       "options": [
+        "Kita boleh menyerah saat menghadapi kesulitan",
+        "Kita tidak memerlukan bantuan sahabat",
+        "Keberhasilan datang tanpa usaha",
+        "Kita hendaknya bersikap peduli dalam menghadapi masalah"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Cerita meneladankan sikap peduli melalui tokoh Galih.",
+       "level": "prediksi",
+       "topik": "Inferensial: amanat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w04-latihan-4"
+      },
+      {
+       "stem": "Konflik yang dialami tokoh utama adalah …",
+       "stimulus": "Rani dikenal sebagai siswa yang jujur. Suatu hari, ia menemukan dompet berisi uang di koridor sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Rani tidak larut dalam kekecewaan. Ia menyerahkan dompet itu kepada guru piket tanpa mengambil isinya. Sinta, sahabatnya, ikut memberi semangat setiap kali Rani mulai lelah. Usaha yang tekun itu akhirnya berbuah: pemilik dompet berterima kasih dan kejujurannya dipuji di upacara. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu.",
+       "options": [
+        "Bertengkar hebat dengan sahabatnya",
+        "Dimarahi guru karena terlambat masuk kelas",
+        "Menemukan dompet berisi uang di koridor sekolah",
+        "Kehilangan seluruh uang sakunya di pasar"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Konflik itu dinyatakan pada awal cerita.",
+       "level": "lebih-sulit",
+       "topik": "Tekstual: konflik cerita",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w04-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w04-uji",
+     "pekan": 4,
+     "tanggal": "2027-01-15",
+     "jenis": "uji",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Uji materi: Cerpen realisme: inferensi tokoh dan nilai",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal cerpen realisme: inferensi tokoh dan nilai dengan bukti dari teks.",
+     "materi": "Uji materi pekan 4 (Bahasa Indonesia): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Amanat cerita tersebut adalah …",
+       "stimulus": "Maya dikenal sebagai siswa yang bertanggung jawab. Suatu hari, ia tidak sengaja memecahkan pot tanaman di depan kelas. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Maya tidak larut dalam kekecewaan. Ia mengaku kepada guru dan mengganti pot itu dari uang sakunya. Andi, sahabatnya, ikut memberi semangat setiap kali Maya mulai lelah. Usaha yang tekun itu akhirnya berbuah: guru menghargai kejujurannya dan teman-teman meneladaninya. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait.",
+       "options": [
+        "Kita hendaknya bersikap bertanggung jawab dalam menghadapi masalah",
+        "Kita boleh menyerah saat menghadapi kesulitan",
+        "Kita tidak memerlukan bantuan sahabat",
+        "Keberhasilan datang tanpa usaha"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Cerita meneladankan sikap bertanggung jawab melalui tokoh Maya.",
+       "level": "prediksi",
+       "topik": "Inferensial: amanat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w04-uji-1"
+      },
+      {
+       "stem": "Sifat Rani yang paling menonjol dalam cerita adalah …",
+       "stimulus": "Rani dikenal sebagai siswa yang peduli. Suatu hari, ia melihat temannya selalu menyendiri dan tampak murung. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Rani tidak larut dalam kekecewaan. Ia mengajak temannya bergabung dalam kelompok belajar dan mendengarkan ceritanya. Fajar, sahabatnya, ikut memberi semangat setiap kali Rani mulai lelah. Usaha yang tekun itu akhirnya berbuah: temannya kembali ceria dan berani tampil di depan kelas. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama.",
+       "options": [
+        "peduli",
+        "pantang menyerah",
+        "bertanggung jawab",
+        "jujur"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Tindakan Rani menghadapi masalah menunjukkan sifat peduli.",
+       "level": "prediksi",
+       "topik": "Inferensial: tokoh dan sifat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w04-uji-2"
+      },
+      {
+       "stem": "Amanat cerita tersebut adalah …",
+       "stimulus": "Dimas dikenal sebagai siswa yang pantang menyerah. Suatu hari, ia gagal terpilih dalam seleksi tim olimpiade sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Dimas tidak larut dalam kekecewaan. Ia berlatih soal setiap sore dan meminta bimbingan guru. Sinta, sahabatnya, ikut memberi semangat setiap kali Dimas mulai lelah. Usaha yang tekun itu akhirnya berbuah: tahun berikutnya ia lolos seleksi dan mewakili sekolahnya. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang.",
+       "options": [
+        "Keberhasilan datang tanpa usaha",
+        "Kita hendaknya bersikap pantang menyerah dalam menghadapi masalah",
+        "Kita boleh menyerah saat menghadapi kesulitan",
+        "Kita tidak memerlukan bantuan sahabat"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Cerita meneladankan sikap pantang menyerah melalui tokoh Dimas.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: amanat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w04-uji-3"
+      },
+      {
+       "stem": "Penyelesaian pertidaksamaan 3x − 10 > 30 adalah …",
+       "stimulus": "",
+       "options": [
+        "x < 10",
+        "x > 40/3",
+        "x > 10",
+        "x ≥ 30"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "3x > 40; x > 40/3.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Aljabar: pertidaksamaan linear",
+       "mapel": "Matematika",
+       "id": "smp9-w04-uji-4"
+      },
+      {
+       "stem": "Sifat Laras yang paling menonjol dalam cerita adalah …",
+       "stimulus": "Laras dikenal sebagai siswa yang jujur. Suatu hari, ia menemukan dompet berisi uang di koridor sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Laras tidak larut dalam kekecewaan. Ia menyerahkan dompet itu kepada guru piket tanpa mengambil isinya. Yoga, sahabatnya, ikut memberi semangat setiap kali Laras mulai lelah. Usaha yang tekun itu akhirnya berbuah: pemilik dompet berterima kasih dan kejujurannya dipuji di upacara. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan.",
+       "options": [
+        "jujur",
+        "bertanggung jawab",
+        "peduli",
+        "pantang menyerah"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Tindakan Laras menghadapi masalah menunjukkan sifat jujur.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: tokoh dan sifat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w04-uji-5"
+      },
+      {
+       "stem": "Amanat cerita tersebut adalah …",
+       "stimulus": "Fajar dikenal sebagai siswa yang bertanggung jawab. Suatu hari, ia tidak sengaja memecahkan pot tanaman di depan kelas. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Fajar tidak larut dalam kekecewaan. Ia mengaku kepada guru dan mengganti pot itu dari uang sakunya. Putri, sahabatnya, ikut memberi semangat setiap kali Fajar mulai lelah. Usaha yang tekun itu akhirnya berbuah: guru menghargai kejujurannya dan teman-teman meneladaninya. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu.",
+       "options": [
+        "Kita tidak memerlukan bantuan sahabat",
+        "Kita hendaknya bersikap bertanggung jawab dalam menghadapi masalah",
+        "Kita boleh menyerah saat menghadapi kesulitan",
+        "Keberhasilan datang tanpa usaha"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Cerita meneladankan sikap bertanggung jawab melalui tokoh Fajar.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: amanat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w04-uji-6"
+      },
+      {
+       "stem": "Keberhasilan Andi pada akhir cerita terutama disebabkan oleh …",
+       "stimulus": "Andi dikenal sebagai siswa yang jujur. Suatu hari, ia menemukan dompet berisi uang di koridor sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Andi tidak larut dalam kekecewaan. Ia menyerahkan dompet itu kepada guru piket tanpa mengambil isinya. Yoga, sahabatnya, ikut memberi semangat setiap kali Andi mulai lelah. Usaha yang tekun itu akhirnya berbuah: pemilik dompet berterima kasih dan kejujurannya dipuji di upacara. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti.",
+       "options": [
+        "Bantuan orang yang tidak dikenal",
+        "Keputusan guru yang berubah tiba-tiba",
+        "Keberuntungan semata tanpa usaha",
+        "Sikap jujur dan usaha yang tekun"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Teks menunjukkan usaha tekun tokoh membuahkan hasil.",
+       "level": "prediksi",
+       "topik": "Inferensial: sebab-akibat peristiwa",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w04-uji-7"
+      },
+      {
+       "stem": "Peristiwa yang paling mungkin terjadi setelah cerita berakhir adalah …",
+       "stimulus": "Rizki dikenal sebagai siswa yang peduli. Suatu hari, ia melihat temannya selalu menyendiri dan tampak murung. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Rizki tidak larut dalam kekecewaan. Ia mengajak temannya bergabung dalam kelompok belajar dan mendengarkan ceritanya. Putri, sahabatnya, ikut memberi semangat setiap kali Rizki mulai lelah. Usaha yang tekun itu akhirnya berbuah: temannya kembali ceria dan berani tampil di depan kelas. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya.",
+       "options": [
+        "Rizki berhenti berusaha selamanya",
+        "Teman-teman meneladani sikap peduli Rizki",
+        "Sekolah melarang semua kegiatan siswa",
+        "Sahabatnya menjauhi tanpa alasan"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Keteladanan tokoh wajar diikuti teman-temannya.",
+       "level": "prediksi",
+       "topik": "Inferensial: prediksi lanjutan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w04-uji-8"
+      },
+      {
+       "stem": "Jika x = 4, nilai 8x − 4 adalah …",
+       "stimulus": "",
+       "options": [
+        "34",
+        "31",
+        "28",
+        "25"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Substitusikan x = 4: hasilnya 28.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Aljabar: substitusi bentuk aljabar",
+       "mapel": "Matematika",
+       "id": "smp9-w04-uji-9"
+      },
+      {
+       "stem": "Keberhasilan Sinta pada akhir cerita terutama disebabkan oleh …",
+       "stimulus": "Sinta dikenal sebagai siswa yang jujur. Suatu hari, ia menemukan dompet berisi uang di koridor sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Sinta tidak larut dalam kekecewaan. Ia menyerahkan dompet itu kepada guru piket tanpa mengambil isinya. Putri, sahabatnya, ikut memberi semangat setiap kali Sinta mulai lelah. Usaha yang tekun itu akhirnya berbuah: pemilik dompet berterima kasih dan kejujurannya dipuji di upacara. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan.",
+       "options": [
+        "Sikap jujur dan usaha yang tekun",
+        "Bantuan orang yang tidak dikenal",
+        "Keberuntungan semata tanpa usaha",
+        "Keputusan guru yang berubah tiba-tiba"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Teks menunjukkan usaha tekun tokoh membuahkan hasil.",
+       "level": "prediksi",
+       "topik": "Inferensial: sebab-akibat peristiwa",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w04-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w05-materi",
+     "pekan": 5,
+     "tanggal": "2027-01-19",
+     "jenis": "materi",
+     "mapel": "Matematika",
+     "topik": "Kesebangunan, kekongruenan, dan Pythagoras",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Geometri dan Pengukuran (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai kesebangunan, kekongruenan, dan pythagoras dalam soal kontekstual berjenjang kelas 9.",
+     "materi": "<strong>Kesebangunan, kekongruenan, dan Pythagoras</strong>. Kerjakan bertahap: pahami yang diketahui dan ditanya, modelkan ke kalimat matematika, hitung, lalu periksa kewajaran dan satuan.<br><em>Intensif kelas 9 menuju TKA akhir Mar 2027: stimulus 200-250 kata sesuai kerangka resmi, latihan berwaktu 2,5 menit/soal, strategi lewati-tandai-kembali.</em><br><em>Fokus kelas 9: intensif menuju TKA SMP akhir Maret 2027 (BI + Matematika 30 soal/75 menit per mata uji).</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Tulis langkah 1 (model), langkah 2 (hitung), langkah 3 (periksa) sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Dua segitiga kongruen. Pernyataan yang benar adalah …",
+       "stimulus": "",
+       "options": [
+        "Hanya luasnya yang sama",
+        "Sisi dan sudut yang bersesuaian sama besar",
+        "Kelilingnya pasti berbeda",
+        "Sudutnya sama tetapi sisinya selalu berbeda"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Kongruen berarti bentuk dan ukuran sama persis.",
+       "level": "prediksi",
+       "topik": "Geometri: kekongruenan",
+       "mapel": "Matematika",
+       "id": "smp9-w05-latihan-1"
+      },
+      {
+       "stem": "Segitiga memiliki sudut 50° dan 40°. Sudut ketiga adalah …°.",
+       "stimulus": "",
+       "options": [
+        "99 °",
+        "108 °",
+        "81 °",
+        "90 °"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Jumlah sudut segitiga 180°; 180 − 50 − 40 = 90.",
+       "level": "prediksi",
+       "topik": "Geometri: sudut segitiga",
+       "mapel": "Matematika",
+       "id": "smp9-w05-latihan-2"
+      },
+      {
+       "stem": "Segitiga memiliki sudut 60° dan 30°. Sudut ketiga adalah …°.",
+       "stimulus": "",
+       "options": [
+        "90 °",
+        "99 °",
+        "81 °",
+        "108 °"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Jumlah sudut segitiga 180°; 180 − 60 − 30 = 90.",
+       "level": "prediksi",
+       "topik": "Geometri: sudut segitiga",
+       "mapel": "Matematika",
+       "id": "smp9-w05-latihan-3"
+      },
+      {
+       "stem": "Dua sudut saling berpelurus. Salah satu sudutnya 45°. Besar sudut lainnya adalah …°.",
+       "stimulus": "",
+       "options": [
+        "149 °",
+        "121 °",
+        "163 °",
+        "135 °"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Berpelurus jumlahnya 180°; 180 − 45 = 135.",
+       "level": "prediksi",
+       "topik": "Geometri: hubungan antarsudut",
+       "mapel": "Matematika",
+       "id": "smp9-w05-latihan-4"
+      },
+      {
+       "stem": "Foto berukuran 9 cm × 12 cm diperkecil sebangun dengan lebar menjadi 3 cm. Tinggi foto setelah diperkecil adalah … cm.",
+       "stimulus": "",
+       "options": [
+        "5 cm",
+        "4 cm",
+        "3 cm",
+        "6 cm"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Perbandingan lebar 9:3 = 3:1; tinggi 12 : 3 = 4.",
+       "level": "lebih-sulit",
+       "topik": "Geometri: kesebangunan",
+       "mapel": "Matematika",
+       "id": "smp9-w05-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w05-uji",
+     "pekan": 5,
+     "tanggal": "2027-01-22",
+     "jenis": "uji",
+     "mapel": "Matematika",
+     "topik": "Uji materi: Kesebangunan, kekongruenan, dan Pythagoras",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Geometri dan Pengukuran (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai kesebangunan, kekongruenan, dan pythagoras dalam soal kontekstual berjenjang kelas 9.",
+     "materi": "Uji materi pekan 5 (Matematika): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Sifat Rani yang paling menonjol dalam cerita adalah …",
+       "stimulus": "Rani dikenal sebagai siswa yang pantang menyerah. Suatu hari, ia gagal terpilih dalam seleksi tim olimpiade sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Rani tidak larut dalam kekecewaan. Ia berlatih soal setiap sore dan meminta bimbingan guru. Laras, sahabatnya, ikut memberi semangat setiap kali Rani mulai lelah. Usaha yang tekun itu akhirnya berbuah: tahun berikutnya ia lolos seleksi dan mewakili sekolahnya. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata.",
+       "options": [
+        "jujur",
+        "peduli",
+        "pantang menyerah",
+        "bertanggung jawab"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Tindakan Rani menghadapi masalah menunjukkan sifat pantang menyerah.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Inferensial: tokoh dan sifat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w05-uji-1"
+      },
+      {
+       "stem": "Segitiga memiliki sudut 50° dan 45°. Sudut ketiga adalah …°.",
+       "stimulus": "",
+       "options": [
+        "93 °",
+        "77 °",
+        "101 °",
+        "85 °"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Jumlah sudut segitiga 180°; 180 − 50 − 45 = 85.",
+       "level": "prediksi",
+       "topik": "Geometri: sudut segitiga",
+       "mapel": "Matematika",
+       "id": "smp9-w05-uji-2"
+      },
+      {
+       "stem": "Keberhasilan Rizki pada akhir cerita terutama disebabkan oleh …",
+       "stimulus": "Rizki dikenal sebagai siswa yang peduli. Suatu hari, ia melihat temannya selalu menyendiri dan tampak murung. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Rizki tidak larut dalam kekecewaan. Ia mengajak temannya bergabung dalam kelompok belajar dan mendengarkan ceritanya. Galih, sahabatnya, ikut memberi semangat setiap kali Rizki mulai lelah. Usaha yang tekun itu akhirnya berbuah: temannya kembali ceria dan berani tampil di depan kelas. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus.",
+       "options": [
+        "Keberuntungan semata tanpa usaha",
+        "Keputusan guru yang berubah tiba-tiba",
+        "Sikap peduli dan usaha yang tekun",
+        "Bantuan orang yang tidak dikenal"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Teks menunjukkan usaha tekun tokoh membuahkan hasil.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Inferensial: sebab-akibat peristiwa",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w05-uji-3"
+      },
+      {
+       "stem": "Foto berukuran 15 cm × 20 cm diperkecil sebangun dengan lebar menjadi 3 cm. Tinggi foto setelah diperkecil adalah … cm.",
+       "stimulus": "",
+       "options": [
+        "5 cm",
+        "4 cm",
+        "6 cm",
+        "3 cm"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Perbandingan lebar 15:3 = 5:1; tinggi 20 : 5 = 4.",
+       "level": "prediksi",
+       "topik": "Geometri: kesebangunan",
+       "mapel": "Matematika",
+       "id": "smp9-w05-uji-4"
+      },
+      {
+       "stem": "Foto berukuran 12 cm × 16 cm diperkecil sebangun dengan lebar menjadi 3 cm. Tinggi foto setelah diperkecil adalah … cm.",
+       "stimulus": "",
+       "options": [
+        "6 cm",
+        "3 cm",
+        "4 cm",
+        "5 cm"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Perbandingan lebar 12:3 = 4:1; tinggi 16 : 4 = 4.",
+       "level": "prediksi",
+       "topik": "Geometri: kesebangunan",
+       "mapel": "Matematika",
+       "id": "smp9-w05-uji-5"
+      },
+      {
+       "stem": "Foto berukuran 6 cm × 8 cm diperkecil sebangun dengan lebar menjadi 3 cm. Tinggi foto setelah diperkecil adalah … cm.",
+       "stimulus": "",
+       "options": [
+        "5 cm",
+        "3 cm",
+        "6 cm",
+        "4 cm"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Perbandingan lebar 6:3 = 2:1; tinggi 8 : 2 = 4.",
+       "level": "lebih-sulit",
+       "topik": "Geometri: kesebangunan",
+       "mapel": "Matematika",
+       "id": "smp9-w05-uji-6"
+      },
+      {
+       "stem": "Dua sudut saling berpelurus. Salah satu sudutnya 70°. Besar sudut lainnya adalah …°.",
+       "stimulus": "",
+       "options": [
+        "110 °",
+        "121 °",
+        "99 °",
+        "132 °"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Berpelurus jumlahnya 180°; 180 − 70 = 110.",
+       "level": "lebih-sulit",
+       "topik": "Geometri: hubungan antarsudut",
+       "mapel": "Matematika",
+       "id": "smp9-w05-uji-7"
+      },
+      {
+       "stem": "Dua sudut saling berpelurus. Salah satu sudutnya 55°. Besar sudut lainnya adalah …°.",
+       "stimulus": "",
+       "options": [
+        "137 °",
+        "149 °",
+        "125 °",
+        "113 °"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Berpelurus jumlahnya 180°; 180 − 55 = 125.",
+       "level": "prediksi",
+       "topik": "Geometri: hubungan antarsudut",
+       "mapel": "Matematika",
+       "id": "smp9-w05-uji-8"
+      },
+      {
+       "stem": "Tangga sepanjang 50 m bersandar pada dinding. Kaki tangga 30 m dari dinding. Tinggi ujung tangga pada dinding adalah … m.",
+       "stimulus": "",
+       "options": [
+        "36 m",
+        "48 m",
+        "40 m",
+        "44 m"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "√(50² − 30²) = √1600 = 40.",
+       "level": "lebih-sulit",
+       "topik": "Geometri: Pythagoras terapan",
+       "mapel": "Matematika",
+       "id": "smp9-w05-uji-9"
+      },
+      {
+       "stem": "Segitiga siku-siku dengan sisi tegak 24 cm dan 32 cm. Panjang sisi miringnya adalah … cm.",
+       "stimulus": "",
+       "options": [
+        "44 cm",
+        "36 cm",
+        "48 cm",
+        "40 cm"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "√(24² + 32²) = √1600 = 40.",
+       "level": "prediksi",
+       "topik": "Geometri: Teorema Pythagoras",
+       "mapel": "Matematika",
+       "id": "smp9-w05-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w06-materi",
+     "pekan": 6,
+     "tanggal": "2027-01-26",
+     "jenis": "materi",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Istilah teknis, konotasi, dan bahasa kias",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal istilah teknis, konotasi, dan bahasa kias dengan bukti dari teks.",
+     "materi": "<strong>Istilah teknis, konotasi, dan bahasa kias</strong>. Baca teks utuh dulu, tandai informasi penting, lalu jawab berdasarkan bukti teks — bukan pengetahuan luar. Pernyataan 'hampir benar' adalah jebakan khas soal kompleks.<br><em>Intensif kelas 9 menuju TKA akhir Mar 2027: stimulus 200-250 kata sesuai kerangka resmi, latihan berwaktu 2,5 menit/soal, strategi lewati-tandai-kembali.</em><br><em>Fokus kelas 9: intensif menuju TKA SMP akhir Maret 2027 (BI + Matematika 30 soal/75 menit per mata uji).</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Temukan kalimat bukti di teks sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Ungkapan 'besar kepala' berarti …",
+       "stimulus": "",
+       "options": [
+        "pandai berpikir",
+        "pemimpin kelompok",
+        "kepalanya besar",
+        "sombong"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "'Besar kepala' berarti sombong atau merasa paling hebat.",
+       "level": "prediksi",
+       "topik": "Inferensial: makna kias dan ungkapan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w06-latihan-1"
+      },
+      {
+       "stem": "Istilah 'vaksinasi' dalam teks kesehatan berarti …",
+       "stimulus": "",
+       "options": [
+        "pemberian vaksin untuk membentuk kekebalan tubuh",
+        "pemberian vitamin setiap hari",
+        "pengobatan penyakit dengan operasi",
+        "pemeriksaan darah di laboratorium"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Vaksinasi adalah pemberian vaksin agar tubuh memiliki kekebalan terhadap penyakit.",
+       "level": "prediksi",
+       "topik": "Tekstual: istilah berbagai bidang",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w06-latihan-2"
+      },
+      {
+       "stem": "Makna ungkapan 'tulang punggung keluarga' adalah …",
+       "stimulus": "",
+       "options": [
+        "tulang belakang manusia",
+        "anak tertua dalam keluarga",
+        "kepala keluarga yang galak",
+        "orang yang menjadi penopang utama nafkah keluarga"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "'Tulang punggung' bermakna kias penopang utama.",
+       "level": "prediksi",
+       "topik": "Inferensial: makna kias dan ungkapan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w06-latihan-3"
+      },
+      {
+       "stem": "Kata 'toleransi' berarti …",
+       "stimulus": "",
+       "options": [
+        "sikap menghargai perbedaan",
+        "sikap memaksakan pendapat",
+        "kebiasaan mengikuti mayoritas",
+        "keinginan menjadi pemimpin"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Toleransi adalah sikap menghargai perbedaan pendapat, keyakinan, atau kebiasaan.",
+       "level": "prediksi",
+       "topik": "Tekstual: istilah berbagai bidang",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w06-latihan-4"
+      },
+      {
+       "stem": "Istilah 'mitigasi' dalam teks kebencanaan berarti …",
+       "stimulus": "",
+       "options": [
+        "peringatan cuaca dari pemerintah",
+        "bantuan setelah bencana terjadi",
+        "pembangunan kembali rumah rusak",
+        "upaya mengurangi risiko dan dampak bencana"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Mitigasi adalah upaya mengurangi risiko/dampak sebelum bencana terjadi.",
+       "level": "lebih-sulit",
+       "topik": "Tekstual: istilah berbagai bidang",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w06-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w06-uji",
+     "pekan": 6,
+     "tanggal": "2027-01-29",
+     "jenis": "uji",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Uji materi: Istilah teknis, konotasi, dan bahasa kias",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal istilah teknis, konotasi, dan bahasa kias dengan bukti dari teks.",
+     "materi": "Uji materi pekan 6 (Bahasa Indonesia): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Kata 'evakuasi' berarti …",
+       "stimulus": "",
+       "options": [
+        "pembagian bantuan makanan",
+        "pemeriksaan kesehatan warga",
+        "pembangunan tempat pengungsian baru",
+        "pemindahan penduduk dari daerah berbahaya ke tempat aman"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Evakuasi adalah pemindahan orang dari tempat berbahaya ke tempat yang aman.",
+       "level": "prediksi",
+       "topik": "Tekstual: istilah berbagai bidang",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w06-uji-1"
+      },
+      {
+       "stem": "Ungkapan 'memeras keringat' berarti …",
+       "stimulus": "",
+       "options": [
+        "bekerja keras",
+        "berolahraga sampai lelah",
+        "mengeluarkan keringat dengan diperas",
+        "meminta upah lebih"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "'Memeras keringat' berarti bekerja dengan sangat keras.",
+       "level": "prediksi",
+       "topik": "Inferensial: makna kias dan ungkapan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w06-uji-2"
+      },
+      {
+       "stem": "Makna 'ringan mulut' adalah …",
+       "stimulus": "",
+       "options": [
+        "mulutnya ringan",
+        "mudah berkata-kata/ramah menyapa",
+        "pendiam dan pemalu",
+        "suka berbohong"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "'Ringan mulut' berarti mudah berbicara dan ramah.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: makna kias dan ungkapan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w06-uji-3"
+      },
+      {
+       "stem": "Ungkapan 'mata pencaharian' berarti …",
+       "stimulus": "",
+       "options": [
+        "pekerjaan untuk memenuhi kebutuhan hidup",
+        "penglihatan yang tajam",
+        "mata yang mencari sesuatu",
+        "tempat mencari pekerjaan"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "'Mata pencaharian' adalah pekerjaan/sumber nafkah.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: makna kias dan ungkapan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w06-uji-4"
+      },
+      {
+       "stem": "Istilah 'fotosintesis' dalam teks sains berarti …",
+       "stimulus": "",
+       "options": [
+        "proses tumbuhan membuat makanan dengan cahaya matahari",
+        "perubahan wujud benda padat",
+        "cara hewan mencari makan",
+        "proses penguapan air laut"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Fotosintesis adalah proses tumbuhan menghasilkan makanan menggunakan cahaya matahari.",
+       "level": "prediksi",
+       "topik": "Tekstual: istilah berbagai bidang",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w06-uji-5"
+      },
+      {
+       "stem": "Makna 'buah bibir' dalam kalimat 'Kemenangannya menjadi buah bibir' adalah …",
+       "stimulus": "",
+       "options": [
+        "ucapan yang manis",
+        "bahan pembicaraan banyak orang",
+        "buah yang dimakan",
+        "bibir yang merah"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "'Buah bibir' berarti bahan pembicaraan.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: makna kias dan ungkapan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w06-uji-6"
+      },
+      {
+       "stem": "Istilah 'habitat' berarti …",
+       "stimulus": "",
+       "options": [
+        "kelompok hewan sejenis",
+        "makanan utama hewan",
+        "tempat hidup alami makhluk hidup",
+        "musim berkembang biak hewan"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Habitat adalah lingkungan tempat makhluk hidup tinggal secara alami.",
+       "level": "prediksi",
+       "topik": "Tekstual: istilah berbagai bidang",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w06-uji-7"
+      },
+      {
+       "stem": "Kata 'apresiasi' berarti …",
+       "stimulus": "",
+       "options": [
+        "kritik tajam terhadap karya",
+        "peniruan karya orang lain",
+        "penjualan karya seni",
+        "penghargaan atau penilaian positif terhadap karya/seseorang"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Apresiasi adalah penghargaan/penilaian positif terhadap sesuatu.",
+       "level": "prediksi",
+       "topik": "Tekstual: istilah berbagai bidang",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w06-uji-8"
+      },
+      {
+       "stem": "Dua segitiga kongruen. Pernyataan yang benar adalah …",
+       "stimulus": "",
+       "options": [
+        "Hanya luasnya yang sama",
+        "Sisi dan sudut yang bersesuaian sama besar",
+        "Kelilingnya pasti berbeda",
+        "Sudutnya sama tetapi sisinya selalu berbeda"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Kongruen berarti bentuk dan ukuran sama persis.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Geometri: kekongruenan",
+       "mapel": "Matematika",
+       "id": "smp9-w06-uji-9"
+      },
+      {
+       "stem": "Segitiga memiliki sudut 50° dan 40°. Sudut ketiga adalah …°.",
+       "stimulus": "",
+       "options": [
+        "99 °",
+        "108 °",
+        "81 °",
+        "90 °"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Jumlah sudut segitiga 180°; 180 − 50 − 40 = 90.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Geometri: sudut segitiga",
+       "mapel": "Matematika",
+       "id": "smp9-w06-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w07-materi",
+     "pekan": 7,
+     "tanggal": "2027-02-02",
+     "jenis": "materi",
+     "mapel": "Matematika",
+     "topik": "Statistika lanjutan dan perbandingan data",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Data dan Peluang (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai statistika lanjutan dan perbandingan data dalam soal kontekstual berjenjang kelas 9.",
+     "materi": "<strong>Statistika lanjutan dan perbandingan data</strong>. Kerjakan bertahap: pahami yang diketahui dan ditanya, modelkan ke kalimat matematika, hitung, lalu periksa kewajaran dan satuan.<br><em>Intensif kelas 9 menuju TKA akhir Mar 2027: stimulus 200-250 kata sesuai kerangka resmi, latihan berwaktu 2,5 menit/soal, strategi lewati-tandai-kembali.</em><br><em>Fokus kelas 9: intensif menuju TKA SMP akhir Maret 2027 (BI + Matematika 30 soal/75 menit per mata uji).</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Tulis langkah 1 (model), langkah 2 (hitung), langkah 3 (periksa) sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Median nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 4, 5, 5, 6, 8.",
+       "options": [
+        "7",
+        "6",
+        "4",
+        "5"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Data terurut [4, 5, 5, 6, 8]; nilai tengahnya 5.",
+       "level": "prediksi",
+       "topik": "Data: median",
+       "mapel": "Matematika",
+       "id": "smp9-w07-latihan-1"
+      },
+      {
+       "stem": "Modus nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 5, 5, 5, 5, 6.",
+       "options": [
+        "7",
+        "5",
+        "4",
+        "6"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Nilai 5 muncul paling sering.",
+       "level": "prediksi",
+       "topik": "Data: modus",
+       "mapel": "Matematika",
+       "id": "smp9-w07-latihan-2"
+      },
+      {
+       "stem": "Jangkauan (range) nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 4, 5, 5, 5, 10.",
+       "options": [
+        "5",
+        "8",
+        "6",
+        "7"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Terbesar 10 − terkecil 4 = 6.",
+       "level": "prediksi",
+       "topik": "Data: jangkauan",
+       "mapel": "Matematika",
+       "id": "smp9-w07-latihan-3"
+      },
+      {
+       "stem": "Pengunjung perpustakaan terbanyak terjadi pada hari …",
+       "stimulus": "Pengunjung perpustakaan:\nSenin: 12 siswa\nSelasa: 22 siswa\nRabu: 13 siswa\nKamis: 40 siswa\nJumat: 45 siswa",
+       "options": [
+        "Selasa",
+        "Rabu",
+        "Jumat",
+        "Senin"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Nilai terbesar 45 siswa pada hari Jumat.",
+       "level": "prediksi",
+       "topik": "Data: membaca diagram/tabel",
+       "mapel": "Matematika",
+       "id": "smp9-w07-latihan-4"
+      },
+      {
+       "stem": "Rata-rata (mean) nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 5, 5, 7, 8, 8.",
+       "options": [
+        "33/5",
+        "28/5",
+        "38/5",
+        "7"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Jumlah 33 : 5 = 33/5.",
+       "level": "lebih-sulit",
+       "topik": "Data: mean",
+       "mapel": "Matematika",
+       "id": "smp9-w07-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w07-uji",
+     "pekan": 7,
+     "tanggal": "2027-02-04",
+     "jenis": "uji",
+     "mapel": "Matematika",
+     "topik": "Uji materi: Statistika lanjutan dan perbandingan data",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Data dan Peluang (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai statistika lanjutan dan perbandingan data dalam soal kontekstual berjenjang kelas 9.",
+     "materi": "Uji materi pekan 7 (Matematika): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Rata-rata (mean) nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 4, 4, 5, 5, 8.",
+       "options": [
+        "26/5",
+        "5",
+        "21/5",
+        "31/5"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Jumlah 26 : 5 = 26/5.",
+       "level": "lebih-sulit",
+       "topik": "Data: mean",
+       "mapel": "Matematika",
+       "id": "smp9-w07-uji-1"
+      },
+      {
+       "stem": "Ungkapan 'besar kepala' berarti …",
+       "stimulus": "",
+       "options": [
+        "pandai berpikir",
+        "pemimpin kelompok",
+        "kepalanya besar",
+        "sombong"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "'Besar kepala' berarti sombong atau merasa paling hebat.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Inferensial: makna kias dan ungkapan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w07-uji-2"
+      },
+      {
+       "stem": "Modus nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 4, 5, 5, 5, 7.",
+       "options": [
+        "7",
+        "6",
+        "4",
+        "5"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Nilai 5 muncul paling sering.",
+       "level": "lebih-sulit",
+       "topik": "Data: modus",
+       "mapel": "Matematika",
+       "id": "smp9-w07-uji-3"
+      },
+      {
+       "stem": "Jangkauan (range) nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 4, 5, 5, 7, 8.",
+       "options": [
+        "5",
+        "4",
+        "3",
+        "6"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Terbesar 8 − terkecil 4 = 4.",
+       "level": "prediksi",
+       "topik": "Data: jangkauan",
+       "mapel": "Matematika",
+       "id": "smp9-w07-uji-4"
+      },
+      {
+       "stem": "Modus nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 7, 9, 9, 9, 10.",
+       "options": [
+        "11",
+        "10",
+        "8",
+        "9"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Nilai 9 muncul paling sering.",
+       "level": "lebih-sulit",
+       "topik": "Data: modus",
+       "mapel": "Matematika",
+       "id": "smp9-w07-uji-5"
+      },
+      {
+       "stem": "Rata-rata lima siswa adalah 6. Nilai siswa kelima adalah …",
+       "stimulus": "Nilai empat siswa: 7, 6, 10, 7.",
+       "options": [
+        "0",
+        "-1",
+        "2",
+        "1"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Jumlah lima siswa = 6 × 5 = 30; nilai kelima = 30 − 30 = 0.",
+       "level": "prediksi",
+       "topik": "Data: mean nilai yang hilang",
+       "mapel": "Matematika",
+       "id": "smp9-w07-uji-6"
+      },
+      {
+       "stem": "Rata-rata (mean) nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 8, 8, 8, 9, 10.",
+       "options": [
+        "38/5",
+        "43/5",
+        "48/5",
+        "8"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Jumlah 43 : 5 = 43/5.",
+       "level": "prediksi",
+       "topik": "Data: mean",
+       "mapel": "Matematika",
+       "id": "smp9-w07-uji-7"
+      },
+      {
+       "stem": "Pengunjung perpustakaan terbanyak terjadi pada hari …",
+       "stimulus": "Pengunjung perpustakaan:\nSenin: 44 siswa\nSelasa: 30 siswa\nRabu: 40 siswa\nKamis: 14 siswa\nJumat: 25 siswa",
+       "options": [
+        "Kamis",
+        "Rabu",
+        "Selasa",
+        "Senin"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Nilai terbesar 44 siswa pada hari Senin.",
+       "level": "prediksi",
+       "topik": "Data: membaca diagram/tabel",
+       "mapel": "Matematika",
+       "id": "smp9-w07-uji-8"
+      },
+      {
+       "stem": "Rata-rata lima siswa adalah 7. Nilai siswa kelima adalah …",
+       "stimulus": "Nilai empat siswa: 9, 8, 7, 8.",
+       "options": [
+        "3",
+        "4",
+        "5",
+        "2"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Jumlah lima siswa = 7 × 5 = 35; nilai kelima = 35 − 32 = 3.",
+       "level": "prediksi",
+       "topik": "Data: mean nilai yang hilang",
+       "mapel": "Matematika",
+       "id": "smp9-w07-uji-9"
+      },
+      {
+       "stem": "Istilah 'vaksinasi' dalam teks kesehatan berarti …",
+       "stimulus": "",
+       "options": [
+        "pemberian vaksin untuk membentuk kekebalan tubuh",
+        "pemberian vitamin setiap hari",
+        "pengobatan penyakit dengan operasi",
+        "pemeriksaan darah di laboratorium"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Vaksinasi adalah pemberian vaksin agar tubuh memiliki kekebalan terhadap penyakit.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Tekstual: istilah berbagai bidang",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w07-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w08-materi",
+     "pekan": 8,
+     "tanggal": "2027-02-09",
+     "jenis": "materi",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Teks jamak: perbandingan antarteks",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal teks jamak: perbandingan antarteks dengan bukti dari teks.",
+     "materi": "<strong>Teks jamak: perbandingan antarteks</strong>. Baca teks utuh dulu, tandai informasi penting, lalu jawab berdasarkan bukti teks — bukan pengetahuan luar. Pernyataan 'hampir benar' adalah jebakan khas soal kompleks.<br><em>Intensif kelas 9 menuju TKA akhir Mar 2027: stimulus 200-250 kata sesuai kerangka resmi, latihan berwaktu 2,5 menit/soal, strategi lewati-tandai-kembali.</em><br><em>Fokus kelas 9: intensif menuju TKA SMP akhir Maret 2027 (BI + Matematika 30 soal/75 menit per mata uji).</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Temukan kalimat bukti di teks sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Jumlah peserta pada bulan kedua adalah … orang.",
+       "stimulus": "Program kelas literasi digital lansia diadakan setiap Senin di balai warga. Pada bulan pertama, peserta yang tercatat ada 69 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 104 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Maya, salah seorang pengurus, program ini bertujuan membantu lansia menggunakan layanan digital dengan aman. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata.",
+       "options": [
+        "114 orang",
+        "94 orang",
+        "124 orang",
+        "104 orang"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Teks menyebut peserta bulan kedua ada 104 orang.",
+       "level": "prediksi",
+       "topik": "Tekstual: informasi tersurat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w08-latihan-1"
+      },
+      {
+       "stem": "Berdasarkan kedua teks, program yang pesertanya lebih banyak adalah …",
+       "stimulus": "Teks 1: Program klub robotik sekolah diikuti 55 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program sanggar lukis anak diikuti 71 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang.",
+       "options": [
+        "tidak dapat ditentukan",
+        "keduanya sama banyak",
+        "sanggar lukis anak",
+        "klub robotik sekolah"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "klub robotik sekolah diikuti 55 peserta, sanggar lukis anak diikuti 71 peserta.",
+       "level": "prediksi",
+       "topik": "Inferensial: membandingkan teks jamak",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w08-latihan-2"
+      },
+      {
+       "stem": "Program perpustakaan keliling diadakan setiap hari …",
+       "stimulus": "Program perpustakaan keliling diadakan setiap Jumat di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 31 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 63 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Intan, salah seorang pengurus, program ini bertujuan mendekatkan buku kepada warga yang jauh dari perpustakaan. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait.",
+       "options": [
+        "Rabu",
+        "Jumat",
+        "Selasa",
+        "Senin"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Teks menyebut program diadakan setiap Jumat.",
+       "level": "prediksi",
+       "topik": "Tekstual: informasi tersurat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w08-latihan-3"
+      },
+      {
+       "stem": "Ide pokok teks tersebut adalah …",
+       "stimulus": "Program bank sampah sekolah diadakan setiap Senin di taman kota. Pada bulan pertama, peserta yang tercatat ada 23 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 28 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Sinta, salah seorang pengurus, program ini bertujuan mengurangi sampah plastik dan melatih memilah sampah. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak.",
+       "options": [
+        "Program bank sampah sekolah yang pesertanya terus bertambah",
+        "Cara membuat laporan kegiatan bulanan",
+        "Persaingan antarpeserta program",
+        "Sejarah berdirinya balai warga"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Seluruh teks membahas program dan pertambahan pesertanya.",
+       "level": "prediksi",
+       "topik": "Inferensial: ide pokok",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w08-latihan-4"
+      },
+      {
+       "stem": "Kenaikan jumlah peserta dari bulan pertama ke bulan kedua adalah … orang.",
+       "stimulus": "Program posyandu remaja diadakan setiap Sabtu di aula sekolah. Pada bulan pertama, peserta yang tercatat ada 64 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 86 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Intan, salah seorang pengurus, program ini bertujuan memantau kesehatan dan gizi remaja sejak dini. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung.",
+       "options": [
+        "26 orang",
+        "22 orang",
+        "24 orang",
+        "20 orang"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "86 − 64 = 22 orang.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: mengolah informasi teks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w08-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w08-uji",
+     "pekan": 8,
+     "tanggal": "2027-02-12",
+     "jenis": "uji",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Uji materi: Teks jamak: perbandingan antarteks",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal teks jamak: perbandingan antarteks dengan bukti dari teks.",
+     "materi": "Uji materi pekan 8 (Bahasa Indonesia): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Simpulan yang tepat dari kedua teks adalah …",
+       "stimulus": "Teks 1: Program taman baca keliling diikuti 47 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program klub robotik sekolah diikuti 29 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui.",
+       "options": [
+        "Semua warga wajib mengikuti kedua program",
+        "Warga memiliki pilihan kegiatan pengembangan diri yang beragam",
+        "Program di balai warga selalu lebih baik",
+        "Kegiatan hari Minggu tidak diminati warga"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Kedua teks menunjukkan dua program berbeda yang sama-sama berjalan.",
+       "level": "prediksi",
+       "topik": "Evaluasi: simpulan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w08-uji-1"
+      },
+      {
+       "stem": "Berdasarkan kedua teks, program yang pesertanya lebih banyak adalah …",
+       "stimulus": "Teks 1: Program bank sampah warga diikuti 55 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program klub robotik sekolah diikuti 37 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait.",
+       "options": [
+        "bank sampah warga",
+        "tidak dapat ditentukan",
+        "keduanya sama banyak",
+        "klub robotik sekolah"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "bank sampah warga diikuti 55 peserta, klub robotik sekolah diikuti 37 peserta.",
+       "level": "prediksi",
+       "topik": "Inferensial: membandingkan teks jamak",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w08-uji-2"
+      },
+      {
+       "stem": "Simpulan yang tepat dari kedua teks adalah …",
+       "stimulus": "Teks 1: Program klub robotik sekolah diikuti 21 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program bank sampah warga diikuti 75 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti.",
+       "options": [
+        "Warga memiliki pilihan kegiatan pengembangan diri yang beragam",
+        "Program di balai warga selalu lebih baik",
+        "Kegiatan hari Minggu tidak diminati warga",
+        "Semua warga wajib mengikuti kedua program"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Kedua teks menunjukkan dua program berbeda yang sama-sama berjalan.",
+       "level": "prediksi",
+       "topik": "Evaluasi: simpulan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w08-uji-3"
+      },
+      {
+       "stem": "Simpulan yang tepat dari kedua teks adalah …",
+       "stimulus": "Teks 1: Program klub robotik sekolah diikuti 43 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program kelas musik tradisional diikuti 34 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "Program di balai warga selalu lebih baik",
+        "Warga memiliki pilihan kegiatan pengembangan diri yang beragam",
+        "Semua warga wajib mengikuti kedua program",
+        "Kegiatan hari Minggu tidak diminati warga"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Kedua teks menunjukkan dua program berbeda yang sama-sama berjalan.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi: simpulan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w08-uji-4"
+      },
+      {
+       "stem": "Ide pokok teks tersebut adalah …",
+       "stimulus": "Program kebun hidroponik warga diadakan setiap Sabtu di taman kota. Pada bulan pertama, peserta yang tercatat ada 45 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 80 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Putri, salah seorang pengurus, program ini bertujuan menyediakan sayuran segar dengan lahan sempit. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "Sejarah berdirinya balai warga",
+        "Persaingan antarpeserta program",
+        "Cara membuat laporan kegiatan bulanan",
+        "Program kebun hidroponik warga yang pesertanya terus bertambah"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Seluruh teks membahas program dan pertambahan pesertanya.",
+       "level": "prediksi",
+       "topik": "Inferensial: ide pokok",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w08-uji-5"
+      },
+      {
+       "stem": "Perbedaan penekanan kedua program adalah …",
+       "stimulus": "Teks 1: Program sanggar lukis anak diikuti 44 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program kelas musik tradisional diikuti 61 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "Program pertama menekankan kedisiplinan, program kedua kreativitas",
+        "Program pertama di dalam ruangan, program kedua di luar ruangan",
+        "Program pertama gratis, program kedua berbayar",
+        "Program pertama untuk anak, program kedua untuk dewasa"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Teks 1 menekankan kedisiplinan dan kerja sama; teks 2 kreativitas dan keberanian tampil.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: perbedaan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w08-uji-6"
+      },
+      {
+       "stem": "Modus nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 5, 5, 5, 5, 6.",
+       "options": [
+        "7",
+        "5",
+        "4",
+        "6"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Nilai 5 muncul paling sering.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Data: modus",
+       "mapel": "Matematika",
+       "id": "smp9-w08-uji-7"
+      },
+      {
+       "stem": "Perbedaan penekanan kedua program adalah …",
+       "stimulus": "Teks 1: Program sanggar lukis anak diikuti 39 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program kelas musik tradisional diikuti 57 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari.",
+       "options": [
+        "Program pertama gratis, program kedua berbayar",
+        "Program pertama untuk anak, program kedua untuk dewasa",
+        "Program pertama menekankan kedisiplinan, program kedua kreativitas",
+        "Program pertama di dalam ruangan, program kedua di luar ruangan"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Teks 1 menekankan kedisiplinan dan kerja sama; teks 2 kreativitas dan keberanian tampil.",
+       "level": "prediksi",
+       "topik": "Inferensial: perbedaan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w08-uji-8"
+      },
+      {
+       "stem": "Program posyandu remaja diadakan setiap hari …",
+       "stimulus": "Program posyandu remaja diadakan setiap Jumat di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 20 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 43 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Yoga, salah seorang pengurus, program ini bertujuan memantau kesehatan dan gizi remaja sejak dini. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti.",
+       "options": [
+        "Jumat",
+        "Selasa",
+        "Rabu",
+        "Senin"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Teks menyebut program diadakan setiap Jumat.",
+       "level": "lebih-sulit",
+       "topik": "Tekstual: informasi tersurat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w08-uji-9"
+      },
+      {
+       "stem": "Median nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 4, 5, 5, 6, 8.",
+       "options": [
+        "7",
+        "6",
+        "4",
+        "5"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Data terurut [4, 5, 5, 6, 8]; nilai tengahnya 5.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Data: median",
+       "mapel": "Matematika",
+       "id": "smp9-w08-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w09-materi",
+     "pekan": 9,
+     "tanggal": "2027-02-16",
+     "jenis": "materi",
+     "mapel": "Matematika",
+     "topik": "SPLDV, fungsi, dan pemodelan",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Aljabar (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai spldv, fungsi, dan pemodelan dalam soal kontekstual berjenjang kelas 9.",
+     "materi": "<strong>SPLDV, fungsi, dan pemodelan</strong>. Kerjakan bertahap: pahami yang diketahui dan ditanya, modelkan ke kalimat matematika, hitung, lalu periksa kewajaran dan satuan.<br><em>Intensif kelas 9 menuju TKA akhir Mar 2027: stimulus 200-250 kata sesuai kerangka resmi, latihan berwaktu 2,5 menit/soal, strategi lewati-tandai-kembali.</em><br><em>Fokus kelas 9: intensif menuju TKA SMP akhir Maret 2027 (BI + Matematika 30 soal/75 menit per mata uji).</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Tulis langkah 1 (model), langkah 2 (hitung), langkah 3 (periksa) sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Fungsi f(x) = 2x + 1. Nilai f(2) adalah …",
+       "stimulus": "",
+       "options": [
+        "6",
+        "7",
+        "5",
+        "4"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "f(2) = 2 × 2 + 1 = 5.",
+       "level": "prediksi",
+       "topik": "Aljabar: nilai fungsi",
+       "mapel": "Matematika",
+       "id": "smp9-w09-latihan-1"
+      },
+      {
+       "stem": "Harga 1 buku dan 1 pensil Rp14.000. Harga 2 buku dan 1 pensil Rp21.000. Harga 1 buku dan 1 pensil adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp16.800",
+        "Rp15.400",
+        "Rp12.600",
+        "Rp14.000"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Selisih kedua struk = harga 1 buku = Rp7.000; pensil = Rp7.000.",
+       "level": "prediksi",
+       "topik": "Aljabar: SPLDV kontekstual",
+       "mapel": "Matematika",
+       "id": "smp9-w09-latihan-2"
+      },
+      {
+       "stem": "Barisan 6, 18, 54, … Suku ke-4 adalah …",
+       "stimulus": "",
+       "options": [
+        "194",
+        "178",
+        "162",
+        "146"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Rasio tetap 3; suku ke-4 = 6 × 3^3 = 162.",
+       "level": "prediksi",
+       "topik": "Aljabar: barisan geometri",
+       "mapel": "Matematika",
+       "id": "smp9-w09-latihan-3"
+      },
+      {
+       "stem": "Harga 1 buku dan 1 pensil Rp6.000. Harga 2 buku dan 1 pensil Rp10.000. Harga 1 buku dan 1 pensil adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp6.000",
+        "Rp6.600",
+        "Rp5.400",
+        "Rp7.200"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Selisih kedua struk = harga 1 buku = Rp4.000; pensil = Rp2.000.",
+       "level": "prediksi",
+       "topik": "Aljabar: SPLDV kontekstual",
+       "mapel": "Matematika",
+       "id": "smp9-w09-latihan-4"
+      },
+      {
+       "stem": "Domain relasi tersebut adalah …",
+       "stimulus": "Relasi dari A ke B: (1, 2), (4, 8), (7, 14), (9, 18).",
+       "options": [
+        "{4, 7, 9}",
+        "{1, 4, 7, 9}",
+        "{2, 8, 14, 18}",
+        "{1, 4, 7}"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Domain adalah himpunan nilai x (anggota pertama pasangan).",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: relasi dan fungsi",
+       "mapel": "Matematika",
+       "id": "smp9-w09-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w09-uji",
+     "pekan": 9,
+     "tanggal": "2027-02-19",
+     "jenis": "uji",
+     "mapel": "Matematika",
+     "topik": "Uji materi: SPLDV, fungsi, dan pemodelan",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Aljabar (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai spldv, fungsi, dan pemodelan dalam soal kontekstual berjenjang kelas 9.",
+     "materi": "Uji materi pekan 9 (Matematika): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Jumlah peserta pada bulan kedua adalah … orang.",
+       "stimulus": "Program kelas literasi digital lansia diadakan setiap Senin di balai warga. Pada bulan pertama, peserta yang tercatat ada 69 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 104 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Maya, salah seorang pengurus, program ini bertujuan membantu lansia menggunakan layanan digital dengan aman. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata.",
+       "options": [
+        "114 orang",
+        "94 orang",
+        "124 orang",
+        "104 orang"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Teks menyebut peserta bulan kedua ada 104 orang.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Tekstual: informasi tersurat",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w09-uji-1"
+      },
+      {
+       "stem": "Berdasarkan kedua teks, program yang pesertanya lebih banyak adalah …",
+       "stimulus": "Teks 1: Program klub robotik sekolah diikuti 55 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program sanggar lukis anak diikuti 71 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang.",
+       "options": [
+        "tidak dapat ditentukan",
+        "keduanya sama banyak",
+        "sanggar lukis anak",
+        "klub robotik sekolah"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "klub robotik sekolah diikuti 55 peserta, sanggar lukis anak diikuti 71 peserta.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Inferensial: membandingkan teks jamak",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w09-uji-2"
+      },
+      {
+       "stem": "Barisan 2, 6, 18, … Suku ke-6 adalah …",
+       "stimulus": "",
+       "options": [
+        "486",
+        "437",
+        "584",
+        "535"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Rasio tetap 3; suku ke-6 = 2 × 3^5 = 486.",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: barisan geometri",
+       "mapel": "Matematika",
+       "id": "smp9-w09-uji-3"
+      },
+      {
+       "stem": "Barisan 6, 18, 54, … Suku ke-6 adalah …",
+       "stimulus": "",
+       "options": [
+        "1.458",
+        "1.312",
+        "1.604",
+        "1.750"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Rasio tetap 3; suku ke-6 = 6 × 3^5 = 1458.",
+       "level": "prediksi",
+       "topik": "Aljabar: barisan geometri",
+       "mapel": "Matematika",
+       "id": "smp9-w09-uji-4"
+      },
+      {
+       "stem": "Fungsi f(x) = 2x + 8. Nilai f(7) adalah …",
+       "stimulus": "",
+       "options": [
+        "26",
+        "20",
+        "24",
+        "22"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "f(7) = 2 × 7 + 8 = 22.",
+       "level": "prediksi",
+       "topik": "Aljabar: nilai fungsi",
+       "mapel": "Matematika",
+       "id": "smp9-w09-uji-5"
+      },
+      {
+       "stem": "Barisan aritmetika suku pertama 3 dan beda 4. Jumlah 5 suku pertama adalah …",
+       "stimulus": "",
+       "options": [
+        "67",
+        "55",
+        "61",
+        "49"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "S5 = 5/2 × (2×3 + 4×4) = 55.",
+       "level": "prediksi",
+       "topik": "Aljabar: deret aritmetika",
+       "mapel": "Matematika",
+       "id": "smp9-w09-uji-6"
+      },
+      {
+       "stem": "Harga 1 buku dan 1 pensil Rp14.000. Harga 2 buku dan 1 pensil Rp22.000. Harga 1 buku dan 1 pensil adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp15.400",
+        "Rp12.600",
+        "Rp14.000",
+        "Rp16.800"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Selisih kedua struk = harga 1 buku = Rp8.000; pensil = Rp6.000.",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: SPLDV kontekstual",
+       "mapel": "Matematika",
+       "id": "smp9-w09-uji-7"
+      },
+      {
+       "stem": "Domain relasi tersebut adalah …",
+       "stimulus": "Relasi dari A ke B: (1, 2), (2, 4), (5, 10), (8, 16).",
+       "options": [
+        "{2, 4, 10, 16}",
+        "{1, 2, 5, 8}",
+        "{2, 5, 8}",
+        "{1, 2, 5}"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Domain adalah himpunan nilai x (anggota pertama pasangan).",
+       "level": "prediksi",
+       "topik": "Aljabar: relasi dan fungsi",
+       "mapel": "Matematika",
+       "id": "smp9-w09-uji-8"
+      },
+      {
+       "stem": "Harga 1 buku dan 1 pensil Rp10.000. Harga 2 buku dan 1 pensil Rp18.000. Harga 1 buku adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp7.200",
+        "Rp8.800",
+        "Rp9.600",
+        "Rp8.000"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Selisih kedua struk = harga 1 buku = Rp8.000; pensil = Rp2.000.",
+       "level": "prediksi",
+       "topik": "Aljabar: SPLDV kontekstual",
+       "mapel": "Matematika",
+       "id": "smp9-w09-uji-9"
+      },
+      {
+       "stem": "Barisan 4, 8, 16, … Suku ke-4 adalah …",
+       "stimulus": "",
+       "options": [
+        "29",
+        "38",
+        "32",
+        "35"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Rasio tetap 2; suku ke-4 = 4 × 2^3 = 32.",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: barisan geometri",
+       "mapel": "Matematika",
+       "id": "smp9-w09-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w10-materi",
+     "pekan": 10,
+     "tanggal": "2027-02-23",
+     "jenis": "materi",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Evaluasi: keakuratan, relevansi, keberpihakan",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal evaluasi: keakuratan, relevansi, keberpihakan dengan bukti dari teks.",
+     "materi": "<strong>Evaluasi: keakuratan, relevansi, keberpihakan</strong>. Baca teks utuh dulu, tandai informasi penting, lalu jawab berdasarkan bukti teks — bukan pengetahuan luar. Pernyataan 'hampir benar' adalah jebakan khas soal kompleks.<br><em>Intensif kelas 9 menuju TKA akhir Mar 2027: stimulus 200-250 kata sesuai kerangka resmi, latihan berwaktu 2,5 menit/soal, strategi lewati-tandai-kembali.</em><br><em>Fokus kelas 9: intensif menuju TKA SMP akhir Maret 2027 (BI + Matematika 30 soal/75 menit per mata uji).</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Temukan kalimat bukti di teks sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Sikap yang relevan ditiru dari teks untuk kehidupan sehari-hari adalah …",
+       "stimulus": "Program kelas literasi digital lansia diadakan setiap Sabtu di aula sekolah. Pada bulan pertama, peserta yang tercatat ada 53 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 76 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Rizki, salah seorang pengurus, program ini bertujuan membantu lansia menggunakan layanan digital dengan aman. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu.",
+       "options": [
+        "Berpartisipasi aktif dan mengajak orang lain dalam kegiatan bermanfaat",
+        "Menunggu orang lain memulai kegiatan",
+        "Menghindari kegiatan bersama warga",
+        "Hanya mengikuti kegiatan yang berbayar"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Teks menunjukkan partisipasi dan ajakan membuat program berkembang.",
+       "level": "prediksi",
+       "topik": "Evaluasi: relevansi keseharian",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w10-latihan-1"
+      },
+      {
+       "stem": "Sikap penulis terhadap program dalam teks adalah …",
+       "stimulus": "Program kelas literasi digital lansia diadakan setiap Rabu di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 42 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 58 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Sinta, salah seorang pengurus, program ini bertujuan membantu lansia menggunakan layanan digital dengan aman. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak.",
+       "options": [
+        "Mendukung, ditandai penyampaian manfaat dan perkembangan program",
+        "Menolak, ditandai kritik terhadap pengurus",
+        "Netral tanpa menyebut manfaat sama sekali",
+        "Meragukan keberadaan program tersebut"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Penulis menyampaikan tujuan, manfaat, dan pertambahan peserta secara positif.",
+       "level": "prediksi",
+       "topik": "Evaluasi: keberpihakan penulis",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w10-latihan-2"
+      },
+      {
+       "stem": "Sikap yang relevan ditiru dari teks untuk kehidupan sehari-hari adalah …",
+       "stimulus": "Program posyandu remaja diadakan setiap Senin di balai warga. Pada bulan pertama, peserta yang tercatat ada 47 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 61 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Fajar, salah seorang pengurus, program ini bertujuan memantau kesehatan dan gizi remaja sejak dini. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "Menghindari kegiatan bersama warga",
+        "Menunggu orang lain memulai kegiatan",
+        "Hanya mengikuti kegiatan yang berbayar",
+        "Berpartisipasi aktif dan mengajak orang lain dalam kegiatan bermanfaat"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Teks menunjukkan partisipasi dan ajakan membuat program berkembang.",
+       "level": "prediksi",
+       "topik": "Evaluasi: relevansi keseharian",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w10-latihan-3"
+      },
+      {
+       "stem": "Pernyataan yang TIDAK sesuai dengan teks adalah …",
+       "stimulus": "Program kebun hidroponik warga diadakan setiap Senin di balai warga. Pada bulan pertama, peserta yang tercatat ada 42 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 69 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Sinta, salah seorang pengurus, program ini bertujuan menyediakan sayuran segar dengan lahan sempit. Kegiatan dimulai pukul 15.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan.",
+       "options": [
+        "Peserta bulan kedua ada 69 orang",
+        "Peserta program berkurang menjadi 39 orang pada bulan kedua",
+        "Program diadakan setiap Senin",
+        "Peserta bulan pertama ada 42 orang"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Teks menyebut peserta justru bertambah dari 42 menjadi 69 orang.",
+       "level": "prediksi",
+       "topik": "Evaluasi: kesesuaian informasi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w10-latihan-4"
+      },
+      {
+       "stem": "Pernyataan yang TIDAK sesuai dengan teks adalah …",
+       "stimulus": "Program sanggar tari daerah diadakan setiap Rabu di balai warga. Pada bulan pertama, peserta yang tercatat ada 41 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 61 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Laras, salah seorang pengurus, program ini bertujuan melestarikan tarian tradisional di kalangan anak muda. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari.",
+       "options": [
+        "Peserta program berkurang menjadi 38 orang pada bulan kedua",
+        "Peserta bulan pertama ada 41 orang",
+        "Program diadakan setiap Rabu",
+        "Peserta bulan kedua ada 61 orang"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Teks menyebut peserta justru bertambah dari 41 menjadi 61 orang.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi: kesesuaian informasi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w10-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w10-uji",
+     "pekan": 10,
+     "tanggal": "2027-02-26",
+     "jenis": "uji",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Uji materi: Evaluasi: keakuratan, relevansi, keberpihakan",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal evaluasi: keakuratan, relevansi, keberpihakan dengan bukti dari teks.",
+     "materi": "Uji materi pekan 10 (Bahasa Indonesia): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Harga 1 buku dan 1 pensil Rp14.000. Harga 2 buku dan 1 pensil Rp21.000. Harga 1 buku dan 1 pensil adalah …",
+       "stimulus": "",
+       "options": [
+        "Rp16.800",
+        "Rp15.400",
+        "Rp12.600",
+        "Rp14.000"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Selisih kedua struk = harga 1 buku = Rp7.000; pensil = Rp7.000.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Aljabar: SPLDV kontekstual",
+       "mapel": "Matematika",
+       "id": "smp9-w10-uji-1"
+      },
+      {
+       "stem": "Fungsi f(x) = 2x + 1. Nilai f(2) adalah …",
+       "stimulus": "",
+       "options": [
+        "6",
+        "7",
+        "5",
+        "4"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "f(2) = 2 × 2 + 1 = 5.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Aljabar: nilai fungsi",
+       "mapel": "Matematika",
+       "id": "smp9-w10-uji-2"
+      },
+      {
+       "stem": "Pernyataan yang TIDAK sesuai dengan teks adalah …",
+       "stimulus": "Program bank sampah sekolah diadakan setiap Rabu di balai warga. Pada bulan pertama, peserta yang tercatat ada 67 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 90 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Putri, salah seorang pengurus, program ini bertujuan mengurangi sampah plastik dan melatih memilah sampah. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui.",
+       "options": [
+        "Peserta program berkurang menjadi 64 orang pada bulan kedua",
+        "Peserta bulan kedua ada 90 orang",
+        "Program diadakan setiap Rabu",
+        "Peserta bulan pertama ada 67 orang"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Teks menyebut peserta justru bertambah dari 67 menjadi 90 orang.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi: kesesuaian informasi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w10-uji-3"
+      },
+      {
+       "stem": "Sikap yang relevan ditiru dari teks untuk kehidupan sehari-hari adalah …",
+       "stimulus": "Program kebun hidroponik warga diadakan setiap Senin di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 41 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 72 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Maya, salah seorang pengurus, program ini bertujuan menyediakan sayuran segar dengan lahan sempit. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata.",
+       "options": [
+        "Menghindari kegiatan bersama warga",
+        "Berpartisipasi aktif dan mengajak orang lain dalam kegiatan bermanfaat",
+        "Hanya mengikuti kegiatan yang berbayar",
+        "Menunggu orang lain memulai kegiatan"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Teks menunjukkan partisipasi dan ajakan membuat program berkembang.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi: relevansi keseharian",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w10-uji-4"
+      },
+      {
+       "stem": "Sikap penulis terhadap program dalam teks adalah …",
+       "stimulus": "Program kelas literasi digital lansia diadakan setiap Senin di balai warga. Pada bulan pertama, peserta yang tercatat ada 58 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 85 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Rizki, salah seorang pengurus, program ini bertujuan membantu lansia menggunakan layanan digital dengan aman. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata.",
+       "options": [
+        "Menolak, ditandai kritik terhadap pengurus",
+        "Mendukung, ditandai penyampaian manfaat dan perkembangan program",
+        "Netral tanpa menyebut manfaat sama sekali",
+        "Meragukan keberadaan program tersebut"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Penulis menyampaikan tujuan, manfaat, dan pertambahan peserta secara positif.",
+       "level": "prediksi",
+       "topik": "Evaluasi: keberpihakan penulis",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w10-uji-5"
+      },
+      {
+       "stem": "Simpulan yang tepat dari teks adalah …",
+       "stimulus": "Program perpustakaan keliling diadakan setiap Minggu di balai warga. Pada bulan pertama, peserta yang tercatat ada 62 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 71 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Yoga, salah seorang pengurus, program ini bertujuan mendekatkan buku kepada warga yang jauh dari perpustakaan. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan.",
+       "options": [
+        "Program tersebut tidak memberi manfaat apa pun",
+        "Program perpustakaan keliling diminati dan bermanfaat bagi peserta",
+        "Program perpustakaan keliling akan segera dihentikan",
+        "Peserta program hanya berasal dari satu keluarga"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Peserta bertambah dari 62 menjadi 71 orang dan manfaatnya dinyatakan jelas.",
+       "level": "prediksi",
+       "topik": "Evaluasi: simpulan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w10-uji-6"
+      },
+      {
+       "stem": "Simpulan yang tepat dari teks adalah …",
+       "stimulus": "Program kebun hidroponik warga diadakan setiap Minggu di taman kota. Pada bulan pertama, peserta yang tercatat ada 61 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 91 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Maya, salah seorang pengurus, program ini bertujuan menyediakan sayuran segar dengan lahan sempit. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari.",
+       "options": [
+        "Program tersebut tidak memberi manfaat apa pun",
+        "Program kebun hidroponik warga diminati dan bermanfaat bagi peserta",
+        "Peserta program hanya berasal dari satu keluarga",
+        "Program kebun hidroponik warga akan segera dihentikan"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Peserta bertambah dari 61 menjadi 91 orang dan manfaatnya dinyatakan jelas.",
+       "level": "prediksi",
+       "topik": "Evaluasi: simpulan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w10-uji-7"
+      },
+      {
+       "stem": "Sikap yang relevan ditiru dari teks untuk kehidupan sehari-hari adalah …",
+       "stimulus": "Program perpustakaan keliling diadakan setiap Sabtu di balai warga. Pada bulan pertama, peserta yang tercatat ada 21 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 34 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Yoga, salah seorang pengurus, program ini bertujuan mendekatkan buku kepada warga yang jauh dari perpustakaan. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait.",
+       "options": [
+        "Menunggu orang lain memulai kegiatan",
+        "Berpartisipasi aktif dan mengajak orang lain dalam kegiatan bermanfaat",
+        "Menghindari kegiatan bersama warga",
+        "Hanya mengikuti kegiatan yang berbayar"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Teks menunjukkan partisipasi dan ajakan membuat program berkembang.",
+       "level": "prediksi",
+       "topik": "Evaluasi: relevansi keseharian",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w10-uji-8"
+      },
+      {
+       "stem": "Pernyataan yang TIDAK sesuai dengan teks adalah …",
+       "stimulus": "Program perpustakaan keliling diadakan setiap Jumat di balai warga. Pada bulan pertama, peserta yang tercatat ada 18 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 26 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Maya, salah seorang pengurus, program ini bertujuan mendekatkan buku kepada warga yang jauh dari perpustakaan. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait.",
+       "options": [
+        "Peserta bulan kedua ada 26 orang",
+        "Program diadakan setiap Jumat",
+        "Peserta program berkurang menjadi 15 orang pada bulan kedua",
+        "Peserta bulan pertama ada 18 orang"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Teks menyebut peserta justru bertambah dari 18 menjadi 26 orang.",
+       "level": "prediksi",
+       "topik": "Evaluasi: kesesuaian informasi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w10-uji-9"
+      },
+      {
+       "stem": "Pernyataan yang TIDAK sesuai dengan teks adalah …",
+       "stimulus": "Program bank sampah sekolah diadakan setiap Senin di taman kota. Pada bulan pertama, peserta yang tercatat ada 25 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 30 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Rizki, salah seorang pengurus, program ini bertujuan mengurangi sampah plastik dan melatih memilah sampah. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata.",
+       "options": [
+        "Program diadakan setiap Senin",
+        "Peserta bulan kedua ada 30 orang",
+        "Peserta bulan pertama ada 25 orang",
+        "Peserta program berkurang menjadi 22 orang pada bulan kedua"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Teks menyebut peserta justru bertambah dari 25 menjadi 30 orang.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi: kesesuaian informasi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w10-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w11-materi",
+     "pekan": 11,
+     "tanggal": "2027-03-02",
+     "jenis": "materi",
+     "mapel": "Matematika",
+     "topik": "Transformasi dan volume bangun gabungan",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Geometri dan Pengukuran (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai transformasi dan volume bangun gabungan dalam soal kontekstual berjenjang kelas 9.",
+     "materi": "<strong>Transformasi dan volume bangun gabungan</strong>. Kerjakan bertahap: pahami yang diketahui dan ditanya, modelkan ke kalimat matematika, hitung, lalu periksa kewajaran dan satuan.<br><em>Intensif kelas 9 menuju TKA akhir Mar 2027: stimulus 200-250 kata sesuai kerangka resmi, latihan berwaktu 2,5 menit/soal, strategi lewati-tandai-kembali.</em><br><em>Fokus kelas 9: intensif menuju TKA SMP akhir Maret 2027 (BI + Matematika 30 soal/75 menit per mata uji).</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Tulis langkah 1 (model), langkah 2 (hitung), langkah 3 (periksa) sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Titik P(-1, 2) dicerminkan terhadap sumbu-y. Bayangannya adalah …",
+       "stimulus": "",
+       "options": [
+        "P'(-1, -2)",
+        "P'(1, -2)",
+        "P'(1, 2)",
+        "P'(2, -1)"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Refleksi terhadap sumbu-y mengubah tanda satu koordinat.",
+       "level": "prediksi",
+       "topik": "Geometri: refleksi",
+       "mapel": "Matematika",
+       "id": "smp9-w11-latihan-1"
+      },
+      {
+       "stem": "Titik P(-6, 3) dicerminkan terhadap sumbu-y. Bayangannya adalah …",
+       "stimulus": "",
+       "options": [
+        "P'(3, -6)",
+        "P'(6, 3)",
+        "P'(-6, -3)",
+        "P'(6, -3)"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Refleksi terhadap sumbu-y mengubah tanda satu koordinat.",
+       "level": "prediksi",
+       "topik": "Geometri: refleksi",
+       "mapel": "Matematika",
+       "id": "smp9-w11-latihan-2"
+      },
+      {
+       "stem": "Keliling lingkaran berjari-jari 21 cm adalah … cm",
+       "stimulus": "",
+       "options": [
+        "264",
+        "66",
+        "132",
+        "1386"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Keliling = 2πr = 132 cm.",
+       "level": "prediksi",
+       "topik": "Geometri: keliling lingkaran",
+       "mapel": "Matematika",
+       "id": "smp9-w11-latihan-3"
+      },
+      {
+       "stem": "Volume prisma segitiga dengan alas segitiga 6 cm, tinggi segitiga 4 cm, dan panjang prisma 7 cm adalah … cm³",
+       "stimulus": "",
+       "options": [
+        "100 cm³",
+        "92 cm³",
+        "76 cm³",
+        "84 cm³"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Luas alas segitiga × panjang prisma = 84 cm³.",
+       "level": "prediksi",
+       "topik": "Geometri: volume prisma",
+       "mapel": "Matematika",
+       "id": "smp9-w11-latihan-4"
+      },
+      {
+       "stem": "Sebuah taman persegi panjang 10 m × 5 m memiliki kolam persegi bersisi 3 m di tengahnya. Luas taman di luar kolam adalah … m².",
+       "stimulus": "",
+       "options": [
+        "49 m²",
+        "41 m²",
+        "45 m²",
+        "37 m²"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Luas taman 50 − luas kolam 9 = 41.",
+       "level": "lebih-sulit",
+       "topik": "Geometri: luas gabungan",
+       "mapel": "Matematika",
+       "id": "smp9-w11-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w11-uji",
+     "pekan": 11,
+     "tanggal": "2027-03-05",
+     "jenis": "uji",
+     "mapel": "Matematika",
+     "topik": "Uji materi: Transformasi dan volume bangun gabungan",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Geometri dan Pengukuran (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai transformasi dan volume bangun gabungan dalam soal kontekstual berjenjang kelas 9.",
+     "materi": "Uji materi pekan 11 (Matematika): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Volume prisma segitiga dengan alas segitiga 5 cm, tinggi segitiga 9 cm, dan panjang prisma 9 cm adalah … cm³",
+       "stimulus": "",
+       "options": [
+        "485 cm³",
+        "445 cm³",
+        "365 cm³",
+        "405 cm³"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Luas alas segitiga × panjang prisma = 405/2 cm³.",
+       "level": "prediksi",
+       "topik": "Geometri: volume prisma",
+       "mapel": "Matematika",
+       "id": "smp9-w11-uji-1"
+      },
+      {
+       "stem": "Keliling lingkaran berjari-jari 10 cm adalah … cm",
+       "stimulus": "",
+       "options": [
+        "628/5",
+        "2200/7",
+        "157/5",
+        "314/5"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Keliling = 2πr = 314/5 cm.",
+       "level": "prediksi",
+       "topik": "Geometri: keliling lingkaran",
+       "mapel": "Matematika",
+       "id": "smp9-w11-uji-2"
+      },
+      {
+       "stem": "Volume limas beralas persegi panjang 4 cm × 8 cm dan tinggi 6 cm adalah … cm³",
+       "stimulus": "",
+       "options": [
+        "64",
+        "32",
+        "192",
+        "128"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Volume limas = ⅓ × luas alas × tinggi = 64.",
+       "level": "lebih-sulit",
+       "topik": "Geometri: volume limas",
+       "mapel": "Matematika",
+       "id": "smp9-w11-uji-3"
+      },
+      {
+       "stem": "Luas lingkaran berjari-jari 10 cm adalah … cm²",
+       "stimulus": "",
+       "options": [
+        "628",
+        "440/7",
+        "157",
+        "314"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Luas = πr² = 314 cm².",
+       "level": "lebih-sulit",
+       "topik": "Geometri: luas lingkaran",
+       "mapel": "Matematika",
+       "id": "smp9-w11-uji-4"
+      },
+      {
+       "stem": "Sikap penulis terhadap program dalam teks adalah …",
+       "stimulus": "Program kelas literasi digital lansia diadakan setiap Rabu di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 42 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 58 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Sinta, salah seorang pengurus, program ini bertujuan membantu lansia menggunakan layanan digital dengan aman. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak.",
+       "options": [
+        "Mendukung, ditandai penyampaian manfaat dan perkembangan program",
+        "Menolak, ditandai kritik terhadap pengurus",
+        "Netral tanpa menyebut manfaat sama sekali",
+        "Meragukan keberadaan program tersebut"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Penulis menyampaikan tujuan, manfaat, dan pertambahan peserta secara positif.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Evaluasi: keberpihakan penulis",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w11-uji-5"
+      },
+      {
+       "stem": "Volume prisma segitiga dengan alas segitiga 8 cm, tinggi segitiga 7 cm, dan panjang prisma 3 cm adalah … cm³",
+       "stimulus": "",
+       "options": [
+        "76 cm³",
+        "84 cm³",
+        "92 cm³",
+        "100 cm³"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Luas alas segitiga × panjang prisma = 84 cm³.",
+       "level": "prediksi",
+       "topik": "Geometri: volume prisma",
+       "mapel": "Matematika",
+       "id": "smp9-w11-uji-6"
+      },
+      {
+       "stem": "Banyak sisi pada limas segi empat adalah …",
+       "stimulus": "",
+       "options": [
+        "6",
+        "4",
+        "7",
+        "5"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Limas segi empat memiliki 5 sisi.",
+       "level": "prediksi",
+       "topik": "Geometri: jaring-jaring bangun ruang",
+       "mapel": "Matematika",
+       "id": "smp9-w11-uji-7"
+      },
+      {
+       "stem": "Sebuah taman persegi panjang 6 m × 6 m memiliki kolam persegi bersisi 3 m di tengahnya. Luas taman di luar kolam adalah … m².",
+       "stimulus": "",
+       "options": [
+        "27 m²",
+        "24 m²",
+        "33 m²",
+        "30 m²"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Luas taman 36 − luas kolam 9 = 27.",
+       "level": "prediksi",
+       "topik": "Geometri: luas gabungan",
+       "mapel": "Matematika",
+       "id": "smp9-w11-uji-8"
+      },
+      {
+       "stem": "Sikap yang relevan ditiru dari teks untuk kehidupan sehari-hari adalah …",
+       "stimulus": "Program kelas literasi digital lansia diadakan setiap Sabtu di aula sekolah. Pada bulan pertama, peserta yang tercatat ada 53 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 76 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Rizki, salah seorang pengurus, program ini bertujuan membantu lansia menggunakan layanan digital dengan aman. Kegiatan dimulai pukul 07.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu.",
+       "options": [
+        "Berpartisipasi aktif dan mengajak orang lain dalam kegiatan bermanfaat",
+        "Menunggu orang lain memulai kegiatan",
+        "Menghindari kegiatan bersama warga",
+        "Hanya mengikuti kegiatan yang berbayar"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Teks menunjukkan partisipasi dan ajakan membuat program berkembang.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Evaluasi: relevansi keseharian",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w11-uji-9"
+      },
+      {
+       "stem": "Sebuah taman persegi panjang 12 m × 9 m memiliki kolam persegi bersisi 5 m di tengahnya. Luas taman di luar kolam adalah … m².",
+       "stimulus": "",
+       "options": [
+        "83 m²",
+        "75 m²",
+        "91 m²",
+        "99 m²"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Luas taman 108 − luas kolam 25 = 83.",
+       "level": "lebih-sulit",
+       "topik": "Geometri: luas gabungan",
+       "mapel": "Matematika",
+       "id": "smp9-w11-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w12-materi",
+     "pekan": 12,
+     "tanggal": "2027-03-09",
+     "jenis": "materi",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Puisi dan apresiasi respons emosional",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal puisi dan apresiasi respons emosional dengan bukti dari teks.",
+     "materi": "<strong>Puisi dan apresiasi respons emosional</strong>. Baca teks utuh dulu, tandai informasi penting, lalu jawab berdasarkan bukti teks — bukan pengetahuan luar. Pernyataan 'hampir benar' adalah jebakan khas soal kompleks.<br><em>Intensif kelas 9 menuju TKA akhir Mar 2027: stimulus 200-250 kata sesuai kerangka resmi, latihan berwaktu 2,5 menit/soal, strategi lewati-tandai-kembali.</em><br><em>Fokus kelas 9: intensif menuju TKA SMP akhir Maret 2027 (BI + Matematika 30 soal/75 menit per mata uji).</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Temukan kalimat bukti di teks sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Isi puisi tersebut adalah …",
+       "stimulus": "Hujan di Kota\nGedung-gedung basah berkilau,\nlampu jalan berpendar di aspal.\nOrang bergegas menutup payung,\nkota tetap berdenyut tak kenal lelah.",
+       "options": [
+        "kegembiraan anak bermain hujan",
+        "kesedihan karena banjir besar",
+        "keheningan desa saat hujan",
+        "kesibukan kota yang terus berjalan meski hujan"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Baris-baris puisi menggambarkan hal tersebut.",
+       "level": "prediksi",
+       "topik": "Evaluasi-apresiasi: isi puisi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w12-latihan-1"
+      },
+      {
+       "stem": "Perasaan Rizki pada akhir cerita kemungkinan besar adalah …",
+       "stimulus": "Rizki dikenal sebagai siswa yang bertanggung jawab. Suatu hari, ia tidak sengaja memecahkan pot tanaman di depan kelas. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Rizki tidak larut dalam kekecewaan. Ia mengaku kepada guru dan mengganti pot itu dari uang sakunya. Dewi, sahabatnya, ikut memberi semangat setiap kali Rizki mulai lelah. Usaha yang tekun itu akhirnya berbuah: guru menghargai kejujurannya dan teman-teman meneladaninya. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan.",
+       "options": [
+        "marah dan kecewa",
+        "sedih dan menyesal",
+        "lega dan bangga",
+        "takut dan bingung"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Setelah guru menghargai kejujurannya dan teman-teman meneladaninya, Rizki wajar merasa lega dan bangga.",
+       "level": "prediksi",
+       "topik": "Evaluasi-apresiasi: perasaan tokoh",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w12-latihan-2"
+      },
+      {
+       "stem": "Citraan yang paling kuat dalam puisi tersebut adalah …",
+       "stimulus": "Buku Tua\nDi rak berdebu kau menunggu,\nhalamanmu menguning dimakan waktu.\nNamun kata-katamu tetap hidup,\nmenemani siapa pun yang membukamu.",
+       "options": [
+        "citraan penglihatan (visual)",
+        "citraan pengecapan",
+        "citraan perabaan",
+        "citraan penciuman"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Puisi didominasi gambaran yang dapat dilihat mata.",
+       "level": "prediksi",
+       "topik": "Inferensial: citraan puisi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w12-latihan-3"
+      },
+      {
+       "stem": "Perasaan yang dominan terasa dalam puisi tersebut adalah …",
+       "stimulus": "Buku Tua\nDi rak berdebu kau menunggu,\nhalamanmu menguning dimakan waktu.\nNamun kata-katamu tetap hidup,\nmenemani siapa pun yang membukamu.",
+       "options": [
+        "tenang dan menghargai",
+        "marah dan memberontak",
+        "takut dan terancam",
+        "kecewa dan putus asa"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Pilihan kata puisi menunjukkan suasana tenang dan penghargaan.",
+       "level": "prediksi",
+       "topik": "Evaluasi-apresiasi: respons emosional",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w12-latihan-4"
+      },
+      {
+       "stem": "Citraan yang paling kuat dalam puisi tersebut adalah …",
+       "stimulus": "Pahlawan Tanpa Nama\nIa bangun sebelum fajar,\nmenyapu jalan yang lengang.\nTak ada tepuk tangan untuknya,\nnamun kota bersih karenanya.",
+       "options": [
+        "citraan penglihatan (visual)",
+        "citraan pengecapan",
+        "citraan perabaan",
+        "citraan penciuman"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Puisi didominasi gambaran yang dapat dilihat mata.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: citraan puisi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w12-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan. Pekan ini jendela async (Nyepi+Lebaran): kerjakan kapan saja pada 9-15 Mar 2027."
+    },
+    {
+     "id": "smp9-w12-uji",
+     "pekan": 12,
+     "tanggal": "2027-03-12",
+     "jenis": "uji",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Uji materi: Puisi dan apresiasi respons emosional",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal puisi dan apresiasi respons emosional dengan bukti dari teks.",
+     "materi": "Uji materi pekan 12 (Bahasa Indonesia): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Perasaan Bagas pada akhir cerita kemungkinan besar adalah …",
+       "stimulus": "Bagas dikenal sebagai siswa yang peduli. Suatu hari, ia melihat temannya selalu menyendiri dan tampak murung. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Bagas tidak larut dalam kekecewaan. Ia mengajak temannya bergabung dalam kelompok belajar dan mendengarkan ceritanya. Maya, sahabatnya, ikut memberi semangat setiap kali Bagas mulai lelah. Usaha yang tekun itu akhirnya berbuah: temannya kembali ceria dan berani tampil di depan kelas. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya.",
+       "options": [
+        "takut dan bingung",
+        "marah dan kecewa",
+        "sedih dan menyesal",
+        "lega dan bangga"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Setelah temannya kembali ceria dan berani tampil di depan kelas, Bagas wajar merasa lega dan bangga.",
+       "level": "prediksi",
+       "topik": "Evaluasi-apresiasi: perasaan tokoh",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w12-uji-1"
+      },
+      {
+       "stem": "Perasaan Nadia pada akhir cerita kemungkinan besar adalah …",
+       "stimulus": "Nadia dikenal sebagai siswa yang jujur. Suatu hari, ia menemukan dompet berisi uang di koridor sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Nadia tidak larut dalam kekecewaan. Ia menyerahkan dompet itu kepada guru piket tanpa mengambil isinya. Yoga, sahabatnya, ikut memberi semangat setiap kali Nadia mulai lelah. Usaha yang tekun itu akhirnya berbuah: pemilik dompet berterima kasih dan kejujurannya dipuji di upacara. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata.",
+       "options": [
+        "lega dan bangga",
+        "takut dan bingung",
+        "sedih dan menyesal",
+        "marah dan kecewa"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Setelah pemilik dompet berterima kasih dan kejujurannya dipuji di upacara, Nadia wajar merasa lega dan bangga.",
+       "level": "prediksi",
+       "topik": "Evaluasi-apresiasi: perasaan tokoh",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w12-uji-2"
+      },
+      {
+       "stem": "Perasaan Andi pada akhir cerita kemungkinan besar adalah …",
+       "stimulus": "Andi dikenal sebagai siswa yang bertanggung jawab. Suatu hari, ia tidak sengaja memecahkan pot tanaman di depan kelas. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Andi tidak larut dalam kekecewaan. Ia mengaku kepada guru dan mengganti pot itu dari uang sakunya. Sinta, sahabatnya, ikut memberi semangat setiap kali Andi mulai lelah. Usaha yang tekun itu akhirnya berbuah: guru menghargai kejujurannya dan teman-teman meneladaninya. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung.",
+       "options": [
+        "takut dan bingung",
+        "lega dan bangga",
+        "marah dan kecewa",
+        "sedih dan menyesal"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Setelah guru menghargai kejujurannya dan teman-teman meneladaninya, Andi wajar merasa lega dan bangga.",
+       "level": "prediksi",
+       "topik": "Evaluasi-apresiasi: perasaan tokoh",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w12-uji-3"
+      },
+      {
+       "stem": "Citraan yang paling kuat dalam puisi tersebut adalah …",
+       "stimulus": "Hujan di Kota\nGedung-gedung basah berkilau,\nlampu jalan berpendar di aspal.\nOrang bergegas menutup payung,\nkota tetap berdenyut tak kenal lelah.",
+       "options": [
+        "citraan penciuman",
+        "citraan pengecapan",
+        "citraan penglihatan (visual)",
+        "citraan perabaan"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Puisi didominasi gambaran yang dapat dilihat mata.",
+       "level": "prediksi",
+       "topik": "Inferensial: citraan puisi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w12-uji-4"
+      },
+      {
+       "stem": "Citraan yang paling kuat dalam puisi tersebut adalah …",
+       "stimulus": "Senja di Pelabuhan\nPerahu pulang membawa hari,\nombak kecil menepuk dermaga.\nNelayan tersenyum menatap langit,\nlelahnya luruh bersama jingga.",
+       "options": [
+        "citraan penciuman",
+        "citraan penglihatan (visual)",
+        "citraan perabaan",
+        "citraan pengecapan"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Puisi didominasi gambaran yang dapat dilihat mata.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: citraan puisi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w12-uji-5"
+      },
+      {
+       "stem": "Titik P(-6, 3) dicerminkan terhadap sumbu-y. Bayangannya adalah …",
+       "stimulus": "",
+       "options": [
+        "P'(3, -6)",
+        "P'(6, 3)",
+        "P'(-6, -3)",
+        "P'(6, -3)"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Refleksi terhadap sumbu-y mengubah tanda satu koordinat.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Geometri: refleksi",
+       "mapel": "Matematika",
+       "id": "smp9-w12-uji-6"
+      },
+      {
+       "stem": "Titik P(-1, 2) dicerminkan terhadap sumbu-y. Bayangannya adalah …",
+       "stimulus": "",
+       "options": [
+        "P'(-1, -2)",
+        "P'(1, -2)",
+        "P'(1, 2)",
+        "P'(2, -1)"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Refleksi terhadap sumbu-y mengubah tanda satu koordinat.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Geometri: refleksi",
+       "mapel": "Matematika",
+       "id": "smp9-w12-uji-7"
+      },
+      {
+       "stem": "Perasaan yang dominan terasa dalam puisi tersebut adalah …",
+       "stimulus": "Senja di Pelabuhan\nPerahu pulang membawa hari,\nombak kecil menepuk dermaga.\nNelayan tersenyum menatap langit,\nlelahnya luruh bersama jingga.",
+       "options": [
+        "marah dan memberontak",
+        "kecewa dan putus asa",
+        "tenang dan menghargai",
+        "takut dan terancam"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Pilihan kata puisi menunjukkan suasana tenang dan penghargaan.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi-apresiasi: respons emosional",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w12-uji-8"
+      },
+      {
+       "stem": "Perasaan Galih pada akhir cerita kemungkinan besar adalah …",
+       "stimulus": "Galih dikenal sebagai siswa yang pantang menyerah. Suatu hari, ia gagal terpilih dalam seleksi tim olimpiade sekolah. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Galih tidak larut dalam kekecewaan. Ia berlatih soal setiap sore dan meminta bimbingan guru. Putri, sahabatnya, ikut memberi semangat setiap kali Galih mulai lelah. Usaha yang tekun itu akhirnya berbuah: tahun berikutnya ia lolos seleksi dan mewakili sekolahnya. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu.",
+       "options": [
+        "lega dan bangga",
+        "takut dan bingung",
+        "sedih dan menyesal",
+        "marah dan kecewa"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Setelah tahun berikutnya ia lolos seleksi dan mewakili sekolahnya, Galih wajar merasa lega dan bangga.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi-apresiasi: perasaan tokoh",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w12-uji-9"
+      },
+      {
+       "stem": "Isi puisi tersebut adalah …",
+       "stimulus": "Buku Tua\nDi rak berdebu kau menunggu,\nhalamanmu menguning dimakan waktu.\nNamun kata-katamu tetap hidup,\nmenemani siapa pun yang membukamu.",
+       "options": [
+        "perpustakaan yang sepi pengunjung",
+        "keinginan membuang buku lama",
+        "nilai buku yang tetap hidup meski tua",
+        "kesulitan membaca buku tebal"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Baris-baris puisi menggambarkan hal tersebut.",
+       "level": "prediksi",
+       "topik": "Evaluasi-apresiasi: isi puisi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w12-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan. Pekan ini jendela async (Nyepi+Lebaran): kerjakan kapan saja pada 9-15 Mar 2027."
+    },
+    {
+     "id": "smp9-w13-materi",
+     "pekan": 13,
+     "tanggal": "2027-03-16",
+     "jenis": "materi",
+     "mapel": "Matematika",
+     "topik": "Peluang, frekuensi relatif, dan rasio terpadu",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Data dan Peluang, Bilangan (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai peluang, frekuensi relatif, dan rasio terpadu dalam soal kontekstual berjenjang kelas 9.",
+     "materi": "<strong>Peluang, frekuensi relatif, dan rasio terpadu</strong>. Kerjakan bertahap: pahami yang diketahui dan ditanya, modelkan ke kalimat matematika, hitung, lalu periksa kewajaran dan satuan.<br><em>Intensif kelas 9 menuju TKA akhir Mar 2027: stimulus 200-250 kata sesuai kerangka resmi, latihan berwaktu 2,5 menit/soal, strategi lewati-tandai-kembali.</em><br><em>Fokus kelas 9: intensif menuju TKA SMP akhir Maret 2027 (BI + Matematika 30 soal/75 menit per mata uji).</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Tulis langkah 1 (model), langkah 2 (hitung), langkah 3 (periksa) sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Jarak dua kota pada peta berskala 1 : 200.000 adalah 11 cm. Jarak sebenarnya adalah … km.",
+       "stimulus": "",
+       "options": [
+        "26 km",
+        "20 km",
+        "24 km",
+        "22 km"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "11 × 200.000 cm = 2.200.000 cm = 22 km.",
+       "level": "prediksi",
+       "topik": "Bilangan: skala peta",
+       "mapel": "Matematika",
+       "id": "smp9-w13-latihan-1"
+      },
+      {
+       "stem": "Dalam kantong ada 6 kelereng merah dari 16 kelereng. Peluang terambil kelereng merah adalah …",
+       "stimulus": "",
+       "options": [
+        "1/16",
+        "5/8",
+        "3/8",
+        "3/5"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Peluang = 6/16 = 3/8.",
+       "level": "prediksi",
+       "topik": "Data dan Peluang: peluang kejadian tunggal",
+       "mapel": "Matematika",
+       "id": "smp9-w13-latihan-2"
+      },
+      {
+       "stem": "Jarak dua kota pada peta berskala 1 : 100.000 adalah 4 cm. Jarak sebenarnya adalah … km.",
+       "stimulus": "",
+       "options": [
+        "4 km",
+        "6 km",
+        "5 km",
+        "3 km"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "4 × 100.000 cm = 400.000 cm = 4 km.",
+       "level": "prediksi",
+       "topik": "Bilangan: skala peta",
+       "mapel": "Matematika",
+       "id": "smp9-w13-latihan-3"
+      },
+      {
+       "stem": "Campuran sirup dan air berbanding 3 : 4. Jika sirup yang dipakai 15 gelas, air yang dibutuhkan adalah … gelas.",
+       "stimulus": "",
+       "options": [
+        "20 gelas",
+        "18 gelas",
+        "22 gelas",
+        "24 gelas"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Satu bagian = 5 gelas; air = 4 × 5 = 20.",
+       "level": "prediksi",
+       "topik": "Bilangan: perbandingan senilai",
+       "mapel": "Matematika",
+       "id": "smp9-w13-latihan-4"
+      },
+      {
+       "stem": "Campuran sirup dan air berbanding 2 : 5. Jika sirup yang dipakai 4 gelas, air yang dibutuhkan adalah … gelas.",
+       "stimulus": "",
+       "options": [
+        "10 gelas",
+        "12 gelas",
+        "9 gelas",
+        "11 gelas"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Satu bagian = 2 gelas; air = 5 × 2 = 10.",
+       "level": "lebih-sulit",
+       "topik": "Bilangan: perbandingan senilai",
+       "mapel": "Matematika",
+       "id": "smp9-w13-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w13-uji",
+     "pekan": 13,
+     "tanggal": "2027-03-19",
+     "jenis": "uji",
+     "mapel": "Matematika",
+     "topik": "Uji materi: Peluang, frekuensi relatif, dan rasio terpadu",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Data dan Peluang, Bilangan (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai peluang, frekuensi relatif, dan rasio terpadu dalam soal kontekstual berjenjang kelas 9.",
+     "materi": "Uji materi pekan 13 (Matematika): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Dalam kantong ada 8 kelereng merah dari 19 kelereng. Peluang terambil kelereng merah adalah …",
+       "stimulus": "",
+       "options": [
+        "8/11",
+        "11/19",
+        "1/19",
+        "8/19"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Peluang = 8/19 = 8/19.",
+       "level": "prediksi",
+       "topik": "Data dan Peluang: peluang kejadian tunggal",
+       "mapel": "Matematika",
+       "id": "smp9-w13-uji-1"
+      },
+      {
+       "stem": "Jarak dua kota pada peta berskala 1 : 200.000 adalah 9 cm. Jarak sebenarnya adalah … km.",
+       "stimulus": "",
+       "options": [
+        "18 km",
+        "16 km",
+        "20 km",
+        "22 km"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "9 × 200.000 cm = 1.800.000 cm = 18 km.",
+       "level": "prediksi",
+       "topik": "Bilangan: skala peta",
+       "mapel": "Matematika",
+       "id": "smp9-w13-uji-2"
+      },
+      {
+       "stem": "Dalam kantong ada 8 kelereng merah dari 18 kelereng. Peluang terambil kelereng merah adalah …",
+       "stimulus": "",
+       "options": [
+        "5/9",
+        "4/5",
+        "4/9",
+        "1/18"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Peluang = 8/18 = 4/9.",
+       "level": "prediksi",
+       "topik": "Data dan Peluang: peluang kejadian tunggal",
+       "mapel": "Matematika",
+       "id": "smp9-w13-uji-3"
+      },
+      {
+       "stem": "Perasaan Rizki pada akhir cerita kemungkinan besar adalah …",
+       "stimulus": "Rizki dikenal sebagai siswa yang bertanggung jawab. Suatu hari, ia tidak sengaja memecahkan pot tanaman di depan kelas. Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. Namun, Rizki tidak larut dalam kekecewaan. Ia mengaku kepada guru dan mengganti pot itu dari uang sakunya. Dewi, sahabatnya, ikut memberi semangat setiap kali Rizki mulai lelah. Usaha yang tekun itu akhirnya berbuah: guru menghargai kejujurannya dan teman-teman meneladaninya. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan.",
+       "options": [
+        "marah dan kecewa",
+        "sedih dan menyesal",
+        "lega dan bangga",
+        "takut dan bingung"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Setelah guru menghargai kejujurannya dan teman-teman meneladaninya, Rizki wajar merasa lega dan bangga.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Evaluasi-apresiasi: perasaan tokoh",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w13-uji-4"
+      },
+      {
+       "stem": "Sebuah koin dilempar 200 kali dan sisi angka muncul 158 kali. Frekuensi relatif munculnya sisi angka adalah …",
+       "stimulus": "",
+       "options": [
+        "1/2",
+        "21/100",
+        "79/21",
+        "79/100"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Frekuensi relatif = 158/200 = 79/100.",
+       "level": "lebih-sulit",
+       "topik": "Data dan Peluang: frekuensi relatif",
+       "mapel": "Matematika",
+       "id": "smp9-w13-uji-5"
+      },
+      {
+       "stem": "Sebuah koin dilempar 50 kali dan sisi angka muncul 16 kali. Frekuensi relatif munculnya sisi angka adalah …",
+       "stimulus": "",
+       "options": [
+        "8/17",
+        "17/25",
+        "1/2",
+        "8/25"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Frekuensi relatif = 16/50 = 8/25.",
+       "level": "prediksi",
+       "topik": "Data dan Peluang: frekuensi relatif",
+       "mapel": "Matematika",
+       "id": "smp9-w13-uji-6"
+      },
+      {
+       "stem": "Isi puisi tersebut adalah …",
+       "stimulus": "Hujan di Kota\nGedung-gedung basah berkilau,\nlampu jalan berpendar di aspal.\nOrang bergegas menutup payung,\nkota tetap berdenyut tak kenal lelah.",
+       "options": [
+        "kegembiraan anak bermain hujan",
+        "kesedihan karena banjir besar",
+        "keheningan desa saat hujan",
+        "kesibukan kota yang terus berjalan meski hujan"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Baris-baris puisi menggambarkan hal tersebut.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Evaluasi-apresiasi: isi puisi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w13-uji-7"
+      },
+      {
+       "stem": "Campuran sirup dan air berbanding 3 : 2. Jika sirup yang dipakai 15 gelas, air yang dibutuhkan adalah … gelas.",
+       "stimulus": "",
+       "options": [
+        "10 gelas",
+        "11 gelas",
+        "9 gelas",
+        "12 gelas"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Satu bagian = 5 gelas; air = 2 × 5 = 10.",
+       "level": "prediksi",
+       "topik": "Bilangan: perbandingan senilai",
+       "mapel": "Matematika",
+       "id": "smp9-w13-uji-8"
+      },
+      {
+       "stem": "Jarak dua kota pada peta berskala 1 : 200.000 adalah 8 cm. Jarak sebenarnya adalah … km.",
+       "stimulus": "",
+       "options": [
+        "20 km",
+        "14 km",
+        "16 km",
+        "18 km"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "8 × 200.000 cm = 1.600.000 cm = 16 km.",
+       "level": "lebih-sulit",
+       "topik": "Bilangan: skala peta",
+       "mapel": "Matematika",
+       "id": "smp9-w13-uji-9"
+      },
+      {
+       "stem": "Dalam kantong ada 3 kelereng merah dari 15 kelereng. Peluang terambil kelereng merah adalah …",
+       "stimulus": "",
+       "options": [
+        "1/5",
+        "4/5",
+        "1/15",
+        "1/4"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Peluang = 3/15 = 1/5.",
+       "level": "lebih-sulit",
+       "topik": "Data dan Peluang: peluang kejadian tunggal",
+       "mapel": "Matematika",
+       "id": "smp9-w13-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w14-materi",
+     "pekan": 14,
+     "tanggal": "2027-03-23",
+     "jenis": "materi",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Simulasi BI: teks jamak dan manajemen waktu",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal simulasi bi: teks jamak dan manajemen waktu dengan bukti dari teks.",
+     "materi": "<strong>Simulasi BI: teks jamak dan manajemen waktu</strong>. Baca teks utuh dulu, tandai informasi penting, lalu jawab berdasarkan bukti teks — bukan pengetahuan luar. Pernyataan 'hampir benar' adalah jebakan khas soal kompleks.<br><em>Intensif kelas 9 menuju TKA akhir Mar 2027: stimulus 200-250 kata sesuai kerangka resmi, latihan berwaktu 2,5 menit/soal, strategi lewati-tandai-kembali.</em><br><em>Fokus kelas 9: intensif menuju TKA SMP akhir Maret 2027 (BI + Matematika 30 soal/75 menit per mata uji).</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Temukan kalimat bukti di teks sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Persamaan kedua program dalam teks adalah …",
+       "stimulus": "Teks 1: Program taman baca keliling diikuti 69 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program bank sampah warga diikuti 77 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui.",
+       "options": [
+        "Bertempat di lokasi yang sama",
+        "Diadakan pada hari yang sama",
+        "Jumlah pesertanya sama",
+        "Sama-sama kegiatan pengembangan diri yang terorganisasi"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Keduanya program terorganisasi dengan pengurus dan jadwal tetap, meski hari, tempat, dan jumlah peserta berbeda.",
+       "level": "prediksi",
+       "topik": "Inferensial: persamaan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w14-latihan-1"
+      },
+      {
+       "stem": "Simpulan yang tepat dari kedua teks adalah …",
+       "stimulus": "Teks 1: Program taman baca keliling diikuti 60 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program klub robotik sekolah diikuti 80 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama.",
+       "options": [
+        "Kegiatan hari Minggu tidak diminati warga",
+        "Warga memiliki pilihan kegiatan pengembangan diri yang beragam",
+        "Program di balai warga selalu lebih baik",
+        "Semua warga wajib mengikuti kedua program"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Kedua teks menunjukkan dua program berbeda yang sama-sama berjalan.",
+       "level": "prediksi",
+       "topik": "Evaluasi: simpulan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w14-latihan-2"
+      },
+      {
+       "stem": "Persamaan kedua program dalam teks adalah …",
+       "stimulus": "Teks 1: Program klub robotik sekolah diikuti 83 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program sanggar lukis anak diikuti 79 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama.",
+       "options": [
+        "Jumlah pesertanya sama",
+        "Diadakan pada hari yang sama",
+        "Bertempat di lokasi yang sama",
+        "Sama-sama kegiatan pengembangan diri yang terorganisasi"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Keduanya program terorganisasi dengan pengurus dan jadwal tetap, meski hari, tempat, dan jumlah peserta berbeda.",
+       "level": "prediksi",
+       "topik": "Inferensial: persamaan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w14-latihan-3"
+      },
+      {
+       "stem": "Berdasarkan kedua teks, program yang pesertanya lebih banyak adalah …",
+       "stimulus": "Teks 1: Program taman baca keliling diikuti 73 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program klub robotik sekolah diikuti 74 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+       "options": [
+        "klub robotik sekolah",
+        "taman baca keliling",
+        "tidak dapat ditentukan",
+        "keduanya sama banyak"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "taman baca keliling diikuti 73 peserta, klub robotik sekolah diikuti 74 peserta.",
+       "level": "prediksi",
+       "topik": "Inferensial: membandingkan teks jamak",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w14-latihan-4"
+      },
+      {
+       "stem": "Perbedaan penekanan kedua program adalah …",
+       "stimulus": "Teks 1: Program sanggar lukis anak diikuti 61 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program taman baca keliling diikuti 54 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya.",
+       "options": [
+        "Program pertama di dalam ruangan, program kedua di luar ruangan",
+        "Program pertama menekankan kedisiplinan, program kedua kreativitas",
+        "Program pertama untuk anak, program kedua untuk dewasa",
+        "Program pertama gratis, program kedua berbayar"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Teks 1 menekankan kedisiplinan dan kerja sama; teks 2 kreativitas dan keberanian tampil.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: perbedaan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w14-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w14-uji",
+     "pekan": 14,
+     "tanggal": "2027-03-24",
+     "jenis": "uji",
+     "mapel": "Bahasa Indonesia",
+     "topik": "Uji materi: Simulasi BI: teks jamak dan manajemen waktu",
+     "kompetensi": "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menjawab soal simulasi bi: teks jamak dan manajemen waktu dengan bukti dari teks.",
+     "materi": "Uji materi pekan 14 (Bahasa Indonesia): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Pernyataan yang TIDAK sesuai dengan teks adalah …",
+       "stimulus": "Program bank sampah sekolah diadakan setiap Senin di taman kota. Pada bulan pertama, peserta yang tercatat ada 18 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 37 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Rani, salah seorang pengurus, program ini bertujuan mengurangi sampah plastik dan melatih memilah sampah. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang.",
+       "options": [
+        "Program diadakan setiap Senin",
+        "Peserta bulan pertama ada 18 orang",
+        "Peserta bulan kedua ada 37 orang",
+        "Peserta program berkurang menjadi 15 orang pada bulan kedua"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Teks menyebut peserta justru bertambah dari 18 menjadi 37 orang.",
+       "level": "prediksi",
+       "topik": "Evaluasi: kesesuaian informasi",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w14-uji-1"
+      },
+      {
+       "stem": "Dalam kantong ada 6 kelereng merah dari 16 kelereng. Peluang terambil kelereng merah adalah …",
+       "stimulus": "",
+       "options": [
+        "1/16",
+        "5/8",
+        "3/8",
+        "3/5"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Peluang = 6/16 = 3/8.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Data dan Peluang: peluang kejadian tunggal",
+       "mapel": "Matematika",
+       "id": "smp9-w14-uji-2"
+      },
+      {
+       "stem": "Simpulan yang tepat dari teks adalah …",
+       "stimulus": "Program posyandu remaja diadakan setiap Minggu di aula sekolah. Pada bulan pertama, peserta yang tercatat ada 49 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 59 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Dewi, salah seorang pengurus, program ini bertujuan memantau kesehatan dan gizi remaja sejak dini. Kegiatan dimulai pukul 08.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui.",
+       "options": [
+        "Program tersebut tidak memberi manfaat apa pun",
+        "Program posyandu remaja akan segera dihentikan",
+        "Program posyandu remaja diminati dan bermanfaat bagi peserta",
+        "Peserta program hanya berasal dari satu keluarga"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Peserta bertambah dari 49 menjadi 59 orang dan manfaatnya dinyatakan jelas.",
+       "level": "prediksi",
+       "topik": "Evaluasi: simpulan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w14-uji-3"
+      },
+      {
+       "stem": "Simpulan yang tepat dari teks adalah …",
+       "stimulus": "Program bank sampah sekolah diadakan setiap Sabtu di aula sekolah. Pada bulan pertama, peserta yang tercatat ada 42 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 77 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Rizki, salah seorang pengurus, program ini bertujuan mengurangi sampah plastik dan melatih memilah sampah. Kegiatan dimulai pukul 16.00 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang.",
+       "options": [
+        "Program tersebut tidak memberi manfaat apa pun",
+        "Program bank sampah sekolah akan segera dihentikan",
+        "Peserta program hanya berasal dari satu keluarga",
+        "Program bank sampah sekolah diminati dan bermanfaat bagi peserta"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Peserta bertambah dari 42 menjadi 77 orang dan manfaatnya dinyatakan jelas.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi: simpulan",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w14-uji-4"
+      },
+      {
+       "stem": "Sikap penulis terhadap program dalam teks adalah …",
+       "stimulus": "Program posyandu remaja diadakan setiap Minggu di perpustakaan desa. Pada bulan pertama, peserta yang tercatat ada 18 orang. Memasuki bulan kedua, jumlah peserta bertambah menjadi 23 orang setelah banyak peserta mengajak keluarga dan tetangganya. Menurut Sinta, salah seorang pengurus, program ini bertujuan memantau kesehatan dan gizi remaja sejak dini. Kegiatan dimulai pukul 15.30 dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta membawa perlengkapan sendiri sesuai kebutuhan kegiatan. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus.",
+       "options": [
+        "Mendukung, ditandai penyampaian manfaat dan perkembangan program",
+        "Menolak, ditandai kritik terhadap pengurus",
+        "Meragukan keberadaan program tersebut",
+        "Netral tanpa menyebut manfaat sama sekali"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Penulis menyampaikan tujuan, manfaat, dan pertambahan peserta secara positif.",
+       "level": "prediksi",
+       "topik": "Evaluasi: keberpihakan penulis",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w14-uji-5"
+      },
+      {
+       "stem": "Simpulan yang tepat dari kedua teks adalah …",
+       "stimulus": "Teks 1: Program klub robotik sekolah diikuti 79 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program sanggar lukis anak diikuti 20 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak.",
+       "options": [
+        "Warga memiliki pilihan kegiatan pengembangan diri yang beragam",
+        "Semua warga wajib mengikuti kedua program",
+        "Kegiatan hari Minggu tidak diminati warga",
+        "Program di balai warga selalu lebih baik"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Kedua teks menunjukkan dua program berbeda yang sama-sama berjalan.",
+       "level": "prediksi",
+       "topik": "Evaluasi: simpulan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w14-uji-6"
+      },
+      {
+       "stem": "Persamaan kedua program dalam teks adalah …",
+       "stimulus": "Teks 1: Program taman baca keliling diikuti 61 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program bank sampah warga diikuti 36 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui.",
+       "options": [
+        "Bertempat di lokasi yang sama",
+        "Diadakan pada hari yang sama",
+        "Jumlah pesertanya sama",
+        "Sama-sama kegiatan pengembangan diri yang terorganisasi"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Keduanya program terorganisasi dengan pengurus dan jadwal tetap, meski hari, tempat, dan jumlah peserta berbeda.",
+       "level": "lebih-sulit",
+       "topik": "Inferensial: persamaan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w14-uji-7"
+      },
+      {
+       "stem": "Jarak dua kota pada peta berskala 1 : 200.000 adalah 11 cm. Jarak sebenarnya adalah … km.",
+       "stimulus": "",
+       "options": [
+        "26 km",
+        "20 km",
+        "24 km",
+        "22 km"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "11 × 200.000 cm = 2.200.000 cm = 22 km.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Bilangan: skala peta",
+       "mapel": "Matematika",
+       "id": "smp9-w14-uji-8"
+      },
+      {
+       "stem": "Simpulan yang tepat dari kedua teks adalah …",
+       "stimulus": "Teks 1: Program bank sampah warga diikuti 89 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program kelas musik tradisional diikuti 53 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan.",
+       "options": [
+        "Semua warga wajib mengikuti kedua program",
+        "Kegiatan hari Minggu tidak diminati warga",
+        "Program di balai warga selalu lebih baik",
+        "Warga memiliki pilihan kegiatan pengembangan diri yang beragam"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Kedua teks menunjukkan dua program berbeda yang sama-sama berjalan.",
+       "level": "prediksi",
+       "topik": "Evaluasi: simpulan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w14-uji-9"
+      },
+      {
+       "stem": "Simpulan yang tepat dari kedua teks adalah …",
+       "stimulus": "Teks 1: Program klub robotik sekolah diikuti 51 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program taman baca keliling diikuti 39 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya.",
+       "options": [
+        "Warga memiliki pilihan kegiatan pengembangan diri yang beragam",
+        "Semua warga wajib mengikuti kedua program",
+        "Program di balai warga selalu lebih baik",
+        "Kegiatan hari Minggu tidak diminati warga"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Kedua teks menunjukkan dua program berbeda yang sama-sama berjalan.",
+       "level": "lebih-sulit",
+       "topik": "Evaluasi: simpulan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w14-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w15-materi",
+     "pekan": 15,
+     "tanggal": "2027-03-30",
+     "jenis": "materi",
+     "mapel": "Matematika",
+     "topik": "Simulasi mini TKA: integrasi lintas elemen",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Bilangan, Aljabar, Geometri dan Pengukuran, Data dan Peluang (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai simulasi mini tka: integrasi lintas elemen dalam soal kontekstual berjenjang kelas 9.",
+     "materi": "<strong>Simulasi mini TKA: integrasi lintas elemen</strong>. Kerjakan bertahap: pahami yang diketahui dan ditanya, modelkan ke kalimat matematika, hitung, lalu periksa kewajaran dan satuan.<br><em>Intensif kelas 9 menuju TKA akhir Mar 2027: stimulus 200-250 kata sesuai kerangka resmi, latihan berwaktu 2,5 menit/soal, strategi lewati-tandai-kembali.</em><br><em>Fokus kelas 9: intensif menuju TKA SMP akhir Maret 2027 (BI + Matematika 30 soal/75 menit per mata uji).</em>",
+     "contoh": [
+      {
+       "soal": "Contoh terbimbing pekan ini",
+       "langkah": "Tulis langkah 1 (model), langkah 2 (hitung), langkah 3 (periksa) sebelum memilih jawaban."
+      }
+     ],
+     "soal": [
+      {
+       "stem": "Domain relasi tersebut adalah …",
+       "stimulus": "Relasi dari A ke B: (2, 4), (3, 6), (7, 14), (9, 18).",
+       "options": [
+        "{4, 6, 14, 18}",
+        "{3, 7, 9}",
+        "{2, 3, 7, 9}",
+        "{2, 3, 7}"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Domain adalah himpunan nilai x (anggota pertama pasangan).",
+       "level": "prediksi",
+       "topik": "Aljabar: relasi dan fungsi",
+       "mapel": "Matematika",
+       "id": "smp9-w15-latihan-1"
+      },
+      {
+       "stem": "Jika x = 9, nilai 8x − 1 adalah …",
+       "stimulus": "",
+       "options": [
+        "78",
+        "71",
+        "85",
+        "64"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Substitusikan x = 9: hasilnya 71.",
+       "level": "prediksi",
+       "topik": "Aljabar: substitusi bentuk aljabar",
+       "mapel": "Matematika",
+       "id": "smp9-w15-latihan-2"
+      },
+      {
+       "stem": "Pengunjung perpustakaan terbanyak terjadi pada hari …",
+       "stimulus": "Pengunjung perpustakaan:\nSenin: 45 siswa\nSelasa: 23 siswa\nRabu: 15 siswa\nKamis: 28 siswa\nJumat: 44 siswa",
+       "options": [
+        "Rabu",
+        "Kamis",
+        "Senin",
+        "Selasa"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Nilai terbesar 45 siswa pada hari Senin.",
+       "level": "prediksi",
+       "topik": "Data: membaca diagram/tabel",
+       "mapel": "Matematika",
+       "id": "smp9-w15-latihan-3"
+      },
+      {
+       "stem": "Domain relasi tersebut adalah …",
+       "stimulus": "Relasi dari A ke B: (1, 2), (4, 8), (6, 12), (7, 14).",
+       "options": [
+        "{2, 8, 12, 14}",
+        "{1, 4, 6}",
+        "{1, 4, 6, 7}",
+        "{4, 6, 7}"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Domain adalah himpunan nilai x (anggota pertama pasangan).",
+       "level": "prediksi",
+       "topik": "Aljabar: relasi dan fungsi",
+       "mapel": "Matematika",
+       "id": "smp9-w15-latihan-4"
+      },
+      {
+       "stem": "Sebuah koin dilempar 100 kali dan sisi angka muncul 44 kali. Frekuensi relatif munculnya sisi angka adalah …",
+       "stimulus": "",
+       "options": [
+        "11/25",
+        "1/2",
+        "11/14",
+        "14/25"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Frekuensi relatif = 44/100 = 11/25.",
+       "level": "lebih-sulit",
+       "topik": "Data dan Peluang: frekuensi relatif",
+       "mapel": "Matematika",
+       "id": "smp9-w15-latihan-5"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    },
+    {
+     "id": "smp9-w15-uji",
+     "pekan": 15,
+     "tanggal": "2027-04-02",
+     "jenis": "uji",
+     "mapel": "Matematika",
+     "topik": "Uji materi: Simulasi mini TKA: integrasi lintas elemen",
+     "kompetensi": "Knowing-Applying-Reasoning elemen Bilangan, Aljabar, Geometri dan Pengukuran, Data dan Peluang (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+     "target": "Menguasai simulasi mini tka: integrasi lintas elemen dalam soal kontekstual berjenjang kelas 9.",
+     "materi": "Uji materi pekan 15 (Matematika): 10 soal — 7 level prediksi (termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan 3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan.",
+     "contoh": [],
+     "soal": [
+      {
+       "stem": "Fungsi f(x) = 6x + 7. Nilai f(2) adalah …",
+       "stimulus": "",
+       "options": [
+        "19",
+        "17",
+        "23",
+        "21"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "f(2) = 6 × 2 + 7 = 19.",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: nilai fungsi",
+       "mapel": "Matematika",
+       "id": "smp9-w15-uji-1"
+      },
+      {
+       "stem": "Segitiga siku-siku dengan sisi tegak 8 cm dan 15 cm. Panjang sisi miringnya adalah … cm.",
+       "stimulus": "",
+       "options": [
+        "19 cm",
+        "21 cm",
+        "17 cm",
+        "15 cm"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "√(8² + 15²) = √289 = 17.",
+       "level": "prediksi",
+       "topik": "Geometri: Teorema Pythagoras",
+       "mapel": "Matematika",
+       "id": "smp9-w15-uji-2"
+      },
+      {
+       "stem": "Persamaan kedua program dalam teks adalah …",
+       "stimulus": "Teks 1: Program taman baca keliling diikuti 69 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program bank sampah warga diikuti 77 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui.",
+       "options": [
+        "Bertempat di lokasi yang sama",
+        "Diadakan pada hari yang sama",
+        "Jumlah pesertanya sama",
+        "Sama-sama kegiatan pengembangan diri yang terorganisasi"
+       ],
+       "answer": [
+        3
+       ],
+       "explanation": "Keduanya program terorganisasi dengan pengurus dan jadwal tetap, meski hari, tempat, dan jumlah peserta berbeda.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Inferensial: persamaan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w15-uji-3"
+      },
+      {
+       "stem": "Barisan aritmetika suku pertama 8 dan beda 6. Jumlah 12 suku pertama adalah …",
+       "stimulus": "",
+       "options": [
+        "492",
+        "443",
+        "541",
+        "590"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "S12 = 12/2 × (2×8 + 11×6) = 492.",
+       "level": "lebih-sulit",
+       "topik": "Aljabar: deret aritmetika",
+       "mapel": "Matematika",
+       "id": "smp9-w15-uji-4"
+      },
+      {
+       "stem": "Bentuk paling sederhana dari 4x + 3 + 3x − 3 adalah …",
+       "stimulus": "",
+       "options": [
+        "12x",
+        "7x",
+        "7",
+        "7x + 6"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Gabungkan suku sejenis: 4x + 3x = 7x; 3 − 3 = 0.",
+       "level": "prediksi",
+       "topik": "Aljabar: operasi bentuk aljabar",
+       "mapel": "Matematika",
+       "id": "smp9-w15-uji-5"
+      },
+      {
+       "stem": "Banyak sisi pada kubus adalah …",
+       "stimulus": "",
+       "options": [
+        "6",
+        "5",
+        "8",
+        "7"
+       ],
+       "answer": [
+        0
+       ],
+       "explanation": "Kubus memiliki 6 sisi.",
+       "level": "lebih-sulit",
+       "topik": "Geometri: jaring-jaring bangun ruang",
+       "mapel": "Matematika",
+       "id": "smp9-w15-uji-6"
+      },
+      {
+       "stem": "Barisan 5, 10, 20, … Suku ke-4 adalah …",
+       "stimulus": "",
+       "options": [
+        "48",
+        "36",
+        "40",
+        "44"
+       ],
+       "answer": [
+        2
+       ],
+       "explanation": "Rasio tetap 2; suku ke-4 = 5 × 2^3 = 40.",
+       "level": "prediksi",
+       "topik": "Aljabar: barisan geometri",
+       "mapel": "Matematika",
+       "id": "smp9-w15-uji-7"
+      },
+      {
+       "stem": "Barisan aritmetika suku pertama 4 dan beda 5. Jumlah 12 suku pertama adalah …",
+       "stimulus": "",
+       "options": [
+        "340",
+        "378",
+        "416",
+        "454"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "S12 = 12/2 × (2×4 + 11×5) = 378.",
+       "level": "prediksi",
+       "topik": "Aljabar: deret aritmetika",
+       "mapel": "Matematika",
+       "id": "smp9-w15-uji-8"
+      },
+      {
+       "stem": "Simpulan yang tepat dari kedua teks adalah …",
+       "stimulus": "Teks 1: Program taman baca keliling diikuti 60 peserta dan diadakan setiap Sabtu pagi di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\nTeks 2: Program klub robotik sekolah diikuti 80 peserta dan diadakan setiap Minggu sore di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil. Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu. Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik. Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata. Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus. Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang. Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung. Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari. Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya. Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait. Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan. Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak. Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui. Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama.",
+       "options": [
+        "Kegiatan hari Minggu tidak diminati warga",
+        "Warga memiliki pilihan kegiatan pengembangan diri yang beragam",
+        "Program di balai warga selalu lebih baik",
+        "Semua warga wajib mengikuti kedua program"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Kedua teks menunjukkan dua program berbeda yang sama-sama berjalan.",
+       "level": "prediksi",
+       "topik": "Pengulangan terjadwal — Evaluasi: simpulan antarteks",
+       "mapel": "Bahasa Indonesia",
+       "id": "smp9-w15-uji-9"
+      },
+      {
+       "stem": "Median nilai kelima siswa adalah …",
+       "stimulus": "Nilai kuis lima siswa: 4, 5, 7, 7, 9.",
+       "options": [
+        "8",
+        "7",
+        "9",
+        "6"
+       ],
+       "answer": [
+        1
+       ],
+       "explanation": "Data terurut [4, 5, 7, 7, 9]; nilai tengahnya 7.",
+       "level": "prediksi",
+       "topik": "Data: median",
+       "mapel": "Matematika",
+       "id": "smp9-w15-uji-10"
+      }
+     ],
+     "catatan": "Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+    }
+   ]
+  },
   "sma-ipa": {
    "nama": "Pelatihan TKA SMA IPA",
    "jenjang": "SMA IPA",

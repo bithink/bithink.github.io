@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generator data pelatihan TKA multi-user (lokal).
 
-Silabus disusun dari riset prediksi TKA SMA/SD 18 Des 2026
+Silabus disusun dari riset prediksi TKA SMA/SD 18 Des 2026 dan riset TKA SMP 19 Des 2026
 (~/workspace/research_notes/riset-prediksi-tka-sma-sd-20261218-0725/report.md):
 - SD: BI tekstual-inferensial-evaluasi (teks informasi/fiksi/puisi/bagan);
   Matematika bilangan (pecahan-desimal-persen, KPK/FPB), geometri-pengukuran
@@ -1716,6 +1716,835 @@ SMA_PILIHAN = {
     },
 }
 
+# ------------------------------------------------------------------ SMP Matematika
+# Basis: riset TKA SMP 19 Des 2026 (Perka BSKAP 047/H/AN/2025): kelas 9 resmi,
+# BI + Matematika 30 soal/75 menit (sekunder konsisten); elemen Matematika
+# Bilangan, Aljabar, Geometri-Pengukuran, Data-Peluang; level Knowing/
+# Applying/Reasoning. Kelas 7-8 fondasi berjenjang (inferensi §5.4 riset).
+def smp_mat_gen(grade, key):
+    g = grade - 6  # 1..3 skala kesulitan
+    M = "Matematika"
+
+    def gen(f, level):
+        r, hard = f.rng, level == "lebih-sulit"
+        k = key
+        if k == "campuran":
+            k = r.choice(["bilangan", "aljabar1", "geometri1", "data",
+                          "aljabar2", "geometri2", "peluang_rasio"])
+        nama = r.choice(NAMES)
+        if k == "bilangan":
+            kind = r.choice(["negatif", "pecahan", "persen", "rasio", "fpb_kpk",
+                             "pangkat", "estimasi"] + (["notasi", "akar"] if g == 3 else []))
+            if kind == "negatif":
+                a, b, c = r.randint(3, 9 + 4 * g), r.randint(4, 15), r.randint(2, 9)
+                v = -a + b * c if not hard else (-a - b) * c + a
+                stem = (f"Hasil dari −{a} + {b} × {c} adalah …" if not hard
+                        else f"Hasil dari (−{a} − {b}) × {c} + {a} adalah …")
+                return f.num(stem, v, f"Kerjakan kali dulu, perhatikan tanda negatif: hasilnya {fmt(v)}.",
+                             "Bilangan: operasi bilangan bulat", M, level)
+            if kind == "pecahan":
+                d1, d2 = r.sample([2, 3, 4, 6, 8, 12], 2)
+                n1, n2 = r.randint(1, d1 - 1), r.randint(1, d2 - 1)
+                v = Fraction(n1, d1) + Fraction(n2, d2)
+                if hard:
+                    v = Fraction(n1, d1) * Fraction(d2, n2)
+                    stem = f"Hasil dari {n1}/{d1} × {d2}/{n2} dalam bentuk paling sederhana adalah …"
+                else:
+                    stem = f"Hasil dari {n1}/{d1} + {n2}/{d2} dalam bentuk paling sederhana adalah …"
+                ds = [v + Fraction(1, d1), v + Fraction(1, d2), abs(v - Fraction(1, d1))]
+                return f.q(stem, fmt(v), [fmt(d) for d in ds],
+                           f"Samakan penyebut/sederhanakan: hasilnya {fmt(v)}.",
+                           "Bilangan: operasi pecahan", M, level)
+            if kind == "persen":
+                harga = r.choice([80, 120, 150, 200, 250, 400]) * 1000
+                p = r.choice([10, 15, 20, 25, 30, 40])
+                if hard:
+                    p2 = r.choice([5, 10, 20])
+                    v = harga * (100 - p) // 100 * (100 - p2) // 100
+                    return f.num(f"Sebuah tas seharga {rp(harga)} didiskon {p}%, lalu kasir memberi "
+                                 f"diskon tambahan {p2}% dari harga setelah diskon pertama. "
+                                 f"Harga yang dibayar {nama} adalah …", v,
+                                 f"Setelah diskon {p}%: {rp(harga*(100-p)//100)}; "
+                                 f"diskon lagi {p2}% menjadi {rp(v)} (bukan diskon {p+p2}%).",
+                                 "Bilangan: persen bertingkat", M, level, money=True)
+                v = harga * (100 - p) // 100
+                return f.num(f"Sepatu seharga {rp(harga)} didiskon {p}%. Harga yang dibayar adalah …",
+                             v, f"Bayar = {100-p}% × {rp(harga)} = {rp(v)}.",
+                             "Bilangan: persen dan diskon", M, level, money=True)
+            if kind == "rasio":
+                a, b = r.sample([2, 3, 4, 5, 6, 7, 8], 2)
+                unit = r.randint(3, 12 + 4 * g)
+                total = (a + b) * unit
+                return f.num(f"Perbandingan kelereng {nama} dan temannya adalah {a} : {b}. "
+                             f"Jumlah kelereng mereka {total}. Kelereng {nama} ada … butir.",
+                             a * unit,
+                             f"Satu bagian = {total} : {a+b} = {unit}; bagian {nama} = {a} × {unit} = {a*unit}.",
+                             "Bilangan: rasio dan perbandingan", M, level, unit="butir")
+            if kind == "fpb_kpk":
+                x, y = r.sample([12, 15, 18, 20, 24, 30, 36], 2)
+                if hard:
+                    v = math.lcm(x, y)
+                    return f.num(f"Lampu A berkedip tiap {x} detik dan lampu B tiap {y} detik. "
+                                 f"Keduanya berkedip bersama lagi setelah … detik.", v,
+                                 f"KPK({x},{y}) = {v}.", "Bilangan: KPK terapan", M, level, unit="detik")
+                v = math.gcd(x, y)
+                return f.num(f"{x} permen dan {y} cokelat dibagikan ke beberapa anak sama banyak "
+                             f"tanpa sisa. Anak terbanyak yang dapat menerima adalah … anak.", v,
+                             f"FPB({x},{y}) = {v}.", "Bilangan: FPB terapan", M, level, unit="anak")
+            if kind == "pangkat":
+                a, b = r.randint(2, 5), r.randint(2, 4)
+                v = a ** b
+                if hard:
+                    c = r.randint(2, 3)
+                    v = a ** b * a ** c
+                    return f.num(f"Hasil dari {a}^{b} × {a}^{c} adalah …", v,
+                                 f"{a}^{b} × {a}^{c} = {a}^{b+c} = {fmt(v)}.",
+                                 "Bilangan: sifat pangkat", M, level)
+                return f.num(f"Nilai dari {a}^{b} adalah …", v,
+                             f"{a}^{b} berarti {a} dikalikan sebanyak {b} kali = {fmt(v)}.",
+                             "Bilangan: bilangan berpangkat", M, level)
+            if kind == "notasi":
+                a = r.choice([12, 15, 24, 36, 45, 72])
+                e = r.randint(4, 7)
+                v = a * 10 ** (e - 1)
+                return f.q(f"Bentuk notasi ilmiah dari {fmt(v)} adalah …",
+                           f"{fmt(a/10)} × 10^{e}",
+                           [f"{a} × 10^{e}", f"{fmt(a/10)} × 10^{e-1}", f"{fmt(a/100)} × 10^{e}"],
+                           f"Geser koma sampai satu angka di depan: {fmt(a/10)} × 10^{e}.",
+                           "Bilangan: notasi ilmiah", M, level)
+            if kind == "akar":
+                a = r.randint(6, 20)
+                return f.num(f"Nilai √{a*a} + √{ (a+1)*(a+1) } adalah …", 2 * a + 1,
+                             f"√{a*a} = {a} dan √{(a+1)*(a+1)} = {a+1}; jumlahnya {2*a+1}.",
+                             "Bilangan: bentuk akar", M, level)
+            a = r.randint(18, 48) * 1000
+            n = r.randint(6, 15)
+            return f.num(f"Estimasi terbaik untuk {n} × {rp(a)} adalah …", n * round(a, -4),
+                         f"{rp(a)} ≈ {rp(round(a,-4))}; {n} × {rp(round(a,-4))} = {rp(n*round(a,-4))}.",
+                         "Bilangan: estimasi", M, level, money=True)
+        if k == "aljabar1":
+            kind = r.choice(["substitusi", "sederhanakan", "plsv", "pola", "ptlsv"])
+            if kind == "substitusi":
+                a, b, x = r.randint(2, 6 + 2 * g), r.randint(1, 12), r.randint(2, 9)
+                v = a * x - b if not hard else a * x * x - b * x
+                stem = (f"Jika x = {x}, nilai {a}x − {b} adalah …" if not hard
+                        else f"Jika x = {x}, nilai {a}x² − {b}x adalah …")
+                return f.num(stem, v, f"Substitusikan x = {x}: hasilnya {fmt(v)}.",
+                             "Aljabar: substitusi bentuk aljabar", M, level)
+            if kind == "sederhanakan":
+                a, b, c = r.randint(2, 9), r.randint(1, 9), r.randint(1, 9)
+                return f.q(f"Bentuk paling sederhana dari {a}x + {b} + {c}x − {b} adalah …",
+                           f"{a+c}x", [f"{a+c}x + {2*b}", f"{a*c}x", f"{a+c}"],
+                           f"Gabungkan suku sejenis: {a}x + {c}x = {a+c}x; {b} − {b} = 0.",
+                           "Aljabar: operasi bentuk aljabar", M, level)
+            if kind == "plsv":
+                a, x, b = r.randint(2, 7), r.randint(3, 15), r.randint(1, 20)
+                rhs = a * x + b
+                if hard:
+                    return f.num(f"Umur {nama} {a} tahun lebih tua dari {b} kali umur adiknya. "
+                                 f"Jumlah umur mereka {x + a * x + b} tahun. Umur adik adalah … tahun.",
+                                 x, f"Misal adik = x, {nama} = {a}x + {b}; jumlah {a+1}x + {b} = "
+                                    f"{x + a*x + b} sehingga x = {x}.",
+                                 "Aljabar: PLSV kontekstual", M, level, unit="tahun")
+                return f.num(f"Penyelesaian dari {a}x + {b} = {rhs} adalah x = …", x,
+                             f"{a}x = {rhs-b}; x = {x}.", "Aljabar: persamaan linear satu variabel",
+                             M, level)
+            if kind == "pola":
+                a, d = r.randint(2, 9), r.randint(2, 7)
+                n = r.randint(8, 20) if not hard else r.randint(25, 60)
+                v = a + (n - 1) * d
+                barisan = ", ".join(str(a + i * d) for i in range(4))
+                return f.num(f"Barisan {barisan}, … Suku ke-{n} barisan itu adalah …", v,
+                             f"Beda tetap {d}; suku ke-{n} = {a} + {n-1} × {d} = {v}.",
+                             "Aljabar: pola dan barisan", M, level)
+            a, b = r.randint(2, 6), r.randint(3, 15)
+            return f.q(f"Penyelesaian pertidaksamaan {a}x − {b} > {a*b} adalah …",
+                       f"x > {b + b//a if b % a == 0 else fmt(Fraction(a*b+b, a))}",
+                       [f"x < {b}", f"x > {b}", f"x ≥ {a*b}"],
+                       f"{a}x > {a*b+b}; x > {fmt(Fraction(a*b+b, a))}.",
+                       "Aljabar: pertidaksamaan linear", M, level)
+        if k == "geometri1":
+            kind = r.choice(["sudut", "segitiga", "pythagoras", "sebangun", "kongruen"])
+            if kind == "sudut":
+                a = r.choice([35, 40, 45, 55, 65, 70, 80, 110, 125])
+                return f.num(f"Dua sudut saling berpelurus. Salah satu sudutnya {a}°. "
+                             f"Besar sudut lainnya adalah …°.", 180 - a,
+                             f"Berpelurus jumlahnya 180°; 180 − {a} = {180-a}.",
+                             "Geometri: hubungan antarsudut", M, level, unit="°")
+            if kind == "segitiga":
+                a, b = r.sample([30, 40, 45, 50, 60, 70, 80], 2)
+                return f.num(f"Segitiga memiliki sudut {a}° dan {b}°. Sudut ketiga adalah …°.",
+                             180 - a - b, f"Jumlah sudut segitiga 180°; 180 − {a} − {b} = {180-a-b}.",
+                             "Geometri: sudut segitiga", M, level, unit="°")
+            if kind == "pythagoras":
+                trip = r.choice([(3, 4, 5), (6, 8, 10), (5, 12, 13), (9, 12, 15), (8, 15, 17)])
+                s = r.randint(1, 2 + g)
+                a, b, c = [t * s for t in trip]
+                if hard:
+                    return f.num(f"Tangga sepanjang {c} m bersandar pada dinding. Kaki tangga "
+                                 f"{a} m dari dinding. Tinggi ujung tangga pada dinding adalah … m.",
+                                 b, f"√({c}² − {a}²) = √{c*c-a*a} = {b}.",
+                                 "Geometri: Pythagoras terapan", M, level, unit="m")
+                return f.num(f"Segitiga siku-siku dengan sisi tegak {a} cm dan {b} cm. "
+                             f"Panjang sisi miringnya adalah … cm.", c,
+                             f"√({a}² + {b}²) = √{a*a+b*b} = {c}.",
+                             "Geometri: Teorema Pythagoras", M, level, unit="cm")
+            if kind == "sebangun":
+                skala = r.choice([2, 3, 4, 5])
+                tinggi = r.randint(3, 9)
+                return f.num(f"Foto berukuran {3*skala} cm × {4*skala} cm diperkecil sebangun "
+                             f"dengan lebar menjadi 3 cm. Tinggi foto setelah diperkecil adalah … cm.",
+                             4, f"Perbandingan lebar {3*skala}:3 = {skala}:1; tinggi {4*skala} : {skala} = 4.",
+                             "Geometri: kesebangunan", M, level, unit="cm")
+            a = r.choice([40, 50, 60, 70])
+            return f.q("Dua segitiga kongruen. Pernyataan yang benar adalah …",
+                       "Sisi dan sudut yang bersesuaian sama besar",
+                       ["Hanya luasnya yang sama", "Kelilingnya pasti berbeda",
+                        "Sudutnya sama tetapi sisinya selalu berbeda"],
+                       "Kongruen berarti bentuk dan ukuran sama persis.",
+                       "Geometri: kekongruenan", M, level)
+        if k == "data":
+            kind = r.choice(["mean", "median", "modus", "jangkauan", "tabel", "hilang"])
+            data = sorted(r.randint(4, 10) for _ in range(5))
+            stim = "Nilai kuis lima siswa: " + ", ".join(map(str, data)) + "."
+            if kind == "mean":
+                v = Fraction(sum(data), 5)
+                return f.q("Rata-rata (mean) nilai kelima siswa adalah …", fmt(v),
+                           [fmt(v + 1), fmt(v - 1), fmt(Fraction(data[2]))],
+                           f"Jumlah {sum(data)} : 5 = {fmt(v)}.",
+                           "Data: mean", M, level, stimulus=stim)
+            if kind == "median":
+                return f.num("Median nilai kelima siswa adalah …", data[2],
+                             f"Data terurut {data}; nilai tengahnya {data[2]}.",
+                             "Data: median", M, level, stimulus=stim)
+            if kind == "modus":
+                m = r.randint(5, 9)
+                data = sorted([m, m, m, r.randint(4, 10), r.randint(4, 10)])
+                stim = "Nilai kuis lima siswa: " + ", ".join(map(str, data)) + "."
+                return f.num("Modus nilai kelima siswa adalah …", m,
+                             f"Nilai {m} muncul paling sering.",
+                             "Data: modus", M, level, stimulus=stim)
+            if kind == "jangkauan":
+                return f.num("Jangkauan (range) nilai kelima siswa adalah …", data[-1] - data[0],
+                             f"Terbesar {data[-1]} − terkecil {data[0]} = {data[-1]-data[0]}.",
+                             "Data: jangkauan", M, level, stimulus=stim)
+            if kind == "tabel":
+                hari = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"]
+                vals = [r.randint(10, 45) for _ in hari]
+                stim = "Pengunjung perpustakaan:\n" + "\n".join(
+                    f"{h}: {v} siswa" for h, v in zip(hari, vals))
+                i = vals.index(max(vals))
+                return f.q("Pengunjung perpustakaan terbanyak terjadi pada hari …", hari[i],
+                           [h for h in hari if h != hari[i]][:3],
+                           f"Nilai terbesar {max(vals)} siswa pada hari {hari[i]}.",
+                           "Data: membaca diagram/tabel", M, level, stimulus=stim)
+            target = r.randint(6, 9)
+            empat = [r.randint(4, 10) for _ in range(4)]
+            hilang = target * 5 - sum(empat)
+            if not (0 <= hilang <= 10):
+                raise ValueError("di luar rentang")
+            stim = "Nilai empat siswa: " + ", ".join(map(str, empat)) + "."
+            return f.num(f"Rata-rata lima siswa adalah {target}. Nilai siswa kelima adalah …",
+                         hilang, f"Jumlah lima siswa = {target} × 5 = {target*5}; "
+                                 f"nilai kelima = {target*5} − {sum(empat)} = {hilang}.",
+                         "Data: mean nilai yang hilang", M, level, stimulus=stim)
+        if k == "aljabar2":
+            kind = r.choice(["fungsi", "spldv", "barisan_jumlah", "relasi", "geometri_barisan"])
+            if kind == "fungsi":
+                a, b, x = r.randint(2, 6), r.randint(1, 9), r.randint(2, 10)
+                return f.num(f"Fungsi f(x) = {a}x + {b}. Nilai f({x}) adalah …", a * x + b,
+                             f"f({x}) = {a} × {x} + {b} = {a*x+b}.",
+                             "Aljabar: nilai fungsi", M, level)
+            if kind == "spldv":
+                x, y = r.randint(2, 9), r.randint(2, 9)
+                h1, h2 = (x + y) * 1000, (2 * x + y) * 1000
+                tanya = r.choice(["buku", "pensil", "total"])
+                if tanya == "total":
+                    v, label = (x + y) * 1000, "harga 1 buku dan 1 pensil"
+                elif tanya == "buku":
+                    v, label = x * 1000, "harga 1 buku"
+                else:
+                    v, label = y * 1000, "harga 1 pensil"
+                return f.num(f"Harga 1 buku dan 1 pensil {rp(h1)}. Harga 2 buku dan 1 pensil "
+                             f"{rp(h2)}. {label.capitalize()} adalah …", v,
+                             f"Selisih kedua struk = harga 1 buku = {rp(x*1000)}; "
+                             f"pensil = {rp(y*1000)}.",
+                             "Aljabar: SPLDV kontekstual", M, level, money=True)
+            if kind == "barisan_jumlah":
+                a, d, n = r.randint(2, 8), r.randint(2, 6), r.randint(5, 12)
+                v = n * (2 * a + (n - 1) * d) // 2
+                return f.num(f"Barisan aritmetika suku pertama {a} dan beda {d}. "
+                             f"Jumlah {n} suku pertama adalah …", v,
+                             f"S{n} = {n}/2 × (2×{a} + {n-1}×{d}) = {v}.",
+                             "Aljabar: deret aritmetika", M, level)
+            if kind == "geometri_barisan":
+                a, rasio, n = r.randint(2, 6), r.choice([2, 3]), r.randint(4, 7)
+                v = a * rasio ** (n - 1)
+                barisan = ", ".join(str(a * rasio ** i) for i in range(3))
+                return f.num(f"Barisan {barisan}, … Suku ke-{n} adalah …", v,
+                             f"Rasio tetap {rasio}; suku ke-{n} = {a} × {rasio}^{n-1} = {v}.",
+                             "Aljabar: barisan geometri", M, level)
+            xs = sorted(r.sample(range(1, 10), 4))
+            stim = "Relasi dari A ke B: " + ", ".join(f"({x}, {2*x})" for x in xs) + "."
+            return f.q("Domain relasi tersebut adalah …",
+                       "{" + ", ".join(map(str, xs)) + "}",
+                       ["{" + ", ".join(str(2*x) for x in xs) + "}",
+                        "{" + ", ".join(map(str, xs[:3])) + "}",
+                        "{" + ", ".join(map(str, xs[1:])) + "}"],
+                       "Domain adalah himpunan nilai x (anggota pertama pasangan).",
+                       "Aljabar: relasi dan fungsi", M, level, stimulus=stim)
+        if k == "geometri2":
+            kind = r.choice(["lingkaran", "gabungan", "volume", "jaring", "transformasi"])
+            if kind == "lingkaran":
+                rad = r.choice([7, 14, 21, 10, 20])
+                if hard:
+                    v = Fraction(22, 7) * rad * rad if rad % 7 == 0 else Fraction(314, 100) * rad * rad
+                    return f.q(f"Luas lingkaran berjari-jari {rad} cm adalah … cm²", fmt(v),
+                               [fmt(v * 2), fmt(Fraction(22, 7) * 2 * rad), fmt(v / 2)],
+                               f"Luas = πr² = {fmt(v)} cm².",
+                               "Geometri: luas lingkaran", M, level)
+                v = Fraction(22, 7) * 2 * rad if rad % 7 == 0 else Fraction(314, 100) * 2 * rad
+                return f.q(f"Keliling lingkaran berjari-jari {rad} cm adalah … cm", fmt(v),
+                           [fmt(v * 2), fmt(v / 2), fmt(Fraction(22, 7) * rad * rad)],
+                           f"Keliling = 2πr = {fmt(v)} cm.",
+                           "Geometri: keliling lingkaran", M, level)
+            if kind == "gabungan":
+                p, l, s = r.randint(6, 14), r.randint(4, 9), r.randint(2, 5)
+                v = p * l - s * s
+                return f.num(f"Sebuah taman persegi panjang {p} m × {l} m memiliki kolam persegi "
+                             f"bersisi {s} m di tengahnya. Luas taman di luar kolam adalah … m².", v,
+                             f"Luas taman {p*l} − luas kolam {s*s} = {v}.",
+                             "Geometri: luas gabungan", M, level, unit="m²")
+            if kind == "volume":
+                p, l, t = r.randint(4, 12), r.randint(3, 9), r.randint(3, 10)
+                if hard:
+                    v = Fraction(p * l * t, 3)
+                    return f.q(f"Volume limas beralas persegi panjang {p} cm × {l} cm dan "
+                               f"tinggi {t} cm adalah … cm³", fmt(v),
+                               [fmt(v * 3), fmt(v * 2), fmt(v / 2)],
+                               f"Volume limas = ⅓ × luas alas × tinggi = {fmt(v)}.",
+                               "Geometri: volume limas", M, level)
+                return f.num(f"Volume prisma segitiga dengan alas segitiga {p} cm, tinggi segitiga "
+                             f"{l} cm, dan panjang prisma {t} cm adalah … cm³",
+                             p * l * t // 2 if (p * l) % 2 == 0 else p * l * t,
+                             f"Luas alas segitiga × panjang prisma = {fmt(Fraction(p*l*t,2))} cm³.",
+                             "Geometri: volume prisma", M, level, unit="cm³")
+            if kind == "jaring":
+                bangun, sisi = r.choice([("kubus", 6), ("balok", 6), ("prisma segitiga", 5),
+                                         ("limas segi empat", 5), ("tabung", 3)])
+                return f.num(f"Banyak sisi pada {bangun} adalah …", sisi,
+                             f"{bangun.capitalize()} memiliki {sisi} sisi.",
+                             "Geometri: jaring-jaring bangun ruang", M, level)
+            x, y = r.randint(-6, 6), r.randint(-6, 6)
+            jenis = r.choice(["sumbu-x", "sumbu-y", "translasi"])
+            if jenis == "translasi":
+                a, b = r.randint(1, 5), r.randint(1, 5)
+                return f.q(f"Titik P({x}, {y}) ditranslasikan oleh ({a}, {b}). Bayangannya adalah …",
+                           f"P'({x+a}, {y+b})", [f"P'({x-a}, {y-b})", f"P'({x+b}, {y+a})",
+                                                 f"P'({-x}, {-y})"],
+                           f"Tambahkan vektor translasi: ({x}+{a}, {y}+{b}).",
+                           "Geometri: translasi", M, level)
+            benar = f"P'({x}, {-y})" if jenis == "sumbu-x" else f"P'({-x}, {y})"
+            return f.q(f"Titik P({x}, {y}) dicerminkan terhadap {jenis}. Bayangannya adalah …",
+                       benar, [f"P'({-x}, {-y})", f"P'({y}, {x})",
+                               f"P'({x}, {-y})" if jenis == "sumbu-y" else f"P'({-x}, {y})"],
+                       f"Refleksi terhadap {jenis} mengubah tanda satu koordinat.",
+                       "Geometri: refleksi", M, level)
+        # peluang_rasio
+        kind = r.choice(["peluang", "frekuensi", "skala", "laju", "campuran_rasio"])
+        if kind == "peluang":
+            merah, total = r.randint(2, 8), r.randint(10, 20)
+            if merah >= total:
+                raise ValueError("rentang")
+            v = Fraction(merah, total)
+            return f.q(f"Dalam kantong ada {merah} kelereng merah dari {total} kelereng. "
+                       f"Peluang terambil kelereng merah adalah …", fmt(v),
+                       [fmt(Fraction(total - merah, total)), fmt(Fraction(merah, total - merah)),
+                        fmt(Fraction(1, total))],
+                       f"Peluang = {merah}/{total} = {fmt(v)}.",
+                       "Data dan Peluang: peluang kejadian tunggal", M, level)
+        if kind == "frekuensi":
+            n = r.choice([50, 100, 200])
+            muncul = r.randint(10, n - 10)
+            v = Fraction(muncul, n)
+            return f.q(f"Sebuah koin dilempar {n} kali dan sisi angka muncul {muncul} kali. "
+                       f"Frekuensi relatif munculnya sisi angka adalah …", fmt(v),
+                       [fmt(Fraction(n - muncul, n)), fmt(Fraction(muncul, n - muncul)),
+                        fmt(Fraction(1, 2))],
+                       f"Frekuensi relatif = {muncul}/{n} = {fmt(v)}.",
+                       "Data dan Peluang: frekuensi relatif", M, level)
+        if kind == "skala":
+            cm = r.randint(2, 12)
+            skala = r.choice([100000, 200000, 500000, 1000000])
+            v = cm * skala // 100000
+            return f.num(f"Jarak dua kota pada peta berskala 1 : {fmt(skala)} adalah {cm} cm. "
+                         f"Jarak sebenarnya adalah … km.", v,
+                         f"{cm} × {fmt(skala)} cm = {fmt(cm*skala)} cm = {v} km.",
+                         "Bilangan: skala peta", M, level, unit="km")
+        if kind == "laju":
+            v_kecepatan = r.choice([40, 50, 60, 80])
+            jam = Fraction(r.randint(3, 9), 2)
+            jarak = v_kecepatan * jam
+            return f.q(f"Sebuah bus melaju {v_kecepatan} km/jam selama {fmt(jam)} jam. "
+                       f"Jarak yang ditempuh adalah … km", fmt(jarak),
+                       [fmt(jarak + 20), fmt(jarak - 20), fmt(Fraction(v_kecepatan) / jam)],
+                       f"Jarak = kecepatan × waktu = {v_kecepatan} × {fmt(jam)} = {fmt(jarak)} km.",
+                       "Bilangan: laju perubahan", M, level)
+        a, b = r.sample([2, 3, 4, 5], 2)
+        unit = r.randint(2, 9)
+        return f.num(f"Campuran sirup dan air berbanding {a} : {b}. Jika sirup yang dipakai "
+                     f"{a*unit} gelas, air yang dibutuhkan adalah … gelas.", b * unit,
+                     f"Satu bagian = {unit} gelas; air = {b} × {unit} = {b*unit}.",
+                     "Bilangan: perbandingan senilai", M, level, unit="gelas")
+    return gen
+
+
+# ------------------------------------------------------------------ SMP Bahasa Indonesia
+SMP_ISTILAH = [
+    ("Istilah 'fotosintesis' dalam teks sains berarti …", "proses tumbuhan membuat makanan dengan cahaya matahari",
+     "proses penguapan air laut", "cara hewan mencari makan", "perubahan wujud benda padat",
+     "Fotosintesis adalah proses tumbuhan menghasilkan makanan menggunakan cahaya matahari."),
+    ("Kata 'konservasi' dalam teks lingkungan berarti …", "pelestarian atau perlindungan alam",
+     "pembangunan gedung baru", "penebangan hutan besar-besaran", "perdagangan hasil hutan",
+     "Konservasi berarti usaha pelestarian dan perlindungan sumber daya alam."),
+    ("Istilah 'inflasi' dalam teks ekonomi berarti …", "kenaikan harga barang secara umum",
+     "penurunan jumlah penduduk", "bertambahnya lapangan kerja", "naiknya nilai tukar mata uang",
+     "Inflasi adalah kenaikan harga barang dan jasa secara umum dan terus-menerus."),
+    ("Kata 'evakuasi' berarti …", "pemindahan penduduk dari daerah berbahaya ke tempat aman",
+     "pembangunan tempat pengungsian baru", "pemeriksaan kesehatan warga", "pembagian bantuan makanan",
+     "Evakuasi adalah pemindahan orang dari tempat berbahaya ke tempat yang aman."),
+    ("Istilah 'vaksinasi' dalam teks kesehatan berarti …", "pemberian vaksin untuk membentuk kekebalan tubuh",
+     "pengobatan penyakit dengan operasi", "pemeriksaan darah di laboratorium", "pemberian vitamin setiap hari",
+     "Vaksinasi adalah pemberian vaksin agar tubuh memiliki kekebalan terhadap penyakit."),
+    ("Kata 'digitalisasi' berarti …", "pengubahan proses/layanan menjadi berbasis teknologi digital",
+     "penambahan jumlah komputer di kantor", "penghapusan semua dokumen kertas", "pembuatan akun media sosial",
+     "Digitalisasi adalah peralihan cara kerja menjadi berbasis teknologi digital."),
+    ("Istilah 'habitat' berarti …", "tempat hidup alami makhluk hidup",
+     "makanan utama hewan", "kelompok hewan sejenis", "musim berkembang biak hewan",
+     "Habitat adalah lingkungan tempat makhluk hidup tinggal secara alami."),
+    ("Kata 'toleransi' berarti …", "sikap menghargai perbedaan",
+     "sikap memaksakan pendapat", "kebiasaan mengikuti mayoritas", "keinginan menjadi pemimpin",
+     "Toleransi adalah sikap menghargai perbedaan pendapat, keyakinan, atau kebiasaan."),
+    ("Istilah 'daur ulang' berarti …", "mengolah kembali barang bekas menjadi barang berguna",
+     "membuang sampah ke tempatnya", "membakar sampah plastik", "menimbun sampah di tanah",
+     "Daur ulang adalah mengolah kembali limbah/barang bekas agar dapat digunakan lagi."),
+    ("Kata 'kredibel' untuk sebuah sumber informasi berarti …", "dapat dipercaya kebenarannya",
+     "paling banyak dibaca orang", "ditulis dengan bahasa sulit", "berasal dari media sosial",
+     "Kredibel berarti dapat dipercaya; sumber kredibel informasinya dapat dipertanggungjawabkan."),
+    ("Istilah 'mitigasi' dalam teks kebencanaan berarti …", "upaya mengurangi risiko dan dampak bencana",
+     "bantuan setelah bencana terjadi", "peringatan cuaca dari pemerintah", "pembangunan kembali rumah rusak",
+     "Mitigasi adalah upaya mengurangi risiko/dampak sebelum bencana terjadi."),
+    ("Kata 'apresiasi' berarti …", "penghargaan atau penilaian positif terhadap karya/seseorang",
+     "kritik tajam terhadap karya", "peniruan karya orang lain", "penjualan karya seni",
+     "Apresiasi adalah penghargaan/penilaian positif terhadap sesuatu."),
+]
+SMP_KIAS = [
+    ("Makna ungkapan 'tulang punggung keluarga' adalah …", "orang yang menjadi penopang utama nafkah keluarga",
+     "tulang belakang manusia", "anak tertua dalam keluarga", "kepala keluarga yang galak",
+     "'Tulang punggung' bermakna kias penopang utama."),
+    ("Ungkapan 'memeras keringat' berarti …", "bekerja keras",
+     "mengeluarkan keringat dengan diperas", "berolahraga sampai lelah", "meminta upah lebih",
+     "'Memeras keringat' berarti bekerja dengan sangat keras."),
+    ("Makna 'buah bibir' dalam kalimat 'Kemenangannya menjadi buah bibir' adalah …",
+     "bahan pembicaraan banyak orang", "buah yang dimakan", "bibir yang merah",
+     "ucapan yang manis", "'Buah bibir' berarti bahan pembicaraan."),
+    ("Ungkapan 'turun tangan' berarti …", "ikut bertindak langsung menangani",
+     "tangannya turun ke bawah", "menyerah pada keadaan", "meminta bantuan orang lain",
+     "'Turun tangan' berarti ikut campur bertindak langsung."),
+    ("Makna kias 'api semangat' adalah …", "semangat yang membara/kuat",
+     "api yang menyala besar", "kemarahan yang meledak", "cahaya lampu semangat",
+     "'Api' di sini menggambarkan semangat yang kuat membara."),
+    ("Ungkapan 'mata pencaharian' berarti …", "pekerjaan untuk memenuhi kebutuhan hidup",
+     "mata yang mencari sesuatu", "penglihatan yang tajam", "tempat mencari pekerjaan",
+     "'Mata pencaharian' adalah pekerjaan/sumber nafkah."),
+    ("Makna 'ringan mulut' adalah …", "mudah berkata-kata/ramah menyapa",
+     "mulutnya ringan", "suka berbohong", "pendiam dan pemalu",
+     "'Ringan mulut' berarti mudah berbicara dan ramah."),
+    ("Ungkapan 'gelap mata' berarti …", "hilang kesabaran hingga bertindak nekat",
+     "mata tidak dapat melihat", "mengantuk berat", "tidak tahu arah jalan",
+     "'Gelap mata' berarti hilang akal sehat karena emosi."),
+    ("Makna kias 'jembatan ilmu' adalah …", "penghubung menuju pengetahuan",
+     "jembatan tempat belajar", "buku yang sangat tebal", "guru yang galak",
+     "'Jembatan' menggambarkan penghubung; ilmu adalah pengetahuan."),
+    ("Ungkapan 'besar kepala' berarti …", "sombong",
+     "kepalanya besar", "pandai berpikir", "pemimpin kelompok",
+     "'Besar kepala' berarti sombong atau merasa paling hebat."),
+]
+SMP_PUISI = [
+    ("Senja di Pelabuhan\nPerahu pulang membawa hari,\nombak kecil menepuk dermaga.\nNelayan tersenyum menatap langit,\nlelahnya luruh bersama jingga.",
+     "ketenangan dan syukur nelayan sepulang melaut", "kemarahan nelayan pada ombak besar",
+     "keramaian pasar ikan pagi hari", "ketakutan menghadapi badai"),
+    ("Hujan di Kota\nGedung-gedung basah berkilau,\nlampu jalan berpendar di aspal.\nOrang bergegas menutup payung,\nkota tetap berdenyut tak kenal lelah.",
+     "kesibukan kota yang terus berjalan meski hujan", "keheningan desa saat hujan",
+     "kegembiraan anak bermain hujan", "kesedihan karena banjir besar"),
+    ("Buku Tua\nDi rak berdebu kau menunggu,\nhalamanmu menguning dimakan waktu.\nNamun kata-katamu tetap hidup,\nmenemani siapa pun yang membukamu.",
+     "nilai buku yang tetap hidup meski tua", "keinginan membuang buku lama",
+     "kesulitan membaca buku tebal", "perpustakaan yang sepi pengunjung"),
+    ("Pahlawan Tanpa Nama\nIa bangun sebelum fajar,\nmenyapu jalan yang lengang.\nTak ada tepuk tangan untuknya,\nnamun kota bersih karenanya.",
+     "penghargaan pada pekerja sederhana yang berjasa", "keberanian prajurit di medan perang",
+     "kesibukan petugas di kantor", "kemeriahan perayaan hari pahlawan"),
+]
+
+
+def _pad_teks(teks, target_min, r):
+    """Tambah kalimat rincian sampai panjang teks mencapai target_min kata."""
+    pengisi = [
+        "Kegiatan itu dicatat rapi oleh pengurus agar perkembangannya dapat dipantau dari waktu ke waktu.",
+        "Warga sekitar menyambut baik kegiatan tersebut karena manfaatnya terasa langsung dalam kehidupan sehari-hari.",
+        "Para peserta diajak berdiskusi dan menyampaikan usul agar kegiatan berikutnya berjalan lebih baik.",
+        "Selain memberi manfaat, kegiatan ini juga mempererat hubungan antarpeserta yang berasal dari berbagai latar belakang.",
+        "Pengurus menekankan pentingnya kedisiplinan dan tanggung jawab selama kegiatan berlangsung.",
+        "Beberapa peserta mengaku memperoleh pengetahuan baru yang sebelumnya belum mereka ketahui.",
+        "Kegiatan serupa direncanakan berlanjut pada bulan berikutnya dengan peserta yang lebih banyak.",
+        "Dukungan dari berbagai pihak membuat kegiatan ini dapat berjalan lancar tanpa hambatan berarti.",
+        "Orang tua dan guru turut memantau kegiatan ini agar peserta tetap bersemangat mengikuti setiap pertemuan.",
+        "Setiap pertemuan ditutup dengan refleksi singkat tentang hal yang telah dipelajari dan rencana berikutnya.",
+        "Panitia menyiapkan daftar hadir dan dokumentasi sederhana untuk keperluan laporan kepada pihak terkait.",
+        "Peserta yang berhalangan hadir dapat mengikuti pertemuan pengganti yang dijadwalkan pengurus.",
+        "Suasana kegiatan berlangsung tertib dan menyenangkan sehingga peserta merasa betah berlama-lama.",
+        "Ke depan, pengurus berencana menambah jumlah pendamping agar perhatian kepada peserta lebih merata.",
+    ]
+    r.shuffle(pengisi)
+    i = 0
+    while len(teks.split()) < target_min and i < len(pengisi):
+        teks += " " + pengisi[i]
+        i += 1
+    return teks
+
+
+def smp_bi_gen(grade, key):
+    B = "Bahasa Indonesia"
+    # Panjang stimulus berjenjang: resmi kelas 9 200-250 kata (Perka 047/2025);
+    # kelas 7-8 lebih pendek sebagai fondasi (inferensi persiapan).
+    target = {7: 125, 8: 165, 9: 205}[grade]
+
+    def info_text(f):
+        r = f.rng
+        tema, manfaat = r.choice([
+            ("bank sampah sekolah", "mengurangi sampah plastik dan melatih memilah sampah"),
+            ("perpustakaan keliling", "mendekatkan buku kepada warga yang jauh dari perpustakaan"),
+            ("kebun hidroponik warga", "menyediakan sayuran segar dengan lahan sempit"),
+            ("kelas literasi digital lansia", "membantu lansia menggunakan layanan digital dengan aman"),
+            ("posyandu remaja", "memantau kesehatan dan gizi remaja sejak dini"),
+            ("sanggar tari daerah", "melestarikan tarian tradisional di kalangan anak muda"),
+        ])
+        nama = r.choice(NAMES)
+        hari = r.choice(["Senin", "Rabu", "Jumat", "Sabtu", "Minggu"])
+        j1 = r.randint(18, 70)
+        j2 = j1 + r.randint(5, 35)
+        tempat = r.choice(["balai warga", "aula sekolah", "taman kota", "perpustakaan desa"])
+        teks = (f"Program {tema} diadakan setiap {hari} di {tempat}. Pada bulan pertama, "
+                f"peserta yang tercatat ada {j1} orang. Memasuki bulan kedua, jumlah peserta "
+                f"bertambah menjadi {j2} orang setelah banyak peserta mengajak keluarga dan "
+                f"tetangganya. Menurut {nama}, salah seorang pengurus, program ini bertujuan "
+                f"{manfaat}. Kegiatan dimulai pukul {r.choice(['07.30','08.00','15.30','16.00'])} "
+                f"dan berlangsung sekitar dua jam. Peserta tidak dipungut biaya, tetapi diminta "
+                f"membawa perlengkapan sendiri sesuai kebutuhan kegiatan.")
+        return _pad_teks(teks, target, r), tema, manfaat, hari, j1, j2
+
+    def fiksi_text(f):
+        r = f.rng
+        nama, teman = r.sample(NAMES, 2)
+        sifat, konflik, tindakan, akhir = r.choice([
+            ("pantang menyerah", "gagal terpilih dalam seleksi tim olimpiade sekolah",
+             "berlatih soal setiap sore dan meminta bimbingan guru",
+             "tahun berikutnya ia lolos seleksi dan mewakili sekolahnya"),
+            ("jujur", "menemukan dompet berisi uang di koridor sekolah",
+             "menyerahkan dompet itu kepada guru piket tanpa mengambil isinya",
+             "pemilik dompet berterima kasih dan kejujurannya dipuji di upacara"),
+            ("peduli", "melihat temannya selalu menyendiri dan tampak murung",
+             "mengajak temannya bergabung dalam kelompok belajar dan mendengarkan ceritanya",
+             "temannya kembali ceria dan berani tampil di depan kelas"),
+            ("bertanggung jawab", "tidak sengaja memecahkan pot tanaman di depan kelas",
+             "mengaku kepada guru dan mengganti pot itu dari uang sakunya",
+             "guru menghargai kejujurannya dan teman-teman meneladaninya"),
+        ])
+        teks = (f"{nama} dikenal sebagai siswa yang {sifat}. Suatu hari, ia {konflik}. "
+                f"Peristiwa itu sempat membuatnya kecewa dan ragu pada kemampuannya sendiri. "
+                f"Namun, {nama} tidak larut dalam kekecewaan. Ia {tindakan}. "
+                f"{teman}, sahabatnya, ikut memberi semangat setiap kali {nama} mulai lelah. "
+                f"Usaha yang tekun itu akhirnya berbuah: {akhir}.")
+        return _pad_teks(teks, target, r), nama, sifat, konflik, akhir
+
+    def gen(f, level):
+        r, hard = f.rng, level == "lebih-sulit"
+        k = key
+        if k in ("teks_jamak", "teks_jamak_evaluasi"):
+            if r.random() < 0.55:
+                a, b = r.sample(["taman baca keliling", "kelas musik tradisional",
+                                 "bank sampah warga", "klub robotik sekolah",
+                                 "sanggar lukis anak"], 2)
+                ja, jb = r.randint(20, 90), r.randint(20, 90)
+                if ja == jb:
+                    raise ValueError("seri")
+                teks = (f"Teks 1: Program {a} diikuti {ja} peserta dan diadakan setiap Sabtu pagi "
+                        f"di balai warga. Pengurusnya menekankan kedisiplinan dan kerja sama.\n"
+                        f"Teks 2: Program {b} diikuti {jb} peserta dan diadakan setiap Minggu sore "
+                        f"di aula sekolah. Pengurusnya menekankan kreativitas dan keberanian tampil.")
+                teks = _pad_teks(teks, target, r)
+                kind = r.choice(["lebih_banyak", "persamaan", "perbedaan", "simpulan"])
+                if kind == "lebih_banyak":
+                    lebih = a if ja > jb else b
+                    return f.q("Berdasarkan kedua teks, program yang pesertanya lebih banyak adalah …",
+                               lebih, [x for x in [a, b, "keduanya sama banyak",
+                                                   "tidak dapat ditentukan"] if x != lebih][:3],
+                               f"{a} diikuti {ja} peserta, {b} diikuti {jb} peserta.",
+                               "Inferensial: membandingkan teks jamak", B, level, stimulus=teks)
+                if kind == "persamaan":
+                    return f.q("Persamaan kedua program dalam teks adalah …",
+                               "Sama-sama kegiatan pengembangan diri yang terorganisasi",
+                               ["Diadakan pada hari yang sama", "Jumlah pesertanya sama",
+                                "Bertempat di lokasi yang sama"],
+                               "Keduanya program terorganisasi dengan pengurus dan jadwal tetap, "
+                               "meski hari, tempat, dan jumlah peserta berbeda.",
+                               "Inferensial: persamaan antarteks", B, level, stimulus=teks)
+                if kind == "perbedaan":
+                    return f.q("Perbedaan penekanan kedua program adalah …",
+                               "Program pertama menekankan kedisiplinan, program kedua kreativitas",
+                               ["Program pertama gratis, program kedua berbayar",
+                                "Program pertama untuk anak, program kedua untuk dewasa",
+                                "Program pertama di dalam ruangan, program kedua di luar ruangan"],
+                               "Teks 1 menekankan kedisiplinan dan kerja sama; teks 2 kreativitas "
+                               "dan keberanian tampil.",
+                               "Inferensial: perbedaan antarteks", B, level, stimulus=teks)
+                return f.q("Simpulan yang tepat dari kedua teks adalah …",
+                           "Warga memiliki pilihan kegiatan pengembangan diri yang beragam",
+                           ["Semua warga wajib mengikuti kedua program",
+                            "Program di balai warga selalu lebih baik",
+                            "Kegiatan hari Minggu tidak diminati warga"],
+                           "Kedua teks menunjukkan dua program berbeda yang sama-sama berjalan.",
+                           "Evaluasi: simpulan antarteks", B, level, stimulus=teks)
+            k = "evaluasi" if k == "teks_jamak_evaluasi" else "tekstual_info"
+        if k == "tekstual_info":
+            teks, tema, manfaat, hari, j1, j2 = info_text(f)
+            kind = r.choice(["hari", "jumlah", "tujuan", "ide_pokok", "kenaikan"])
+            if kind == "hari":
+                return f.q(f"Program {tema} diadakan setiap hari …", hari,
+                           [d for d in ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
+                            if d != hari][:3],
+                           f"Teks menyebut program diadakan setiap {hari}.",
+                           "Tekstual: informasi tersurat", B, level, stimulus=teks)
+            if kind == "jumlah":
+                return f.num("Jumlah peserta pada bulan kedua adalah … orang.", j2,
+                             f"Teks menyebut peserta bulan kedua ada {j2} orang.",
+                             "Tekstual: informasi tersurat", B, level, stimulus=teks, unit="orang")
+            if kind == "kenaikan":
+                return f.num("Kenaikan jumlah peserta dari bulan pertama ke bulan kedua adalah … orang.",
+                             j2 - j1, f"{j2} − {j1} = {j2-j1} orang.",
+                             "Inferensial: mengolah informasi teks", B, level, stimulus=teks, unit="orang")
+            if kind == "tujuan":
+                return f.q(f"Tujuan program {tema} menurut teks adalah …",
+                           manfaat[0].upper() + manfaat[1:],
+                           ["Mencari keuntungan dari iuran peserta",
+                            "Mengisi waktu luang pengurus",
+                            "Menggantikan kegiatan belajar di sekolah"],
+                           "Tujuan itu dinyatakan langsung oleh pengurus dalam teks.",
+                           "Tekstual: tujuan program", B, level, stimulus=teks)
+            return f.q("Ide pokok teks tersebut adalah …",
+                       f"Program {tema} yang pesertanya terus bertambah",
+                       ["Cara membuat laporan kegiatan bulanan",
+                        "Sejarah berdirinya balai warga",
+                        "Persaingan antarpeserta program"],
+                       "Seluruh teks membahas program dan pertambahan pesertanya.",
+                       "Inferensial: ide pokok", B, level, stimulus=teks)
+        if k == "inferensial_fiksi":
+            teks, nama, sifat, konflik, akhir = fiksi_text(f)
+            kind = r.choice(["sifat", "amanat", "sebab", "prediksi", "konflik"])
+            sifat_lain = [s for s in ["pantang menyerah", "jujur", "peduli",
+                                      "bertanggung jawab", "mudah menyerah", "sombong"]
+                          if s != sifat][:3]
+            if kind == "sifat":
+                return f.q(f"Sifat {nama} yang paling menonjol dalam cerita adalah …",
+                           sifat, sifat_lain,
+                           f"Tindakan {nama} menghadapi masalah menunjukkan sifat {sifat}.",
+                           "Inferensial: tokoh dan sifat", B, level, stimulus=teks)
+            if kind == "amanat":
+                return f.q("Amanat cerita tersebut adalah …",
+                           f"Kita hendaknya bersikap {sifat} dalam menghadapi masalah",
+                           ["Kita boleh menyerah saat menghadapi kesulitan",
+                            "Keberhasilan datang tanpa usaha",
+                            "Kita tidak memerlukan bantuan sahabat"],
+                           f"Cerita meneladankan sikap {sifat} melalui tokoh {nama}.",
+                           "Inferensial: amanat", B, level, stimulus=teks)
+            if kind == "konflik":
+                return f.q("Konflik yang dialami tokoh utama adalah …",
+                           konflik[0].upper() + konflik[1:],
+                           ["Bertengkar hebat dengan sahabatnya",
+                            "Kehilangan seluruh uang sakunya di pasar",
+                            "Dimarahi guru karena terlambat masuk kelas"],
+                           "Konflik itu dinyatakan pada awal cerita.",
+                           "Tekstual: konflik cerita", B, level, stimulus=teks)
+            if kind == "sebab":
+                return f.q(f"Keberhasilan {nama} pada akhir cerita terutama disebabkan oleh …",
+                           f"Sikap {sifat} dan usaha yang tekun",
+                           ["Keberuntungan semata tanpa usaha",
+                            "Bantuan orang yang tidak dikenal",
+                            "Keputusan guru yang berubah tiba-tiba"],
+                           "Teks menunjukkan usaha tekun tokoh membuahkan hasil.",
+                           "Inferensial: sebab-akibat peristiwa", B, level, stimulus=teks)
+            return f.q("Peristiwa yang paling mungkin terjadi setelah cerita berakhir adalah …",
+                       f"Teman-teman meneladani sikap {sifat} {nama}",
+                       [f"{nama} berhenti berusaha selamanya",
+                        "Sekolah melarang semua kegiatan siswa",
+                        "Sahabatnya menjauhi tanpa alasan"],
+                       "Keteladanan tokoh wajar diikuti teman-temannya.",
+                       "Inferensial: prediksi lanjutan", B, level, stimulus=teks)
+        if k == "kosakata_istilah":
+            if r.random() < 0.55:
+                return pick_bank(f, SMP_ISTILAH, "Tekstual: istilah berbagai bidang", B, level)
+            return pick_bank(f, SMP_KIAS, "Inferensial: makna kias dan ungkapan", B, level)
+        if k == "evaluasi":
+            teks, tema, manfaat, hari, j1, j2 = info_text(f)
+            kind = r.choice(["tidak_sesuai", "relevansi", "simpulan", "keberpihakan"])
+            if kind == "tidak_sesuai":
+                return f.q("Pernyataan yang TIDAK sesuai dengan teks adalah …",
+                           f"Peserta program berkurang menjadi {j1 - 3} orang pada bulan kedua",
+                           [f"Program diadakan setiap {hari}",
+                            f"Peserta bulan pertama ada {j1} orang",
+                            f"Peserta bulan kedua ada {j2} orang"],
+                           f"Teks menyebut peserta justru bertambah dari {j1} menjadi {j2} orang.",
+                           "Evaluasi: kesesuaian informasi", B, level, stimulus=teks)
+            if kind == "relevansi":
+                return f.q("Sikap yang relevan ditiru dari teks untuk kehidupan sehari-hari adalah …",
+                           "Berpartisipasi aktif dan mengajak orang lain dalam kegiatan bermanfaat",
+                           ["Menunggu orang lain memulai kegiatan",
+                            "Menghindari kegiatan bersama warga",
+                            "Hanya mengikuti kegiatan yang berbayar"],
+                           "Teks menunjukkan partisipasi dan ajakan membuat program berkembang.",
+                           "Evaluasi: relevansi keseharian", B, level, stimulus=teks)
+            if kind == "keberpihakan":
+                return f.q("Sikap penulis terhadap program dalam teks adalah …",
+                           "Mendukung, ditandai penyampaian manfaat dan perkembangan program",
+                           ["Menolak, ditandai kritik terhadap pengurus",
+                            "Netral tanpa menyebut manfaat sama sekali",
+                            "Meragukan keberadaan program tersebut"],
+                           "Penulis menyampaikan tujuan, manfaat, dan pertambahan peserta secara positif.",
+                           "Evaluasi: keberpihakan penulis", B, level, stimulus=teks)
+            return f.q("Simpulan yang tepat dari teks adalah …",
+                       f"Program {tema} diminati dan bermanfaat bagi peserta",
+                       [f"Program {tema} akan segera dihentikan",
+                        "Peserta program hanya berasal dari satu keluarga",
+                        "Program tersebut tidak memberi manfaat apa pun"],
+                       f"Peserta bertambah dari {j1} menjadi {j2} orang dan manfaatnya dinyatakan jelas.",
+                       "Evaluasi: simpulan", B, level, stimulus=teks)
+        # puisi_apresiasi
+        if r.random() < 0.6:
+            puisi, isi, d1, d2, d3 = r.choice(SMP_PUISI)
+            kind = r.choice(["isi", "perasaan", "citraan"])
+            if kind == "isi":
+                return f.q("Isi puisi tersebut adalah …", isi, [d1, d2, d3],
+                           "Baris-baris puisi menggambarkan hal tersebut.",
+                           "Evaluasi-apresiasi: isi puisi", B, level, stimulus=puisi)
+            if kind == "perasaan":
+                return f.q("Perasaan yang dominan terasa dalam puisi tersebut adalah …",
+                           "tenang dan menghargai",
+                           ["marah dan memberontak", "takut dan terancam", "kecewa dan putus asa"],
+                           "Pilihan kata puisi menunjukkan suasana tenang dan penghargaan.",
+                           "Evaluasi-apresiasi: respons emosional", B, level, stimulus=puisi)
+            return f.q("Citraan yang paling kuat dalam puisi tersebut adalah …",
+                       "citraan penglihatan (visual)",
+                       ["citraan penciuman", "citraan perabaan", "citraan pengecapan"],
+                       "Puisi didominasi gambaran yang dapat dilihat mata.",
+                       "Inferensial: citraan puisi", B, level, stimulus=puisi)
+        teks, nama, sifat, konflik, akhir = fiksi_text(f)
+        return f.q(f"Perasaan {nama} pada akhir cerita kemungkinan besar adalah …",
+                   "lega dan bangga",
+                   ["marah dan kecewa", "takut dan bingung", "sedih dan menyesal"],
+                   f"Setelah {akhir}, {nama} wajar merasa lega dan bangga.",
+                   "Evaluasi-apresiasi: perasaan tokoh", B, level, stimulus=teks)
+    return gen
+
+
+# ------------------------------------------------------------- kurikulum SMP
+# (kunci generator, mapel, topik, kompetensi, target, materi, contoh, elemen)
+def _smp_weeks(grade):
+    fokus = {7: "Fondasi kelas 7: konsep dasar Fase D, stimulus 125-160 kata, soal satu-dua langkah.",
+             8: "Penguatan kelas 8: stimulus 165-200 kata, teks jamak mulai, soal dua langkah.",
+             9: "Intensif kelas 9 menuju TKA akhir Mar 2027: stimulus 200-250 kata sesuai kerangka resmi, "
+                "latihan berwaktu 2,5 menit/soal, strategi lewati-tandai-kembali."}[grade]
+    mat_topik = {
+        7: ["Bilangan bulat, rasional, dan rasio", "Bentuk aljabar dan PLSV/PtLSV",
+            "Sudut dan bangun datar", "Data sederhana: tabel dan diagram",
+            "Perbandingan senilai dan berbalik nilai", "Keliling dan luas bangun datar",
+            "Rasio, skala, dan laju sederhana", "Penalaran campuran fondasi kelas 7"],
+        8: ["Bilangan rasional, pangkat, dan persen bertingkat", "Pola, barisan, dan relasi-fungsi",
+            "Pythagoras dan sudut garis sejajar", "Statistika: mean, median, modus, jangkauan",
+            "SPLDV dan fungsi linear", "Lingkaran dan bangun ruang sisi datar",
+            "Peluang dasar dan frekuensi relatif", "Penalaran campuran kelas 8"],
+        9: ["Bilangan real: pangkat, akar, notasi ilmiah", "PLSV/PtLSV dan barisan-deret",
+            "Kesebangunan, kekongruenan, dan Pythagoras", "Statistika lanjutan dan perbandingan data",
+            "SPLDV, fungsi, dan pemodelan", "Transformasi dan volume bangun gabungan",
+            "Peluang, frekuensi relatif, dan rasio terpadu", "Simulasi mini TKA: integrasi lintas elemen"],
+    }[grade]
+    bi_topik = {
+        7: ["Teks informasi: info tersurat dan ide pokok", "Teks narasi/fabel: tokoh dan amanat",
+            "Kosakata konteks dan istilah sederhana", "Membandingkan dua teks pendek",
+            "Evaluasi: kesesuaian pernyataan dengan teks", "Puisi dan perasaan tokoh",
+            "Teks jamak dan simpulan sederhana"],
+        8: ["Teks berita/eksplanasi: ide pokok dan rincian", "Teks fiksi: konflik dan sebab peristiwa",
+            "Istilah bidang dan makna kias", "Teks jamak: persamaan dan perbedaan",
+            "Evaluasi kredibilitas dan relevansi", "Puisi: citraan dan apresiasi",
+            "Teks ulasan jamak dan keberpihakan"],
+        9: ["Teks informasi 200-250 kata: tekstual tuntas", "Cerpen realisme: inferensi tokoh dan nilai",
+            "Istilah teknis, konotasi, dan bahasa kias", "Teks jamak: perbandingan antarteks",
+            "Evaluasi: keakuratan, relevansi, keberpihakan", "Puisi dan apresiasi respons emosional",
+            "Simulasi BI: teks jamak dan manajemen waktu"],
+    }[grade]
+    mat_keys = ["bilangan", "aljabar1", "geometri1", "data", "aljabar2",
+                "geometri2", "peluang_rasio", "campuran"]
+    bi_keys = ["tekstual_info", "inferensial_fiksi", "kosakata_istilah", "teks_jamak",
+               "evaluasi", "puisi_apresiasi", "teks_jamak_evaluasi"]
+    mat_elemen = [["Bilangan"], ["Aljabar"], ["Geometri dan Pengukuran"], ["Data dan Peluang"],
+                  ["Aljabar"], ["Geometri dan Pengukuran"], ["Data dan Peluang", "Bilangan"],
+                  ["Bilangan", "Aljabar", "Geometri dan Pengukuran", "Data dan Peluang"]]
+    bi_elemen = [["Tekstual", "Inferensial"], ["Inferensial"], ["Tekstual", "Inferensial"],
+                 ["Inferensial"], ["Evaluasi"], ["Evaluasi", "Inferensial"],
+                 ["Tekstual", "Inferensial", "Evaluasi"]]
+    weeks = {}
+    mi = bi = 0
+    for pekan in range(1, 16):
+        if pekan % 2 == 1:
+            topik = mat_topik[mi]
+            weeks[pekan] = (
+                mat_keys[mi], "Matematika", topik,
+                "Knowing-Applying-Reasoning elemen " + ", ".join(mat_elemen[mi]) +
+                " (kerangka TKA SMP; sebaran per pekan inferensi persiapan)",
+                f"Menguasai {topik.lower()} dalam soal kontekstual berjenjang kelas {grade}.",
+                f"<strong>{topik}</strong>. Kerjakan bertahap: pahami yang diketahui dan ditanya, "
+                f"modelkan ke kalimat matematika, hitung, lalu periksa kewajaran dan satuan.<br>"
+                f"<em>{fokus}</em>",
+                [("Contoh terbimbing pekan ini", "Tulis langkah 1 (model), langkah 2 (hitung), "
+                                                 "langkah 3 (periksa) sebelum memilih jawaban.")],
+                mat_elemen[mi])
+            mi += 1
+        else:
+            topik = bi_topik[bi]
+            weeks[pekan] = (
+                bi_keys[bi], "Bahasa Indonesia", topik,
+                "Kompetensi tekstual, inferensial, evaluasi-apresiasi (kerangka TKA SMP; "
+                "sebaran per pekan inferensi persiapan)",
+                f"Menjawab soal {topik.lower()} dengan bukti dari teks.",
+                f"<strong>{topik}</strong>. Baca teks utuh dulu, tandai informasi penting, lalu jawab "
+                f"berdasarkan bukti teks — bukan pengetahuan luar. Pernyataan 'hampir benar' adalah "
+                f"jebakan khas soal kompleks.<br><em>{fokus}</em>",
+                [("Contoh terbimbing pekan ini", "Temukan kalimat bukti di teks sebelum memilih jawaban.")],
+                bi_elemen[bi])
+            bi += 1
+    return weeks
+
+
+SMP_FOKUS = {
+    7: "Fokus kelas 7: fondasi Fase D menuju TKA kelas 9; stimulus lebih pendek dari format resmi.",
+    8: "Fokus kelas 8: penguatan dan teks jamak; stimulus mendekati format resmi kelas 9.",
+    9: "Fokus kelas 9: intensif menuju TKA SMP akhir Maret 2027 (BI + Matematika 30 soal/75 menit per mata uji).",
+}
+CATATAN_SMP = ("Basis silabus: riset TKA SMP 19 Des 2026 (Permendikdasmen 9/2025; kerangka "
+               "BSKAP 047/H/AN/2025). TKA SMP resmi kelas 9, Bahasa Indonesia + Matematika; "
+               "kelas 7-8 adalah fondasi berjenjang. Urutan topik per pekan dan proporsi "
+               "prediksi/lebih-sulit adalah inferensi persiapan, bukan kisi-kisi resmi; "
+               "proporsi resmi per elemen tidak dipublikasikan.")
+
+
 CATATAN_BASIS = ("Basis silabus: prediksi riset TKA 18 Des 2026 (kerangka BSKAP 045/047/H/AN/2025). "
                  "Urutan topik per pekan, proporsi level prediksi/lebih-sulit, dan cakupan subtopik "
                  "adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen "
@@ -1727,7 +2556,7 @@ def week_dates(pekan):
     return materi, materi + timedelta(days=3)
 
 
-def build_sessions(track_id, week_defs, gen_for_week, factory, old_pools=None):
+def build_sessions(track_id, week_defs, gen_for_week, factory, old_pools=None, catatan=None):
     """week_defs: pekan -> (mapel, kunci, topik, kompetensi, target, materi, contoh[, elemen])"""
     sessions, prev_latihan = [], []
     stats = {"old_reused": 0, "old_adapted": 0}
@@ -1795,7 +2624,7 @@ def build_sessions(track_id, week_defs, gen_for_week, factory, old_pools=None):
             "tanggal": tgl_materi.isoformat(), "jenis": "materi", "mapel": mapel,
             "topik": topik, "kompetensi": kompetensi, "target": target,
             "materi": materi, "contoh": [{"soal": s, "langkah": l} for s, l in contoh],
-            "soal": latihan, "catatan": CATATAN_BASIS + (" Pekan ini jendela async (Nyepi+Lebaran): kerjakan kapan saja pada 9-15 Mar 2027." if pekan == 12 else ""),
+            "soal": latihan, "catatan": (catatan or CATATAN_BASIS) + (" Pekan ini jendela async (Nyepi+Lebaran): kerjakan kapan saja pada 9-15 Mar 2027." if pekan == 12 else ""),
         })
         # uji: 5 prediksi baru + 3 lebih-sulit + 2 pengulangan terjadwal pekan lalu
         # (pekan 1 tanpa pengulangan: 7 prediksi + 3 lebih-sulit)
@@ -1821,7 +2650,7 @@ def build_sessions(track_id, week_defs, gen_for_week, factory, old_pools=None):
             "materi": (f"Uji materi pekan {pekan} ({mapel}): 10 soal — 7 level prediksi "
                        f"(termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan "
                        f"3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan."),
-            "contoh": [], "soal": uji, "catatan": CATATAN_BASIS + (" Pekan ini jendela async (Nyepi+Lebaran): kerjakan kapan saja pada 9-15 Mar 2027." if pekan == 12 else ""),
+            "contoh": [], "soal": uji, "catatan": (catatan or CATATAN_BASIS) + (" Pekan ini jendela async (Nyepi+Lebaran): kerjakan kapan saja pada 9-15 Mar 2027." if pekan == 12 else ""),
         })
         prev_latihan = latihan
     return sessions, stats
@@ -1846,6 +2675,20 @@ def build():
                        "jenjang": f"SD Kelas {grade}", "sessions": sessions}
         report[tid] = {**stats, "pool_awal": pool_sizes,
                        "pool_sisa": {m: len(p) for m, p in pools.items()}}
+    for grade in (7, 8, 9):
+        tid = f"smp{grade}"
+        factory = Factory(seed=3000 + grade)
+        defs = {}
+        for pekan, d in _smp_weeks(grade).items():
+            kunci, mapel, topik, kompetensi, target, materi, contoh, elemen = d
+            defs[pekan] = (mapel, kunci, topik, kompetensi, target,
+                           materi + f"<br><em>{SMP_FOKUS[grade]}</em>", contoh, elemen)
+        def gen_for(pekan, mapel, kunci, grade=grade):
+            return smp_mat_gen(grade, kunci) if mapel == "Matematika" else smp_bi_gen(grade, kunci)
+        sessions, stats = build_sessions(tid, defs, gen_for, factory, catatan=CATATAN_SMP)
+        tracks[tid] = {"nama": f"Pelatihan TKA SMP Kelas {grade}",
+                       "jenjang": f"SMP Kelas {grade}", "sessions": sessions}
+        report[tid] = stats
     for tid, nama, jenjang in [("sma-ipa", "Pelatihan TKA SMA IPA", "SMA IPA"),
                                ("sma-ips", "Pelatihan TKA SMA IPS", "SMA IPS")]:
         factory = Factory(seed=2000 + (1 if tid == "sma-ipa" else 2))
