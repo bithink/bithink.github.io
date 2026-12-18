@@ -676,12 +676,13 @@ Platform: https://bithink.github.io/pelatihan-tka/</textarea></label>
       <td>${hadirSiswa(s.student_id).length} sesi</td>
       <td>${progresSiswa(s.student_id).length}/${total}</td>
       <td>${esc(sesiTerakhir(s.student_id))}</td>
-      <td><button class="alt" data-aktif="${esc(s.student_id)}" data-nilai="${s.aktif?"0":"1"}">
+      <td><button data-edit-siswa="${esc(s.student_id)}">Edit</button>
+        <button class="alt" data-aktif="${esc(s.student_id)}" data-nilai="${s.aktif?"0":"1"}">
         ${s.aktif?"Nonaktifkan":"Aktifkan"}</button>
         <button class="alt" data-reset-pin="${esc(s.student_id)}">Reset PIN</button>
         <button data-analisa="${esc(s.student_id)}">Analisa</button>
         ${s.wa_number?`<button data-kirim-wa="${esc(s.student_id)}">Kirim WhatsApp</button>`:""}</td></tr>`;}).join("")}
-    </table></div><div id="hasil-reset"></div>`
+    </table></div><div id="edit-area"></div><div id="hasil-reset"></div>`
     :`<p class="meta">Belum ada siswa. Buat ID login siswa pertama di formulir di atas.</p>`}
   </div>
 
@@ -815,6 +816,7 @@ Platform: https://bithink.github.io/pelatihan-tka/</textarea></label>
     if(sw)window.open(tautanInfoOrtu(sw),"_blank");
   });
   document.querySelectorAll("[data-reset-pin]").forEach(b=>b.onclick=()=>resetPin(b.dataset.resetPin));
+  document.querySelectorAll("[data-edit-siswa]").forEach(b=>b.onclick=()=>bukaEditSiswa(b.dataset.editSiswa));
   document.querySelectorAll("[data-analisa]").forEach(b=>b.onclick=()=>{
     $("#analisa-siswa").value=b.dataset.analisa;renderAnalisa();
     $("#hasil-analisa").scrollIntoView({behavior:"smooth"});});
@@ -887,7 +889,7 @@ const pinTerakhir={};
 function normalWa(n){let d=String(n||"").replace(/\D/g,"");if(d.startsWith("0"))d="62"+d.slice(1);return d;}
 function tautanWa(siswa,pin){
   const teks=`Halo ${siswa.nama}, ini ID login Pelatihan TKA kamu:
-Jenjang: ${TRACK_NAMA[siswa.track]||siswa.track}
+Jenjang: ${TRACK_NAMA[siswa.track]||siswa.track}${siswa.kelas?"\nKelas: "+siswa.kelas:""}
 ID: ${siswa.student_id}
 PIN: ${pin||"[isi PIN]"}
 Buka https://bithink.github.io/pelatihan-tka/ lalu pilih Masuk Siswa.
@@ -943,6 +945,56 @@ async function buatSiswa(){
     pinTerakhir[studentId]=pin;
   }catch(e){el.innerHTML=`<div class="err">${esc(e.message)}</div>`;}
 }
+function bukaEditSiswa(sid){
+  const s=adminData.students.find(x=>x.student_id===sid);
+  if(!s)return;
+  const kelasAda=(adminData.classes||[]).some(k=>k.nama===s.kelas);
+  $("#edit-area").innerHTML=`<div class="card"><h3>Edit siswa ${esc(s.student_id)}</h3>
+   <label>Nama siswa<input id="edit-nama" value="${esc(s.nama)}"></label>
+   <label>Nomor WhatsApp (siswa/orang tua)<input id="edit-wa" value="${esc(s.wa_number||"")}" placeholder="mis. 081234567890"></label>
+   <label>Kelas<select id="edit-kelas"><option value="" ${!s.kelas?"selected":""}>— belum ada kelas —</option>
+   ${(adminData.classes||[]).map(k=>`<option value="${esc(k.nama)}" ${s.kelas===k.nama?"selected":""}>${esc(k.nama)} (${esc(TRACK_NAMA[k.track]||k.track)})</option>`).join("")}
+   ${s.kelas&&!kelasAda?`<option value="${esc(s.kelas)}" selected>${esc(s.kelas)} (kelas saat ini)</option>`:""}
+   </select></label>
+   <label>Status<select id="edit-aktif">
+    <option value="1" ${s.aktif?"selected":""}>Aktif</option>
+    <option value="0" ${s.aktif?"":"selected"}>Nonaktif</option></select></label>
+   <p class="meta">Pindah kelas hanya mengubah kelas siswa ini; progres, kehadiran, dan
+   jadwal materi yang sudah diambil tidak berubah.</p>
+   <button id="edit-simpan">Simpan perubahan</button>
+   <button class="alt" id="edit-reset-pin">Reset PIN</button>
+   <button class="alt" id="edit-batal">Batal</button>
+   <div id="hasil-edit-reset"></div><p class="meta" id="edit-status"></p></div>`;
+  $("#edit-area").scrollIntoView({behavior:"smooth"});
+  $("#edit-batal").onclick=()=>{$("#edit-area").innerHTML="";};
+  $("#edit-reset-pin").onclick=()=>resetPin(sid,"hasil-edit-reset");
+  $("#edit-simpan").onclick=()=>simpanEditSiswa(sid);
+}
+async function simpanEditSiswa(sid){
+  const s=adminData.students.find(x=>x.student_id===sid);
+  const nama=$("#edit-nama").value.trim(), wa=$("#edit-wa").value.trim();
+  const kelas=$("#edit-kelas").value, aktif=$("#edit-aktif").value==="1";
+  const st=$("#edit-status");
+  if(!nama){st.textContent="Nama siswa tidak boleh kosong ya.";return;}
+  const body={nama,wa_number:wa||null,aktif,kelas:kelas||null};
+  st.textContent="Menyimpan perubahan "+sid+"…";
+  try{
+    try{
+      await api("training_students?student_id=eq."+encodeURIComponent(sid),
+        {method:"PATCH",token:adminToken,prefer:"return=minimal",body});
+    }catch(e){
+      if(kelas!==(s?s.kelas||"":""))
+        throw new Error(e.message+" (kolom kelas belum ada? jalankan SQL terbaru)");
+      delete body.kelas;
+      await api("training_students?student_id=eq."+encodeURIComponent(sid),
+        {method:"PATCH",token:adminToken,prefer:"return=minimal",body});
+    }
+    await muatAdmin();
+    dasborAdmin("Data siswa "+sid+" ("+nama+") tersimpan"+
+      (kelas?"; kelas: "+kelas:"; belum ada kelas")+
+      ". Progres dan jadwal materi yang sudah diambil tidak berubah.");
+  }catch(e){st.textContent="Perubahan belum tersimpan: "+e.message;}
+}
 async function ubahAktif(sid,aktif){
   try{
     await api("training_students?student_id=eq."+encodeURIComponent(sid),
@@ -951,7 +1003,8 @@ async function ubahAktif(sid,aktif){
     dasborAdmin("Siswa "+sid+" sekarang "+(aktif?"aktif":"nonaktif")+".");
   }catch(e){$("#status-admin").textContent=e.message;}
 }
-async function resetPin(sid){
+async function resetPin(sid,targetId){
+  const target=targetId||"hasil-reset";
   const pin=pinAcak();
   try{
     await api("training_students?student_id=eq."+encodeURIComponent(sid),
@@ -959,10 +1012,10 @@ async function resetPin(sid){
        body:{pin_hash:await sha256(pin)}});
     pinTerakhir[sid]=pin;
     const sw=adminData.students.find(x=>x.student_id===sid);
-    $("#hasil-reset").innerHTML=`<div class="ok"><strong>PIN baru ${esc(sid)}: ${pin}</strong>
+    $("#"+target).innerHTML=`<div class="ok"><strong>PIN baru ${esc(sid)}: ${pin}</strong>
       — ditampilkan sekali ini saja. Bagikan ke siswa secara pribadi; PIN lama tidak berlaku lagi.
       ${sw&&sw.wa_number?`<br><a href="${tautanWa(sw,pin)}" target="_blank" rel="noopener"><button>Kirim PIN baru via WhatsApp</button></a>`:""}</div>`;
-    $("#hasil-reset").scrollIntoView({behavior:"smooth"});
+    $("#"+target).scrollIntoView({behavior:"smooth"});
   }catch(e){$("#status-admin").textContent=e.message;}
 }
 function unduhCsv(namaBerkas,kolom,rows){
