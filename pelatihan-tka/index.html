@@ -513,7 +513,7 @@ function dasborAdmin(pesan){
          return `<tr><td>${esc(x.student_id)}</td><td>${esc(x.nama)}${x.aktif?"":" (nonaktif)"}</td>
           <td>${x.wa_number?esc(x.wa_number):"—"}</td><td>${hadirSiswa(x.student_id).length} sesi</td>
           <td>${p.length}/30</td><td>${r}</td><td>${esc(sesiTerakhir(x.student_id))}</td>
-          <td>${x.wa_number?`<button data-kirim-wa="${esc(x.student_id)}">Kirim WhatsApp</button> <button class="alt" data-info-ortu="${esc(x.student_id)}">Info ke Orang Tua</button>`:""}</td></tr>`;
+          <td>${x.wa_number?`<button data-kirim-wa="${esc(x.student_id)}">Kirim ID + PIN</button> <button class="alt" data-info-ortu="${esc(x.student_id)}">Info ke Orang Tua</button>`:""}</td></tr>`;
        }).join("")+`</table></div>`
        :`<p class="meta">Belum ada siswa di jenjang ini.</p>`);
    }).join("")}
