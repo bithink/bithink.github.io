@@ -173,3 +173,32 @@ alter table public.training_feedback
   check (kategori in ('soal-tidak-ada-jawaban','soal-salah','suara-tidak-jelas',
     'paragraf-tidak-ada','request-soal','request-tingkat-kesulitan',
     'request-materi','request-jadwal','tanya-perkembangan','lainnya'));
+
+-- Kelas custom + timeline tersimpan (nama kelas bebas, mis. "Kelas 1 SD6";
+-- jumlah pertemuan custom, bawaan 30 di platform).
+create table if not exists public.training_classes (
+  id uuid primary key default gen_random_uuid(),
+  nama text not null unique check (char_length(nama) between 1 and 120),
+  track text not null check (track in ('sd4','sd5','sd6','sma-ipa','sma-ips')),
+  tanggal_mulai date not null,
+  hari jsonb not null default '[2,5]'::jsonb,
+  jumlah_pertemuan int not null default 30 check (jumlah_pertemuan between 1 and 200),
+  timeline jsonb not null default '[]'::jsonb,
+  created_at timestamptz not null default now()
+);
+alter table public.training_classes enable row level security;
+revoke all on public.training_classes from anon;
+-- Siswa (anon) boleh membaca jadwal kelasnya di dasbor.
+grant select on public.training_classes to anon;
+grant select, insert, update, delete on public.training_classes to authenticated;
+drop policy if exists training_classes_admin on public.training_classes;
+create policy training_classes_admin on public.training_classes
+  for all to authenticated using (true) with check (true);
+drop policy if exists training_classes_anon_select on public.training_classes;
+create policy training_classes_anon_select on public.training_classes
+  for select to anon using (true);
+
+-- Siswa terdaftar di kelas mana (nama kelas, boleh kosong).
+alter table public.training_students
+  add column if not exists kelas text check (char_length(kelas) <= 120);
+grant select (kelas) on public.training_students to anon;

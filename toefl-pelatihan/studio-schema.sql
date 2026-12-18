@@ -161,3 +161,32 @@ create policy toefl_training_feedback_anon_insert on public.toefl_training_feedb
     where s.student_id = toefl_training_feedback.student_id and s.aktif
   ));
 
+
+-- Kelas custom + timeline tersimpan (nama kelas bebas, mis. "Kelas 1 ITP";
+-- jumlah pertemuan custom, bawaan 30 di platform).
+create table if not exists public.toefl_training_classes (
+  id uuid primary key default gen_random_uuid(),
+  nama text not null unique check (char_length(nama) between 1 and 120),
+  program text not null check (program in ('itp','ibt')),
+  tanggal_mulai date not null,
+  hari jsonb not null default '[1,3,5]'::jsonb,
+  jumlah_pertemuan int not null default 30 check (jumlah_pertemuan between 1 and 200),
+  timeline jsonb not null default '[]'::jsonb,
+  created_at timestamptz not null default now()
+);
+alter table public.toefl_training_classes enable row level security;
+revoke all on public.toefl_training_classes from anon;
+-- Siswa (anon) boleh membaca jadwal kelasnya di dasbor.
+grant select on public.toefl_training_classes to anon;
+grant select, insert, update, delete on public.toefl_training_classes to authenticated;
+drop policy if exists toefl_training_classes_admin on public.toefl_training_classes;
+create policy toefl_training_classes_admin on public.toefl_training_classes
+  for all to authenticated using (true) with check (true);
+drop policy if exists toefl_training_classes_anon_select on public.toefl_training_classes;
+create policy toefl_training_classes_anon_select on public.toefl_training_classes
+  for select to anon using (true);
+
+-- Siswa terdaftar di kelas mana (nama kelas, boleh kosong).
+alter table public.toefl_training_students
+  add column if not exists kelas text check (char_length(kelas) <= 120);
+grant select (kelas) on public.toefl_training_students to anon;

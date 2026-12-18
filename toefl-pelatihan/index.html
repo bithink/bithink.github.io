@@ -46,7 +46,7 @@ const PROGRAM_NAMA={itp:"TOEFL ITP",ibt:"TOEFL iBT format 2026"};
 const PROGRAM_PREFIX={itp:"ITP",ibt:"IBT"};
 const PROGRAM_IDS=["itp","ibt"];
 let siswa=null, adminToken=null;
-let adminData={students:[],attendance:[],progress:[],feedback:[]};
+let adminData={students:[],attendance:[],progress:[],feedback:[],classes:[]};
 const pinTerakhir={};
 
 function esc(s){return String(s??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -197,12 +197,15 @@ async function loginSiswa(){
   if(!sid||!pin){st.textContent="Isi ID siswa dan PIN dulu ya.";return;}
   st.textContent="Memeriksa…";
   try{
-    const rows=await api("toefl_training_students?student_id=eq."+encodeURIComponent(sid)+
-      "&select=student_id,nama,program,pin_hash,aktif");
+    let rows;
+    try{rows=await api("toefl_training_students?student_id=eq."+encodeURIComponent(sid)+
+      "&select=student_id,nama,program,pin_hash,aktif,kelas");}
+    catch(e){rows=await api("toefl_training_students?student_id=eq."+encodeURIComponent(sid)+
+      "&select=student_id,nama,program,pin_hash,aktif");}
     const row=rows&&rows[0];
     if(!row||row.pin_hash!==await sha256(pin)){st.textContent="ID atau PIN tidak cocok.";return;}
     if(!row.aktif){st.textContent="Akun ini nonaktif. Hubungi admin ya.";return;}
-    siswa={student_id:row.student_id,nama:row.nama,program:row.program};
+    siswa={student_id:row.student_id,nama:row.nama,program:row.program,kelas:row.kelas||null};
     sessionStorage.setItem("toefl-pelatihan-siswa",JSON.stringify(siswa));
     await dasborSiswa();
   }catch(e){st.textContent=e.message;}
@@ -220,14 +223,31 @@ async function catatHadir(sessionId){
     body:{student_id:siswa.student_id,session_id:sessionId,
       tanggal:new Date().toISOString().slice(0,10),hadir:true}});}catch(e){}
 }
+async function jadwalKelasSiswa(){
+  if(!siswa.kelas)return "";
+  try{
+    const rows=await api("toefl_training_classes?nama=eq."+encodeURIComponent(siswa.kelas)+
+      "&select=nama,program,tanggal_mulai,hari,jumlah_pertemuan,timeline");
+    const k=rows&&rows[0];
+    if(!k||!Array.isArray(k.timeline))return "";
+    const fmt=iso=>new Date(iso+"T00:00:00").toLocaleDateString("id-ID",
+      {weekday:"long",day:"numeric",month:"short",year:"numeric"});
+    return `<div class="card"><h2>Jadwal kelasmu: ${esc(k.nama)}</h2>
+     <p class="meta">${k.jumlah_pertemuan} pertemuan · mulai ${fmt(k.tanggal_mulai)}</p>
+     <div class="scroll"><table><tr><th>Pertemuan</th><th>Tanggal</th><th>Materi</th></tr>`+
+     k.timeline.map(x=>`<tr><td>${x.pertemuan}</td><td>${fmt(x.tanggal)}</td><td>${esc(x.topik)}</td></tr>`).join("")+
+     `</table></div></div>`;
+  }catch(e){return "";}
+}
 async function dasborSiswa(pesan){
   let d={attendance:[],progress:[]},galat="";
   try{d=await dataSiswa();}catch(e){galat=e.message;}
+  const jadwalKelas=await jadwalKelasSiswa();
   const clusters=clustersOf(siswa.program);
   const selesai=new Map(d.progress.map(r=>[r.session_id,r]));
   app.innerHTML=`
   <div class="card"><h2>Halo, ${esc(siswa.nama)}</h2>
-   <p class="meta">${esc(siswa.student_id)} · ${esc(PROGRAM_NAMA[siswa.program]||siswa.program)}</p>
+   <p class="meta">${esc(siswa.student_id)} · ${esc(PROGRAM_NAMA[siswa.program]||siswa.program)}${siswa.kelas?" · Kelas "+esc(siswa.kelas):""}</p>
    <div class="grid">
     <div class="stat"><b>${d.progress.length}</b>aktivitas selesai tercatat</div>
     <div class="stat"><b>${d.attendance.length}</b>kehadiran tercatat (saat aktivitas dibuka)</div>
@@ -241,6 +261,7 @@ async function dasborSiswa(pesan){
    ${grafikSkill(d.progress)}
    <button class="alt" id="keluar-siswa">Keluar</button>
   </div>
+  ${jadwalKelas}
   <div class="card"><h2>Diagnostic & mini-test</h2>
    <p><button data-aktivitas="diagnostic">Diagnostic singkat ${selesai.has("diagnostic-"+siswa.program)?"(skor pertama "+selesai.get("diagnostic-"+siswa.program).skor+")":""}</button>
    <button data-aktivitas="mini-test">Mini-test ${selesai.has("mini-test-"+siswa.program)?"(skor pertama "+selesai.get("mini-test-"+siswa.program).skor+")":""}</button></p>
@@ -421,12 +442,15 @@ async function loginAdmin(){
 }
 async function muatAdmin(){
   const [students,attendance,progress]=await Promise.all([
-    api("toefl_training_students?select=student_id,nama,program,aktif,wa_number,created_at&order=created_at.asc",{token:adminToken}),
+    api("toefl_training_students?select=student_id,nama,program,aktif,wa_number,kelas,created_at&order=created_at.asc",{token:adminToken})
+      .catch(()=>api("toefl_training_students?select=student_id,nama,program,aktif,wa_number,created_at&order=created_at.asc",{token:adminToken})),
     api("toefl_training_attendance?select=student_id,session_id,tanggal,hadir,checked_at&order=checked_at.asc&limit=5000",{token:adminToken}),
     api("toefl_training_progress?select=student_id,session_id,jenis,skor,benar,total,detail,selesai_at&order=selesai_at.asc&limit=5000",{token:adminToken})]);
   let feedback=[];
   try{feedback=await api("toefl_training_feedback?select=id,student_id,pengirim,nama_pengirim,kategori,session_id,soal_ref,pesan,status,created_at&order=created_at.desc&limit=5000",{token:adminToken})||[];}catch(e){feedback=[];}
-  adminData={students:students||[],attendance:attendance||[],progress:progress||[],feedback};
+  let classes=[];
+  try{classes=await api("toefl_training_classes?select=id,nama,program,tanggal_mulai,hari,jumlah_pertemuan,timeline,created_at&order=created_at.asc",{token:adminToken})||[];}catch(e){classes=[];}
+  adminData={students:students||[],attendance:attendance||[],progress:progress||[],feedback,classes};
 }
 function progresSiswa(sid){return adminData.progress.filter(r=>r.student_id===sid);}
 function hadirSiswa(sid){return adminData.attendance.filter(r=>r.student_id===sid);}
@@ -466,23 +490,43 @@ function unduhCsv(namaBerkas,kolom,rows){
 }
 
 const TOPIK_30=["Diagnostic pre-test","Listening: dialog pendek","Listening: percakapan panjang","Structure: kalimat satu klausa","Structure: klausa majemuk","Reading: ide pokok & detail","Listening: negatives & functions","Structure: reduced clauses","Reading: kosakata & referensi","Mini-test 1","Listening: lecture & organisasi","Structure: inverted & agreement","Reading: inferensi & tujuan penulis","Speaking/Writing dasar (iBT) / Structure lanjutan (ITP)","Mini-test 2","Listening: attitude & inference","Structure: parallel & comparison","Reading: ringkasan & tabel","Simulasi penuh 1","Review simulasi & skill terlemah","Listening: idiom & phrasal verbs","Structure: error correction campuran","Reading: teks akademik panjang","Mini-test 3","Simulasi penuh 2","Review & strategi waktu","Latihan skill terlemah pribadi","Mini-test 4","Simulasi penuh 3","Post-test & laporan akhir"];
-function susunTimeline(mulaiISO,hariPilihan){
+function topikUntuk(i,jumlah){
+  // Jumlah != 30: diagnostic tetap pertama, post-test tetap terakhir,
+  // topik tengah TOPIK_30 dipotong/diular sebagai pengulangan terjadwal.
+  if(i===0)return TOPIK_30[0];
+  if(i===jumlah-1)return TOPIK_30[29];
+  const tengah=TOPIK_30.slice(1,29), idx=(i-1)%tengah.length;
+  return tengah[idx]+(i-1>=tengah.length?" (pengulangan terjadwal)":"");
+}
+function susunTimeline(mulaiISO,hariPilihan,jumlah){
+  jumlah=Math.max(1,Math.min(200,+jumlah||30));
   const hasil=[]; let d=new Date(mulaiISO+"T00:00:00");
-  while(hasil.length<30){
+  while(hasil.length<jumlah){
     const hari=d.getDay();
     if(hariPilihan.includes(hari)){
-      hasil.push({pertemuan:hasil.length+1,tanggal:new Date(d),topik:TOPIK_30[hasil.length]});
+      hasil.push({pertemuan:hasil.length+1,tanggal:new Date(d),
+        topik:topikUntuk(hasil.length,jumlah)});
     }
     d.setDate(d.getDate()+1);
   }
   return hasil;
 }
-function teksJadwal(timeline,program){
+function timelineKeJson(timeline){
+  return timeline.map(x=>({pertemuan:x.pertemuan,
+    tanggal:x.tanggal.toISOString().slice(0,10),topik:x.topik}));
+}
+function timelineDariJson(rows){
+  return (rows||[]).map(x=>({pertemuan:x.pertemuan,
+    tanggal:new Date(x.tanggal+"T00:00:00"),topik:x.topik}));
+}
+function teksJadwal(timeline,program,namaKelas){
   const nama=program==="ibt"?"TOEFL iBT":"TOEFL ITP";
+  const kelas=namaKelas?" "+namaKelas:"";
   const fmt=t=>t.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
   const baris=timeline.map(x=>`${x.pertemuan}. ${fmt(x.tanggal)} — ${x.topik}`).join("\n");
-  return {siswa:`Halo, jadwal Pelatihan ${nama} 30 pertemuan (3x/minggu) sudah tersusun.\nMulai ${fmt(timeline[0].tanggal)} sampai ${fmt(timeline[29].tanggal)}.\n\n${baris}\n\nPlatform: https://bithink.github.io/toefl-pelatihan/\nMasuk dengan ID + PIN pribadi kamu. Sampai jumpa di pertemuan pertama!`,
-  ortu:`Assalamu'alaikum Bapak/Ibu, jadwal Pelatihan ${nama} Ananda 30 pertemuan (3x/minggu) sudah tersusun.\nMulai ${fmt(timeline[0].tanggal)} sampai ${fmt(timeline[29].tanggal)}.\n\n${baris}\n\nKehadiran Ananda tercatat otomatis dan info perkembangannya akan kami kirim lewat WhatsApp secara berkala. Terima kasih.`};
+  const akhir=timeline[timeline.length-1];
+  return {siswa:`Halo, jadwal Pelatihan ${nama}${kelas} ${timeline.length} pertemuan sudah tersusun.\nMulai ${fmt(timeline[0].tanggal)} sampai ${fmt(akhir.tanggal)}.\n\n${baris}\n\nPlatform: https://bithink.github.io/toefl-pelatihan/\nMasuk dengan ID + PIN pribadi kamu. Sampai jumpa di pertemuan pertama!`,
+  ortu:`Assalamu'alaikum Bapak/Ibu, jadwal Pelatihan ${nama}${kelas} Ananda ${timeline.length} pertemuan sudah tersusun.\nMulai ${fmt(timeline[0].tanggal)} sampai ${fmt(akhir.tanggal)}.\n\n${baris}\n\nKehadiran Ananda tercatat otomatis dan info perkembangannya akan kami kirim lewat WhatsApp secara berkala. Terima kasih.`};
 }
 function dasborAdmin(pesan){
   const aktif=adminData.students.filter(s=>s.aktif).length;
@@ -508,9 +552,10 @@ function dasborAdmin(pesan){
      const prog=adminData.progress.filter(r=>ids.has(r.student_id));
      const fb=adminData.feedback.filter(f=>ids.has(f.student_id)&&f.status==="baru").length;
      return `<h3>${esc(PROGRAM_NAMA[pid])} — ${list.length} siswa (${list.filter(x=>x.aktif).length} aktif) · aktivitas selesai ${prog.length} · masukan baru ${fb}</h3>`+
-     (list.length?`<div class="scroll"><table><tr><th>ID</th><th>Nama</th><th>Nomor WhatsApp</th><th>Hadir</th><th>Aktivitas selesai</th><th>Skill terlemah</th><th>Aktivitas terakhir</th><th></th></tr>`+
+     (list.length?`<div class="scroll"><table><tr><th>ID</th><th>Nama</th><th>Kelas</th><th>Nomor WhatsApp</th><th>Hadir</th><th>Aktivitas selesai</th><th>Skill terlemah</th><th>Aktivitas terakhir</th><th></th></tr>`+
        list.map(x=>{const lemah=agregatSkill(progresSiswa(x.student_id))[0];
          return `<tr><td>${esc(x.student_id)}</td><td>${esc(x.nama)}${x.aktif?"":" (nonaktif)"}</td>
+          <td>${x.kelas?esc(x.kelas):"—"}</td>
           <td>${x.wa_number?esc(x.wa_number):"—"}</td><td>${hadirSiswa(x.student_id).length}</td>
           <td>${progresSiswa(x.student_id).length}</td>
           <td>${lemah?esc(lemah.cluster)+" ("+lemah.persen+"%)":"—"}</td>
@@ -537,15 +582,33 @@ function dasborAdmin(pesan){
     </select></td></tr>`).join("")+`</table></div>`}
   </div>
 
-  <div class="card"><h2>Jadwal 30 pertemuan (3x/minggu)</h2>
-   <p class="meta">Isi tanggal mulai dan pilih 3 hari pertemuan tiap pekan, timeline 30 pertemuan
-   tersusun otomatis (diagnostic, skill cluster, mini-test, simulasi penuh, post-test).</p>
+  <div class="card"><h2>Kelas & jadwal pertemuan</h2>
+   <p class="meta">Beri nama kelas (bisa custom, mis. Kelas 1 ITP), isi tanggal mulai, pilih 3 hari
+   pertemuan tiap pekan, dan tentukan jumlah pertemuan (bawaan 30). Timeline tersusun otomatis
+   (diagnostic, skill cluster, mini-test, simulasi penuh, post-test; jumlah selain 30 memotong/
+   mengulang topik tengah) lalu bisa disimpan dan dimuat lagi.</p>
+   <label>Nama kelas<input id="jadwal-kelas" placeholder="mis. Kelas 1 ITP"></label>
+   <label>Jumlah pertemuan<input type="number" id="jadwal-jumlah" value="30" min="1" max="200"></label>
    <p>${["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu"].map((h,i)=>
      `<label style="display:inline-block;margin-right:12px"><input type="checkbox" data-hari="${(i+1)%7}" ${[1,3,5].includes((i+1)%7)?"checked":""}> ${h}</label>`).join("")}</p>
    <label>Tanggal mulai<input type="date" id="jadwal-mulai"></label>
    <label>Program<select id="jadwal-program"><option value="itp">TOEFL ITP</option>
    <option value="ibt">TOEFL iBT</option></select></label>
    <button id="jadwal-susun">Susun timeline</button>
+   <button class="alt" id="jadwal-simpan">Simpan kelas / timeline</button>
+   <p class="meta" id="jadwal-simpan-status"></p>
+   <h3>Kelas tersimpan</h3>
+   ${(adminData.classes||[]).length?`<div class="scroll"><table>
+    <tr><th>Nama kelas</th><th>Program</th><th>Mulai</th><th>Pertemuan</th><th>Siswa</th><th></th></tr>
+    ${adminData.classes.map(k=>`<tr><td><strong>${esc(k.nama)}</strong></td>
+     <td>${esc(PROGRAM_NAMA[k.program]||k.program)}</td><td>${esc(k.tanggal_mulai)}</td>
+     <td>${k.jumlah_pertemuan}</td>
+     <td>${adminData.students.filter(x=>x.kelas===k.nama).length}</td>
+     <td><button data-muat-kelas="${esc(k.nama)}">Muat</button>
+     <button class="alt" data-hapus-kelas="${esc(k.nama)}">Hapus</button></td></tr>`).join("")}
+    </table></div>`
+    :`<p class="meta">Belum ada kelas tersimpan. Susun timeline lalu klik Simpan kelas / timeline
+    (perlu tabel toefl_training_classes dari studio-schema.sql).</p>`}
    <div id="jadwal-hasil"></div>
   </div>
 
@@ -554,6 +617,9 @@ function dasborAdmin(pesan){
    <label>Nomor WhatsApp (siswa/orang tua)<input id="wa-baru" placeholder="mis. 081234567890"></label>
    <label>Program<select id="program-baru">${PROGRAM_IDS.map(id=>
      `<option value="${id}">${esc(PROGRAM_NAMA[id])}</option>`).join("")}</select></label>
+   <label>Kelas<select id="kelas-baru"><option value="">— belum ada kelas —</option>
+   ${(adminData.classes||[]).map(k=>`<option value="${esc(k.nama)}">${esc(k.nama)} (${esc(PROGRAM_NAMA[k.program]||k.program)})</option>`).join("")}
+   </select></label>
    <button id="buat-siswa">Buat ID + PIN awal</button>
    <div id="hasil-buat"></div>
    <p class="meta">ID dibuat urut per program (mis. ITP-001, IBT-001) dan PIN awal 6 digit acak.
@@ -561,8 +627,9 @@ function dasborAdmin(pesan){
   </div>
   <div class="card"><h2>Daftar siswa</h2>
    ${adminData.students.length?`<div class="scroll"><table>
-    <tr><th>ID</th><th>Nama</th><th>WhatsApp</th><th>Program</th><th>Status</th><th>Aksi</th></tr>
+    <tr><th>ID</th><th>Nama</th><th>Kelas</th><th>WhatsApp</th><th>Program</th><th>Status</th><th>Aksi</th></tr>
     ${adminData.students.map(s=>`<tr><td>${esc(s.student_id)}</td><td>${esc(s.nama)}</td>
+      <td>${s.kelas?esc(s.kelas):"—"}</td>
       <td>${s.wa_number?esc(s.wa_number):"—"}</td><td>${esc(PROGRAM_NAMA[s.program]||s.program)}</td>
       <td>${s.aktif?"Aktif":"Nonaktif"}</td>
       <td><button class="alt" data-aktif="${esc(s.student_id)}" data-nilai="${s.aktif?"0":"1"}">
@@ -577,22 +644,17 @@ function dasborAdmin(pesan){
   }catch(e){$("#status-admin").textContent=e.message;}};
   $("#keluar-admin").onclick=()=>{sessionStorage.removeItem("toefl-pelatihan-admin");layarAwal();};
   $("#csv-siswa").onclick=()=>unduhCsv("siswa-toefl.csv",
-    ["student_id","nama","program","wa_number","aktif","hadir","aktivitas_selesai"],
-    adminData.students.map(s=>[s.student_id,s.nama,s.program,s.wa_number||"",s.aktif,
+    ["student_id","nama","program","kelas","wa_number","aktif","hadir","aktivitas_selesai"],
+    adminData.students.map(s=>[s.student_id,s.nama,s.program,s.kelas||"",s.wa_number||"",s.aktif,
       hadirSiswa(s.student_id).length,progresSiswa(s.student_id).length]));
   $("#csv-progres").onclick=()=>unduhCsv("progres-toefl.csv",
     ["student_id","session_id","jenis","skor","benar","total","selesai_at"],
     adminData.progress.map(r=>[r.student_id,r.session_id,r.jenis,r.skor,r.benar,r.total,r.selesai_at]));
 
-  const susunBtn=$("#jadwal-susun");
-  if(susunBtn)susunBtn.onclick=()=>{
-    const mulai=$("#jadwal-mulai").value, program=$("#jadwal-program").value;
-    const el=$("#jadwal-hasil");
-    if(!mulai){el.innerHTML=`<div class="err">Isi tanggal mulai dulu ya.</div>`;return;}
-    const hariPilihan=[...document.querySelectorAll("[data-hari]:checked")].map(x=>+x.dataset.hari);
-    if(hariPilihan.length!==3){el.innerHTML=`<div class="err">Pilih tepat 3 hari pertemuan ya (sekarang ${hariPilihan.length} hari terpilih).</div>`;return;}
-    const timeline=susunTimeline(mulai,hariPilihan), teks=teksJadwal(timeline,program);
+  const renderTimeline=(timeline,program,namaKelas)=>{
+    const teks=teksJadwal(timeline,program,namaKelas);
     const fmt=t=>t.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"short",year:"numeric"});
+    const el=$("#jadwal-hasil");
     el.innerHTML=`<div class="scroll"><table><tr><th>Pertemuan</th><th>Tanggal</th><th>Materi</th></tr>`+
       timeline.map(x=>`<tr><td>${x.pertemuan}</td><td>${fmt(x.tanggal)}</td><td>${esc(x.topik)}</td></tr>`).join("")+
       `</table></div>
@@ -609,6 +671,59 @@ function dasborAdmin(pesan){
       }catch(e){$("#jadwal-status").textContent="Salin otomatis gagal, salin manual ya.";}
     });
   };
+  const bacaFormJadwal=()=>{
+    const mulai=$("#jadwal-mulai").value, program=$("#jadwal-program").value;
+    const namaKelas=$("#jadwal-kelas").value.trim();
+    const jumlah=Math.max(1,Math.min(200,+$("#jadwal-jumlah").value||30));
+    const hariPilihan=[...document.querySelectorAll("[data-hari]:checked")].map(x=>+x.dataset.hari);
+    return {mulai,program,namaKelas,jumlah,hariPilihan};
+  };
+  const susunBtn=$("#jadwal-susun");
+  if(susunBtn)susunBtn.onclick=()=>{
+    const f=bacaFormJadwal(), el=$("#jadwal-hasil");
+    if(!f.mulai){el.innerHTML=`<div class="err">Isi tanggal mulai dulu ya.</div>`;return;}
+    if(f.hariPilihan.length!==3){el.innerHTML=`<div class="err">Pilih tepat 3 hari pertemuan ya (sekarang ${f.hariPilihan.length} hari terpilih).</div>`;return;}
+    renderTimeline(susunTimeline(f.mulai,f.hariPilihan,f.jumlah),f.program,f.namaKelas);
+  };
+  const simpanBtn=$("#jadwal-simpan");
+  if(simpanBtn)simpanBtn.onclick=async()=>{
+    const f=bacaFormJadwal(), st=$("#jadwal-simpan-status");
+    if(!f.namaKelas){st.textContent="Isi nama kelas dulu ya, mis. Kelas 1 ITP.";return;}
+    if(!f.mulai){st.textContent="Isi tanggal mulai dulu ya.";return;}
+    if(f.hariPilihan.length!==3){st.textContent="Pilih tepat 3 hari pertemuan ya.";return;}
+    const timeline=susunTimeline(f.mulai,f.hariPilihan,f.jumlah);
+    st.textContent="Menyimpan kelas "+f.namaKelas+"…";
+    try{
+      await api("toefl_training_classes?on_conflict=nama",{method:"POST",token:adminToken,
+        prefer:"resolution=merge-duplicates,return=minimal",
+        body:{nama:f.namaKelas,program:f.program,tanggal_mulai:f.mulai,
+          hari:f.hariPilihan,jumlah_pertemuan:f.jumlah,timeline:timelineKeJson(timeline)}});
+      await muatAdmin();
+      dasborAdmin("Kelas "+f.namaKelas+" tersimpan ("+f.jumlah+" pertemuan). "+
+        "Siswa baru bisa didaftarkan ke kelas ini di formulir Buat ID login siswa.");
+    }catch(e){st.textContent="Kelas belum tersimpan: "+e.message+
+      " (pastikan SQL tabel toefl_training_classes sudah dijalankan).";}
+  };
+  document.querySelectorAll("[data-muat-kelas]").forEach(b=>b.onclick=()=>{
+    const k=(adminData.classes||[]).find(x=>x.nama===b.dataset.muatKelas);
+    if(!k)return;
+    $("#jadwal-kelas").value=k.nama;
+    $("#jadwal-jumlah").value=k.jumlah_pertemuan;
+    $("#jadwal-mulai").value=k.tanggal_mulai;
+    $("#jadwal-program").value=k.program;
+    document.querySelectorAll("[data-hari]").forEach(c=>{
+      c.checked=Array.isArray(k.hari)&&k.hari.includes(+c.dataset.hari);});
+    renderTimeline(timelineDariJson(k.timeline),k.program,k.nama);
+    $("#jadwal-hasil").scrollIntoView({behavior:"smooth"});
+  });
+  document.querySelectorAll("[data-hapus-kelas]").forEach(b=>b.onclick=async()=>{
+    if(!confirm("Hapus kelas "+b.dataset.hapusKelas+"? Siswa yang terdaftar di kelas ini tidak ikut terhapus."))return;
+    try{
+      await api("toefl_training_classes?nama=eq."+encodeURIComponent(b.dataset.hapusKelas),
+        {method:"DELETE",token:adminToken,prefer:"return=minimal"});
+      await muatAdmin();dasborAdmin("Kelas "+b.dataset.hapusKelas+" dihapus.");
+    }catch(e){$("#jadwal-simpan-status").textContent="Hapus kelas gagal: "+e.message;}
+  });
   $("#buat-siswa").onclick=buatSiswa;
   document.querySelectorAll("[data-kirim-wa]").forEach(b=>b.onclick=()=>{
     const sw=adminData.students.find(x=>x.student_id===b.dataset.kirimWa);
@@ -638,6 +753,7 @@ function dasborAdmin(pesan){
 async function buatSiswa(){
   const nama=$("#nama-baru").value.trim(), program=$("#program-baru").value;
   const wa=$("#wa-baru").value.trim(), el=$("#hasil-buat");
+  const kelas=$("#kelas-baru")?$("#kelas-baru").value:"";
   if(!nama){el.innerHTML=`<div class="err">Isi nama siswa dulu ya.</div>`;return;}
   const nomor=adminData.students.filter(s=>s.program===program)
     .map(s=>{const m=String(s.student_id).match(/-(\d+)$/);return m?+m[1]:0;})
@@ -646,14 +762,22 @@ async function buatSiswa(){
   const pin=pinAcak();
   el.innerHTML=`<p class="meta">Membuat akun ${esc(studentId)}…</p>`;
   try{
-    await api("toefl_training_students",{method:"POST",token:adminToken,
-      prefer:"return=minimal",
-      body:{student_id:studentId,nama,program,pin_hash:await sha256(pin),aktif:true,wa_number:wa||null}});
+    const bodySiswa={student_id:studentId,nama,program,pin_hash:await sha256(pin),
+      aktif:true,wa_number:wa||null,kelas:kelas||null};
+    try{
+      await api("toefl_training_students",{method:"POST",token:adminToken,
+        prefer:"return=minimal",body:bodySiswa});
+    }catch(e){
+      if(kelas)throw new Error(e.message+" (kolom kelas belum ada? jalankan SQL terbaru)");
+      delete bodySiswa.kelas;
+      await api("toefl_training_students",{method:"POST",token:adminToken,
+        prefer:"return=minimal",body:bodySiswa});
+    }
     pinTerakhir[studentId]=pin;
     await muatAdmin();dasborAdmin();
     $("#hasil-buat").innerHTML=`<div class="ok"><strong>Akun dibuat. Tampilkan sekali ini saja:</strong><br>
       ID siswa: <strong>${esc(studentId)}</strong> · Nama: ${esc(nama)} ·
-      Program: ${esc(PROGRAM_NAMA[program])} · PIN awal: <strong>${pin}</strong><br>
+      Program: ${esc(PROGRAM_NAMA[program])}${kelas?" · Kelas: <strong>"+esc(kelas)+"</strong>":""} · PIN awal: <strong>${pin}</strong><br>
       Catat sekarang dan bagikan ke siswa secara pribadi. PIN tidak disimpan sebagai teks
       dan tidak dapat ditampilkan lagi; bila hilang, gunakan tombol Reset PIN.
       ${wa?`<br><a href="${tautanWa({nama,program,student_id:studentId,wa_number:wa},pin)}" target="_blank" rel="noopener"><button>Kirim ID + PIN via WhatsApp</button></a>`:""}</div>`;
