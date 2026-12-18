@@ -136,6 +136,55 @@ function distribusi(rows){
   ", median "+tengah+".</p><table><tr><th>Set</th><th>Frekuensi pengerjaan</th></tr>"+
   Object.entries(perSet).sort((a,b)=>b[1]-a[1]).map(([k,n])=>"<tr><td>"+k+"</td><td>"+n+"</td></tr>").join("")+"</table>";
 }
+
+function analisisUtbk(rows){
+ if(!rows.length)return "";
+ // rerata per subtes dari subtest_scores (nilai angka atau [benar,total])
+ const agg={};
+ rows.forEach(r=>{const o=r.subtest_scores||{};
+  Object.entries(o).forEach(([k,v])=>{agg[k]=agg[k]||[];
+   const p=pctVal(v); if(p!=null)agg[k].push(p);
+   else if(typeof v==="number")agg[k].push(v);});});
+ const sub=Object.entries(agg).map(([k,vs])=>[k,vs.reduce((a,b)=>a+b,0)/vs.length,vs.length])
+  .sort((a,b)=>a[1]-b[1]);
+ let h="<h3>Analisis UTBK-SNBT</h3>";
+ if(sub.length){
+  h+="<p><strong>Rerata per subtes</strong> (terlemah di atas) — termasuk Literasi Ilmu Pengetahuan saintek/soshum bila tercatat terpisah.</p>"+
+  "<table><tr><th>Subtes</th><th>Rerata</th><th>Record</th><th style='width:40%'>Grafik</th></tr>"+
+  sub.map(([k,m,n])=>"<tr><td>"+k+"</td><td>"+m.toFixed(1)+"</td><td>"+n+"</td><td><div class='bar'><i style='width:"+
+   Math.min(100,Math.max(0,m>100?m/8:m))+"%'></i></div></td></tr>").join("")+"</table>";
+  h+="<p class='meta'>Fokus perbaikan kelas: subtes <strong>"+sub[0][0]+"</strong> rerata terendah ("+sub[0][1].toFixed(1)+").</p>";
+ }
+ // topik terlemah agregat
+ const topik={};
+ rows.forEach(r=>{const o=r.topic_stats||r.category_stats||{};
+  Object.entries(o).forEach(([k,v])=>{const p=pctVal(v);if(p==null)return;
+   topik[k]=topik[k]||[];topik[k].push(p);});});
+ const tt=Object.entries(topik).map(([k,vs])=>[k,vs.reduce((a,b)=>a+b,0)/vs.length,vs.length])
+  .sort((a,b)=>a[1]-b[1]).slice(0,10);
+ if(tt.length)h+="<p><strong>Topik terlemah agregat</strong> (10 terbawah).</p>"+
+  "<table><tr><th>Topik</th><th>Rerata ketepatan</th><th>Record</th></tr>"+
+  tt.map(([k,m,n])=>"<tr><td>"+k+"</td><td>"+m.toFixed(0)+"%</td><td>"+n+"</td></tr>").join("")+"</table>";
+ // pita skor estimasi 200-800
+ const band=[[200,400],[400,500],[500,600],[600,700],[700,801]];
+ const bc=band.map(([a,b])=>rows.filter(r=>+r.total_score>=a&&+r.total_score<b).length);
+ h+="<p><strong>Distribusi pita skor estimasi</strong> (bukan skor resmi).</p>"+
+  "<table><tr><th>Pita</th><th>Record</th></tr>"+
+  band.map(([a,b],i)=>"<tr><td>"+a+"–"+(b-1)+"</td><td>"+bc[i]+"</td></tr>").join("")+"</table>";
+ // mode dan durasi
+ const mode={};rows.forEach(r=>{const k=r.mode||"full";mode[k]=(mode[k]||0)+1;});
+ const dur=rows.map(r=>r.duration_seconds).filter(x=>x>0);
+ h+="<p class='meta'>Mode: "+Object.entries(mode).map(([k,n])=>k+" "+n+" record").join(", ")+
+  (dur.length?". Rerata durasi "+Math.round(dur.reduce((a,b)=>a+b,0)/dur.length/60)+" menit.":".")+"</p>";
+ // peringkat peserta rerata
+ const by={};rows.forEach(r=>{const n=r.participant_name||"(tanpa nama)";by[n]=by[n]||[];by[n].push(r);});
+ const rank=Object.entries(by).map(([n,rs])=>[n,parseFloat(rerata(rs))||0,rs.length])
+  .sort((a,b)=>b[1]-a[1]).slice(0,10);
+ h+="<p><strong>Peringkat peserta</strong> (rerata skor, 10 teratas).</p>"+
+  "<table><tr><th>Peserta</th><th>Rerata</th><th>Pengerjaan</th></tr>"+
+  rank.map(([n,m,c])=>"<tr><td>"+n+"</td><td>"+m.toFixed(1)+"</td><td>"+c+"</td></tr>").join("")+"</table>";
+ return h;
+}
 function csv(id){
  const rows=data[id]||[];if(!rows.length)return;
  const cols=["created_at","participant_name","set_name","mode","grade","stream","test_type","total_score","correct_count","wrong_count","blank_count"];
@@ -157,7 +206,7 @@ function render(){
  }
  const s=SIMS.find(x=>x.id===aktif),rows=data[aktif]||[];
  $("#app").innerHTML=`<div class="card"><h2>Analisis ${s.nama}</h2>
- <p class="meta">Halaman analisis ${s.tema}.</p>${kartu(rows,s.nama)}${distribusi(rows)}${rekap(rows)}
+ <p class="meta">Halaman analisis ${s.tema}.</p>${kartu(rows,s.nama)}${s.id==="utbk"?analisisUtbk(rows):""}${distribusi(rows)}${rekap(rows)}
  <h3>Riwayat pengerjaan dan review</h3>${tabel(rows)}
  <button onclick="csv('${s.id}')">Ekspor CSV</button>
  <button class="alt" onclick="window.print()">Cetak laporan</button></div>`;
