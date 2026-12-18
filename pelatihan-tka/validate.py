@@ -47,6 +47,10 @@ def main():
             pekan = idx // 2 + 1
             jenis = "materi" if idx % 2 == 0 else "uji"
             tgl = START + timedelta(days=7 * (pekan - 1) + (0 if jenis == "materi" else 3))
+            GESER = {"2026-12-25": "2026-12-28", "2027-01-01": "2027-01-04",
+                     "2027-01-05": "2027-01-06", "2027-02-05": "2027-02-04",
+                     "2027-03-26": "2027-03-24"}
+            tgl = date.fromisoformat(GESER.get(tgl.isoformat(), tgl.isoformat()))
             label = f"{tid} sesi#{idx + 1} ({s.get('id')})"
             if s.get("id") in session_ids:
                 errors.append(f"{label}: id sesi duplikat")
@@ -58,9 +62,8 @@ def main():
                 errors.append(f"{label}: tanggal harus {tgl.isoformat()}, "
                               f"ditemukan {s.get('tanggal')}")
             weekday = date.fromisoformat(s["tanggal"]).weekday()  # Senin=0
-            if weekday != (1 if jenis == "materi" else 4):
-                errors.append(f"{label}: {s['tanggal']} bukan hari "
-                              f"{'Selasa' if jenis == 'materi' else 'Jumat'}")
+            if weekday >= 5:
+                errors.append(f"{label}: {s['tanggal']} jatuh akhir pekan")
             for field in ("mapel", "topik", "kompetensi", "target", "materi"):
                 if not str(s.get(field, "")).strip():
                     errors.append(f"{label}: field {field} kosong")

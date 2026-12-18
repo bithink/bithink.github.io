@@ -1737,6 +1737,14 @@ def build_sessions(track_id, week_defs, gen_for_week, factory, old_pools=None):
         elemen = d[7] if len(d) > 7 else []
         gen = gen_for_week(pekan, mapel, kunci)
         tgl_materi, tgl_uji = week_dates(pekan)
+        # Keputusan Ant 18 Des 2026: sesi jatuh libur nasional digeser ke hari
+        # kerja terdekat; pekan 12 (Nyepi+Lebaran) jendela async, tanggal tetap.
+        GESER = {"2026-12-25": "2026-12-28", "2027-01-01": "2027-01-04",
+                 "2027-01-05": "2027-01-06", "2027-02-05": "2027-02-04",
+                 "2027-03-26": "2027-03-24"}
+        from datetime import date as _date
+        tgl_materi = _date.fromisoformat(GESER.get(tgl_materi.isoformat(), tgl_materi.isoformat()))
+        tgl_uji = _date.fromisoformat(GESER.get(tgl_uji.isoformat(), tgl_uji.isoformat()))
 
         def draw(n_pred, n_hard, last_week_of_mapel=False):
             """Ambil soal baru: utamakan bank lama (SD) lalu generator."""
@@ -1787,7 +1795,7 @@ def build_sessions(track_id, week_defs, gen_for_week, factory, old_pools=None):
             "tanggal": tgl_materi.isoformat(), "jenis": "materi", "mapel": mapel,
             "topik": topik, "kompetensi": kompetensi, "target": target,
             "materi": materi, "contoh": [{"soal": s, "langkah": l} for s, l in contoh],
-            "soal": latihan, "catatan": CATATAN_BASIS,
+            "soal": latihan, "catatan": CATATAN_BASIS + (" Pekan ini jendela async (Nyepi+Lebaran): kerjakan kapan saja pada 9-15 Mar 2027." if pekan == 12 else ""),
         })
         # uji: 5 prediksi baru + 3 lebih-sulit + 2 pengulangan terjadwal pekan lalu
         # (pekan 1 tanpa pengulangan: 7 prediksi + 3 lebih-sulit)
@@ -1813,7 +1821,7 @@ def build_sessions(track_id, week_defs, gen_for_week, factory, old_pools=None):
             "materi": (f"Uji materi pekan {pekan} ({mapel}): 10 soal — 7 level prediksi "
                        f"(termasuk 2 pengulangan terjadwal pekan sebelumnya bila ada) dan "
                        f"3 level lebih-sulit. Kerjakan mandiri berwaktu, lalu periksa pembahasan."),
-            "contoh": [], "soal": uji, "catatan": CATATAN_BASIS,
+            "contoh": [], "soal": uji, "catatan": CATATAN_BASIS + (" Pekan ini jendela async (Nyepi+Lebaran): kerjakan kapan saja pada 9-15 Mar 2027." if pekan == 12 else ""),
         })
         prev_latihan = latihan
     return sessions, stats

@@ -128,7 +128,7 @@ window.PELATIHAN = {
     {
      "id": "sd4-w01-uji",
      "pekan": 1,
-     "tanggal": "2026-12-25",
+     "tanggal": "2026-12-28",
      "jenis": "uji",
      "mapel": "Matematika",
      "topik": "Uji materi: Bilangan: operasi hitung, nilai tempat, pola",
@@ -433,7 +433,7 @@ window.PELATIHAN = {
     {
      "id": "sd4-w02-uji",
      "pekan": 2,
-     "tanggal": "2027-01-01",
+     "tanggal": "2027-01-04",
      "jenis": "uji",
      "mapel": "Bahasa Indonesia",
      "topik": "Uji materi: Teks informasi: informasi tersurat dan ide pokok",
@@ -628,7 +628,7 @@ window.PELATIHAN = {
     {
      "id": "sd4-w03-materi",
      "pekan": 3,
-     "tanggal": "2027-01-05",
+     "tanggal": "2027-01-06",
      "jenis": "materi",
      "mapel": "Matematika",
      "topik": "Pecahan, desimal, dan persen",
@@ -1966,7 +1966,7 @@ window.PELATIHAN = {
     {
      "id": "sd4-w07-uji",
      "pekan": 7,
-     "tanggal": "2027-02-05",
+     "tanggal": "2027-02-04",
      "jenis": "uji",
      "mapel": "Matematika",
      "topik": "Uji materi: Keliling dan luas bangun datar",
@@ -3490,7 +3490,7 @@ window.PELATIHAN = {
        "id": "sd4-w12-latihan-5"
       }
      ],
-     "catatan": "Basis silabus: prediksi riset TKA 18 Des 2026 (kerangka BSKAP 045/047/H/AN/2025). Urutan topik per pekan, proporsi level prediksi/lebih-sulit, dan cakupan subtopik adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+     "catatan": "Basis silabus: prediksi riset TKA 18 Des 2026 (kerangka BSKAP 045/047/H/AN/2025). Urutan topik per pekan, proporsi level prediksi/lebih-sulit, dan cakupan subtopik adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan. Pekan ini jendela async (Nyepi+Lebaran): kerjakan kapan saja pada 9-15 Mar 2027."
     },
     {
      "id": "sd4-w12-uji",
@@ -3685,7 +3685,7 @@ window.PELATIHAN = {
        "id": "sd4-w12-uji-10"
       }
      ],
-     "catatan": "Basis silabus: prediksi riset TKA 18 Des 2026 (kerangka BSKAP 045/047/H/AN/2025). Urutan topik per pekan, proporsi level prediksi/lebih-sulit, dan cakupan subtopik adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+     "catatan": "Basis silabus: prediksi riset TKA 18 Des 2026 (kerangka BSKAP 045/047/H/AN/2025). Urutan topik per pekan, proporsi level prediksi/lebih-sulit, dan cakupan subtopik adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan. Pekan ini jendela async (Nyepi+Lebaran): kerjakan kapan saja pada 9-15 Mar 2027."
     },
     {
      "id": "sd4-w13-materi",
@@ -4105,7 +4105,7 @@ window.PELATIHAN = {
     {
      "id": "sd4-w14-uji",
      "pekan": 14,
-     "tanggal": "2027-03-26",
+     "tanggal": "2027-03-24",
      "jenis": "uji",
      "mapel": "Bahasa Indonesia",
      "topik": "Uji materi: Membandingkan dua teks dan simpulan",
@@ -4725,7 +4725,7 @@ window.PELATIHAN = {
     {
      "id": "sd5-w01-uji",
      "pekan": 1,
-     "tanggal": "2026-12-25",
+     "tanggal": "2026-12-28",
      "jenis": "uji",
      "mapel": "Matematika",
      "topik": "Uji materi: Bilangan: operasi hitung, nilai tempat, pola",
@@ -5030,7 +5030,7 @@ window.PELATIHAN = {
     {
      "id": "sd5-w02-uji",
      "pekan": 2,
-     "tanggal": "2027-01-01",
+     "tanggal": "2027-01-04",
      "jenis": "uji",
      "mapel": "Bahasa Indonesia",
      "topik": "Uji materi: Teks informasi: informasi tersurat dan ide pokok",
@@ -5225,7 +5225,7 @@ window.PELATIHAN = {
     {
      "id": "sd5-w03-materi",
      "pekan": 3,
-     "tanggal": "2027-01-05",
+     "tanggal": "2027-01-06",
      "jenis": "materi",
      "mapel": "Matematika",
      "topik": "Pecahan, desimal, dan persen",
@@ -6563,7 +6563,7 @@ window.PELATIHAN = {
     {
      "id": "sd5-w07-uji",
      "pekan": 7,
-     "tanggal": "2027-02-05",
+     "tanggal": "2027-02-04",
      "jenis": "uji",
      "mapel": "Matematika",
      "topik": "Uji materi: Keliling dan luas bangun datar",
@@ -8087,7 +8087,7 @@ window.PELATIHAN = {
        "id": "sd5-w12-latihan-5"
       }
      ],
-     "catatan": "Basis silabus: prediksi riset TKA 18 Des 2026 (kerangka BSKAP 045/047/H/AN/2025). Urutan topik per pekan, proporsi level prediksi/lebih-sulit, dan cakupan subtopik adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+     "catatan": "Basis silabus: prediksi riset TKA 18 Des 2026 (kerangka BSKAP 045/047/H/AN/2025). Urutan topik per pekan, proporsi level prediksi/lebih-sulit, dan cakupan subtopik adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan. Pekan ini jendela async (Nyepi+Lebaran): kerjakan kapan saja pada 9-15 Mar 2027."
     },
     {
      "id": "sd5-w12-uji",
@@ -8282,7 +8282,7 @@ window.PELATIHAN = {
        "id": "sd5-w12-uji-10"
       }
      ],
-     "catatan": "Basis silabus: prediksi riset TKA 18 Des 2026 (kerangka BSKAP 045/047/H/AN/2025). Urutan topik per pekan, proporsi level prediksi/lebih-sulit, dan cakupan subtopik adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+     "catatan": "Basis silabus: prediksi riset TKA 18 Des 2026 (kerangka BSKAP 045/047/H/AN/2025). Urutan topik per pekan, proporsi level prediksi/lebih-sulit, dan cakupan subtopik adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan. Pekan ini jendela async (Nyepi+Lebaran): kerjakan kapan saja pada 9-15 Mar 2027."
     },
     {
      "id": "sd5-w13-materi",
@@ -8702,7 +8702,7 @@ window.PELATIHAN = {
     {
      "id": "sd5-w14-uji",
      "pekan": 14,
-     "tanggal": "2027-03-26",
+     "tanggal": "2027-03-24",
      "jenis": "uji",
      "mapel": "Bahasa Indonesia",
      "topik": "Uji materi: Membandingkan dua teks dan simpulan",
@@ -9322,7 +9322,7 @@ window.PELATIHAN = {
     {
      "id": "sd6-w01-uji",
      "pekan": 1,
-     "tanggal": "2026-12-25",
+     "tanggal": "2026-12-28",
      "jenis": "uji",
      "mapel": "Matematika",
      "topik": "Uji materi: Bilangan: operasi hitung, nilai tempat, pola",
@@ -9627,7 +9627,7 @@ window.PELATIHAN = {
     {
      "id": "sd6-w02-uji",
      "pekan": 2,
-     "tanggal": "2027-01-01",
+     "tanggal": "2027-01-04",
      "jenis": "uji",
      "mapel": "Bahasa Indonesia",
      "topik": "Uji materi: Teks informasi: informasi tersurat dan ide pokok",
@@ -9822,7 +9822,7 @@ window.PELATIHAN = {
     {
      "id": "sd6-w03-materi",
      "pekan": 3,
-     "tanggal": "2027-01-05",
+     "tanggal": "2027-01-06",
      "jenis": "materi",
      "mapel": "Matematika",
      "topik": "Pecahan, desimal, dan persen",
@@ -11160,7 +11160,7 @@ window.PELATIHAN = {
     {
      "id": "sd6-w07-uji",
      "pekan": 7,
-     "tanggal": "2027-02-05",
+     "tanggal": "2027-02-04",
      "jenis": "uji",
      "mapel": "Matematika",
      "topik": "Uji materi: Keliling dan luas bangun datar",
@@ -12684,7 +12684,7 @@ window.PELATIHAN = {
        "id": "sd6-w12-latihan-5"
       }
      ],
-     "catatan": "Basis silabus: prediksi riset TKA 18 Des 2026 (kerangka BSKAP 045/047/H/AN/2025). Urutan topik per pekan, proporsi level prediksi/lebih-sulit, dan cakupan subtopik adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+     "catatan": "Basis silabus: prediksi riset TKA 18 Des 2026 (kerangka BSKAP 045/047/H/AN/2025). Urutan topik per pekan, proporsi level prediksi/lebih-sulit, dan cakupan subtopik adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan. Pekan ini jendela async (Nyepi+Lebaran): kerjakan kapan saja pada 9-15 Mar 2027."
     },
     {
      "id": "sd6-w12-uji",
@@ -12879,7 +12879,7 @@ window.PELATIHAN = {
        "id": "sd6-w12-uji-10"
       }
      ],
-     "catatan": "Basis silabus: prediksi riset TKA 18 Des 2026 (kerangka BSKAP 045/047/H/AN/2025). Urutan topik per pekan, proporsi level prediksi/lebih-sulit, dan cakupan subtopik adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+     "catatan": "Basis silabus: prediksi riset TKA 18 Des 2026 (kerangka BSKAP 045/047/H/AN/2025). Urutan topik per pekan, proporsi level prediksi/lebih-sulit, dan cakupan subtopik adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan. Pekan ini jendela async (Nyepi+Lebaran): kerjakan kapan saja pada 9-15 Mar 2027."
     },
     {
      "id": "sd6-w13-materi",
@@ -13299,7 +13299,7 @@ window.PELATIHAN = {
     {
      "id": "sd6-w14-uji",
      "pekan": 14,
-     "tanggal": "2027-03-26",
+     "tanggal": "2027-03-24",
      "jenis": "uji",
      "mapel": "Bahasa Indonesia",
      "topik": "Uji materi: Membandingkan dua teks dan simpulan",
@@ -13915,7 +13915,7 @@ window.PELATIHAN = {
     {
      "id": "sma-ipa-w01-uji",
      "pekan": 1,
-     "tanggal": "2026-12-25",
+     "tanggal": "2026-12-28",
      "jenis": "uji",
      "mapel": "Bahasa Indonesia",
      "topik": "Uji materi: Teks informasi jamak dan bagan",
@@ -14220,7 +14220,7 @@ window.PELATIHAN = {
     {
      "id": "sma-ipa-w02-uji",
      "pekan": 2,
-     "tanggal": "2027-01-01",
+     "tanggal": "2027-01-04",
      "jenis": "uji",
      "mapel": "Matematika",
      "topik": "Uji materi: Aljabar kontekstual: SPL dan program linear",
@@ -14415,7 +14415,7 @@ window.PELATIHAN = {
     {
      "id": "sma-ipa-w03-materi",
      "pekan": 3,
-     "tanggal": "2027-01-05",
+     "tanggal": "2027-01-06",
      "jenis": "materi",
      "mapel": "Fisika",
      "topik": "Fisika: kinematika dan dinamika",
@@ -15745,7 +15745,7 @@ window.PELATIHAN = {
     {
      "id": "sma-ipa-w07-uji",
      "pekan": 7,
-     "tanggal": "2027-02-05",
+     "tanggal": "2027-02-04",
      "jenis": "uji",
      "mapel": "Kimia",
      "topik": "Uji materi: Kimia: stoikiometri, larutan, asam-basa",
@@ -17265,7 +17265,7 @@ window.PELATIHAN = {
        "id": "sma-ipa-w12-latihan-5"
       }
      ],
-     "catatan": "Basis silabus: prediksi riset TKA 18 Des 2026 (kerangka BSKAP 045/047/H/AN/2025). Urutan topik per pekan, proporsi level prediksi/lebih-sulit, dan cakupan subtopik adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+     "catatan": "Basis silabus: prediksi riset TKA 18 Des 2026 (kerangka BSKAP 045/047/H/AN/2025). Urutan topik per pekan, proporsi level prediksi/lebih-sulit, dan cakupan subtopik adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan. Pekan ini jendela async (Nyepi+Lebaran): kerjakan kapan saja pada 9-15 Mar 2027."
     },
     {
      "id": "sma-ipa-w12-uji",
@@ -17460,7 +17460,7 @@ window.PELATIHAN = {
        "id": "sma-ipa-w12-uji-10"
       }
      ],
-     "catatan": "Basis silabus: prediksi riset TKA 18 Des 2026 (kerangka BSKAP 045/047/H/AN/2025). Urutan topik per pekan, proporsi level prediksi/lebih-sulit, dan cakupan subtopik adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+     "catatan": "Basis silabus: prediksi riset TKA 18 Des 2026 (kerangka BSKAP 045/047/H/AN/2025). Urutan topik per pekan, proporsi level prediksi/lebih-sulit, dan cakupan subtopik adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan. Pekan ini jendela async (Nyepi+Lebaran): kerjakan kapan saja pada 9-15 Mar 2027."
     },
     {
      "id": "sma-ipa-w13-materi",
@@ -17880,7 +17880,7 @@ window.PELATIHAN = {
     {
      "id": "sma-ipa-w14-uji",
      "pekan": 14,
-     "tanggal": "2027-03-26",
+     "tanggal": "2027-03-24",
      "jenis": "uji",
      "mapel": "Matematika",
      "topik": "Uji materi: Geometri, transformasi, trigonometri, bilangan",
@@ -18496,7 +18496,7 @@ window.PELATIHAN = {
     {
      "id": "sma-ips-w01-uji",
      "pekan": 1,
-     "tanggal": "2026-12-25",
+     "tanggal": "2026-12-28",
      "jenis": "uji",
      "mapel": "Bahasa Indonesia",
      "topik": "Uji materi: Teks informasi jamak dan bagan",
@@ -18801,7 +18801,7 @@ window.PELATIHAN = {
     {
      "id": "sma-ips-w02-uji",
      "pekan": 2,
-     "tanggal": "2027-01-01",
+     "tanggal": "2027-01-04",
      "jenis": "uji",
      "mapel": "Matematika",
      "topik": "Uji materi: Aljabar kontekstual: SPL dan program linear",
@@ -18996,7 +18996,7 @@ window.PELATIHAN = {
     {
      "id": "sma-ips-w03-materi",
      "pekan": 3,
-     "tanggal": "2027-01-05",
+     "tanggal": "2027-01-06",
      "jenis": "materi",
      "mapel": "Ekonomi",
      "topik": "Ekonomi: pasar, inflasi, kebijakan, akuntansi dasar",
@@ -20326,7 +20326,7 @@ window.PELATIHAN = {
     {
      "id": "sma-ips-w07-uji",
      "pekan": 7,
-     "tanggal": "2027-02-05",
+     "tanggal": "2027-02-04",
      "jenis": "uji",
      "mapel": "Geografi",
      "topik": "Uji materi: Geografi: peta/SIG, lingkungan, mitigasi bencana",
@@ -21846,7 +21846,7 @@ window.PELATIHAN = {
        "id": "sma-ips-w12-latihan-5"
       }
      ],
-     "catatan": "Basis silabus: prediksi riset TKA 18 Des 2026 (kerangka BSKAP 045/047/H/AN/2025). Urutan topik per pekan, proporsi level prediksi/lebih-sulit, dan cakupan subtopik adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+     "catatan": "Basis silabus: prediksi riset TKA 18 Des 2026 (kerangka BSKAP 045/047/H/AN/2025). Urutan topik per pekan, proporsi level prediksi/lebih-sulit, dan cakupan subtopik adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan. Pekan ini jendela async (Nyepi+Lebaran): kerjakan kapan saja pada 9-15 Mar 2027."
     },
     {
      "id": "sma-ips-w12-uji",
@@ -22041,7 +22041,7 @@ window.PELATIHAN = {
        "id": "sma-ips-w12-uji-10"
       }
      ],
-     "catatan": "Basis silabus: prediksi riset TKA 18 Des 2026 (kerangka BSKAP 045/047/H/AN/2025). Urutan topik per pekan, proporsi level prediksi/lebih-sulit, dan cakupan subtopik adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan."
+     "catatan": "Basis silabus: prediksi riset TKA 18 Des 2026 (kerangka BSKAP 045/047/H/AN/2025). Urutan topik per pekan, proporsi level prediksi/lebih-sulit, dan cakupan subtopik adalah inferensi persiapan, bukan kisi-kisi resmi; proporsi resmi per elemen tidak dipublikasikan. Pekan ini jendela async (Nyepi+Lebaran): kerjakan kapan saja pada 9-15 Mar 2027."
     },
     {
      "id": "sma-ips-w13-materi",
@@ -22461,7 +22461,7 @@ window.PELATIHAN = {
     {
      "id": "sma-ips-w14-uji",
      "pekan": 14,
-     "tanggal": "2027-03-26",
+     "tanggal": "2027-03-24",
      "jenis": "uji",
      "mapel": "Matematika",
      "topik": "Uji materi: Geometri, transformasi, trigonometri, bilangan",
