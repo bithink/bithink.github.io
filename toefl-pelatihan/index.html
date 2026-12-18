@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Pelatihan TOEFL — ITP dan iBT</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:1020px;margin:0 auto;padding:24px 18px 64px;line-height:1.6;color:#1c2430;background:#fbfcfe}
+h1{font-size:1.55rem;line-height:1.3}h2{font-size:1.25rem}h3{font-size:1.08rem}
+.card{background:#fff;border:1px solid #dbe3ee;border-radius:14px;padding:20px;margin:16px 0}
+button{background:#2563eb;color:#fff;border:0;border-radius:10px;padding:9px 16px;font-size:1rem;cursor:pointer;margin:4px 4px 4px 0}
+button.alt{background:#e2e8f0;color:#1c2430}button:disabled{opacity:.5}
+input,select,textarea{font-size:1rem;padding:9px;border:1px solid #b6c2d4;border-radius:9px;width:100%;box-sizing:border-box;margin:6px 0 12px;background:inherit;color:inherit}
+label{display:block}
+table{border-collapse:collapse;width:100%;font-size:.94rem}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top}
+.meta{color:#475569;font-size:.93rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.stat{background:#eff6ff;border-radius:12px;padding:14px}.stat b{font-size:1.5rem;display:block}
+.bar{background:#e2e8f0;border-radius:6px;height:12px;min-width:120px}.bar i{display:block;height:12px;border-radius:6px;background:#2563eb}
+.opt{display:block;width:100%;text-align:left;background:#f1f5f9;color:#1c2430;margin:8px 0;border:2px solid transparent}
+.opt.sel{border-color:#2563eb;background:#eff6ff}.opt.benar{border-color:#16a34a;background:#f0fdf4}.opt.salah{border-color:#dc2626;background:#fef2f2}
+.badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.82rem;background:#e2e8f0;color:#1c2430;margin-right:6px}
+.badge.selesai{background:#dcfce7}.badge.uji{background:#fef3c7}
+.gbar{cursor:pointer}.gbar:hover{opacity:.75}.glabel{font-size:12px;fill:currentColor}
+.detail-grafik{border:1px solid #93c5fd;border-radius:12px;padding:14px;margin:12px 0;display:none}
+.err{border:1px solid #fca5a5;background:#fef2f2;border-radius:12px;padding:14px;margin:12px 0}
+.ok{border:1px solid #86efac;background:#f0fdf4;border-radius:12px;padding:14px;margin:12px 0}
+.scroll{overflow-x:auto}.stimulus{white-space:pre-wrap;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px}
+@media(prefers-color-scheme:dark){body{background:#0f172a;color:#e2e8f0}.card{background:#16213a;border-color:#334155}
+.stat{background:#1e3a5f}.meta{color:#94a3b8}.opt{background:#1e293b;color:#e2e8f0}.stimulus{background:#1e293b;border-color:#334155}
+.opt.sel{background:#1e3a5f}.opt.benar{background:#14532d}.opt.salah{background:#7f1d1d}
+.err{background:#450a0a}.ok{background:#052e16}th,td{border-color:#334155}button.alt{background:#334155;color:#e2e8f0}}
+@media print{button{display:none}}
+</style></head><body>
+<h1>Studio Pelatihan TOEFL — ITP dan iBT</h1>
+<p class="meta">Pelatihan TOEFL multi-user ala kursus skill bertahap: diagnostic singkat,
+materi dan latihan per skill cluster dengan pembahasan langsung, mini-test, lalu simulasi
+penuh 7 set. Semua soal latihan orisinal; skor di sini skor latihan, bukan skor TOEFL resmi.
+Skor pertama per aktivitas yang tercatat; pengerjaan ulang tidak menimpa progres.</p>
+<div id="app"><p class="meta">Memuat…</p></div>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), app=$("#app");
+const CFG=window.TOEFL_PELATIHAN_CONFIG||{};
+const D=window.TOEFL_PELATIHAN||null;
+const PROGRAM_NAMA={itp:"TOEFL ITP",ibt:"TOEFL iBT format 2026"};
+const PROGRAM_PREFIX={itp:"ITP",ibt:"IBT"};
+const PROGRAM_IDS=["itp","ibt"];
+let siswa=null, adminToken=null;
+let adminData={students:[],attendance:[],progress:[],feedback:[]};
+const pinTerakhir={};
+
+function esc(s){return String(s??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function tglSingkat(s){if(!s)return "—";const d=new Date(s);
+  return isNaN(d)?esc(s):d.toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"});}
+function clustersOf(program){return D?(D.clusters||[]).filter(c=>(c.program||[]).includes(program)):[];}
+function clusterById(id){return D?(D.clusters||[]).find(c=>c.id===id):null;}
+function dataKosongHtml(){return `<div class="err"><strong>Data materi (data.js) belum tersedia.</strong>
+  Platform tetap bisa dibuka, tetapi materi skill dan latihan belum dapat ditampilkan
+  sampai berkas data.js diterbitkan di folder yang sama.</div>`;}
+
+/* ---------- Supabase REST ---------- */
+function pesanGalat(status,body){
+  const teks=typeof body==="string"?body:JSON.stringify(body||{});
+  if(status===404||/PGRST205|42P01|does not exist|Could not find the table/i.test(teks))
+    return "Tabel pelatihan TOEFL belum dibuat di Supabase. Admin perlu menjalankan studio-schema.sql sekali di Supabase SQL Editor proyek yang sama, lalu muat ulang halaman ini.";
+  if(status===401||status===403)
+    return "Akses ditolak (kode "+status+"). Periksa login dan policy RLS dari studio-schema.sql.";
+  return "Permintaan ke server gagal (kode "+status+"). "+teks.slice(0,200);
+}
+async function api(path,opts){
+  opts=opts||{};
+  const headers={apikey:CFG.supabaseAnonKey,
+    Authorization:"Bearer "+(opts.token||CFG.supabaseAnonKey),
+    "Content-Type":"application/json"};
+  if(opts.prefer)headers.Prefer=opts.prefer;
+  let r;
+  try{r=await fetch(CFG.supabaseUrl+"/rest/v1/"+path,
+    {method:opts.method||"GET",headers,body:opts.body?JSON.stringify(opts.body):undefined});}
+  catch(e){throw new Error("Tidak dapat terhubung ke server. Periksa koneksi internet lalu coba lagi.");}
+  const teks=await r.text();
+  let body=null;try{body=teks?JSON.parse(teks):null;}catch(e){body=teks;}
+  if(!r.ok)throw new Error(pesanGalat(r.status,body));
+  return body;
+}
+async function sha256(teks){
+  if(!window.crypto||!crypto.subtle)
+    throw new Error("Browser ini tidak menyediakan SHA-256 (perlu HTTPS atau localhost), jadi PIN tidak dapat diverifikasi.");
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(teks));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+function pinAcak(){const a=new Uint32Array(1);crypto.getRandomValues(a);
+  return String(a[0]%1000000).padStart(6,"0");}
+
+/* ---------- Agregasi skill & rekomendasi ---------- */
+function agregatSkill(rows){
+  const agg={};
+  rows.forEach(r=>{const d=r.detail||{};
+    Object.entries(d).forEach(([cluster,v])=>{
+      if(!Array.isArray(v)||v.length!==2)return;
+      agg[cluster]=agg[cluster]||{benar:0,total:0};
+      agg[cluster].benar+=+v[0]||0;agg[cluster].total+=+v[1]||0;});});
+  return Object.entries(agg).filter(([,v])=>v.total>0)
+    .map(([cluster,v])=>({cluster,...v,persen:Math.round(v.benar/v.total*100)}))
+    .sort((a,b)=>a.persen-b.persen||b.total-a.total);
+}
+function namaCluster(id){const c=clusterById(id);return c?c.nama:id;}
+function rekomendasi(program,rows){
+  const out=[];
+  const selesai=new Set(rows.map(r=>r.session_id));
+  if(!selesai.has("diagnostic-"+program))
+    out.push("Mulai dari diagnostic singkat untuk memetakan skill terkuat dan terlemahmu.");
+  agregatSkill(rows).slice(0,3).forEach(s=>
+    out.push("Perkuat skill "+namaCluster(s.cluster)+" ("+s.cluster+"): "+s.benar+"/"+s.total+" benar ("+s.persen+"%). Kerjakan ulang materi dan latihannya."));
+  const berikut=clustersOf(program).find(c=>!selesai.has("latihan-"+c.id));
+  if(berikut)out.push("Skill berikutnya yang belum dilatih: "+berikut.nama+" ("+berikut.id+").");
+  else if(clustersOf(program).length&&!selesai.has("mini-test-"+program))
+    out.push("Semua skill sudah dilatih. Lanjut ke mini-test, lalu simulasi penuh.");
+  if(!out.length)out.push("Belum ada hasil tercatat, jadi rekomendasi skill belum dapat dibuat.");
+  return out;
+}
+function grafikSkill(rows,judul){
+  const agg=agregatSkill(rows).slice().sort((a,b)=>a.persen-b.persen);
+  if(!agg.length)return `<p class="meta">Belum ada data skill untuk digrafikkan.</p>`;
+  const W=720,H=Math.max(80,agg.length*34+20);
+  const bars=agg.map((s,i)=>{const y=10+i*34,w=Math.round(s.persen/100*380);
+    return `<g class="gbar" data-skill="${esc(s.cluster)}"><text class="glabel" x="0" y="${y+16}">${esc(s.cluster)}</text>
+    <rect x="190" y="${y}" width="380" height="20" rx="5" fill="#e2e8f0"></rect>
+    <rect x="190" y="${y}" width="${w}" height="20" rx="5" fill="${s.persen<50?"#dc2626":s.persen<75?"#d97706":"#16a34a"}"></rect>
+    <text class="glabel" x="580" y="${y+16}">${s.persen}% (${s.benar}/${s.total})</text></g>`;}).join("");
+  return `<h3>${esc(judul||"Penguasaan per skill cluster (klik batang untuk detail)")}</h3>
+   <div class="scroll"><svg width="${W}" height="${H}" role="img">${bars}</svg></div>
+   <div class="detail-grafik" id="detail-skill"></div>`;
+}
+function pasangGrafikSkill(rows){
+  document.querySelectorAll("[data-skill]").forEach(g=>g.onclick=()=>{
+    const id=g.dataset.skill, el=$("#detail-skill"); if(!el)return;
+    const agg=agregatSkill(rows).find(s=>s.cluster===id);
+    const c=clusterById(id);
+    el.style.display="block";
+    el.innerHTML=`<strong>${esc(id)} — ${esc(namaCluster(id))}</strong><br>
+      ${agg?agg.benar+" dari "+agg.total+" benar ("+agg.persen+"%).":"Belum ada data."}
+      ${c?"<br>"+esc(c.strategi):""}
+      <br><button class="alt" id="tutup-detail">Tutup</button>`;
+    $("#tutup-detail").onclick=()=>{el.style.display="none";};
+  });
+}
+
+
+function kartuStrategiHtml(program){
+  const kartu=(D&&D.kartuStrategi?D.kartuStrategi:[]).filter(k=>(k.program||[]).includes(program));
+  if(!kartu.length)return "";
+  const sections=[...new Set(kartu.map(k=>k.section))];
+  return `<div class="card"><h2>Kartu strategi per section</h2>
+   <p class="meta">Lapisan strategi pengerjaan dan manajemen waktu, dirumuskan sendiri
+   terinspirasi pendekatan model-test + strategi ala Barron's; bukan salinan teksnya.
+   Buka section yang sedang kamu latih.</p>`+
+   sections.map(sec=>`<details><summary><strong>${esc(sec)}</strong> (${kartu.filter(k=>k.section===sec).length} kartu)</summary>
+    <div class="grid">${kartu.filter(k=>k.section===sec).map(k=>
+      `<div class="stat"><strong>${esc(k.judul)}</strong><br>${esc(k.isi)}</div>`).join("")}</div></details>`).join("")+
+   `</div>`;
+}
+
+/* ---------- Layar awal & login ---------- */
+function layarAwal(pesan){
+  siswa=null;adminToken=null;
+  app.innerHTML=`
+  ${pesan?`<div class="ok">${esc(pesan)}</div>`:""}
+  ${!D?dataKosongHtml():""}
+  <div class="grid">
+   <div class="card"><h2>Masuk Siswa</h2>
+    <label>ID siswa<input id="login-id" placeholder="mis. ITP-001" autocomplete="username"></label>
+    <label>PIN<input id="login-pin" type="password" inputmode="numeric" placeholder="6 digit PIN" autocomplete="current-password"></label>
+    <button id="login-siswa">Masuk</button>
+    <p class="meta" id="login-status"></p>
+   </div>
+   <div class="card"><h2>Masuk Admin</h2>
+    <p class="meta">Login admin Supabase Auth yang sama seperti Studio Terpadu.</p>
+    <label>Email admin<input id="admin-email" type="email" autocomplete="username"></label>
+    <label>Kata sandi<input id="admin-pass" type="password" autocomplete="current-password"></label>
+    <button id="login-admin">Masuk Admin</button>
+    <p class="meta" id="admin-status"></p>
+   </div>
+  </div>
+  <div class="card"><h2>Alur pelatihan</h2>
+   <ol><li>Diagnostic singkat per program.</li>
+   <li>Materi strategi + contoh langkah per skill cluster.</li>
+   <li>Latihan per skill dengan pembahasan langsung.</li>
+   <li>Mini-test campuran skill, plus kartu strategi per section.</li>
+   <li>Simulasi penuh: ${(D&&D.simulasi?D.simulasi:[]).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nama)}</a>`).join(" · ")||"7 set TOEFL"}</li></ol>
+  </div>`;
+  $("#login-siswa").onclick=loginSiswa;
+  $("#login-admin").onclick=loginAdmin;
+}
+async function loginSiswa(){
+  const sid=$("#login-id").value.trim().toUpperCase(), pin=$("#login-pin").value.trim();
+  const st=$("#login-status");
+  if(!sid||!pin){st.textContent="Isi ID siswa dan PIN dulu ya.";return;}
+  st.textContent="Memeriksa…";
+  try{
+    const rows=await api("toefl_training_students?student_id=eq."+encodeURIComponent(sid)+
+      "&select=student_id,nama,program,pin_hash,aktif");
+    const row=rows&&rows[0];
+    if(!row||row.pin_hash!==await sha256(pin)){st.textContent="ID atau PIN tidak cocok.";return;}
+    if(!row.aktif){st.textContent="Akun ini nonaktif. Hubungi admin ya.";return;}
+    siswa={student_id:row.student_id,nama:row.nama,program:row.program};
+    sessionStorage.setItem("toefl-pelatihan-siswa",JSON.stringify(siswa));
+    await dasborSiswa();
+  }catch(e){st.textContent=e.message;}
+}
+async function dataSiswa(){
+  const q="student_id=eq."+encodeURIComponent(siswa.student_id);
+  const [attendance,progress]=await Promise.all([
+    api("toefl_training_attendance?"+q+"&select=session_id,tanggal,checked_at&order=checked_at.asc"),
+    api("toefl_training_progress?"+q+"&select=session_id,jenis,skor,benar,total,detail,selesai_at&order=selesai_at.asc")]);
+  return {attendance:attendance||[],progress:progress||[]};
+}
+async function catatHadir(sessionId){
+  try{await api("toefl_training_attendance",{method:"POST",
+    prefer:"resolution=ignore-duplicates,return=minimal",
+    body:{student_id:siswa.student_id,session_id:sessionId,
+      tanggal:new Date().toISOString().slice(0,10),hadir:true}});}catch(e){}
+}
+async function dasborSiswa(pesan){
+  let d={attendance:[],progress:[]},galat="";
+  try{d=await dataSiswa();}catch(e){galat=e.message;}
+  const clusters=clustersOf(siswa.program);
+  const selesai=new Map(d.progress.map(r=>[r.session_id,r]));
+  app.innerHTML=`
+  <div class="card"><h2>Halo, ${esc(siswa.nama)}</h2>
+   <p class="meta">${esc(siswa.student_id)} · ${esc(PROGRAM_NAMA[siswa.program]||siswa.program)}</p>
+   <div class="grid">
+    <div class="stat"><b>${d.progress.length}</b>aktivitas selesai tercatat</div>
+    <div class="stat"><b>${d.attendance.length}</b>kehadiran tercatat (saat aktivitas dibuka)</div>
+    <div class="stat"><b>${clusters.filter(c=>selesai.has("latihan-"+c.id)).length}/${clusters.length}</b>skill cluster sudah dilatih</div>
+   </div>
+   ${pesan?`<div class="ok">${esc(pesan)}</div>`:""}
+   ${galat?`<div class="err">${esc(galat)}</div>`:""}
+   ${!D?dataKosongHtml():""}
+   <h3>Rekomendasi untukmu</h3>
+   <ul>${rekomendasi(siswa.program,d.progress).map(r=>`<li>${esc(r)}</li>`).join("")}</ul>
+   ${grafikSkill(d.progress)}
+   <button class="alt" id="keluar-siswa">Keluar</button>
+  </div>
+  <div class="card"><h2>Diagnostic & mini-test</h2>
+   <p><button data-aktivitas="diagnostic">Diagnostic singkat ${selesai.has("diagnostic-"+siswa.program)?"(skor pertama "+selesai.get("diagnostic-"+siswa.program).skor+")":""}</button>
+   <button data-aktivitas="mini-test">Mini-test ${selesai.has("mini-test-"+siswa.program)?"(skor pertama "+selesai.get("mini-test-"+siswa.program).skor+")":""}</button></p>
+   <p class="meta">Simulasi penuh: ${(D&&D.simulasi?D.simulasi:[]).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nama)}</a>`).join(" · ")}</p>
+  </div>
+  <div class="card"><h2>Materi & latihan per skill cluster</h2>
+   ${clusters.length?`<div class="scroll"><table><tr><th>Skill</th><th>Section</th><th>Status</th><th></th></tr>`+
+     clusters.map(c=>{const r=selesai.get("latihan-"+c.id);
+       return `<tr><td><strong>${esc(c.id)}</strong> — ${esc(c.nama)}</td><td>${esc(c.section||"")}</td>
+       <td>${r?`<span class="badge selesai">Selesai · skor ${r.skor}</span>`:"Belum dilatih"}</td>
+       <td><button data-cluster="${esc(c.id)}">${r?"Buka lagi":"Buka materi"}</button></td></tr>`;}).join("")+
+     `</table></div>`:`<p class="meta">Materi program ini belum tersedia.</p>`}
+  </div>
+  ${kartuStrategiHtml(siswa.program)}
+  <div class="card"><h2>Masukan siswa / orang tua untuk guru</h2>
+   <p class="meta">Ada soal yang tidak ada jawabannya, soal yang salah, atau mau request soal,
+   tingkat kesulitan, atau materi? Kirim di sini, guru akan membacanya di studio admin.</p>
+   <label>Masukan dari<select id="fb-pengirim">
+    <option value="siswa">Siswa</option>
+    <option value="orang-tua">Orang tua</option></select></label>
+   <label>Nama pengirim (boleh kosong)<input id="fb-nama" placeholder="mis. Ibu/Bapak ..."></label>
+   <label>Jenis masukan<select id="fb-kategori">
+    <option value="soal-tidak-ada-jawaban">Soal tidak ada jawabannya</option>
+    <option value="soal-salah">Soal atau kunci salah</option>
+    <option value="suara-tidak-jelas">Suara/audio tidak jelas</option>
+    <option value="paragraf-tidak-ada">Paragraf/stimulus tidak ada</option>
+    <option value="request-soal">Request soal</option>
+    <option value="request-tingkat-kesulitan">Request tingkat kesulitan soal</option>
+    <option value="request-materi">Request materi</option>
+    <option value="request-jadwal">Request/perubahan jadwal</option>
+    <option value="tanya-perkembangan">Tanya perkembangan Ananda</option>
+    <option value="lainnya">Lainnya</option></select></label>
+   <label>Skill terkait (boleh kosong)<select id="fb-sesi"><option value="">— tidak terkait skill tertentu —</option>
+   ${clusters.map(c=>`<option value="${esc(c.id)}">${esc(c.id)} — ${esc(c.nama)}</option>`).join("")}
+   </select></label>
+   <label>Nomor soal (boleh kosong)<input id="fb-soal" placeholder="mis. soal nomor 3"></label>
+   <label>Pesan<textarea id="fb-pesan" rows="4" placeholder="Tulis masukanmu di sini"></textarea></label>
+   <button id="fb-kirim">Kirim masukan</button>
+   <p class="meta" id="fb-status"></p>
+  </div>`;
+  pasangGrafikSkill(d.progress);
+  $("#keluar-siswa").onclick=()=>{sessionStorage.removeItem("toefl-pelatihan-siswa");layarAwal();};
+  document.querySelectorAll("[data-cluster]").forEach(b=>b.onclick=()=>bukaCluster(b.dataset.cluster));
+  document.querySelectorAll("[data-aktivitas]").forEach(b=>b.onclick=()=>bukaAktivitas(b.dataset.aktivitas));
+  $("#fb-kirim").onclick=async()=>{
+    const pesanFb=$("#fb-pesan").value.trim(), st=$("#fb-status");
+    if(!pesanFb){st.textContent="Tulis dulu pesan masukannya ya.";return;}
+    st.textContent="Mengirim masukan…";
+    try{
+      await api("toefl_training_feedback",{method:"POST",prefer:"return=minimal",
+        body:{student_id:siswa.student_id,pengirim:$("#fb-pengirim").value,nama_pengirim:$("#fb-nama").value.trim()||null,kategori:$("#fb-kategori").value,
+          session_id:$("#fb-sesi").value||null,soal_ref:$("#fb-soal").value.trim()||null,pesan:pesanFb}});
+      $("#fb-pesan").value="";$("#fb-soal").value="";
+      st.textContent="Masukan terkirim. Terima kasih, guru akan membacanya di studio admin.";
+    }catch(e){st.textContent="Masukan belum terkirim: "+e.message;}
+  };
+}
+
+/* ---------- Aktivitas soal (diagnostic / latihan cluster / mini-test) ---------- */
+function renderSoalList(soal,clusterDefault){
+  return soal.map((q,i)=>`<div class="card"><p><strong>Soal ${i+1}</strong>
+    <span class="badge">${esc(q.cluster||clusterDefault||"")}</span></p>
+    ${q.stimulus?`<p><button class="alt" data-audio="${i}">▶ Putar audio listening</button>
+      <button class="alt" data-audio-stop="1">■ Berhenti</button></p>
+      <details><summary class="meta">Transkrip (buka setelah mendengar)</summary>
+      <div class="stimulus">${esc(q.stimulus)}</div></details>`:""}
+    <p>${esc(q.stem)}</p>
+    ${q.opts.map((o,j)=>`<button class="opt" data-soal="${i}" data-opsi="${j}">${"ABCD"[j]}. ${esc(o)}</button>`).join("")}
+    <div id="bahas-${i}"></div></div>`).join("");
+}
+
+/* Audio listening: TTS browser, jeda antar tokoh, nada beda per tokoh. */
+function putarAudioListening(teks){
+  if(!("speechSynthesis" in window)){alert("Browser ini tidak mendukung audio TTS.");return;}
+  speechSynthesis.cancel();
+  const bagian=teks.split(/(?=(?:Man|Woman|Narrator|Professor|Student|Speaker\s*\d*)\s*:)/g)
+    .map(x=>x.trim()).filter(Boolean);
+  const suara=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.startsWith("en"));
+  let idx=0;
+  const bicaraBerikutnya=()=>{
+    if(idx>=bagian.length)return;
+    const baris=bagian[idx++];
+    const m=baris.match(/^([A-Za-z ]+\d*)\s*:\s*([\s\S]*)$/);
+    const tokoh=m?m[1].trim():"Narrator", isi=m?m[2]:baris;
+    const u=new SpeechSynthesisUtterance(isi);
+    u.lang="en-US"; u.rate=0.95;
+    const perempuan=/woman|female/i.test(tokoh);
+    u.pitch=perempuan?1.25:0.85;
+    if(suara.length)u.voice=suara[perempuan?Math.min(1,suara.length-1):0];
+    u.onend=()=>setTimeout(bicaraBerikutnya,800); /* jeda bicara antar tokoh */
+    speechSynthesis.speak(u);
+  };
+  bicaraBerikutnya();
+}
+function pasangSoal(soal,onSelesai){
+  document.querySelectorAll("[data-audio]").forEach(b=>b.onclick=()=>{
+    const q=soal[+b.dataset.audio]; if(q&&q.stimulus)putarAudioListening(q.stimulus);});
+  document.querySelectorAll("[data-audio-stop]").forEach(b=>b.onclick=()=>{
+    if("speechSynthesis" in window)speechSynthesis.cancel();});
+  const jawaban={};
+  document.querySelectorAll("[data-soal]").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.soal,j=+b.dataset.opsi,q=soal[i];
+    jawaban[i]=j;
+    document.querySelectorAll(`[data-soal="${i}"]`).forEach(x=>{
+      x.classList.toggle("sel",+x.dataset.opsi===j);
+      x.classList.toggle("benar",+x.dataset.opsi===q.ans);
+      x.classList.toggle("salah",+x.dataset.opsi===j&&j!==q.ans);});
+    $("#bahas-"+i).innerHTML=`<div class="${j===q.ans?"ok":"err"}"><strong>${j===q.ans?"Benar!":"Belum tepat."}</strong>
+      Kunci: ${"ABCD"[q.ans]}. ${esc(q.opts[q.ans])}<br>Pembahasan: ${esc(q.exp)}</div>`;
+  });
+  const btn=$("#selesai-aktivitas");
+  if(btn)btn.onclick=()=>onSelesai(jawaban);
+}
+async function simpanProgres(sessionId,jenis,soal,jawaban,clusterDefault){
+  const detail={};let benar=0;
+  soal.forEach((q,i)=>{const c=q.cluster||clusterDefault||"UMUM";
+    detail[c]=detail[c]||[0,0];detail[c][1]++;
+    if(jawaban[i]===q.ans){detail[c][0]++;benar++;}});
+  const skor=soal.length?Math.round(benar/soal.length*100):0;
+  let catatan="Skor "+skor+" ("+benar+"/"+soal.length+" benar).";
+  try{
+    await api("toefl_training_progress",{method:"POST",
+      prefer:"resolution=ignore-duplicates,return=minimal",
+      body:{student_id:siswa.student_id,session_id:sessionId,jenis,skor,benar,
+        total:soal.length,detail}});
+    catatan+=" Tercatat di progresmu (skor pertama per aktivitas yang disimpan).";
+  }catch(e){catatan+=" Belum dapat dicatat: "+e.message;}
+  await dasborSiswa(catatan);
+}
+async function bukaCluster(clusterId){
+  const c=clusterById(clusterId); if(!c)return;
+  await catatHadir("latihan-"+c.id);
+  const soal=c.latihan||[];
+  app.innerHTML=`
+  <div class="card"><h2>${esc(c.id)} — ${esc(c.nama)}</h2>
+   <p class="meta">${esc(c.section||"")} · ${esc(PROGRAM_NAMA[siswa.program]||"")}</p>
+   <h3>Strategi</h3><p>${esc(c.strategi)}</p>
+   ${c.contoh?`<h3>Contoh langkah</h3><div class="stimulus">${esc(c.contoh.soal||"")}</div>
+     <ol>${(c.contoh.langkah||[]).map(l=>`<li>${esc(l)}</li>`).join("")}</ol>
+     <p><strong>Jawaban:</strong> ${esc(c.contoh.jawaban||"")}<br>${esc(c.contoh.pembahasan||"")}</p>`:""}
+   <button class="alt" id="kembali">Kembali ke dasbor</button>
+  </div>
+  <h2>Latihan ${esc(c.id)} (${soal.length} soal, pembahasan langsung)</h2>
+  ${renderSoalList(soal,c.id)}
+  <div class="card"><button id="selesai-aktivitas">Selesai & catat skor latihan</button></div>`;
+  $("#kembali").onclick=()=>dasborSiswa();
+  pasangSoal(soal,jawaban=>simpanProgres("latihan-"+c.id,"latihan",soal,jawaban,c.id));
+}
+async function bukaAktivitas(jenis){
+  const soal=(D&&D[jenis==="diagnostic"?"diagnostic":"miniTest"]||{})[siswa.program]||[];
+  const sessionId=jenis+"-"+siswa.program;
+  await catatHadir(sessionId);
+  app.innerHTML=`
+  <div class="card"><h2>${jenis==="diagnostic"?"Diagnostic singkat":"Mini-test"} — ${esc(PROGRAM_NAMA[siswa.program]||"")}</h2>
+   <p class="meta">${soal.length} soal campuran skill cluster. Pembahasan tampil langsung per soal;
+   skor pertama aktivitas ini yang tercatat.</p>
+   <button class="alt" id="kembali">Kembali ke dasbor</button></div>
+  ${soal.length?renderSoalList(soal):`<div class="err">Soal aktivitas ini belum tersedia di data.js.</div>`}
+  <div class="card"><button id="selesai-aktivitas">Selesai & catat skor</button></div>`;
+  $("#kembali").onclick=()=>dasborSiswa();
+  pasangSoal(soal,jawaban=>simpanProgres(sessionId,jenis,soal,jawaban,null));
+}
+
+/* ---------- Admin ---------- */
+async function loginAdmin(){
+  const st=$("#admin-status");
+  st.textContent="Memeriksa…";
+  try{
+    const r=await fetch(CFG.supabaseUrl+"/auth/v1/token?grant_type=password",{method:"POST",
+      headers:{apikey:CFG.supabaseAnonKey,"Content-Type":"application/json"},
+      body:JSON.stringify({email:$("#admin-email").value.trim(),password:$("#admin-pass").value})});
+    if(!r.ok)throw new Error("Login gagal (kode "+r.status+"). Periksa email dan kata sandi admin.");
+    adminToken=(await r.json()).access_token;
+    sessionStorage.setItem("toefl-pelatihan-admin",adminToken);
+    await muatAdmin();
+    dasborAdmin("Sinkronisasi terakhir "+new Date().toLocaleString("id-ID")+".");
+  }catch(e){st.textContent=e.message;}
+}
+async function muatAdmin(){
+  const [students,attendance,progress]=await Promise.all([
+    api("toefl_training_students?select=student_id,nama,program,aktif,wa_number,created_at&order=created_at.asc",{token:adminToken}),
+    api("toefl_training_attendance?select=student_id,session_id,tanggal,hadir,checked_at&order=checked_at.asc&limit=5000",{token:adminToken}),
+    api("toefl_training_progress?select=student_id,session_id,jenis,skor,benar,total,detail,selesai_at&order=selesai_at.asc&limit=5000",{token:adminToken})]);
+  let feedback=[];
+  try{feedback=await api("toefl_training_feedback?select=id,student_id,pengirim,nama_pengirim,kategori,session_id,soal_ref,pesan,status,created_at&order=created_at.desc&limit=5000",{token:adminToken})||[];}catch(e){feedback=[];}
+  adminData={students:students||[],attendance:attendance||[],progress:progress||[],feedback};
+}
+function progresSiswa(sid){return adminData.progress.filter(r=>r.student_id===sid);}
+function hadirSiswa(sid){return adminData.attendance.filter(r=>r.student_id===sid);}
+function aktivitasTerakhir(sid){
+  const rows=progresSiswa(sid); if(!rows.length)return "—";
+  const r=rows[rows.length-1];
+  return r.session_id+" ("+tglSingkat(r.selesai_at)+", skor "+r.skor+")";
+}
+function normalWa(n){let d=String(n||"").replace(/\D/g,"");if(d.startsWith("0"))d="62"+d.slice(1);return d;}
+function tautanWa(sw,pin){
+  const teks=`Halo ${sw.nama}, ini ID login Studio Pelatihan TOEFL kamu:
+Program: ${PROGRAM_NAMA[sw.program]||sw.program}
+ID: ${sw.student_id}
+PIN: ${pin||"[isi PIN]"}
+Buka https://bithink.github.io/toefl-pelatihan/ lalu pilih Masuk Siswa.
+Mulai dari diagnostic singkat, lalu materi per skill cluster.
+PIN ini pribadi, jangan dibagikan dan jangan dipakai sebagai kata sandi lain. Selamat belajar!`;
+  return "https://wa.me/"+normalWa(sw.wa_number)+"?text="+encodeURIComponent(teks);
+}
+function tautanInfoOrtu(sw){
+  const p=progresSiswa(sw.student_id);
+  const lemah=agregatSkill(p)[0];
+  const teks=`Assalamu'alaikum Bapak/Ibu, info perkembangan Pelatihan TOEFL Ananda ${sw.nama} (${PROGRAM_NAMA[sw.program]||sw.program}):
+Kehadiran tercatat: ${hadirSiswa(sw.student_id).length} aktivitas
+Aktivitas selesai: ${p.length}
+Aktivitas terakhir: ${aktivitasTerakhir(sw.student_id)}
+Skill yang sedang diperkuat: ${lemah?namaCluster(lemah.cluster)+" ("+lemah.persen+"%)":"belum ada data"}
+Platform: https://bithink.github.io/toefl-pelatihan/
+Terima kasih atas pendampingannya di rumah.`;
+  return "https://wa.me/"+normalWa(sw.wa_number)+"?text="+encodeURIComponent(teks);
+}
+function unduhCsv(namaBerkas,kolom,rows){
+  const txt=kolom.join(",")+"\n"+rows.map(r=>r.map(v=>JSON.stringify(v??"")).join(",")).join("\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([txt],{type:"text/csv"}));
+  a.download=namaBerkas;a.click();URL.revokeObjectURL(a.href);
+}
+
+const TOPIK_30=["Diagnostic pre-test","Listening: dialog pendek","Listening: percakapan panjang","Structure: kalimat satu klausa","Structure: klausa majemuk","Reading: ide pokok & detail","Listening: negatives & functions","Structure: reduced clauses","Reading: kosakata & referensi","Mini-test 1","Listening: lecture & organisasi","Structure: inverted & agreement","Reading: inferensi & tujuan penulis","Speaking/Writing dasar (iBT) / Structure lanjutan (ITP)","Mini-test 2","Listening: attitude & inference","Structure: parallel & comparison","Reading: ringkasan & tabel","Simulasi penuh 1","Review simulasi & skill terlemah","Listening: idiom & phrasal verbs","Structure: error correction campuran","Reading: teks akademik panjang","Mini-test 3","Simulasi penuh 2","Review & strategi waktu","Latihan skill terlemah pribadi","Mini-test 4","Simulasi penuh 3","Post-test & laporan akhir"];
+function susunTimeline(mulaiISO,hariPilihan){
+  const hasil=[]; let d=new Date(mulaiISO+"T00:00:00");
+  while(hasil.length<30){
+    const hari=d.getDay();
+    if(hariPilihan.includes(hari)){
+      hasil.push({pertemuan:hasil.length+1,tanggal:new Date(d),topik:TOPIK_30[hasil.length]});
+    }
+    d.setDate(d.getDate()+1);
+  }
+  return hasil;
+}
+function teksJadwal(timeline,program){
+  const nama=program==="ibt"?"TOEFL iBT":"TOEFL ITP";
+  const fmt=t=>t.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const baris=timeline.map(x=>`${x.pertemuan}. ${fmt(x.tanggal)} — ${x.topik}`).join("\n");
+  return {siswa:`Halo, jadwal Pelatihan ${nama} 30 pertemuan (3x/minggu) sudah tersusun.\nMulai ${fmt(timeline[0].tanggal)} sampai ${fmt(timeline[29].tanggal)}.\n\n${baris}\n\nPlatform: https://bithink.github.io/toefl-pelatihan/\nMasuk dengan ID + PIN pribadi kamu. Sampai jumpa di pertemuan pertama!`,
+  ortu:`Assalamu'alaikum Bapak/Ibu, jadwal Pelatihan ${nama} Ananda 30 pertemuan (3x/minggu) sudah tersusun.\nMulai ${fmt(timeline[0].tanggal)} sampai ${fmt(timeline[29].tanggal)}.\n\n${baris}\n\nKehadiran Ananda tercatat otomatis dan info perkembangannya akan kami kirim lewat WhatsApp secara berkala. Terima kasih.`};
+}
+function dasborAdmin(pesan){
+  const aktif=adminData.students.filter(s=>s.aktif).length;
+  app.innerHTML=`
+  <div class="card"><h2>Studio Admin Pelatihan TOEFL</h2>
+   ${pesan?`<div class="ok">${esc(pesan)}</div>`:""}
+   ${!D?dataKosongHtml():""}
+   <div class="grid">
+    <div class="stat"><b>${adminData.students.length}</b>siswa terdaftar (${aktif} aktif)</div>
+    <div class="stat"><b>${adminData.attendance.length}</b>catatan kehadiran</div>
+    <div class="stat"><b>${adminData.progress.length}</b>aktivitas selesai tercatat</div>
+   </div>
+   <p><button id="sinkron">Sinkronkan sekarang</button>
+   <button class="alt" id="csv-siswa">Ekspor CSV siswa</button>
+   <button class="alt" id="csv-progres">Ekspor CSV progres</button>
+   <button class="alt" id="keluar-admin">Keluar</button></p>
+   <p class="meta" id="status-admin"></p>
+  </div>
+  <div class="card"><h2>Rekap siswa per program</h2>
+   ${PROGRAM_IDS.map(pid=>{
+     const list=adminData.students.filter(x=>x.program===pid);
+     const ids=new Set(list.map(x=>x.student_id));
+     const prog=adminData.progress.filter(r=>ids.has(r.student_id));
+     const fb=adminData.feedback.filter(f=>ids.has(f.student_id)&&f.status==="baru").length;
+     return `<h3>${esc(PROGRAM_NAMA[pid])} — ${list.length} siswa (${list.filter(x=>x.aktif).length} aktif) · aktivitas selesai ${prog.length} · masukan baru ${fb}</h3>`+
+     (list.length?`<div class="scroll"><table><tr><th>ID</th><th>Nama</th><th>Nomor WhatsApp</th><th>Hadir</th><th>Aktivitas selesai</th><th>Skill terlemah</th><th>Aktivitas terakhir</th><th></th></tr>`+
+       list.map(x=>{const lemah=agregatSkill(progresSiswa(x.student_id))[0];
+         return `<tr><td>${esc(x.student_id)}</td><td>${esc(x.nama)}${x.aktif?"":" (nonaktif)"}</td>
+          <td>${x.wa_number?esc(x.wa_number):"—"}</td><td>${hadirSiswa(x.student_id).length}</td>
+          <td>${progresSiswa(x.student_id).length}</td>
+          <td>${lemah?esc(lemah.cluster)+" ("+lemah.persen+"%)":"—"}</td>
+          <td>${esc(aktivitasTerakhir(x.student_id))}</td>
+          <td><button data-analisa="${esc(x.student_id)}">Analisa</button>
+          ${x.wa_number?`<button data-kirim-wa="${esc(x.student_id)}">Kirim ID + PIN</button>
+          <button class="alt" data-info-ortu="${esc(x.student_id)}">Info ke Orang Tua</button>`:""}</td></tr>`;}).join("")+
+       `</table></div>`:`<p class="meta">Belum ada siswa di program ini.</p>`);
+   }).join("")}
+   <div id="analisa-area"></div>
+  </div>
+  <div class="card"><h2>Analisa skill semua siswa</h2>
+   ${grafikSkill(adminData.progress)}
+  </div>
+  <div class="card"><h2>Masukan siswa / orang tua (${adminData.feedback.filter(f=>f.status==="baru").length} baru)</h2>
+   ${!adminData.feedback.length?`<p class="meta">Belum ada masukan siswa.</p>`:
+   `<div class="scroll"><table><tr><th>Tanggal</th><th>Siswa</th><th>Jenis</th><th>Skill/soal</th><th>Pesan</th><th>Status</th></tr>`+
+   adminData.feedback.map(f=>`<tr><td>${tglSingkat(f.created_at)}</td><td>${esc(f.student_id)}</td>
+    <td>${f.pengirim==="orang-tua"?"Orang tua":"Siswa"}${f.nama_pengirim?" ("+esc(f.nama_pengirim)+")":""}</td>
+    <td>${esc(f.kategori)}</td><td>${esc(f.session_id||"—")}${f.soal_ref?" · "+esc(f.soal_ref):""}</td>
+    <td>${esc(f.pesan)}</td>
+    <td><select data-fb-status="${f.id}">
+     ${["baru","dibaca","ditindaklanjuti","selesai"].map(st=>`<option value="${st}" ${f.status===st?"selected":""}>${st}</option>`).join("")}
+    </select></td></tr>`).join("")+`</table></div>`}
+  </div>
+
+  <div class="card"><h2>Jadwal 30 pertemuan (3x/minggu)</h2>
+   <p class="meta">Isi tanggal mulai dan pilih 3 hari pertemuan tiap pekan, timeline 30 pertemuan
+   tersusun otomatis (diagnostic, skill cluster, mini-test, simulasi penuh, post-test).</p>
+   <p>${["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu"].map((h,i)=>
+     `<label style="display:inline-block;margin-right:12px"><input type="checkbox" data-hari="${(i+1)%7}" ${[1,3,5].includes((i+1)%7)?"checked":""}> ${h}</label>`).join("")}</p>
+   <label>Tanggal mulai<input type="date" id="jadwal-mulai"></label>
+   <label>Program<select id="jadwal-program"><option value="itp">TOEFL ITP</option>
+   <option value="ibt">TOEFL iBT</option></select></label>
+   <button id="jadwal-susun">Susun timeline</button>
+   <div id="jadwal-hasil"></div>
+  </div>
+
+  <div class="card"><h2>Buat ID login siswa</h2>
+   <label>Nama siswa<input id="nama-baru" placeholder="Nama lengkap siswa"></label>
+   <label>Nomor WhatsApp (siswa/orang tua)<input id="wa-baru" placeholder="mis. 081234567890"></label>
+   <label>Program<select id="program-baru">${PROGRAM_IDS.map(id=>
+     `<option value="${id}">${esc(PROGRAM_NAMA[id])}</option>`).join("")}</select></label>
+   <button id="buat-siswa">Buat ID + PIN awal</button>
+   <div id="hasil-buat"></div>
+   <p class="meta">ID dibuat urut per program (mis. ITP-001, IBT-001) dan PIN awal 6 digit acak.
+   PIN hanya ditampilkan sekali di sini; catat dan bagikan ke siswa secara pribadi.</p>
+  </div>
+  <div class="card"><h2>Daftar siswa</h2>
+   ${adminData.students.length?`<div class="scroll"><table>
+    <tr><th>ID</th><th>Nama</th><th>WhatsApp</th><th>Program</th><th>Status</th><th>Aksi</th></tr>
+    ${adminData.students.map(s=>`<tr><td>${esc(s.student_id)}</td><td>${esc(s.nama)}</td>
+      <td>${s.wa_number?esc(s.wa_number):"—"}</td><td>${esc(PROGRAM_NAMA[s.program]||s.program)}</td>
+      <td>${s.aktif?"Aktif":"Nonaktif"}</td>
+      <td><button class="alt" data-aktif="${esc(s.student_id)}" data-nilai="${s.aktif?"0":"1"}">
+        ${s.aktif?"Nonaktifkan":"Aktifkan"}</button>
+        <button class="alt" data-reset-pin="${esc(s.student_id)}">Reset PIN</button></td></tr>`).join("")}
+    </table></div><div id="hasil-reset"></div>`
+    :`<p class="meta">Belum ada siswa. Buat ID login siswa pertama di formulir di atas.</p>`}
+  </div>`;
+  pasangGrafikSkill(adminData.progress);
+  $("#sinkron").onclick=async()=>{try{await muatAdmin();
+    dasborAdmin("Sinkronisasi terakhir "+new Date().toLocaleString("id-ID")+".");
+  }catch(e){$("#status-admin").textContent=e.message;}};
+  $("#keluar-admin").onclick=()=>{sessionStorage.removeItem("toefl-pelatihan-admin");layarAwal();};
+  $("#csv-siswa").onclick=()=>unduhCsv("siswa-toefl.csv",
+    ["student_id","nama","program","wa_number","aktif","hadir","aktivitas_selesai"],
+    adminData.students.map(s=>[s.student_id,s.nama,s.program,s.wa_number||"",s.aktif,
+      hadirSiswa(s.student_id).length,progresSiswa(s.student_id).length]));
+  $("#csv-progres").onclick=()=>unduhCsv("progres-toefl.csv",
+    ["student_id","session_id","jenis","skor","benar","total","selesai_at"],
+    adminData.progress.map(r=>[r.student_id,r.session_id,r.jenis,r.skor,r.benar,r.total,r.selesai_at]));
+
+  const susunBtn=$("#jadwal-susun");
+  if(susunBtn)susunBtn.onclick=()=>{
+    const mulai=$("#jadwal-mulai").value, program=$("#jadwal-program").value;
+    const el=$("#jadwal-hasil");
+    if(!mulai){el.innerHTML=`<div class="err">Isi tanggal mulai dulu ya.</div>`;return;}
+    const hariPilihan=[...document.querySelectorAll("[data-hari]:checked")].map(x=>+x.dataset.hari);
+    if(hariPilihan.length!==3){el.innerHTML=`<div class="err">Pilih tepat 3 hari pertemuan ya (sekarang ${hariPilihan.length} hari terpilih).</div>`;return;}
+    const timeline=susunTimeline(mulai,hariPilihan), teks=teksJadwal(timeline,program);
+    const fmt=t=>t.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"short",year:"numeric"});
+    el.innerHTML=`<div class="scroll"><table><tr><th>Pertemuan</th><th>Tanggal</th><th>Materi</th></tr>`+
+      timeline.map(x=>`<tr><td>${x.pertemuan}</td><td>${fmt(x.tanggal)}</td><td>${esc(x.topik)}</td></tr>`).join("")+
+      `</table></div>
+      <label>Pengumuman WhatsApp untuk siswa<textarea id="wa-siswa" rows="8">${esc(teks.siswa)}</textarea></label>
+      <p><button class="alt" data-salin="wa-siswa">Salin pengumuman siswa</button>
+      <a href="https://wa.me/?text=${encodeURIComponent(teks.siswa)}" target="_blank" rel="noopener"><button>Bagikan ke siswa via WhatsApp</button></a></p>
+      <label>Pengumuman WhatsApp untuk orang tua<textarea id="wa-ortu" rows="8">${esc(teks.ortu)}</textarea></label>
+      <p><button class="alt" data-salin="wa-ortu">Salin pengumuman orang tua</button>
+      <a href="https://wa.me/?text=${encodeURIComponent(teks.ortu)}" target="_blank" rel="noopener"><button>Bagikan ke orang tua via WhatsApp</button></a></p>
+      <p class="meta" id="jadwal-status"></p>`;
+    el.querySelectorAll("[data-salin]").forEach(b=>b.onclick=async()=>{
+      try{await navigator.clipboard.writeText($("#"+b.dataset.salin).value);
+        $("#jadwal-status").textContent="Pengumuman tersalin.";
+      }catch(e){$("#jadwal-status").textContent="Salin otomatis gagal, salin manual ya.";}
+    });
+  };
+  $("#buat-siswa").onclick=buatSiswa;
+  document.querySelectorAll("[data-kirim-wa]").forEach(b=>b.onclick=()=>{
+    const sw=adminData.students.find(x=>x.student_id===b.dataset.kirimWa);
+    if(sw)window.open(tautanWa(sw,pinTerakhir[sw.student_id]),"_blank");});
+  document.querySelectorAll("[data-info-ortu]").forEach(b=>b.onclick=()=>{
+    const sw=adminData.students.find(x=>x.student_id===b.dataset.infoOrtu);
+    if(sw)window.open(tautanInfoOrtu(sw),"_blank");});
+  document.querySelectorAll("[data-analisa]").forEach(b=>b.onclick=()=>{
+    const sw=adminData.students.find(x=>x.student_id===b.dataset.analisa);
+    const rows=progresSiswa(b.dataset.analisa);
+    $("#analisa-area").innerHTML=`<div class="card"><h3>Analisa ${esc(sw?sw.nama:b.dataset.analisa)} (${esc(b.dataset.analisa)})</h3>
+     ${grafikSkill(rows,"Penguasaan skill siswa ini (klik batang untuk detail)")}
+     <h3>Rekomendasi</h3><ul>${rekomendasi(sw?sw.program:"itp",rows).map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>`;
+    pasangGrafikSkill(rows);
+    $("#analisa-area").scrollIntoView({behavior:"smooth"});});
+  document.querySelectorAll("[data-fb-status]").forEach(sel=>sel.onchange=async()=>{
+    try{
+      await api("toefl_training_feedback?id=eq."+sel.dataset.fbStatus,{method:"PATCH",token:adminToken,
+        prefer:"return=minimal",body:{status:sel.value}});
+      const f=adminData.feedback.find(x=>String(x.id)===sel.dataset.fbStatus);
+      if(f)f.status=sel.value;
+      dasborAdmin("Status masukan diperbarui menjadi "+sel.value+".");
+    }catch(e){dasborAdmin("Status masukan gagal diperbarui: "+e.message);}});
+  document.querySelectorAll("[data-aktif]").forEach(b=>b.onclick=()=>ubahAktif(b.dataset.aktif,b.dataset.nilai==="1"));
+  document.querySelectorAll("[data-reset-pin]").forEach(b=>b.onclick=()=>resetPin(b.dataset.resetPin));
+}
+async function buatSiswa(){
+  const nama=$("#nama-baru").value.trim(), program=$("#program-baru").value;
+  const wa=$("#wa-baru").value.trim(), el=$("#hasil-buat");
+  if(!nama){el.innerHTML=`<div class="err">Isi nama siswa dulu ya.</div>`;return;}
+  const nomor=adminData.students.filter(s=>s.program===program)
+    .map(s=>{const m=String(s.student_id).match(/-(\d+)$/);return m?+m[1]:0;})
+    .reduce((a,b)=>Math.max(a,b),0)+1;
+  const studentId=PROGRAM_PREFIX[program]+"-"+String(nomor).padStart(3,"0");
+  const pin=pinAcak();
+  el.innerHTML=`<p class="meta">Membuat akun ${esc(studentId)}…</p>`;
+  try{
+    await api("toefl_training_students",{method:"POST",token:adminToken,
+      prefer:"return=minimal",
+      body:{student_id:studentId,nama,program,pin_hash:await sha256(pin),aktif:true,wa_number:wa||null}});
+    pinTerakhir[studentId]=pin;
+    await muatAdmin();dasborAdmin();
+    $("#hasil-buat").innerHTML=`<div class="ok"><strong>Akun dibuat. Tampilkan sekali ini saja:</strong><br>
+      ID siswa: <strong>${esc(studentId)}</strong> · Nama: ${esc(nama)} ·
+      Program: ${esc(PROGRAM_NAMA[program])} · PIN awal: <strong>${pin}</strong><br>
+      Catat sekarang dan bagikan ke siswa secara pribadi. PIN tidak disimpan sebagai teks
+      dan tidak dapat ditampilkan lagi; bila hilang, gunakan tombol Reset PIN.
+      ${wa?`<br><a href="${tautanWa({nama,program,student_id:studentId,wa_number:wa},pin)}" target="_blank" rel="noopener"><button>Kirim ID + PIN via WhatsApp</button></a>`:""}</div>`;
+  }catch(e){el.innerHTML=`<div class="err">${esc(e.message)}</div>`;}
+}
+async function ubahAktif(sid,aktif){
+  try{
+    await api("toefl_training_students?student_id=eq."+encodeURIComponent(sid),
+      {method:"PATCH",token:adminToken,prefer:"return=minimal",body:{aktif}});
+    await muatAdmin();
+    dasborAdmin("Siswa "+sid+" sekarang "+(aktif?"aktif":"nonaktif")+".");
+  }catch(e){$("#status-admin").textContent=e.message;}
+}
+async function resetPin(sid){
+  const pin=pinAcak();
+  try{
+    await api("toefl_training_students?student_id=eq."+encodeURIComponent(sid),
+      {method:"PATCH",token:adminToken,prefer:"return=minimal",body:{pin_hash:await sha256(pin)}});
+    pinTerakhir[sid]=pin;
+    const sw=adminData.students.find(x=>x.student_id===sid);
+    $("#hasil-reset").innerHTML=`<div class="ok"><strong>PIN baru ${esc(sid)}: ${pin}</strong>
+      — ditampilkan sekali ini saja. Bagikan ke siswa secara pribadi; PIN lama tidak berlaku lagi.
+      ${sw&&sw.wa_number?`<br><a href="${tautanWa(sw,pin)}" target="_blank" rel="noopener"><button>Kirim PIN baru via WhatsApp</button></a>`:""}</div>`;
+    $("#hasil-reset").scrollIntoView({behavior:"smooth"});
+  }catch(e){$("#status-admin").textContent=e.message;}
+}
+
+/* ---------- Mulai: pulihkan sesi ---------- */
+(async function mulai(){
+  try{
+    const tersimpanSiswa=sessionStorage.getItem("toefl-pelatihan-siswa");
+    if(tersimpanSiswa){siswa=JSON.parse(tersimpanSiswa);await dasborSiswa();return;}
+    const tersimpanAdmin=sessionStorage.getItem("toefl-pelatihan-admin");
+    if(tersimpanAdmin){adminToken=tersimpanAdmin;await muatAdmin();dasborAdmin();return;}
+  }catch(e){sessionStorage.removeItem("toefl-pelatihan-siswa");
+    sessionStorage.removeItem("toefl-pelatihan-admin");siswa=null;adminToken=null;}
+  layarAwal();
+})();
+</script>
+</body></html>

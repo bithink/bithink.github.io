@@ -1,0 +1,6119 @@
+{
+  "meta": {
+    "dibuat": "2026-12-18T13:20:00.889Z",
+    "skrip": "toefl-pelatihan/petakan_skill.js",
+    "catatan": "Pemetaan lokal; set live tidak diubah. Total iBT mencakup kedua cabang adaptif stage 2 (seluruh bank), bukan satu rute peserta. Klasifikasi aturan kata kunci berurutan atas section/part + stem + pembahasan (+ transkrip Listening Part A ITP); soal tanpa penanda jatuh ke cluster default section-nya.",
+    "cluster_sah": [
+      "L-STRATEGI",
+      "L-SIAPA-APA-DIMANA",
+      "L-NEGATIF",
+      "L-FUNGSI",
+      "L-ANDAIAN",
+      "L-IDIOM",
+      "L-PERCAKAPAN-PANJANG",
+      "L-CERAMAH",
+      "L-RESPONS",
+      "S-KLAUSA-TUNGGAL",
+      "S-KLAUSA-GANDA",
+      "S-BENTUK-KATA",
+      "S-VERBA",
+      "S-STRUKTUR-KHUSUS",
+      "S-KATA-FUNGSI",
+      "R-KOSAKATA",
+      "R-REFERENSI",
+      "R-DETAIL",
+      "R-INFERENSI",
+      "R-GAGASAN-UTAMA",
+      "R-ORGANISASI",
+      "R-KATA",
+      "R-HARIAN",
+      "SP-ULANG",
+      "SP-WAWANCARA",
+      "W-SUSUN",
+      "W-EMAIL",
+      "W-DISKUSI"
+    ]
+  },
+  "sets": [
+    {
+      "set": "ITP Set 1",
+      "program": "TOEFL ITP",
+      "total": 140,
+      "distribusi": {
+        "L-SIAPA-APA-DIMANA": 3,
+        "L-STRATEGI": 14,
+        "L-FUNGSI": 6,
+        "L-NEGATIF": 1,
+        "L-IDIOM": 5,
+        "L-ANDAIAN": 1,
+        "L-PERCAKAPAN-PANJANG": 8,
+        "L-CERAMAH": 12,
+        "S-KLAUSA-TUNGGAL": 13,
+        "S-VERBA": 10,
+        "S-KATA-FUNGSI": 6,
+        "S-STRUKTUR-KHUSUS": 8,
+        "S-BENTUK-KATA": 2,
+        "S-KLAUSA-GANDA": 1,
+        "R-GAGASAN-UTAMA": 5,
+        "R-DETAIL": 28,
+        "R-KOSAKATA": 7,
+        "R-REFERENSI": 1,
+        "R-INFERENSI": 6,
+        "R-ORGANISASI": 3
+      },
+      "soal": [
+        {
+          "id": "L1",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-SIAPA-APA-DIMANA"
+        },
+        {
+          "id": "L2",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L3",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "L4",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L5",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L6",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-NEGATIF"
+        },
+        {
+          "id": "L7",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-IDIOM"
+        },
+        {
+          "id": "L8",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L9",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L10",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "L11",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L12",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "L13",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L14",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L15",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-IDIOM"
+        },
+        {
+          "id": "L16",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-ANDAIAN"
+        },
+        {
+          "id": "L17",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-SIAPA-APA-DIMANA"
+        },
+        {
+          "id": "L18",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L19",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-IDIOM"
+        },
+        {
+          "id": "L20",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L21",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L22",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "L23",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L24",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L25",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-SIAPA-APA-DIMANA"
+        },
+        {
+          "id": "L26",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L27",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "L28",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "L29",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-IDIOM"
+        },
+        {
+          "id": "L30",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-IDIOM"
+        },
+        {
+          "id": "L31",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L32",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L33",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L34",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L35",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L36",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L37",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L38",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L39",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L40",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L41",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L42",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L43",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L44",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L45",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L46",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L47",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L48",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L49",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L50",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "S1",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S2",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S3",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-KATA-FUNGSI"
+        },
+        {
+          "id": "S4",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-STRUKTUR-KHUSUS"
+        },
+        {
+          "id": "S5",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S6",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-STRUKTUR-KHUSUS"
+        },
+        {
+          "id": "S7",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-STRUKTUR-KHUSUS"
+        },
+        {
+          "id": "S8",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-STRUKTUR-KHUSUS"
+        },
+        {
+          "id": "S9",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S10",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-STRUKTUR-KHUSUS"
+        },
+        {
+          "id": "S11",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S12",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S13",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S14",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-STRUKTUR-KHUSUS"
+        },
+        {
+          "id": "S15",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S16",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-BENTUK-KATA"
+        },
+        {
+          "id": "S17",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S18",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KATA-FUNGSI"
+        },
+        {
+          "id": "S19",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S20",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S21",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KATA-FUNGSI"
+        },
+        {
+          "id": "S22",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S23",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S24",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S25",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S26",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S27",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-BENTUK-KATA"
+        },
+        {
+          "id": "S28",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S29",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S30",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-STRUKTUR-KHUSUS"
+        },
+        {
+          "id": "S31",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KATA-FUNGSI"
+        },
+        {
+          "id": "S32",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-STRUKTUR-KHUSUS"
+        },
+        {
+          "id": "S33",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-GANDA"
+        },
+        {
+          "id": "S34",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KATA-FUNGSI"
+        },
+        {
+          "id": "S35",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S36",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S37",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S38",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KATA-FUNGSI"
+        },
+        {
+          "id": "S39",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S40",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "R1",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "R2",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R3",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R4",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R5",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-REFERENSI"
+        },
+        {
+          "id": "R6",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-INFERENSI"
+        },
+        {
+          "id": "R7",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R8",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-ORGANISASI"
+        },
+        {
+          "id": "R9",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R10",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R11",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "R12",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R13",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R14",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R15",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R16",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-INFERENSI"
+        },
+        {
+          "id": "R17",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R18",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-ORGANISASI"
+        },
+        {
+          "id": "R19",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R20",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-INFERENSI"
+        },
+        {
+          "id": "R21",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "R22",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R23",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R24",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R25",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R26",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R27",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R28",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R29",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-INFERENSI"
+        },
+        {
+          "id": "R30",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-ORGANISASI"
+        },
+        {
+          "id": "R31",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "R32",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R33",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R34",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R35",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R36",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R37",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R38",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R39",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R40",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-INFERENSI"
+        },
+        {
+          "id": "R41",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "R42",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R43",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R44",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R45",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R46",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R47",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R48",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R49",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R50",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-INFERENSI"
+        }
+      ]
+    },
+    {
+      "set": "ITP Set 2",
+      "program": "TOEFL ITP",
+      "total": 140,
+      "distribusi": {
+        "L-STRATEGI": 24,
+        "L-FUNGSI": 3,
+        "L-SIAPA-APA-DIMANA": 3,
+        "L-PERCAKAPAN-PANJANG": 8,
+        "L-CERAMAH": 12,
+        "S-VERBA": 9,
+        "S-KLAUSA-TUNGGAL": 17,
+        "S-STRUKTUR-KHUSUS": 5,
+        "S-KLAUSA-GANDA": 5,
+        "S-BENTUK-KATA": 2,
+        "S-KATA-FUNGSI": 2,
+        "R-GAGASAN-UTAMA": 5,
+        "R-DETAIL": 25,
+        "R-KOSAKATA": 6,
+        "R-REFERENSI": 4,
+        "R-INFERENSI": 7,
+        "R-ORGANISASI": 3
+      },
+      "soal": [
+        {
+          "id": "L1",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L2",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "L3",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L4",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L5",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L6",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-SIAPA-APA-DIMANA"
+        },
+        {
+          "id": "L7",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L8",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L9",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L10",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L11",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "L12",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L13",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L14",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L15",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-SIAPA-APA-DIMANA"
+        },
+        {
+          "id": "L16",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L17",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L18",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L19",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-SIAPA-APA-DIMANA"
+        },
+        {
+          "id": "L20",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L21",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L22",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L23",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "L24",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L25",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L26",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L27",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L28",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L29",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L30",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L31",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L32",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L33",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L34",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L35",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L36",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L37",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L38",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L39",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L40",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L41",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L42",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L43",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L44",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L45",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L46",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L47",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L48",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L49",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L50",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "S1",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S2",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S3",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S4",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-STRUKTUR-KHUSUS"
+        },
+        {
+          "id": "S5",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S6",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S7",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-STRUKTUR-KHUSUS"
+        },
+        {
+          "id": "S8",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S9",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S10",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-KLAUSA-GANDA"
+        },
+        {
+          "id": "S11",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S12",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S13",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-STRUKTUR-KHUSUS"
+        },
+        {
+          "id": "S14",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S15",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S16",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-BENTUK-KATA"
+        },
+        {
+          "id": "S17",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S18",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S19",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-BENTUK-KATA"
+        },
+        {
+          "id": "S20",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-GANDA"
+        },
+        {
+          "id": "S21",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S22",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KATA-FUNGSI"
+        },
+        {
+          "id": "S23",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S24",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-GANDA"
+        },
+        {
+          "id": "S25",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S26",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S27",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S28",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-GANDA"
+        },
+        {
+          "id": "S29",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-STRUKTUR-KHUSUS"
+        },
+        {
+          "id": "S30",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-STRUKTUR-KHUSUS"
+        },
+        {
+          "id": "S31",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S32",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-GANDA"
+        },
+        {
+          "id": "S33",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S34",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S35",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S36",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S37",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KATA-FUNGSI"
+        },
+        {
+          "id": "S38",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S39",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S40",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "R1",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "R2",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R3",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R4",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R5",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R6",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-REFERENSI"
+        },
+        {
+          "id": "R7",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R8",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-INFERENSI"
+        },
+        {
+          "id": "R9",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R10",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-ORGANISASI"
+        },
+        {
+          "id": "R11",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "R12",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R13",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R14",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R15",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R16",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R17",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-REFERENSI"
+        },
+        {
+          "id": "R18",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-INFERENSI"
+        },
+        {
+          "id": "R19",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-ORGANISASI"
+        },
+        {
+          "id": "R20",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R21",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "R22",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R23",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R24",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R25",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R26",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-INFERENSI"
+        },
+        {
+          "id": "R27",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R28",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-REFERENSI"
+        },
+        {
+          "id": "R29",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-INFERENSI"
+        },
+        {
+          "id": "R30",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-INFERENSI"
+        },
+        {
+          "id": "R31",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "R32",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R33",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R34",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R35",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R36",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R37",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R38",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-INFERENSI"
+        },
+        {
+          "id": "R39",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R40",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R41",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "R42",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R43",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R44",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R45",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R46",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R47",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R48",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-INFERENSI"
+        },
+        {
+          "id": "R49",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-REFERENSI"
+        },
+        {
+          "id": "R50",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-ORGANISASI"
+        }
+      ]
+    },
+    {
+      "set": "ITP Set 3",
+      "program": "TOEFL ITP",
+      "total": 140,
+      "distribusi": {
+        "L-STRATEGI": 13,
+        "L-IDIOM": 7,
+        "L-NEGATIF": 2,
+        "L-FUNGSI": 6,
+        "L-SIAPA-APA-DIMANA": 1,
+        "L-ANDAIAN": 1,
+        "L-PERCAKAPAN-PANJANG": 8,
+        "L-CERAMAH": 12,
+        "S-KLAUSA-TUNGGAL": 17,
+        "S-KATA-FUNGSI": 4,
+        "S-STRUKTUR-KHUSUS": 4,
+        "S-VERBA": 8,
+        "S-KLAUSA-GANDA": 2,
+        "S-BENTUK-KATA": 5,
+        "R-GAGASAN-UTAMA": 5,
+        "R-DETAIL": 30,
+        "R-KOSAKATA": 10,
+        "R-ORGANISASI": 2,
+        "R-INFERENSI": 3
+      },
+      "soal": [
+        {
+          "id": "L1",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L2",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-IDIOM"
+        },
+        {
+          "id": "L3",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-NEGATIF"
+        },
+        {
+          "id": "L4",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "L5",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L6",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-IDIOM"
+        },
+        {
+          "id": "L7",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L8",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "L9",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L10",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "L11",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L12",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-IDIOM"
+        },
+        {
+          "id": "L13",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L14",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L15",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-IDIOM"
+        },
+        {
+          "id": "L16",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L17",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-IDIOM"
+        },
+        {
+          "id": "L18",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-SIAPA-APA-DIMANA"
+        },
+        {
+          "id": "L19",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L20",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L21",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-IDIOM"
+        },
+        {
+          "id": "L22",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L23",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-ANDAIAN"
+        },
+        {
+          "id": "L24",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-IDIOM"
+        },
+        {
+          "id": "L25",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L26",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "L27",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "L28",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L29",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "L30",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-NEGATIF"
+        },
+        {
+          "id": "L31",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L32",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L33",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L34",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L35",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L36",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L37",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L38",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L39",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L40",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L41",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L42",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L43",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L44",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L45",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L46",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L47",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L48",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L49",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L50",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "S1",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S2",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-KATA-FUNGSI"
+        },
+        {
+          "id": "S3",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S4",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-STRUKTUR-KHUSUS"
+        },
+        {
+          "id": "S5",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S6",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S7",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S8",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-KATA-FUNGSI"
+        },
+        {
+          "id": "S9",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S10",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S11",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S12",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S13",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S14",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-STRUKTUR-KHUSUS"
+        },
+        {
+          "id": "S15",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-STRUKTUR-KHUSUS"
+        },
+        {
+          "id": "S16",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S17",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-GANDA"
+        },
+        {
+          "id": "S18",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-BENTUK-KATA"
+        },
+        {
+          "id": "S19",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KATA-FUNGSI"
+        },
+        {
+          "id": "S20",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S21",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S22",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-BENTUK-KATA"
+        },
+        {
+          "id": "S23",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S24",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S25",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-BENTUK-KATA"
+        },
+        {
+          "id": "S26",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S27",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-STRUKTUR-KHUSUS"
+        },
+        {
+          "id": "S28",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-BENTUK-KATA"
+        },
+        {
+          "id": "S29",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KATA-FUNGSI"
+        },
+        {
+          "id": "S30",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S31",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S32",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S33",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-GANDA"
+        },
+        {
+          "id": "S34",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S35",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S36",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-BENTUK-KATA"
+        },
+        {
+          "id": "S37",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S38",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S39",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S40",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "R1",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "R2",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R3",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R4",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-ORGANISASI"
+        },
+        {
+          "id": "R5",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-INFERENSI"
+        },
+        {
+          "id": "R6",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R7",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R8",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R9",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R10",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-INFERENSI"
+        },
+        {
+          "id": "R11",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "R12",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R13",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R14",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R15",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R16",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R17",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R18",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R19",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R20",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R21",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "R22",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R23",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R24",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R25",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R26",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R27",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R28",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R29",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R30",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R31",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "R32",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R33",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R34",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R35",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-ORGANISASI"
+        },
+        {
+          "id": "R36",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R37",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R38",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R39",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R40",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R41",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "R42",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R43",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R44",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R45",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R46",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R47",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R48",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R49",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R50",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-INFERENSI"
+        }
+      ]
+    },
+    {
+      "set": "ITP Set 4",
+      "program": "TOEFL ITP",
+      "total": 140,
+      "distribusi": {
+        "L-STRATEGI": 20,
+        "L-NEGATIF": 1,
+        "L-FUNGSI": 9,
+        "L-PERCAKAPAN-PANJANG": 8,
+        "L-CERAMAH": 12,
+        "S-KLAUSA-TUNGGAL": 12,
+        "S-KATA-FUNGSI": 8,
+        "S-STRUKTUR-KHUSUS": 6,
+        "S-VERBA": 9,
+        "S-BENTUK-KATA": 3,
+        "S-KLAUSA-GANDA": 2,
+        "R-GAGASAN-UTAMA": 5,
+        "R-DETAIL": 36,
+        "R-KOSAKATA": 5,
+        "R-INFERENSI": 2,
+        "R-ORGANISASI": 2
+      },
+      "soal": [
+        {
+          "id": "L1",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L2",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-NEGATIF"
+        },
+        {
+          "id": "L3",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L4",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "L5",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L6",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L7",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "L8",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L9",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L10",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "L11",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "L12",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "L13",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L14",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L15",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L16",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "L17",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L18",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L19",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L20",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "L21",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "L22",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L23",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L24",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L25",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L26",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L27",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L28",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L29",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-STRATEGI"
+        },
+        {
+          "id": "L30",
+          "section": "listening",
+          "part": "Part A · Short Conversations",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "L31",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L32",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L33",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L34",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L35",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L36",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L37",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L38",
+          "section": "listening",
+          "part": "Part B · Longer Conversations",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "L39",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L40",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L41",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L42",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L43",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L44",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L45",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L46",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L47",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L48",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L49",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "L50",
+          "section": "listening",
+          "part": "Part C · Talks & Lectures",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "S1",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S2",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-KATA-FUNGSI"
+        },
+        {
+          "id": "S3",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-STRUKTUR-KHUSUS"
+        },
+        {
+          "id": "S4",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-STRUKTUR-KHUSUS"
+        },
+        {
+          "id": "S5",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S6",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-BENTUK-KATA"
+        },
+        {
+          "id": "S7",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S8",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-KATA-FUNGSI"
+        },
+        {
+          "id": "S9",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S10",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-STRUKTUR-KHUSUS"
+        },
+        {
+          "id": "S11",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-STRUKTUR-KHUSUS"
+        },
+        {
+          "id": "S12",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-KATA-FUNGSI"
+        },
+        {
+          "id": "S13",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-STRUKTUR-KHUSUS"
+        },
+        {
+          "id": "S14",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-STRUKTUR-KHUSUS"
+        },
+        {
+          "id": "S15",
+          "section": "structure",
+          "part": "Sentence Completion",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S16",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S17",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S18",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S19",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-BENTUK-KATA"
+        },
+        {
+          "id": "S20",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-GANDA"
+        },
+        {
+          "id": "S21",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KATA-FUNGSI"
+        },
+        {
+          "id": "S22",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S23",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S24",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S25",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-GANDA"
+        },
+        {
+          "id": "S26",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S27",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-BENTUK-KATA"
+        },
+        {
+          "id": "S28",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S29",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KATA-FUNGSI"
+        },
+        {
+          "id": "S30",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KATA-FUNGSI"
+        },
+        {
+          "id": "S31",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S32",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S33",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KATA-FUNGSI"
+        },
+        {
+          "id": "S34",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S35",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KATA-FUNGSI"
+        },
+        {
+          "id": "S36",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S37",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S38",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "S39",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-KLAUSA-TUNGGAL"
+        },
+        {
+          "id": "S40",
+          "section": "structure",
+          "part": "Error Identification",
+          "skill_cluster": "S-VERBA"
+        },
+        {
+          "id": "R1",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "R2",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R3",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R4",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R5",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R6",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R7",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R8",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R9",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R10",
+          "section": "reading",
+          "part": "Passage 1 dari 5",
+          "skill_cluster": "R-INFERENSI"
+        },
+        {
+          "id": "R11",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "R12",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R13",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R14",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R15",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R16",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R17",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R18",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R19",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R20",
+          "section": "reading",
+          "part": "Passage 2 dari 5",
+          "skill_cluster": "R-ORGANISASI"
+        },
+        {
+          "id": "R21",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "R22",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R23",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R24",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R25",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-INFERENSI"
+        },
+        {
+          "id": "R26",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R27",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-ORGANISASI"
+        },
+        {
+          "id": "R28",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R29",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R30",
+          "section": "reading",
+          "part": "Passage 3 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R31",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "R32",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R33",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R34",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R35",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R36",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R37",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R38",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R39",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R40",
+          "section": "reading",
+          "part": "Passage 4 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R41",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "R42",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R43",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R44",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R45",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R46",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R47",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R48",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "R49",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "R50",
+          "section": "reading",
+          "part": "Passage 5 dari 5",
+          "skill_cluster": "R-DETAIL"
+        }
+      ]
+    },
+    {
+      "set": "iBT Set 1",
+      "program": "TOEFL iBT (format 2026)",
+      "total": 135,
+      "distribusi": {
+        "R-KATA": 30,
+        "R-HARIAN": 15,
+        "R-GAGASAN-UTAMA": 3,
+        "R-DETAIL": 7,
+        "R-KOSAKATA": 3,
+        "R-INFERENSI": 1,
+        "R-ORGANISASI": 1,
+        "L-RESPONS": 20,
+        "L-PERCAKAPAN-PANJANG": 11,
+        "L-FUNGSI": 1,
+        "L-CERAMAH": 20,
+        "W-SUSUN": 10,
+        "W-EMAIL": 1,
+        "W-DISKUSI": 1,
+        "SP-ULANG": 7,
+        "SP-WAWANCARA": 4
+      },
+      "soal": [
+        {
+          "id": "cw1-1",
+          "section": "reading",
+          "part": "Complete the Words (stage 1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw1-2",
+          "section": "reading",
+          "part": "Complete the Words (stage 1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw1-3",
+          "section": "reading",
+          "part": "Complete the Words (stage 1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw1-4",
+          "section": "reading",
+          "part": "Complete the Words (stage 1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw1-5",
+          "section": "reading",
+          "part": "Complete the Words (stage 1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw1-6",
+          "section": "reading",
+          "part": "Complete the Words (stage 1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw1-7",
+          "section": "reading",
+          "part": "Complete the Words (stage 1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw1-8",
+          "section": "reading",
+          "part": "Complete the Words (stage 1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw1-9",
+          "section": "reading",
+          "part": "Complete the Words (stage 1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw1-10",
+          "section": "reading",
+          "part": "Complete the Words (stage 1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw2e-1",
+          "section": "reading",
+          "part": "Complete the Words (stage 2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw2e-2",
+          "section": "reading",
+          "part": "Complete the Words (stage 2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw2e-3",
+          "section": "reading",
+          "part": "Complete the Words (stage 2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw2e-4",
+          "section": "reading",
+          "part": "Complete the Words (stage 2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw2e-5",
+          "section": "reading",
+          "part": "Complete the Words (stage 2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw2e-6",
+          "section": "reading",
+          "part": "Complete the Words (stage 2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw2e-7",
+          "section": "reading",
+          "part": "Complete the Words (stage 2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw2e-8",
+          "section": "reading",
+          "part": "Complete the Words (stage 2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw2e-9",
+          "section": "reading",
+          "part": "Complete the Words (stage 2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw2e-10",
+          "section": "reading",
+          "part": "Complete the Words (stage 2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw2h-1",
+          "section": "reading",
+          "part": "Complete the Words (stage 2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw2h-2",
+          "section": "reading",
+          "part": "Complete the Words (stage 2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw2h-3",
+          "section": "reading",
+          "part": "Complete the Words (stage 2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw2h-4",
+          "section": "reading",
+          "part": "Complete the Words (stage 2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw2h-5",
+          "section": "reading",
+          "part": "Complete the Words (stage 2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw2h-6",
+          "section": "reading",
+          "part": "Complete the Words (stage 2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw2h-7",
+          "section": "reading",
+          "part": "Complete the Words (stage 2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw2h-8",
+          "section": "reading",
+          "part": "Complete the Words (stage 2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw2h-9",
+          "section": "reading",
+          "part": "Complete the Words (stage 2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "cw2h-10",
+          "section": "reading",
+          "part": "Complete the Words (stage 2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "dl1-1",
+          "section": "reading",
+          "part": "Read in Daily Life (stage 1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "dl1-2",
+          "section": "reading",
+          "part": "Read in Daily Life (stage 1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "dl1-3",
+          "section": "reading",
+          "part": "Read in Daily Life (stage 1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "dl2-1",
+          "section": "reading",
+          "part": "Read in Daily Life (stage 1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "dl2-2",
+          "section": "reading",
+          "part": "Read in Daily Life (stage 1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "dl2-3",
+          "section": "reading",
+          "part": "Read in Daily Life (stage 1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "dl3-1",
+          "section": "reading",
+          "part": "Read in Daily Life (stage 1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "dl3-2",
+          "section": "reading",
+          "part": "Read in Daily Life (stage 1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "dl3-3",
+          "section": "reading",
+          "part": "Read in Daily Life (stage 1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "dl4-1",
+          "section": "reading",
+          "part": "Read in Daily Life (stage 2)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "dl4-2",
+          "section": "reading",
+          "part": "Read in Daily Life (stage 2)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "dl4-3",
+          "section": "reading",
+          "part": "Read in Daily Life (stage 2)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "dl5-1",
+          "section": "reading",
+          "part": "Read in Daily Life (stage 2)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "dl5-2",
+          "section": "reading",
+          "part": "Read in Daily Life (stage 2)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "dl5-3",
+          "section": "reading",
+          "part": "Read in Daily Life (stage 2)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "ap1-1",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage 1)",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "ap1-2",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage 1)",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "ap1-3",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage 1)",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "ap1-4",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage 1)",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "ap1-5",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage 1)",
+          "skill_cluster": "R-INFERENSI"
+        },
+        {
+          "id": "ap2-1",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage 2)",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "ap2-2",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage 2)",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "ap2-3",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage 2)",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "ap2-4",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage 2)",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "ap2-5",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage 2)",
+          "skill_cluster": "R-ORGANISASI"
+        },
+        {
+          "id": "ap3-1",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage 2)",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "ap3-2",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage 2)",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "ap3-3",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage 2)",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "ap3-4",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage 2)",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "ap3-5",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage 2)",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "l01-1",
+          "section": "listening",
+          "part": "Choose a Response (stage 1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "l02-1",
+          "section": "listening",
+          "part": "Choose a Response (stage 1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "l03-1",
+          "section": "listening",
+          "part": "Choose a Response (stage 1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "l04-1",
+          "section": "listening",
+          "part": "Choose a Response (stage 1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "l05-1",
+          "section": "listening",
+          "part": "Choose a Response (stage 1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "l06-1",
+          "section": "listening",
+          "part": "Choose a Response (stage 1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "l07-1",
+          "section": "listening",
+          "part": "Choose a Response (stage 1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "l08-1",
+          "section": "listening",
+          "part": "Choose a Response (stage 1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "l09-1",
+          "section": "listening",
+          "part": "Conversation (stage 1)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "l09-2",
+          "section": "listening",
+          "part": "Conversation (stage 1)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "l09-3",
+          "section": "listening",
+          "part": "Conversation (stage 1)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "l10-1",
+          "section": "listening",
+          "part": "Conversation (stage 1)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "l10-2",
+          "section": "listening",
+          "part": "Conversation (stage 1)",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "l10-3",
+          "section": "listening",
+          "part": "Conversation (stage 1)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "l11-1",
+          "section": "listening",
+          "part": "Announcement (stage 1)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "l11-2",
+          "section": "listening",
+          "part": "Announcement (stage 1)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "l12-1",
+          "section": "listening",
+          "part": "Announcement (stage 1)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "l12-2",
+          "section": "listening",
+          "part": "Announcement (stage 1)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "l13-1",
+          "section": "listening",
+          "part": "Academic Talk (stage 1)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "l13-2",
+          "section": "listening",
+          "part": "Academic Talk (stage 1)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "l13-3",
+          "section": "listening",
+          "part": "Academic Talk (stage 1)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "l13-4",
+          "section": "listening",
+          "part": "Academic Talk (stage 1)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "l14-1",
+          "section": "listening",
+          "part": "Choose a Response (stage 2)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "l15-1",
+          "section": "listening",
+          "part": "Choose a Response (stage 2)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "l16-1",
+          "section": "listening",
+          "part": "Choose a Response (stage 2)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "l17-1",
+          "section": "listening",
+          "part": "Choose a Response (stage 2)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "l18-1",
+          "section": "listening",
+          "part": "Choose a Response (stage 2)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "l19-1",
+          "section": "listening",
+          "part": "Choose a Response (stage 2)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "l20-1",
+          "section": "listening",
+          "part": "Choose a Response (stage 2)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "l21-1",
+          "section": "listening",
+          "part": "Choose a Response (stage 2)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "l22-1",
+          "section": "listening",
+          "part": "Choose a Response (stage 2)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "l23-1",
+          "section": "listening",
+          "part": "Choose a Response (stage 2)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "l24-1",
+          "section": "listening",
+          "part": "Choose a Response (stage 2)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "l25-1",
+          "section": "listening",
+          "part": "Choose a Response (stage 2)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "l26-1",
+          "section": "listening",
+          "part": "Conversation (stage 2)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "l26-2",
+          "section": "listening",
+          "part": "Conversation (stage 2)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "l26-3",
+          "section": "listening",
+          "part": "Conversation (stage 2)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "l27-1",
+          "section": "listening",
+          "part": "Conversation (stage 2)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "l27-2",
+          "section": "listening",
+          "part": "Conversation (stage 2)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "l27-3",
+          "section": "listening",
+          "part": "Conversation (stage 2)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "l28-1",
+          "section": "listening",
+          "part": "Announcement (stage 2)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "l28-2",
+          "section": "listening",
+          "part": "Announcement (stage 2)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "l29-1",
+          "section": "listening",
+          "part": "Announcement (stage 2)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "l29-2",
+          "section": "listening",
+          "part": "Announcement (stage 2)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "l30-1",
+          "section": "listening",
+          "part": "Academic Talk (stage 2)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "l30-2",
+          "section": "listening",
+          "part": "Academic Talk (stage 2)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "l30-3",
+          "section": "listening",
+          "part": "Academic Talk (stage 2)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "l30-4",
+          "section": "listening",
+          "part": "Academic Talk (stage 2)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "l31-1",
+          "section": "listening",
+          "part": "Academic Talk (stage 2)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "l31-2",
+          "section": "listening",
+          "part": "Academic Talk (stage 2)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "l31-3",
+          "section": "listening",
+          "part": "Academic Talk (stage 2)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "l31-4",
+          "section": "listening",
+          "part": "Academic Talk (stage 2)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "build-1",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-2",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-3",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-4",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-5",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-6",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-7",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-8",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-9",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-10",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "email-1",
+          "section": "writing",
+          "part": "Write an Email",
+          "skill_cluster": "W-EMAIL"
+        },
+        {
+          "id": "discussion-1",
+          "section": "writing",
+          "part": "Write for an Academic Discussion",
+          "skill_cluster": "W-DISKUSI"
+        },
+        {
+          "id": "repeat-1",
+          "section": "speaking",
+          "part": "Listen and Repeat",
+          "skill_cluster": "SP-ULANG"
+        },
+        {
+          "id": "repeat-2",
+          "section": "speaking",
+          "part": "Listen and Repeat",
+          "skill_cluster": "SP-ULANG"
+        },
+        {
+          "id": "repeat-3",
+          "section": "speaking",
+          "part": "Listen and Repeat",
+          "skill_cluster": "SP-ULANG"
+        },
+        {
+          "id": "repeat-4",
+          "section": "speaking",
+          "part": "Listen and Repeat",
+          "skill_cluster": "SP-ULANG"
+        },
+        {
+          "id": "repeat-5",
+          "section": "speaking",
+          "part": "Listen and Repeat",
+          "skill_cluster": "SP-ULANG"
+        },
+        {
+          "id": "repeat-6",
+          "section": "speaking",
+          "part": "Listen and Repeat",
+          "skill_cluster": "SP-ULANG"
+        },
+        {
+          "id": "repeat-7",
+          "section": "speaking",
+          "part": "Listen and Repeat",
+          "skill_cluster": "SP-ULANG"
+        },
+        {
+          "id": "interview-1",
+          "section": "speaking",
+          "part": "Take an Interview",
+          "skill_cluster": "SP-WAWANCARA"
+        },
+        {
+          "id": "interview-2",
+          "section": "speaking",
+          "part": "Take an Interview",
+          "skill_cluster": "SP-WAWANCARA"
+        },
+        {
+          "id": "interview-3",
+          "section": "speaking",
+          "part": "Take an Interview",
+          "skill_cluster": "SP-WAWANCARA"
+        },
+        {
+          "id": "interview-4",
+          "section": "speaking",
+          "part": "Take an Interview",
+          "skill_cluster": "SP-WAWANCARA"
+        }
+      ]
+    },
+    {
+      "set": "iBT Set 2",
+      "program": "TOEFL iBT (format 2026)",
+      "total": 168,
+      "distribusi": {
+        "R-KATA": 30,
+        "R-HARIAN": 27,
+        "R-GAGASAN-UTAMA": 3,
+        "R-DETAIL": 10,
+        "R-KOSAKATA": 3,
+        "R-INFERENSI": 2,
+        "L-RESPONS": 28,
+        "L-PERCAKAPAN-PANJANG": 15,
+        "L-CERAMAH": 26,
+        "L-FUNGSI": 1,
+        "W-SUSUN": 10,
+        "W-EMAIL": 1,
+        "W-DISKUSI": 1,
+        "SP-ULANG": 7,
+        "SP-WAWANCARA": 4
+      },
+      "soal": [
+        {
+          "id": "reading-stage1-1",
+          "section": "reading",
+          "part": "Complete the Words (stage1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage1-2",
+          "section": "reading",
+          "part": "Complete the Words (stage1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage1-3",
+          "section": "reading",
+          "part": "Complete the Words (stage1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage1-4",
+          "section": "reading",
+          "part": "Complete the Words (stage1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage1-5",
+          "section": "reading",
+          "part": "Complete the Words (stage1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage1-6",
+          "section": "reading",
+          "part": "Complete the Words (stage1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage1-7",
+          "section": "reading",
+          "part": "Complete the Words (stage1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage1-8",
+          "section": "reading",
+          "part": "Complete the Words (stage1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage1-9",
+          "section": "reading",
+          "part": "Complete the Words (stage1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage1-10",
+          "section": "reading",
+          "part": "Complete the Words (stage1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage1-11",
+          "section": "reading",
+          "part": "Read in Daily Life (stage1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage1-12",
+          "section": "reading",
+          "part": "Read in Daily Life (stage1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage1-13",
+          "section": "reading",
+          "part": "Read in Daily Life (stage1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage1-14",
+          "section": "reading",
+          "part": "Read in Daily Life (stage1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage1-15",
+          "section": "reading",
+          "part": "Read in Daily Life (stage1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage1-16",
+          "section": "reading",
+          "part": "Read in Daily Life (stage1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage1-17",
+          "section": "reading",
+          "part": "Read in Daily Life (stage1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage1-18",
+          "section": "reading",
+          "part": "Read in Daily Life (stage1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage1-19",
+          "section": "reading",
+          "part": "Read in Daily Life (stage1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage1-20",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage1)",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "reading-stage1-21",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage1)",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "reading-stage1-22",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage1)",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "reading-stage1-23",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage1)",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "reading-stage1-24",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage1)",
+          "skill_cluster": "R-INFERENSI"
+        },
+        {
+          "id": "reading-stage1-25",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage1)",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "listening-stage1-1",
+          "section": "listening",
+          "part": "Choose a Response (stage1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage1-2",
+          "section": "listening",
+          "part": "Choose a Response (stage1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage1-3",
+          "section": "listening",
+          "part": "Choose a Response (stage1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage1-4",
+          "section": "listening",
+          "part": "Choose a Response (stage1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage1-5",
+          "section": "listening",
+          "part": "Choose a Response (stage1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage1-6",
+          "section": "listening",
+          "part": "Choose a Response (stage1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage1-7",
+          "section": "listening",
+          "part": "Choose a Response (stage1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage1-8",
+          "section": "listening",
+          "part": "Choose a Response (stage1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage1-9",
+          "section": "listening",
+          "part": "Choose a Response (stage1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage1-10",
+          "section": "listening",
+          "part": "Choose a Response (stage1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage1-11",
+          "section": "listening",
+          "part": "Conversation (stage1)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "listening-stage1-12",
+          "section": "listening",
+          "part": "Conversation (stage1)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "listening-stage1-13",
+          "section": "listening",
+          "part": "Conversation (stage1)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "listening-stage1-14",
+          "section": "listening",
+          "part": "Conversation (stage1)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "listening-stage1-15",
+          "section": "listening",
+          "part": "Conversation (stage1)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "listening-stage1-16",
+          "section": "listening",
+          "part": "Announcement (stage1)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-stage1-17",
+          "section": "listening",
+          "part": "Announcement (stage1)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-stage1-18",
+          "section": "listening",
+          "part": "Announcement (stage1)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-stage1-19",
+          "section": "listening",
+          "part": "Announcement (stage1)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-stage1-20",
+          "section": "listening",
+          "part": "Academic Talk (stage1)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-stage1-21",
+          "section": "listening",
+          "part": "Academic Talk (stage1)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-stage1-22",
+          "section": "listening",
+          "part": "Academic Talk (stage1)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-stage1-23",
+          "section": "listening",
+          "part": "Academic Talk (stage1)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-stage1-24",
+          "section": "listening",
+          "part": "Academic Talk (stage1)",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "reading-upper-1",
+          "section": "reading",
+          "part": "Complete the Words (upper)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-upper-2",
+          "section": "reading",
+          "part": "Complete the Words (upper)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-upper-3",
+          "section": "reading",
+          "part": "Complete the Words (upper)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-upper-4",
+          "section": "reading",
+          "part": "Complete the Words (upper)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-upper-5",
+          "section": "reading",
+          "part": "Complete the Words (upper)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-upper-6",
+          "section": "reading",
+          "part": "Complete the Words (upper)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-upper-7",
+          "section": "reading",
+          "part": "Complete the Words (upper)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-upper-8",
+          "section": "reading",
+          "part": "Complete the Words (upper)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-upper-9",
+          "section": "reading",
+          "part": "Complete the Words (upper)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-upper-10",
+          "section": "reading",
+          "part": "Complete the Words (upper)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-upper-11",
+          "section": "reading",
+          "part": "Read in Daily Life (upper)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-upper-12",
+          "section": "reading",
+          "part": "Read in Daily Life (upper)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-upper-13",
+          "section": "reading",
+          "part": "Read in Daily Life (upper)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-upper-14",
+          "section": "reading",
+          "part": "Read in Daily Life (upper)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-upper-15",
+          "section": "reading",
+          "part": "Read in Daily Life (upper)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-upper-16",
+          "section": "reading",
+          "part": "Read in Daily Life (upper)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-upper-17",
+          "section": "reading",
+          "part": "Read in Daily Life (upper)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-upper-18",
+          "section": "reading",
+          "part": "Read in Daily Life (upper)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-upper-19",
+          "section": "reading",
+          "part": "Read in Daily Life (upper)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-upper-20",
+          "section": "reading",
+          "part": "Read an Academic Passage (upper)",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "reading-upper-21",
+          "section": "reading",
+          "part": "Read an Academic Passage (upper)",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "reading-upper-22",
+          "section": "reading",
+          "part": "Read an Academic Passage (upper)",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "reading-upper-23",
+          "section": "reading",
+          "part": "Read an Academic Passage (upper)",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "reading-upper-24",
+          "section": "reading",
+          "part": "Read an Academic Passage (upper)",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "reading-upper-25",
+          "section": "reading",
+          "part": "Read an Academic Passage (upper)",
+          "skill_cluster": "R-INFERENSI"
+        },
+        {
+          "id": "listening-upper-1",
+          "section": "listening",
+          "part": "Choose a Response (upper)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-upper-2",
+          "section": "listening",
+          "part": "Choose a Response (upper)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-upper-3",
+          "section": "listening",
+          "part": "Choose a Response (upper)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-upper-4",
+          "section": "listening",
+          "part": "Choose a Response (upper)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-upper-5",
+          "section": "listening",
+          "part": "Choose a Response (upper)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-upper-6",
+          "section": "listening",
+          "part": "Choose a Response (upper)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-upper-7",
+          "section": "listening",
+          "part": "Choose a Response (upper)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-upper-8",
+          "section": "listening",
+          "part": "Choose a Response (upper)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-upper-9",
+          "section": "listening",
+          "part": "Choose a Response (upper)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-upper-10",
+          "section": "listening",
+          "part": "Conversation (upper)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "listening-upper-11",
+          "section": "listening",
+          "part": "Conversation (upper)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "listening-upper-12",
+          "section": "listening",
+          "part": "Conversation (upper)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "listening-upper-13",
+          "section": "listening",
+          "part": "Conversation (upper)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "listening-upper-14",
+          "section": "listening",
+          "part": "Conversation (upper)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "listening-upper-15",
+          "section": "listening",
+          "part": "Announcement (upper)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-upper-16",
+          "section": "listening",
+          "part": "Announcement (upper)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-upper-17",
+          "section": "listening",
+          "part": "Announcement (upper)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-upper-18",
+          "section": "listening",
+          "part": "Announcement (upper)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-upper-19",
+          "section": "listening",
+          "part": "Academic Talk (upper)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-upper-20",
+          "section": "listening",
+          "part": "Academic Talk (upper)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-upper-21",
+          "section": "listening",
+          "part": "Academic Talk (upper)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-upper-22",
+          "section": "listening",
+          "part": "Academic Talk (upper)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-upper-23",
+          "section": "listening",
+          "part": "Academic Talk (upper)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "reading-lower-1",
+          "section": "reading",
+          "part": "Complete the Words (lower)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-lower-2",
+          "section": "reading",
+          "part": "Complete the Words (lower)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-lower-3",
+          "section": "reading",
+          "part": "Complete the Words (lower)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-lower-4",
+          "section": "reading",
+          "part": "Complete the Words (lower)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-lower-5",
+          "section": "reading",
+          "part": "Complete the Words (lower)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-lower-6",
+          "section": "reading",
+          "part": "Complete the Words (lower)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-lower-7",
+          "section": "reading",
+          "part": "Complete the Words (lower)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-lower-8",
+          "section": "reading",
+          "part": "Complete the Words (lower)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-lower-9",
+          "section": "reading",
+          "part": "Complete the Words (lower)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-lower-10",
+          "section": "reading",
+          "part": "Complete the Words (lower)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-lower-11",
+          "section": "reading",
+          "part": "Read in Daily Life (lower)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-lower-12",
+          "section": "reading",
+          "part": "Read in Daily Life (lower)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-lower-13",
+          "section": "reading",
+          "part": "Read in Daily Life (lower)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-lower-14",
+          "section": "reading",
+          "part": "Read in Daily Life (lower)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-lower-15",
+          "section": "reading",
+          "part": "Read in Daily Life (lower)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-lower-16",
+          "section": "reading",
+          "part": "Read in Daily Life (lower)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-lower-17",
+          "section": "reading",
+          "part": "Read in Daily Life (lower)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-lower-18",
+          "section": "reading",
+          "part": "Read in Daily Life (lower)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-lower-19",
+          "section": "reading",
+          "part": "Read in Daily Life (lower)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-lower-20",
+          "section": "reading",
+          "part": "Read an Academic Passage (lower)",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "reading-lower-21",
+          "section": "reading",
+          "part": "Read an Academic Passage (lower)",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "reading-lower-22",
+          "section": "reading",
+          "part": "Read an Academic Passage (lower)",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "reading-lower-23",
+          "section": "reading",
+          "part": "Read an Academic Passage (lower)",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "reading-lower-24",
+          "section": "reading",
+          "part": "Read an Academic Passage (lower)",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "reading-lower-25",
+          "section": "reading",
+          "part": "Read an Academic Passage (lower)",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "listening-lower-1",
+          "section": "listening",
+          "part": "Choose a Response (lower)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-lower-2",
+          "section": "listening",
+          "part": "Choose a Response (lower)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-lower-3",
+          "section": "listening",
+          "part": "Choose a Response (lower)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-lower-4",
+          "section": "listening",
+          "part": "Choose a Response (lower)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-lower-5",
+          "section": "listening",
+          "part": "Choose a Response (lower)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-lower-6",
+          "section": "listening",
+          "part": "Choose a Response (lower)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-lower-7",
+          "section": "listening",
+          "part": "Choose a Response (lower)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-lower-8",
+          "section": "listening",
+          "part": "Choose a Response (lower)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-lower-9",
+          "section": "listening",
+          "part": "Choose a Response (lower)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-lower-10",
+          "section": "listening",
+          "part": "Conversation (lower)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "listening-lower-11",
+          "section": "listening",
+          "part": "Conversation (lower)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "listening-lower-12",
+          "section": "listening",
+          "part": "Conversation (lower)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "listening-lower-13",
+          "section": "listening",
+          "part": "Conversation (lower)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "listening-lower-14",
+          "section": "listening",
+          "part": "Conversation (lower)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "listening-lower-15",
+          "section": "listening",
+          "part": "Announcement (lower)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-lower-16",
+          "section": "listening",
+          "part": "Announcement (lower)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-lower-17",
+          "section": "listening",
+          "part": "Announcement (lower)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-lower-18",
+          "section": "listening",
+          "part": "Announcement (lower)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-lower-19",
+          "section": "listening",
+          "part": "Academic Talk (lower)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-lower-20",
+          "section": "listening",
+          "part": "Academic Talk (lower)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-lower-21",
+          "section": "listening",
+          "part": "Academic Talk (lower)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-lower-22",
+          "section": "listening",
+          "part": "Academic Talk (lower)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-lower-23",
+          "section": "listening",
+          "part": "Academic Talk (lower)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "build-1",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-2",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-3",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-4",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-5",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-6",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-7",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-8",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-9",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-10",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "email-1",
+          "section": "writing",
+          "part": "Write an Email",
+          "skill_cluster": "W-EMAIL"
+        },
+        {
+          "id": "discussion-1",
+          "section": "writing",
+          "part": "Write for an Academic Discussion",
+          "skill_cluster": "W-DISKUSI"
+        },
+        {
+          "id": "repeat-1",
+          "section": "speaking",
+          "part": "Listen and Repeat",
+          "skill_cluster": "SP-ULANG"
+        },
+        {
+          "id": "repeat-2",
+          "section": "speaking",
+          "part": "Listen and Repeat",
+          "skill_cluster": "SP-ULANG"
+        },
+        {
+          "id": "repeat-3",
+          "section": "speaking",
+          "part": "Listen and Repeat",
+          "skill_cluster": "SP-ULANG"
+        },
+        {
+          "id": "repeat-4",
+          "section": "speaking",
+          "part": "Listen and Repeat",
+          "skill_cluster": "SP-ULANG"
+        },
+        {
+          "id": "repeat-5",
+          "section": "speaking",
+          "part": "Listen and Repeat",
+          "skill_cluster": "SP-ULANG"
+        },
+        {
+          "id": "repeat-6",
+          "section": "speaking",
+          "part": "Listen and Repeat",
+          "skill_cluster": "SP-ULANG"
+        },
+        {
+          "id": "repeat-7",
+          "section": "speaking",
+          "part": "Listen and Repeat",
+          "skill_cluster": "SP-ULANG"
+        },
+        {
+          "id": "interview-1",
+          "section": "speaking",
+          "part": "Take an Interview",
+          "skill_cluster": "SP-WAWANCARA"
+        },
+        {
+          "id": "interview-2",
+          "section": "speaking",
+          "part": "Take an Interview",
+          "skill_cluster": "SP-WAWANCARA"
+        },
+        {
+          "id": "interview-3",
+          "section": "speaking",
+          "part": "Take an Interview",
+          "skill_cluster": "SP-WAWANCARA"
+        },
+        {
+          "id": "interview-4",
+          "section": "speaking",
+          "part": "Take an Interview",
+          "skill_cluster": "SP-WAWANCARA"
+        }
+      ]
+    },
+    {
+      "set": "iBT Set 3",
+      "program": "TOEFL iBT (format 2026)",
+      "total": 120,
+      "distribusi": {
+        "R-KATA": 20,
+        "R-HARIAN": 20,
+        "R-GAGASAN-UTAMA": 2,
+        "R-DETAIL": 2,
+        "R-KOSAKATA": 2,
+        "R-INFERENSI": 2,
+        "R-ORGANISASI": 2,
+        "L-RESPONS": 23,
+        "L-PERCAKAPAN-PANJANG": 7,
+        "L-CERAMAH": 16,
+        "L-FUNGSI": 1,
+        "W-SUSUN": 10,
+        "W-EMAIL": 1,
+        "W-DISKUSI": 1,
+        "SP-ULANG": 7,
+        "SP-WAWANCARA": 4
+      },
+      "soal": [
+        {
+          "id": "reading-stage1-1",
+          "section": "reading",
+          "part": "Complete the Words (stage1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage1-2",
+          "section": "reading",
+          "part": "Complete the Words (stage1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage1-3",
+          "section": "reading",
+          "part": "Complete the Words (stage1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage1-4",
+          "section": "reading",
+          "part": "Complete the Words (stage1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage1-5",
+          "section": "reading",
+          "part": "Complete the Words (stage1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage1-6",
+          "section": "reading",
+          "part": "Complete the Words (stage1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage1-7",
+          "section": "reading",
+          "part": "Complete the Words (stage1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage1-8",
+          "section": "reading",
+          "part": "Complete the Words (stage1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage1-9",
+          "section": "reading",
+          "part": "Complete the Words (stage1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage1-10",
+          "section": "reading",
+          "part": "Complete the Words (stage1)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage1-11",
+          "section": "reading",
+          "part": "Read in Daily Life (stage1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage1-12",
+          "section": "reading",
+          "part": "Read in Daily Life (stage1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage1-13",
+          "section": "reading",
+          "part": "Read in Daily Life (stage1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage1-14",
+          "section": "reading",
+          "part": "Read in Daily Life (stage1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage1-15",
+          "section": "reading",
+          "part": "Read in Daily Life (stage1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage1-16",
+          "section": "reading",
+          "part": "Read in Daily Life (stage1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage1-17",
+          "section": "reading",
+          "part": "Read in Daily Life (stage1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage1-18",
+          "section": "reading",
+          "part": "Read in Daily Life (stage1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage1-19",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage1)",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "reading-stage1-20",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage1)",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "reading-stage1-21",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage1)",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "reading-stage1-22",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage1)",
+          "skill_cluster": "R-INFERENSI"
+        },
+        {
+          "id": "reading-stage1-23",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage1)",
+          "skill_cluster": "R-ORGANISASI"
+        },
+        {
+          "id": "reading-stage1-24",
+          "section": "reading",
+          "part": "Read in Daily Life (stage1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage1-25",
+          "section": "reading",
+          "part": "Read in Daily Life (stage1)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage2-1",
+          "section": "reading",
+          "part": "Complete the Words (stage2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage2-2",
+          "section": "reading",
+          "part": "Complete the Words (stage2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage2-3",
+          "section": "reading",
+          "part": "Complete the Words (stage2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage2-4",
+          "section": "reading",
+          "part": "Complete the Words (stage2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage2-5",
+          "section": "reading",
+          "part": "Complete the Words (stage2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage2-6",
+          "section": "reading",
+          "part": "Complete the Words (stage2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage2-7",
+          "section": "reading",
+          "part": "Complete the Words (stage2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage2-8",
+          "section": "reading",
+          "part": "Complete the Words (stage2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage2-9",
+          "section": "reading",
+          "part": "Complete the Words (stage2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage2-10",
+          "section": "reading",
+          "part": "Complete the Words (stage2)",
+          "skill_cluster": "R-KATA"
+        },
+        {
+          "id": "reading-stage2-11",
+          "section": "reading",
+          "part": "Read in Daily Life (stage2)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage2-12",
+          "section": "reading",
+          "part": "Read in Daily Life (stage2)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage2-13",
+          "section": "reading",
+          "part": "Read in Daily Life (stage2)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage2-14",
+          "section": "reading",
+          "part": "Read in Daily Life (stage2)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage2-15",
+          "section": "reading",
+          "part": "Read in Daily Life (stage2)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage2-16",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage2)",
+          "skill_cluster": "R-GAGASAN-UTAMA"
+        },
+        {
+          "id": "reading-stage2-17",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage2)",
+          "skill_cluster": "R-DETAIL"
+        },
+        {
+          "id": "reading-stage2-18",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage2)",
+          "skill_cluster": "R-KOSAKATA"
+        },
+        {
+          "id": "reading-stage2-19",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage2)",
+          "skill_cluster": "R-INFERENSI"
+        },
+        {
+          "id": "reading-stage2-20",
+          "section": "reading",
+          "part": "Read an Academic Passage (stage2)",
+          "skill_cluster": "R-ORGANISASI"
+        },
+        {
+          "id": "reading-stage2-21",
+          "section": "reading",
+          "part": "Read in Daily Life (stage2)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage2-22",
+          "section": "reading",
+          "part": "Read in Daily Life (stage2)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage2-23",
+          "section": "reading",
+          "part": "Read in Daily Life (stage2)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage2-24",
+          "section": "reading",
+          "part": "Read in Daily Life (stage2)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "reading-stage2-25",
+          "section": "reading",
+          "part": "Read in Daily Life (stage2)",
+          "skill_cluster": "R-HARIAN"
+        },
+        {
+          "id": "listening-stage1-1",
+          "section": "listening",
+          "part": "Choose a Response (stage1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage1-2",
+          "section": "listening",
+          "part": "Choose a Response (stage1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage1-3",
+          "section": "listening",
+          "part": "Choose a Response (stage1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage1-4",
+          "section": "listening",
+          "part": "Choose a Response (stage1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage1-5",
+          "section": "listening",
+          "part": "Choose a Response (stage1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage1-6",
+          "section": "listening",
+          "part": "Choose a Response (stage1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage1-7",
+          "section": "listening",
+          "part": "Choose a Response (stage1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage1-8",
+          "section": "listening",
+          "part": "Choose a Response (stage1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage1-9",
+          "section": "listening",
+          "part": "Choose a Response (stage1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage1-10",
+          "section": "listening",
+          "part": "Choose a Response (stage1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage1-11",
+          "section": "listening",
+          "part": "Choose a Response (stage1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage1-12",
+          "section": "listening",
+          "part": "Choose a Response (stage1)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage1-13",
+          "section": "listening",
+          "part": "Conversation (stage1)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "listening-stage1-14",
+          "section": "listening",
+          "part": "Conversation (stage1)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "listening-stage1-15",
+          "section": "listening",
+          "part": "Announcement (stage1)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-stage1-16",
+          "section": "listening",
+          "part": "Announcement (stage1)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-stage1-17",
+          "section": "listening",
+          "part": "Announcement (stage1)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-stage1-18",
+          "section": "listening",
+          "part": "Announcement (stage1)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-stage1-19",
+          "section": "listening",
+          "part": "Academic Talk (stage1)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-stage1-20",
+          "section": "listening",
+          "part": "Academic Talk (stage1)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-stage1-21",
+          "section": "listening",
+          "part": "Academic Talk (stage1)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-stage1-22",
+          "section": "listening",
+          "part": "Academic Talk (stage1)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-stage1-23",
+          "section": "listening",
+          "part": "Conversation (stage1)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "listening-stage1-24",
+          "section": "listening",
+          "part": "Conversation (stage1)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "listening-stage2-1",
+          "section": "listening",
+          "part": "Choose a Response (stage2)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage2-2",
+          "section": "listening",
+          "part": "Choose a Response (stage2)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage2-3",
+          "section": "listening",
+          "part": "Choose a Response (stage2)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage2-4",
+          "section": "listening",
+          "part": "Choose a Response (stage2)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage2-5",
+          "section": "listening",
+          "part": "Choose a Response (stage2)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage2-6",
+          "section": "listening",
+          "part": "Choose a Response (stage2)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage2-7",
+          "section": "listening",
+          "part": "Choose a Response (stage2)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage2-8",
+          "section": "listening",
+          "part": "Choose a Response (stage2)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage2-9",
+          "section": "listening",
+          "part": "Choose a Response (stage2)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage2-10",
+          "section": "listening",
+          "part": "Choose a Response (stage2)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage2-11",
+          "section": "listening",
+          "part": "Choose a Response (stage2)",
+          "skill_cluster": "L-RESPONS"
+        },
+        {
+          "id": "listening-stage2-12",
+          "section": "listening",
+          "part": "Conversation (stage2)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "listening-stage2-13",
+          "section": "listening",
+          "part": "Conversation (stage2)",
+          "skill_cluster": "L-FUNGSI"
+        },
+        {
+          "id": "listening-stage2-14",
+          "section": "listening",
+          "part": "Announcement (stage2)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-stage2-15",
+          "section": "listening",
+          "part": "Announcement (stage2)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-stage2-16",
+          "section": "listening",
+          "part": "Announcement (stage2)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-stage2-17",
+          "section": "listening",
+          "part": "Announcement (stage2)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-stage2-18",
+          "section": "listening",
+          "part": "Academic Talk (stage2)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-stage2-19",
+          "section": "listening",
+          "part": "Academic Talk (stage2)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-stage2-20",
+          "section": "listening",
+          "part": "Academic Talk (stage2)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-stage2-21",
+          "section": "listening",
+          "part": "Academic Talk (stage2)",
+          "skill_cluster": "L-CERAMAH"
+        },
+        {
+          "id": "listening-stage2-22",
+          "section": "listening",
+          "part": "Conversation (stage2)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "listening-stage2-23",
+          "section": "listening",
+          "part": "Conversation (stage2)",
+          "skill_cluster": "L-PERCAKAPAN-PANJANG"
+        },
+        {
+          "id": "build-1",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-2",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-3",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-4",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-5",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-6",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-7",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-8",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-9",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "build-10",
+          "section": "writing",
+          "part": "Build a Sentence",
+          "skill_cluster": "W-SUSUN"
+        },
+        {
+          "id": "email-1",
+          "section": "writing",
+          "part": "Write an Email",
+          "skill_cluster": "W-EMAIL"
+        },
+        {
+          "id": "discussion-1",
+          "section": "writing",
+          "part": "Write for an Academic Discussion",
+          "skill_cluster": "W-DISKUSI"
+        },
+        {
+          "id": "repeat-1",
+          "section": "speaking",
+          "part": "Listen and Repeat",
+          "skill_cluster": "SP-ULANG"
+        },
+        {
+          "id": "repeat-2",
+          "section": "speaking",
+          "part": "Listen and Repeat",
+          "skill_cluster": "SP-ULANG"
+        },
+        {
+          "id": "repeat-3",
+          "section": "speaking",
+          "part": "Listen and Repeat",
+          "skill_cluster": "SP-ULANG"
+        },
+        {
+          "id": "repeat-4",
+          "section": "speaking",
+          "part": "Listen and Repeat",
+          "skill_cluster": "SP-ULANG"
+        },
+        {
+          "id": "repeat-5",
+          "section": "speaking",
+          "part": "Listen and Repeat",
+          "skill_cluster": "SP-ULANG"
+        },
+        {
+          "id": "repeat-6",
+          "section": "speaking",
+          "part": "Listen and Repeat",
+          "skill_cluster": "SP-ULANG"
+        },
+        {
+          "id": "repeat-7",
+          "section": "speaking",
+          "part": "Listen and Repeat",
+          "skill_cluster": "SP-ULANG"
+        },
+        {
+          "id": "interview-1",
+          "section": "speaking",
+          "part": "Take an Interview",
+          "skill_cluster": "SP-WAWANCARA"
+        },
+        {
+          "id": "interview-2",
+          "section": "speaking",
+          "part": "Take an Interview",
+          "skill_cluster": "SP-WAWANCARA"
+        },
+        {
+          "id": "interview-3",
+          "section": "speaking",
+          "part": "Take an Interview",
+          "skill_cluster": "SP-WAWANCARA"
+        },
+        {
+          "id": "interview-4",
+          "section": "speaking",
+          "part": "Take an Interview",
+          "skill_cluster": "SP-WAWANCARA"
+        }
+      ]
+    }
+  ]
+}
