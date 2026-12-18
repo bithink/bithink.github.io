@@ -265,7 +265,41 @@ async function dasborSiswa(pesan){
      <td>${r?`<span class="badge selesai">Selesai · skor ${r.skor}</span>`:hadir.has(s.id)?"Sudah dibuka, belum selesai":"Belum dibuka"}</td>
      <td><button data-sesi="${esc(s.id)}">${r?"Buka lagi":"Buka sesi"}</button></td></tr>`;}).join("")+
    `</table></div>`}
+  </div>`+`
+  <div class="card"><h2>Masukan untuk guru</h2>
+   <p class="meta">Ada soal yang tidak ada jawabannya, soal yang salah, atau mau request soal,
+   tingkat kesulitan, atau materi? Kirim di sini, guru akan membacanya di studio admin.</p>
+   <label>Jenis masukan<select id="fb-kategori">
+    <option value="soal-tidak-ada-jawaban">Soal tidak ada jawabannya</option>
+    <option value="soal-salah">Soal atau kunci salah</option>
+    <option value="request-soal">Request soal</option>
+    <option value="request-tingkat-kesulitan">Request tingkat kesulitan soal</option>
+    <option value="request-materi">Request materi</option>
+    <option value="lainnya">Lainnya</option></select></label>
+   <label>Sesi terkait (boleh kosong)<select id="fb-sesi"><option value="">— tidak terkait sesi tertentu —</option>
+   ${list.map(x=>`<option value="${esc(x.id)}">Pekan ${x.pekan} ${x.jenis==="uji"?"Uji":"Materi"} — ${esc(x.mapel)}: ${esc(x.topik)}</option>`).join("")}
+   </select></label>
+   <label>Nomor soal (boleh kosong)<input id="fb-soal" placeholder="mis. soal nomor 3"></label>
+   <label>Pesan<textarea id="fb-pesan" rows="4" placeholder="Tulis masukanmu di sini"></textarea></label>
+   <button id="fb-kirim">Kirim masukan</button>
+   <p class="meta" id="fb-status"></p>
   </div>`;
+
+  const fbBtn=$("#fb-kirim");
+  if(fbBtn)fbBtn.onclick=async()=>{
+    const pesanFb=$("#fb-pesan").value.trim();
+    const st=$("#fb-status");
+    if(!pesanFb){st.textContent="Tulis dulu pesan masukannya ya.";return;}
+    st.textContent="Mengirim masukan…";
+    try{
+      await api("training_feedback",{method:"POST",prefer:"return=minimal",
+        body:{student_id:siswa.student_id,kategori:$("#fb-kategori").value,
+          session_id:$("#fb-sesi").value||null,soal_ref:$("#fb-soal").value.trim()||null,
+          pesan:pesanFb}});
+      $("#fb-pesan").value="";$("#fb-soal").value="";
+      st.textContent="Masukan terkirim. Terima kasih, guru akan membacanya di studio admin.";
+    }catch(e){st.textContent="Masukan belum terkirim: "+e.message;}
+  };
   $("#keluar-siswa").onclick=layarAwal;
   document.querySelectorAll("[data-sesi]").forEach(b=>b.onclick=()=>bukaSesi(b.dataset.sesi));
 }
@@ -397,7 +431,9 @@ async function muatAdmin(){
     api("training_students?select=student_id,nama,track,aktif,created_at&order=created_at.asc",{token:adminToken}),
     api("training_attendance?select=student_id,session_id,tanggal,hadir,checked_at&order=checked_at.asc&limit=5000",{token:adminToken}),
     api("training_progress?select=student_id,session_id,jenis,skor,benar,total,detail,selesai_at&order=selesai_at.asc&limit=5000",{token:adminToken})]);
-  adminData={students:students||[],attendance:attendance||[],progress:progress||[]};
+  let feedback=[];
+  try{feedback=await api("training_feedback?select=id,student_id,kategori,session_id,soal_ref,pesan,status,created_at&order=created_at.desc&limit=5000",{token:adminToken})||[];}catch(e){feedback=[];}
+  adminData={students:students||[],attendance:attendance||[],progress:progress||[],feedback};
 }
 function progresSiswa(sid){return adminData.progress.filter(r=>r.student_id===sid);}
 function hadirSiswa(sid){return adminData.attendance.filter(r=>r.student_id===sid);}
@@ -424,6 +460,18 @@ function dasborAdmin(pesan){
    <button class="alt" id="csv-progres">Ekspor CSV progres</button>
    <button class="alt" id="keluar-admin">Keluar</button></p>
    <p class="meta" id="status-admin"></p>
+  </div>
+
+
+  <div class="card"><h2>Masukan siswa (${(adminData.feedback||[]).filter(f=>f.status==="baru").length} baru)</h2>
+   ${!(adminData.feedback||[]).length?`<p class="meta">Belum ada masukan siswa.</p>`:
+   `<div class="scroll"><table><tr><th>Tanggal</th><th>Siswa</th><th>Jenis</th><th>Sesi/soal</th><th>Pesan</th><th>Status</th></tr>`+
+   adminData.feedback.map(f=>`<tr><td>${tglSingkat(f.created_at)}</td><td>${esc(f.student_id)}</td>
+    <td>${esc(f.kategori)}</td><td>${esc(f.session_id||"—")}${f.soal_ref?" · "+esc(f.soal_ref):""}</td>
+    <td>${esc(f.pesan)}</td>
+    <td><select data-fb-status="${f.id}">
+     ${["baru","dibaca","ditindaklanjuti","selesai"].map(st=>`<option value="${st}" ${f.status===st?"selected":""}>${st}</option>`).join("")}
+    </select></td></tr>`).join("")+`</table></div>`}
   </div>
 
   <div class="card"><h2>Buat ID login siswa</h2>
@@ -470,6 +518,16 @@ function dasborAdmin(pesan){
   </div>`;
 
   $("#keluar-admin").onclick=layarAwal;
+
+  document.querySelectorAll("[data-fb-status]").forEach(sel=>sel.onchange=async()=>{
+    try{
+      await api("training_feedback?id=eq."+sel.dataset.fbStatus,{method:"PATCH",token:adminToken,
+        prefer:"return=minimal",body:{status:sel.value}});
+      const f=(adminData.feedback||[]).find(x=>String(x.id)===sel.dataset.fbStatus);
+      if(f)f.status=sel.value;
+      dasborAdmin("Status masukan diperbarui menjadi "+sel.value+".");
+    }catch(e){dasborAdmin("Status masukan gagal diperbarui: "+e.message);}
+  });
   $("#sinkron").onclick=async()=>{try{await muatAdmin();
     dasborAdmin("Sinkronisasi terakhir "+new Date().toLocaleString("id-ID")+".");}
     catch(e){$("#status-admin").textContent=e.message;}};

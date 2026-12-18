@@ -128,3 +128,31 @@ create policy training_progress_anon_insert on public.training_progress
     select 1 from public.training_students s
     where s.student_id = training_progress.student_id and s.aktif
   ));
+
+-- Masukan siswa: soal tidak ada jawaban/salah, request soal/kesulitan/materi.
+create table if not exists public.training_feedback (
+  id uuid primary key default gen_random_uuid(),
+  student_id text not null references public.training_students(student_id) on delete cascade,
+  kategori text not null check (kategori in ('soal-tidak-ada-jawaban','soal-salah','request-soal','request-tingkat-kesulitan','request-materi','lainnya')),
+  session_id text,
+  soal_ref text check (char_length(soal_ref) <= 120),
+  pesan text not null check (char_length(pesan) between 1 and 2000),
+  status text not null default 'baru' check (status in ('baru','dibaca','ditindaklanjuti','selesai')),
+  created_at timestamptz not null default now()
+);
+create index if not exists training_feedback_student_idx
+  on public.training_feedback (student_id);
+alter table public.training_feedback enable row level security;
+revoke all on public.training_feedback from anon;
+grant insert on public.training_feedback to anon;
+grant select, insert, update, delete on public.training_feedback to authenticated;
+drop policy if exists training_feedback_admin on public.training_feedback;
+create policy training_feedback_admin on public.training_feedback
+  for all to authenticated using (true) with check (true);
+drop policy if exists training_feedback_anon_insert on public.training_feedback;
+create policy training_feedback_anon_insert on public.training_feedback
+  for insert to anon
+  with check (exists (
+    select 1 from public.training_students s
+    where s.student_id = training_feedback.student_id and s.aktif
+  ));
