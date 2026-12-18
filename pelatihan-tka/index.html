@@ -466,7 +466,6 @@ function dasborAdmin(pesan){
 
 
   <div class="card"><h2>Rekap siswa per jenjang</h2>
-   <div class="scroll"><table><tr><th>Jenjang</th><th>Siswa</th><th>Aktif</th><th>Kehadiran tercatat</th><th>Sesi selesai</th><th>Rerata skor uji</th><th>Masukan baru</th></tr>
    ${TRACK_IDS.map(tid=>{
      const siswaTrack=adminData.students.filter(x=>x.track===tid);
      const ids=new Set(siswaTrack.map(x=>x.student_id));
@@ -475,13 +474,19 @@ function dasborAdmin(pesan){
      const uji=prog.filter(r=>r.jenis==="uji");
      const rerata=uji.length?Math.round(uji.reduce((a,r)=>a+(+r.skor||0),0)/uji.length):"—";
      const fb=(adminData.feedback||[]).filter(f=>ids.has(f.student_id)&&f.status==="baru").length;
-     return `<tr><td><strong>${esc(TRACK_NAMA[tid]||tid)}</strong></td><td>${siswaTrack.length}</td>
-      <td>${siswaTrack.filter(x=>x.aktif).length}</td><td>${hadir} sesi</td>
-      <td>${prog.length} dari ${siswaTrack.length*30}</td><td>${rerata}</td><td>${fb}</td></tr>`;
+     return `<h3>${esc(TRACK_NAMA[tid]||tid)} — ${siswaTrack.length} siswa (${siswaTrack.filter(x=>x.aktif).length} aktif) · hadir ${hadir} sesi · selesai ${prog.length}/${siswaTrack.length*30} · rerata uji ${rerata} · masukan baru ${fb}</h3>`+
+     (siswaTrack.length?`<div class="scroll"><table><tr><th>ID</th><th>Nama</th><th>Nomor WhatsApp</th><th>Hadir</th><th>Progres</th><th>Rerata uji</th><th>Sesi terakhir</th><th></th></tr>`+
+       siswaTrack.map(x=>{
+         const p=progresSiswa(x.student_id), u=p.filter(r=>r.jenis==="uji");
+         const r=u.length?Math.round(u.reduce((a,y)=>a+(+y.skor||0),0)/u.length):"—";
+         return `<tr><td>${esc(x.student_id)}</td><td>${esc(x.nama)}${x.aktif?"":" (nonaktif)"}</td>
+          <td>${x.wa_number?esc(x.wa_number):"—"}</td><td>${hadirSiswa(x.student_id).length} sesi</td>
+          <td>${p.length}/30</td><td>${r}</td><td>${esc(sesiTerakhir(x.student_id))}</td>
+          <td>${x.wa_number?`<button data-kirim-wa="${esc(x.student_id)}">Kirim WhatsApp</button>`:""}</td></tr>`;
+       }).join("")+`</table></div>`
+       :`<p class="meta">Belum ada siswa di jenjang ini.</p>`);
    }).join("")}
-   </table></div>
   </div>
-
   <div class="card"><h2>Masukan siswa (${(adminData.feedback||[]).filter(f=>f.status==="baru").length} baru)</h2>
    ${!(adminData.feedback||[]).length?`<p class="meta">Belum ada masukan siswa.</p>`:
    `<div class="scroll"><table><tr><th>Tanggal</th><th>Siswa</th><th>Jenis</th><th>Sesi/soal</th><th>Pesan</th><th>Status</th></tr>`+
