@@ -25,6 +25,7 @@ kelas 6 (30 soal, 75 menit); kelas 4 dan 5 adalah latihan format yang sama.
 Skor di sini skor latihan, bukan nilai resmi. Jawaban tersimpan otomatis di
 browser ini dan dapat dilanjutkan setelah halaman dimuat ulang.</p>
 <div id="app"></div>
+<script src="config.js"></script>
 <script src="bank.js"></script>
 <script>
 const $=s=>document.querySelector(s), app=$('#app');
@@ -42,7 +43,7 @@ function start(){
   ${S&&!S.done?'<p class="meta">Ada pengerjaan tersimpan yang belum selesai.</p><button class="alt" id="lanjut">Lanjutkan pengerjaan tersimpan</button>':''}</div>`;
   $('#mulai').onclick=()=>{
     const nama=$('#nama').value.trim(); if(!nama){alert('Isi nama dulu ya.');return;}
-    S={nama,grade:+$('#kelas').value,idx:0,ans:{},flag:{},end:Date.now()+DUR[+$('#kelas').value]*60000,done:false};
+    S={nama,grade:+$('#kelas').value,idx:0,ans:{},flag:{},start:Date.now(),end:Date.now()+DUR[+$('#kelas').value]*60000,done:false,attempt:crypto.randomUUID()};
     save();exam();};
   const l=$('#lanjut'); if(l)l.onclick=()=>exam();
 }
@@ -98,6 +99,26 @@ function finish(){
     <p>${it.stem}</p>
     ${it.options.map((o,j)=>`<button class="opt ${it.answer.includes(j)?'benar':(a.includes(j)?'salah':'')}" disabled>${'ABCDE'[j]}. ${o}${it.answer.includes(j)?' ✓':''}</button>`).join('')}
     <p><strong>Pembahasan:</strong> ${it.explanation}</p></div>`;}).join('')}`;
+
+  const statusEl=document.createElement('p');statusEl.className='meta';statusEl.textContent='Mengirim hasil ke Studio Terpadu…';
+  app.querySelector('.card').appendChild(statusEl);
+  const weakest=Object.entries(per).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1])[0];
+  const payload={attempt_id:S.attempt||crypto.randomUUID(),finished_at:new Date().toISOString(),
+    participant_name:S.nama,grade:S.grade,set_name:'TKA SD Kelas '+S.grade,mode:'full',
+    total_score:pct,subject_scores:per,correct_count:total,
+    wrong_count:list.filter(it=>S.ans[it.id]&&S.ans[it.id].length&&!score(it)).length,
+    blank_count:list.filter(it=>!S.ans[it.id]||!S.ans[it.id].length).length,
+    duration_seconds:S.start?Math.round((Date.now()-S.start)/1000):null,
+    category_stats:per,answers:S.ans,
+    review:{per_elemen:per,terlemah:weakest?weakest[0]:null},
+    suggestions:weakest?['Latih lagi elemen '+weakest[0]+' ('+weakest[1][0]+' dari '+weakest[1][1]+' benar) dengan blueprint pelatihan Penalaran Matematika SD.']:[]};
+  const cfg=window.TKA_SD_STUDIO_CONFIG;
+  fetch(cfg.supabaseUrl+'/rest/v1/tka_sd_results',{method:'POST',
+    headers:{apikey:cfg.supabaseAnonKey,Authorization:'Bearer '+cfg.supabaseAnonKey,
+    'Content-Type':'application/json',Prefer:'resolution=ignore-duplicates'},
+    body:JSON.stringify(payload)})
+    .then(r=>{statusEl.textContent=r.ok?'Hasil terkirim otomatis ke Studio Terpadu untuk dianalisis admin.':'Pengiriman otomatis belum berhasil (kode '+r.status+'); unduh JSON di bawah dan kirim ke guru.';})
+    .catch(()=>{statusEl.textContent='Pengiriman otomatis belum berhasil; unduh JSON di bawah dan kirim ke guru.';});
   $('#lagi').onclick=()=>{localStorage.removeItem('tka-sd');S=null;start();};
   $('#unduh').onclick=()=>{
     const data={nama:S.nama,kelas:S.grade,benar:total,total:list.length,persen:pct,
