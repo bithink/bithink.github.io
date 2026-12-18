@@ -513,7 +513,7 @@ function dasborAdmin(pesan){
          return `<tr><td>${esc(x.student_id)}</td><td>${esc(x.nama)}${x.aktif?"":" (nonaktif)"}</td>
           <td>${x.wa_number?esc(x.wa_number):"—"}</td><td>${hadirSiswa(x.student_id).length} sesi</td>
           <td>${p.length}/30</td><td>${r}</td><td>${esc(sesiTerakhir(x.student_id))}</td>
-          <td>${x.wa_number?`<button data-kirim-wa="${esc(x.student_id)}">Kirim WhatsApp</button>`:""}</td></tr>`;
+          <td>${x.wa_number?`<button data-kirim-wa="${esc(x.student_id)}">Kirim WhatsApp</button> <button class="alt" data-info-ortu="${esc(x.student_id)}">Info ke Orang Tua</button>`:""}</td></tr>`;
        }).join("")+`</table></div>`
        :`<p class="meta">Belum ada siswa di jenjang ini.</p>`);
    }).join("")}
@@ -603,6 +603,10 @@ function dasborAdmin(pesan){
     const sw=adminData.students.find(x=>x.student_id===b.dataset.kirimWa);
     if(sw)window.open(tautanWa(sw,pinTerakhir[sw.student_id]),"_blank");
   });
+  document.querySelectorAll("[data-info-ortu]").forEach(b=>b.onclick=()=>{
+    const sw=adminData.students.find(x=>x.student_id===b.dataset.infoOrtu);
+    if(sw)window.open(tautanInfoOrtu(sw),"_blank");
+  });
   document.querySelectorAll("[data-reset-pin]").forEach(b=>b.onclick=()=>resetPin(b.dataset.resetPin));
   document.querySelectorAll("[data-analisa]").forEach(b=>b.onclick=()=>{
     $("#analisa-siswa").value=b.dataset.analisa;renderAnalisa();
@@ -682,6 +686,18 @@ PIN: ${pin||"[isi PIN]"}
 Buka https://bithink.github.io/pelatihan-tka/ lalu pilih Masuk Siswa.
 PIN ini pribadi, jangan dibagikan dan jangan dipakai sebagai kata sandi lain.
 Sesi pertama: Selasa, 22 Desember 2026 (materi). Selamat belajar!`;
+  return "https://wa.me/"+normalWa(siswa.wa_number)+"?text="+encodeURIComponent(teks);
+}
+function tautanInfoOrtu(siswa){
+  const p=progresSiswa(siswa.student_id), u=p.filter(r=>r.jenis==="uji");
+  const rerata=u.length?Math.round(u.reduce((a,r)=>a+(+r.skor||0),0)/u.length):"belum ada uji";
+  const teks=`Assalamu'alaikum Bapak/Ibu, info perkembangan Pelatihan TKA Ananda ${siswa.nama} (${TRACK_NAMA[siswa.track]||siswa.track}):
+Kehadiran tercatat: ${hadirSiswa(siswa.student_id).length} sesi
+Progres: ${p.length} dari 30 sesi selesai
+Rerata skor uji: ${rerata}
+Sesi terakhir selesai: ${sesiTerakhir(siswa.student_id)}
+Platform: https://bithink.github.io/pelatihan-tka/
+Terima kasih atas pendampingannya di rumah.`;
   return "https://wa.me/"+normalWa(siswa.wa_number)+"?text="+encodeURIComponent(teks);
 }
 async function buatSiswa(){
