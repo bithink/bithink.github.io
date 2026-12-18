@@ -11,6 +11,8 @@ input{font-size:1rem;padding:9px;border:1px solid #b6c2d4;border-radius:9px;widt
 table{border-collapse:collapse;width:100%;font-size:.94rem}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left}
 .meta{color:#475569;font-size:.93rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .stat{background:#eff6ff;border-radius:12px;padding:14px}.stat b{font-size:1.5rem;display:block}
+.bar{background:#e2e8f0;border-radius:6px;height:12px;min-width:120px}.bar i{display:block;height:12px;border-radius:6px;background:#2563eb}
+details{margin:6px 0}summary{cursor:pointer;color:#2563eb}
 @media(prefers-color-scheme:dark){body{background:#0f172a;color:#e2e8f0}.card{background:#16213a;border-color:#334155}.stat{background:#1e3a5f}.meta{color:#94a3b8}}
 @media print{button,#login{display:none}}
 </style></head><body>
@@ -79,7 +81,7 @@ function tabel(rows){
  rows.map(r=>`<tr><td>${new Date(r.created_at).toLocaleDateString("id-ID")}</td>
  <td>${r.participant_name||""}</td><td>${r.set_name||""} ${r.mode||""} ${r.grade?"kelas "+r.grade:""} ${r.stream||""} ${r.test_type||""}</td>
  <td>${r.total_score??"—"}</td><td>${r.correct_count??"—"}</td><td>${r.wrong_count??"—"}</td><td>${r.blank_count??"—"}</td>
- <td>${analisis(r)}</td></tr>`).join("")+"</table></div>";
+ <td>${analisis(r)}<details><summary>Rincian analisis</summary>${rincian(r)}</details></td></tr>`).join("")+"</table></div>";
 }
 function analisis(r){
  const saran=Array.isArray(r.suggestions)?r.suggestions.join(" "):"";
@@ -96,8 +98,43 @@ function rekap(rows){
   by[n]=by[n]||[];by[n].push(r);});
  const ent=Object.entries(by).sort((a,b)=>b[1].length-a[1].length);
  if(!ent.length)return "";
- return "<h3>Rekap per peserta</h3><div style='overflow-x:auto'><table><tr><th>Peserta</th><th>Pengerjaan</th><th>Rerata skor</th><th>Skor terakhir</th></tr>"+
- ent.map(([n,rs])=>`<tr><td>${n}</td><td>${rs.length}</td><td>${rerata(rs)}</td><td>${rs[0].total_score??"—"}</td></tr>`).join("")+"</table></div>";
+ return "<h3>Rekap per peserta</h3><div style='overflow-x:auto'><table><tr><th>Peserta</th><th>Pengerjaan</th><th>Rerata skor</th><th>Skor terakhir</th><th>Tren skor (lama ke baru)</th></tr>"+
+ ent.map(([n,rs])=>`<tr><td>${n}</td><td>${rs.length}</td><td>${rerata(rs)}</td><td>${rs[0].total_score??"—"}</td><td>${rs.slice().reverse().map(r=>r.total_score??"—").join(" → ")}</td></tr>`).join("")+"</table></div>";
+}
+
+function pctVal(v){
+ if(Array.isArray(v)&&v.length===2&&v[1]>0)return Math.round(v[0]/v[1]*100);
+ if(v&&typeof v==="object"){const c=v.correct??v.benar,t=v.total??v.jumlah;
+  if(c!=null&&t>0)return Math.round(c/t*100);
+  if(v.score!=null)return null;}
+ return null;
+}
+function rincian(r){
+ const sumber=[["Skor per bagian",r.section_scores||r.subject_scores||r.subtest_scores],
+  ["Statistik kategori/topik",r.category_stats||r.topic_stats]];
+ let h="";
+ for(const [judul,obj] of sumber){
+  if(!obj||typeof obj!=="object"||!Object.keys(obj).length)continue;
+  h+="<p><strong>"+judul+"</strong></p><table><tr><th>Bagian</th><th>Nilai</th><th style='width:40%'>Grafik</th></tr>"+
+   Object.entries(obj).map(([k,v])=>{const p=pctVal(v);
+    const tampil=Array.isArray(v)?v[0]+" dari "+v[1]:(typeof v==="object"?JSON.stringify(v):v);
+    return "<tr><td>"+k+"</td><td>"+tampil+(p!=null?" ("+p+"%)":"")+"</td><td>"+
+     (p!=null?"<div class='bar'><i style='width:"+p+"%'></i></div>":"")+"</td></tr>";}).join("")+"</table>";
+ }
+ const dur=r.duration_seconds?Math.floor(r.duration_seconds/60)+" menit "+(r.duration_seconds%60)+" detik":"—";
+ h+="<p class='meta'>Durasi: "+dur+" · Benar "+(r.correct_count??"—")+", salah "+(r.wrong_count??"—")+
+  ", kosong "+(r.blank_count??"—")+"</p>";
+ return h||"<p class='meta'>Tidak ada rincian bagian pada record ini.</p>";
+}
+function distribusi(rows){
+ const v=rows.map(r=>+r.total_score).filter(x=>!isNaN(x));
+ if(!v.length)return "";
+ const maks=Math.max(...v),min=Math.min(...v);
+ const tengah=v.slice().sort((a,b)=>a-b)[Math.floor(v.length/2)];
+ const perSet={};rows.forEach(r=>{const k=r.set_name||"(tanpa set)";perSet[k]=(perSet[k]||0)+1;});
+ return "<h3>Distribusi dan frekuensi</h3><p class='meta'>Skor tertinggi "+maks+", terendah "+min+
+  ", median "+tengah+".</p><table><tr><th>Set</th><th>Frekuensi pengerjaan</th></tr>"+
+  Object.entries(perSet).sort((a,b)=>b[1]-a[1]).map(([k,n])=>"<tr><td>"+k+"</td><td>"+n+"</td></tr>").join("")+"</table>";
 }
 function csv(id){
  const rows=data[id]||[];if(!rows.length)return;
@@ -120,7 +157,7 @@ function render(){
  }
  const s=SIMS.find(x=>x.id===aktif),rows=data[aktif]||[];
  $("#app").innerHTML=`<div class="card"><h2>Analisis ${s.nama}</h2>
- <p class="meta">Halaman analisis ${s.tema}.</p>${kartu(rows,s.nama)}${rekap(rows)}
+ <p class="meta">Halaman analisis ${s.tema}.</p>${kartu(rows,s.nama)}${distribusi(rows)}${rekap(rows)}
  <h3>Riwayat pengerjaan dan review</h3>${tabel(rows)}
  <button onclick="csv('${s.id}')">Ekspor CSV</button>
  <button class="alt" onclick="window.print()">Cetak laporan</button></div>`;
