@@ -13,6 +13,8 @@ table{border-collapse:collapse;width:100%;font-size:.94rem}th,td{border:1px soli
 .stat{background:#eff6ff;border-radius:12px;padding:14px}.stat b{font-size:1.5rem;display:block}
 .bar{background:#e2e8f0;border-radius:6px;height:12px;min-width:120px}.bar i{display:block;height:12px;border-radius:6px;background:#2563eb}
 details{margin:6px 0}summary{cursor:pointer;color:#2563eb}
+.gbar{cursor:pointer}.gbar:hover{opacity:.75}.glabel{font-size:12px;fill:currentColor}
+#detail-grafik{border:1px solid #93c5fd;border-radius:12px;padding:14px;margin:12px 0;display:none}
 @media(prefers-color-scheme:dark){body{background:#0f172a;color:#e2e8f0}.card{background:#16213a;border-color:#334155}.stat{background:#1e3a5f}.meta{color:#94a3b8}}
 @media print{button,#login{display:none}}
 </style></head><body>
@@ -185,6 +187,63 @@ function analisisUtbk(rows){
   rank.map(([n,m,c])=>"<tr><td>"+n+"</td><td>"+m.toFixed(1)+"</td><td>"+c+"</td></tr>").join("")+"</table>";
  return h;
 }
+
+function agregatBagian(rows){
+ const agg={};
+ rows.forEach(r=>{
+  const sumber=r.section_scores||r.subject_scores||r.subtest_scores||r.category_stats||r.topic_stats||{};
+  Object.entries(sumber).forEach(([k,v])=>{
+   const p=pctVal(v); const nilai=p!=null?p:(typeof v==="number"?v:null);
+   if(nilai==null)return;
+   agg[k]=agg[k]||[];agg[k].push({nama:r.participant_name||"(tanpa nama)",nilai,set:r.set_name||"",tanggal:r.created_at});});
+ });
+ return Object.entries(agg).map(([k,vs])=>({label:k,
+  nilai:vs.reduce((a,x)=>a+x.nilai,0)/vs.length,detail:vs})).sort((a,b)=>a.nilai-b.nilai);
+}
+function grafikBatang(judul,items,skala){
+ if(!items.length)return "";
+ window._grafik=window._grafik||{};const gid="g"+Math.random().toString(36).slice(2,8);
+ window._grafik[gid]=items;
+ const maks=skala||Math.max(...items.map(x=>x.nilai),1);
+ const h=items.length*34+10;
+ const bars=items.map((x,i)=>{
+  const w=Math.max(2,Math.min(100,x.nilai/maks*100));
+  return `<g class="gbar" onclick="detailGrafik('${gid}',${i})">
+   <text class="glabel" x="0" y="${i*34+16}">${x.label}</text>
+   <rect x="180" y="${i*34+4}" width="${w*4.2}" height="18" rx="5" fill="#2563eb"></rect>
+   <text class="glabel" x="${186+w*4.2}" y="${i*34+18}">${x.nilai.toFixed(1)}</text></g>`;}).join("");
+ return `<h3>${judul}</h3><p class="meta">Klik batang grafik untuk melihat detailnya.</p>
+ <div style="overflow-x:auto"><svg width="720" height="${h}" role="img" aria-label="${judul}">${bars}</svg></div>`;
+}
+function detailGrafik(gid,i){
+ const x=(window._grafik[gid]||[])[i];if(!x)return;
+ const el=document.querySelector("#detail-grafik");if(!el)return;
+ el.style.display="block";
+ const rows=(x.detail||[]).slice().sort((a,b)=>a.nilai-b.nilai);
+ el.innerHTML=`<strong>Detail: ${x.label}</strong> — rerata ${x.nilai.toFixed(1)} dari ${rows.length} record.`+
+  (rows.length?`<table><tr><th>Peserta</th><th>Nilai</th><th>Set</th><th>Tanggal</th></tr>`+
+   rows.map(d=>`<tr><td>${d.nama}</td><td>${(+d.nilai).toFixed(1)}</td><td>${d.set||""}</td><td>${d.tanggal?new Date(d.tanggal).toLocaleDateString("id-ID"):""}</td></tr>`).join("")+"</table>":"")+
+  `<button class="alt" onclick="document.querySelector('#detail-grafik').style.display='none'">Tutup detail</button>`;
+ el.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function grafikAnalisis(rows){
+ const bagian=agregatBagian(rows);
+ const skor=rows.map(r=>({nama:r.participant_name||"(tanpa nama)",nilai:+r.total_score,set:r.set_name||"",tanggal:r.created_at}))
+  .filter(x=>!isNaN(x.nilai));
+ let hist="";
+ if(skor.length){
+  const maks=Math.max(...skor.map(x=>x.nilai));
+  const lebar=maks>100?100:20, awal=maks>100?200:0;
+  const bands={};
+  skor.forEach(x=>{const b=Math.floor((x.nilai-awal)/lebar)*lebar+awal;
+   bands[b]=bands[b]||[];bands[b].push(x);});
+  const items=Object.entries(bands).sort((a,b)=>a[0]-b[0])
+   .map(([b,vs])=>({label:"Skor "+b+"–"+(+b+lebar-1),nilai:vs.length,detail:vs}));
+  hist=grafikBatang("Distribusi skor (grafik)",items);
+ }
+ return grafikBatang("Rerata per bagian/subtes/elemen (grafik)",bagian)+hist+
+  `<div id="detail-grafik"></div>`;
+}
 function csv(id){
  const rows=data[id]||[];if(!rows.length)return;
  const cols=["created_at","participant_name","set_name","mode","grade","stream","test_type","total_score","correct_count","wrong_count","blank_count"];
@@ -201,12 +260,14 @@ function render(){
   <table><tr><th>Simulasi</th><th>Record</th><th>Peserta unik</th><th>Rerata skor</th></tr>
   ${SIMS.slice(1).map(s=>{const rows=data[s.id]||[];
    return `<tr><td>${s.nama}</td><td>${rows.length}</td><td>${peserta(rows)}</td><td>${rerata(rows)}</td></tr>`;}).join("")}
-  </table><p class="meta">Pilih menu simulasi untuk halaman analisis sesuai temanya.</p></div>`;
+  </table>${grafikBatang("Record per simulasi (grafik)",SIMS.slice(1).map(s=>({label:s.nama,nilai:(data[s.id]||[]).length,detail:(data[s.id]||[]).map(r=>({nama:r.participant_name||"(tanpa nama)",nilai:+r.total_score||0,set:r.set_name||"",tanggal:r.created_at}))})))}
+  <div id="detail-grafik"></div>
+  <p class="meta">Pilih menu simulasi untuk halaman analisis sesuai temanya.</p></div>`;
   return;
  }
  const s=SIMS.find(x=>x.id===aktif),rows=data[aktif]||[];
  $("#app").innerHTML=`<div class="card"><h2>Analisis ${s.nama}</h2>
- <p class="meta">Halaman analisis ${s.tema}.</p>${kartu(rows,s.nama)}${s.id==="utbk"?analisisUtbk(rows):""}${distribusi(rows)}${rekap(rows)}
+ <p class="meta">Halaman analisis ${s.tema}.</p>${kartu(rows,s.nama)}${grafikAnalisis(rows)}${s.id==="utbk"?analisisUtbk(rows):""}${distribusi(rows)}${rekap(rows)}
  <h3>Riwayat pengerjaan dan review</h3>${tabel(rows)}
  <button onclick="csv('${s.id}')">Ekspor CSV</button>
  <button class="alt" onclick="window.print()">Cetak laporan</button></div>`;
