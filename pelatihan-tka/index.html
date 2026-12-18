@@ -36,6 +36,7 @@ pola tahun sebelumnya, bukan soal resmi dan bukan bocoran; skor di sini skor lat
 <div id="app"><p class="meta">Memuat…</p></div>
 <script src="config.js"></script>
 <script src="data.js"></script>
+<script src="bank-internasional.js"></script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s), app=$("#app");
@@ -266,6 +267,14 @@ async function dasborSiswa(pesan){
      <td><button data-sesi="${esc(s.id)}">${r?"Buka lagi":"Buka sesi"}</button></td></tr>`;}).join("")+
    `</table></div>`}
   </div>`+`
+
+  <div class="card"><h2>Bank Soal Internasional</h2>
+   <p class="meta">15 soal latihan bebas gaya TIMSS, PISA, Kangaroo Math, AMC, GCSE/A-level, dan SAT,
+   diadaptasi dan diterjemahkan ke Bahasa Indonesia lengkap dengan pembahasan.
+   Latihan bebas ini tidak mengubah progres 30 sesi.</p>
+   <button id="buka-bank-int">Kerjakan bank soal internasional</button>
+   <div id="bank-int-area"></div>
+  </div>`+`
   <div class="card"><h2>Masukan untuk guru</h2>
    <p class="meta">Ada soal yang tidak ada jawabannya, soal yang salah, atau mau request soal,
    tingkat kesulitan, atau materi? Kirim di sini, guru akan membacanya di studio admin.</p>
@@ -285,6 +294,28 @@ async function dasborSiswa(pesan){
    <p class="meta" id="fb-status"></p>
   </div>`;
 
+
+  const bankBtn=$("#buka-bank-int");
+  if(bankBtn)bankBtn.onclick=()=>{
+    const soal=(window.BANK_INTERNASIONAL&&window.BANK_INTERNASIONAL.tracks[siswa.track])||[];
+    const area=$("#bank-int-area");
+    if(!soal.length){area.innerHTML=`<p class="meta">Bank soal internasional jenjang ini belum tersedia.</p>`;return;}
+    area.innerHTML=soal.map((q,i)=>`<div class="card"><p><strong>Soal ${i+1}</strong>
+      <span class="badge ${q.level==="uji"?"uji":""}">${q.level==="lebih-sulit"?"Lebih Sulit":"Prediksi"}</span>
+      <span class="meta">${esc(q.mapel)} · ${esc(q.topik)} · inspirasi ${esc(q.sumber_inspirasi||"")}</span></p>
+      ${q.stimulus?`<p>${esc(q.stimulus)}</p>`:""}<p>${esc(q.stem)}</p>
+      ${q.options.map((o,j)=>`<label><input type="radio" name="int-${i}" value="${j}"> ${"ABCD"[j]}. ${esc(o)}</label>`).join("")}
+      <button data-cek-int="${i}">Periksa jawaban</button><div id="int-hasil-${i}"></div></div>`).join("");
+    area.querySelectorAll("[data-cek-int]").forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.cekInt,q=soal[i];
+      const pilih=area.querySelector(`input[name="int-${i}"]:checked`);
+      const el=$("#int-hasil-"+i);
+      if(!pilih){el.innerHTML=`<div class="err">Pilih jawaban dulu ya.</div>`;return;}
+      const benar=+pilih.value===q.answer[0];
+      el.innerHTML=`<div class="${benar?"ok":"err"}"><strong>${benar?"Benar!":"Belum tepat."}</strong>
+        Kunci: ${"ABCD"[q.answer[0]]}. ${esc(q.options[q.answer[0]])}<br>Pembahasan: ${esc(q.pembahasan)}</div>`;
+    });
+  };
   const fbBtn=$("#fb-kirim");
   if(fbBtn)fbBtn.onclick=async()=>{
     const pesanFb=$("#fb-pesan").value.trim();
