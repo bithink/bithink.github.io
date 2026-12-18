@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Studio Terpadu Simulasi — TOEFL, TKA SMA, UTBK-SNBT, TKA SD</title>
+<title>Studio Terpadu Simulasi — TOEFL, TKA SMA, UTBK-SNBT, TKA SD, TKA SMP</title>
 <style>
 body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:1020px;margin:0 auto;padding:24px 18px 64px;line-height:1.6;color:#1c2430;background:#fbfcfe}
 h1{font-size:1.55rem;line-height:1.3}.card{background:#fff;border:1px solid #dbe3ee;border-radius:14px;padding:20px;margin:16px 0}
@@ -19,7 +19,7 @@ details{margin:6px 0}summary{cursor:pointer;color:#2563eb}
 @media print{button,#login{display:none}}
 </style></head><body>
 <h1>Studio Terpadu Simulasi</h1>
-<p class="meta">Admin terpusat untuk empat simulasi: TOEFL, TKA SMA, UTBK-SNBT, dan TKA SD.
+<p class="meta">Admin terpusat untuk lima simulasi: TOEFL, TKA SMA, UTBK-SNBT, TKA SD, dan TKA SMP.
 Satu login admin, satu sinkronisasi, halaman analisis sesuai tema masing-masing.
 Data yang sudah ada dipertahankan apa adanya; studio ini hanya membaca record hasil.</p>
 <div id="login" class="card">
@@ -36,7 +36,8 @@ const SIMS=[
  {id:"toefl",nama:"TOEFL",tabel:"simulation_results",tema:"per section ITP/iBT dan set"},
  {id:"tka",nama:"TKA SMA",tabel:"tka_results",tema:"per mata uji IPA/IPS dan set"},
  {id:"utbk",nama:"UTBK-SNBT",tabel:"utbk_results",tema:"per subtes termasuk Literasi Ilmu Pengetahuan saintek/soshum"},
- {id:"tkasd",nama:"TKA SD",tabel:"tka_sd_results",tema:"per kelas 4/5/6 dan per elemen Bilangan, Geometri dan Pengukuran, Data"}];
+ {id:"tkasd",nama:"TKA SD",tabel:"tka_sd_results",tema:"per kelas 4/5/6 dan per elemen Bilangan, Geometri dan Pengukuran, Data"},
+ {id:"tkasmp",nama:"TKA SMP",tabel:"tka_smp_results",tema:"per kelas 7/8/9, mata uji Bahasa Indonesia dan Matematika, per elemen/kompetensi"}];
 let token=null,data={},aktif="ringkasan",syncAt=null;
 const $=s=>document.querySelector(s);
 async function login(){
@@ -53,13 +54,16 @@ async function tarik(tabel){
  return r.json();
 }
 $("#masuk").onclick=async()=>{
- $("#status").textContent="Masuk dan menyinkronkan keempat tabel…";
+ $("#status").textContent="Masuk dan menyinkronkan kelima tabel…";
  try{
   await login();
-  for(const s of SIMS.slice(1))data[s.id]=await tarik(s.tabel);
+  const gagal=[];
+  for(const s of SIMS.slice(1)){try{data[s.id]=await tarik(s.tabel);}
+   catch(e){data[s.id]=[];gagal.push(s.nama+" ("+e.message+")");}}
   syncAt=new Date();
   $("#status").textContent="Sinkronisasi terakhir "+syncAt.toLocaleString("id-ID")+" — "+
-   SIMS.slice(1).map(s=>s.nama+" "+data[s.id].length+" record").join(", ")+".";
+   SIMS.slice(1).map(s=>s.nama+" "+data[s.id].length+" record").join(", ")+"."+
+   (gagal.length?" Tabel belum terbaca: "+gagal.join(", ")+" — jalankan skema SQL-nya di Supabase.":"");
   render();
  }catch(e){$("#status").textContent=e.message;}
 };
@@ -256,7 +260,7 @@ function render(){
  menu();
  if(aktif==="ringkasan"){
   const semua=SIMS.slice(1).flatMap(s=>data[s.id]||[]);
-  $("#app").innerHTML=`<div class="card"><h2>Ringkasan gabungan</h2>${kartu(semua,"keempat simulasi")}
+  $("#app").innerHTML=`<div class="card"><h2>Ringkasan gabungan</h2>${kartu(semua,"kelima simulasi")}
   <table><tr><th>Simulasi</th><th>Record</th><th>Peserta unik</th><th>Rerata skor</th></tr>
   ${SIMS.slice(1).map(s=>{const rows=data[s.id]||[];
    return `<tr><td>${s.nama}</td><td>${rows.length}</td><td>${peserta(rows)}</td><td>${rerata(rows)}</td></tr>`;}).join("")}
