@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Terpadu Simulasi — TOEFL, TKA SMA, UTBK-SNBT, TKA SD</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:1020px;margin:0 auto;padding:24px 18px 64px;line-height:1.6;color:#1c2430;background:#fbfcfe}
+h1{font-size:1.55rem;line-height:1.3}.card{background:#fff;border:1px solid #dbe3ee;border-radius:14px;padding:20px;margin:16px 0}
+button{background:#2563eb;color:#fff;border:0;border-radius:10px;padding:9px 16px;font-size:1rem;cursor:pointer;margin:4px 4px 4px 0}
+button.alt{background:#e2e8f0;color:#1c2430}button.on{background:#1d4ed8}
+input{font-size:1rem;padding:9px;border:1px solid #b6c2d4;border-radius:9px;width:100%;box-sizing:border-box;margin:6px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:.94rem}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left}
+.meta{color:#475569;font-size:.93rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.stat{background:#eff6ff;border-radius:12px;padding:14px}.stat b{font-size:1.5rem;display:block}
+@media(prefers-color-scheme:dark){body{background:#0f172a;color:#e2e8f0}.card{background:#16213a;border-color:#334155}.stat{background:#1e3a5f}.meta{color:#94a3b8}}
+@media print{button,#login{display:none}}
+</style></head><body>
+<h1>Studio Terpadu Simulasi</h1>
+<p class="meta">Admin terpusat untuk empat simulasi: TOEFL, TKA SMA, UTBK-SNBT, dan TKA SD.
+Satu login admin, satu sinkronisasi, halaman analisis sesuai tema masing-masing.
+Data yang sudah ada dipertahankan apa adanya; studio ini hanya membaca record hasil.</p>
+<div id="login" class="card">
+<label>Email admin<input id="email" type="email" autocomplete="username"></label>
+<label>Kata sandi admin<input id="pass" type="password" autocomplete="current-password"></label>
+<button id="masuk">Masuk dan sinkronkan</button>
+<p class="meta" id="status">Belum masuk. Kata sandi hanya dipakai untuk login ke Supabase dari browser ini.</p>
+</div>
+<div id="menu"></div><div id="app"></div>
+<script>
+const CFG={url:"https://yddjsjflzlvjshnmumvh.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlkZGpzamZsemx2anNobm11bXZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNzQ1MDEsImV4cCI6MjExMjc1MDUwMX0.u559jamYt5pdG3EZAUkvA5GQ7w4xJN8T66vu6X9zRto"};
+const SIMS=[
+ {id:"ringkasan",nama:"Ringkasan"},
+ {id:"toefl",nama:"TOEFL",tabel:"simulation_results",tema:"per section ITP/iBT dan set"},
+ {id:"tka",nama:"TKA SMA",tabel:"tka_results",tema:"per mata uji IPA/IPS dan set"},
+ {id:"utbk",nama:"UTBK-SNBT",tabel:"utbk_results",tema:"per subtes termasuk Literasi Ilmu Pengetahuan saintek/soshum"},
+ {id:"tkasd",nama:"TKA SD",tabel:"tka_sd_results",tema:"per kelas 4/5/6 dan per elemen Bilangan, Geometri dan Pengukuran, Data"}];
+let token=null,data={},aktif="ringkasan",syncAt=null;
+const $=s=>document.querySelector(s);
+async function login(){
+ const r=await fetch(CFG.url+"/auth/v1/token?grant_type=password",{method:"POST",
+  headers:{apikey:CFG.key,"Content-Type":"application/json"},
+  body:JSON.stringify({email:$("#email").value.trim(),password:$("#pass").value})});
+ if(!r.ok)throw new Error("Login gagal (kode "+r.status+"). Periksa email dan kata sandi admin.");
+ token=(await r.json()).access_token;
+}
+async function tarik(tabel){
+ const r=await fetch(CFG.url+"/rest/v1/"+tabel+"?select=*&order=created_at.desc&limit=1000",
+  {headers:{apikey:CFG.key,Authorization:"Bearer "+token}});
+ if(!r.ok)throw new Error(tabel+" kode "+r.status);
+ return r.json();
+}
+$("#masuk").onclick=async()=>{
+ $("#status").textContent="Masuk dan menyinkronkan keempat tabel…";
+ try{
+  await login();
+  for(const s of SIMS.slice(1))data[s.id]=await tarik(s.tabel);
+  syncAt=new Date();
+  $("#status").textContent="Sinkronisasi terakhir "+syncAt.toLocaleString("id-ID")+" — "+
+   SIMS.slice(1).map(s=>s.nama+" "+data[s.id].length+" record").join(", ")+".";
+  render();
+ }catch(e){$("#status").textContent=e.message;}
+};
+function rerata(rows){const v=rows.map(r=>+r.total_score).filter(x=>!isNaN(x));
+ return v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):"—";}
+function peserta(rows){return new Set(rows.map(r=>(r.participant_name||"").toLowerCase())).size;}
+function menu(){
+ $("#menu").innerHTML=SIMS.map(s=>
+  `<button class="${s.id===aktif?"on":"alt"}" onclick="aktif='${s.id}';render()">${s.nama}</button>`).join("");
+}
+function kartu(rows,label){
+ return `<div class="grid">
+ <div class="stat"><b>${rows.length}</b>record ${label}</div>
+ <div class="stat"><b>${peserta(rows)}</b>peserta unik</div>
+ <div class="stat"><b>${rerata(rows)}</b>rerata skor</div></div>`;
+}
+function tabel(rows){
+ if(!rows.length)return "<p class='meta'>Belum ada record. Hasil peserta akan tampil di sini setelah sinkronisasi.</p>";
+ return `<div style="overflow-x:auto"><table><tr><th>Tanggal</th><th>Peserta</th><th>Set/Mode</th>
+ <th>Skor</th><th>Benar</th><th>Salah</th><th>Kosong</th><th>Analisis</th></tr>`+
+ rows.map(r=>`<tr><td>${new Date(r.created_at).toLocaleDateString("id-ID")}</td>
+ <td>${r.participant_name||""}</td><td>${r.set_name||""} ${r.mode||""} ${r.grade?"kelas "+r.grade:""} ${r.stream||""} ${r.test_type||""}</td>
+ <td>${r.total_score??"—"}</td><td>${r.correct_count??"—"}</td><td>${r.wrong_count??"—"}</td><td>${r.blank_count??"—"}</td>
+ <td>${analisis(r)}</td></tr>`).join("")+"</table></div>";
+}
+function analisis(r){
+ const saran=Array.isArray(r.suggestions)?r.suggestions.join(" "):"";
+ const stats=r.category_stats||r.topic_stats||r.subject_scores||r.subtest_scores||r.section_scores||{};
+ let lemah="";
+ const ent=Object.entries(stats).filter(([,v])=>Array.isArray(v)&&v.length===2&&v[1]>0);
+ if(ent.length){ent.sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]);
+  lemah="Terlemah: "+ent[0][0]+" ("+ent[0][1][0]+"/"+ent[0][1][1]+"). ";}
+ return (lemah+saran)||"—";
+}
+function rekap(rows){
+ const by={};
+ rows.forEach(r=>{const n=r.participant_name||"(tanpa nama)";
+  by[n]=by[n]||[];by[n].push(r);});
+ const ent=Object.entries(by).sort((a,b)=>b[1].length-a[1].length);
+ if(!ent.length)return "";
+ return "<h3>Rekap per peserta</h3><div style='overflow-x:auto'><table><tr><th>Peserta</th><th>Pengerjaan</th><th>Rerata skor</th><th>Skor terakhir</th></tr>"+
+ ent.map(([n,rs])=>`<tr><td>${n}</td><td>${rs.length}</td><td>${rerata(rs)}</td><td>${rs[0].total_score??"—"}</td></tr>`).join("")+"</table></div>";
+}
+function csv(id){
+ const rows=data[id]||[];if(!rows.length)return;
+ const cols=["created_at","participant_name","set_name","mode","grade","stream","test_type","total_score","correct_count","wrong_count","blank_count"];
+ const txt=cols.join(",")+"\n"+rows.map(r=>cols.map(c=>JSON.stringify(r[c]??"")).join(",")).join("\n");
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([txt],{type:"text/csv"}));
+ a.download="studio-terpadu-"+id+".csv";a.click();
+}
+function render(){
+ menu();
+ if(aktif==="ringkasan"){
+  const semua=SIMS.slice(1).flatMap(s=>data[s.id]||[]);
+  $("#app").innerHTML=`<div class="card"><h2>Ringkasan gabungan</h2>${kartu(semua,"keempat simulasi")}
+  <table><tr><th>Simulasi</th><th>Record</th><th>Peserta unik</th><th>Rerata skor</th></tr>
+  ${SIMS.slice(1).map(s=>{const rows=data[s.id]||[];
+   return `<tr><td>${s.nama}</td><td>${rows.length}</td><td>${peserta(rows)}</td><td>${rerata(rows)}</td></tr>`;}).join("")}
+  </table><p class="meta">Pilih menu simulasi untuk halaman analisis sesuai temanya.</p></div>`;
+  return;
+ }
+ const s=SIMS.find(x=>x.id===aktif),rows=data[aktif]||[];
+ $("#app").innerHTML=`<div class="card"><h2>Analisis ${s.nama}</h2>
+ <p class="meta">Halaman analisis ${s.tema}.</p>${kartu(rows,s.nama)}${rekap(rows)}
+ <h3>Riwayat pengerjaan dan review</h3>${tabel(rows)}
+ <button onclick="csv('${s.id}')">Ekspor CSV</button>
+ <button class="alt" onclick="window.print()">Cetak laporan</button></div>`;
+}
+</script></body></html>
