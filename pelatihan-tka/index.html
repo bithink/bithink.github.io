@@ -428,7 +428,8 @@ function layarLoginAdmin(){
 }
 async function muatAdmin(){
   const [students,attendance,progress]=await Promise.all([
-    api("training_students?select=student_id,nama,track,aktif,created_at&order=created_at.asc",{token:adminToken}),
+    api("training_students?select=student_id,nama,track,aktif,wa_number,created_at&order=created_at.asc",{token:adminToken})
+      .catch(()=>api("training_students?select=student_id,nama,track,aktif,created_at&order=created_at.asc",{token:adminToken})),
     api("training_attendance?select=student_id,session_id,tanggal,hadir,checked_at&order=checked_at.asc&limit=5000",{token:adminToken}),
     api("training_progress?select=student_id,session_id,jenis,skor,benar,total,detail,selesai_at&order=selesai_at.asc&limit=5000",{token:adminToken})]);
   let feedback=[];
@@ -476,6 +477,7 @@ function dasborAdmin(pesan){
 
   <div class="card"><h2>Buat ID login siswa</h2>
    <label>Nama siswa<input id="nama-baru" placeholder="Nama lengkap siswa"></label>
+   <label>Nomor WhatsApp (siswa/orang tua)<input id="wa-baru" placeholder="mis. 081234567890"></label>
    <label>Track<select id="track-baru">${TRACK_IDS.map(id=>
      `<option value="${id}">${esc(TRACK_NAMA[id])}</option>`).join("")}</select></label>
    <button id="buat-siswa">Buat ID + PIN awal</button>
@@ -486,10 +488,11 @@ function dasborAdmin(pesan){
 
   <div class="card"><h2>Daftar siswa, kehadiran, dan progres materi</h2>
    ${adminData.students.length?`<div class="scroll"><table>
-    <tr><th>ID</th><th>Nama</th><th>Track</th><th>Status</th><th>Hadir</th><th>Progres</th>
+    <tr><th>ID</th><th>Nama</th><th>WhatsApp</th><th>Track</th><th>Status</th><th>Hadir</th><th>Progres</th>
     <th>Sesi terakhir selesai</th><th>Aksi</th></tr>
     ${adminData.students.map(s=>{const total=sessionsOf(s.track).length||30;
       return `<tr><td>${esc(s.student_id)}</td><td>${esc(s.nama)}</td>
+      <td>${s.wa_number?esc(s.wa_number):"—"}</td>
       <td>${esc(TRACK_NAMA[s.track]||s.track)}</td>
       <td>${s.aktif?"Aktif":"Nonaktif"}</td>
       <td>${hadirSiswa(s.student_id).length} sesi</td>
@@ -498,7 +501,8 @@ function dasborAdmin(pesan){
       <td><button class="alt" data-aktif="${esc(s.student_id)}" data-nilai="${s.aktif?"0":"1"}">
         ${s.aktif?"Nonaktifkan":"Aktifkan"}</button>
         <button class="alt" data-reset-pin="${esc(s.student_id)}">Reset PIN</button>
-        <button data-analisa="${esc(s.student_id)}">Analisa</button></td></tr>`;}).join("")}
+        <button data-analisa="${esc(s.student_id)}">Analisa</button>
+        ${s.wa_number?`<button data-kirim-wa="${esc(s.student_id)}">Kirim WhatsApp</button>`:""}</td></tr>`;}).join("")}
     </table></div><div id="hasil-reset"></div>`
     :`<p class="meta">Belum ada siswa. Buat ID login siswa pertama di formulir di atas.</p>`}
   </div>
@@ -541,6 +545,10 @@ function dasborAdmin(pesan){
     adminData.progress.map(r=>[r.student_id,r.session_id,r.jenis,r.skor,r.benar,r.total,r.selesai_at]));
   $("#buat-siswa").onclick=buatSiswa;
   document.querySelectorAll("[data-aktif]").forEach(b=>b.onclick=()=>ubahAktif(b.dataset.aktif,b.dataset.nilai==="1"));
+  document.querySelectorAll("[data-kirim-wa]").forEach(b=>b.onclick=()=>{
+    const sw=adminData.students.find(x=>x.student_id===b.dataset.kirimWa);
+    if(sw)window.open(tautanWa(sw,pinTerakhir[sw.student_id]),"_blank");
+  });
   document.querySelectorAll("[data-reset-pin]").forEach(b=>b.onclick=()=>resetPin(b.dataset.resetPin));
   document.querySelectorAll("[data-analisa]").forEach(b=>b.onclick=()=>{
     $("#analisa-siswa").value=b.dataset.analisa;renderAnalisa();
@@ -610,8 +618,21 @@ function renderAnalisa(){
        <td>${r.benar} dari ${r.total}</td><td>${tglSingkat(r.selesai_at)}</td></tr>`;}).join("")}
      </table></div>`:`<p class="meta">Belum ada sesi yang selesai.</p>`}`;
 }
+const pinTerakhir={};
+function normalWa(n){let d=String(n||"").replace(/\D/g,"");if(d.startsWith("0"))d="62"+d.slice(1);return d;}
+function tautanWa(siswa,pin){
+  const teks=`Halo ${siswa.nama}, ini ID login Pelatihan TKA kamu:
+Jenjang: ${TRACK_NAMA[siswa.track]||siswa.track}
+ID: ${siswa.student_id}
+PIN: ${pin||"[isi PIN]"}
+Buka https://bithink.github.io/pelatihan-tka/ lalu pilih Masuk Siswa.
+PIN ini pribadi, jangan dibagikan dan jangan dipakai sebagai kata sandi lain.
+Sesi pertama: Selasa, 22 Desember 2026 (materi). Selamat belajar!`;
+  return "https://wa.me/"+normalWa(siswa.wa_number)+"?text="+encodeURIComponent(teks);
+}
 async function buatSiswa(){
   const nama=$("#nama-baru").value.trim(), trackId=$("#track-baru").value;
+  const wa=$("#wa-baru")?$("#wa-baru").value.trim():"";
   const el=$("#hasil-buat");
   if(!nama){el.innerHTML=`<div class="err">Isi nama siswa dulu ya.</div>`;return;}
   const prefix=TRACK_PREFIX[trackId];
@@ -624,14 +645,16 @@ async function buatSiswa(){
   try{
     await api("training_students",{method:"POST",token:adminToken,
       prefer:"return=minimal",
-      body:{student_id:studentId,nama,track:trackId,pin_hash:await sha256(pin),aktif:true}});
+      body:{student_id:studentId,nama,track:trackId,pin_hash:await sha256(pin),aktif:true,wa_number:wa||null}});
     await muatAdmin();
     dasborAdmin();
     $("#hasil-buat").innerHTML=`<div class="ok"><strong>Akun dibuat. Tampilkan sekali ini saja:</strong><br>
       ID siswa: <strong>${esc(studentId)}</strong> · Nama: ${esc(nama)} ·
       Track: ${esc(TRACK_NAMA[trackId])} · PIN awal: <strong>${pin}</strong><br>
       Catat sekarang dan bagikan ke siswa secara pribadi. PIN tidak disimpan sebagai teks
-      dan tidak dapat ditampilkan lagi; bila hilang, gunakan tombol Reset PIN.</div>`;
+      dan tidak dapat ditampilkan lagi; bila hilang, gunakan tombol Reset PIN.
+      ${wa?`<br><a href="${tautanWa({nama,track:trackId,student_id:studentId,wa_number:wa},pin)}" target="_blank" rel="noopener"><button>Kirim ID + PIN via WhatsApp</button></a>`:""}</div>`;
+    pinTerakhir[studentId]=pin;
   }catch(e){el.innerHTML=`<div class="err">${esc(e.message)}</div>`;}
 }
 async function ubahAktif(sid,aktif){
@@ -648,8 +671,11 @@ async function resetPin(sid){
     await api("training_students?student_id=eq."+encodeURIComponent(sid),
       {method:"PATCH",token:adminToken,prefer:"return=minimal",
        body:{pin_hash:await sha256(pin)}});
+    pinTerakhir[sid]=pin;
+    const sw=adminData.students.find(x=>x.student_id===sid);
     $("#hasil-reset").innerHTML=`<div class="ok"><strong>PIN baru ${esc(sid)}: ${pin}</strong>
-      — ditampilkan sekali ini saja. Bagikan ke siswa secara pribadi; PIN lama tidak berlaku lagi.</div>`;
+      — ditampilkan sekali ini saja. Bagikan ke siswa secara pribadi; PIN lama tidak berlaku lagi.
+      ${sw&&sw.wa_number?`<br><a href="${tautanWa(sw,pin)}" target="_blank" rel="noopener"><button>Kirim PIN baru via WhatsApp</button></a>`:""}</div>`;
     $("#hasil-reset").scrollIntoView({behavior:"smooth"});
   }catch(e){$("#status-admin").textContent=e.message;}
 }

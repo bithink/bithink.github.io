@@ -156,3 +156,6 @@ create policy training_feedback_anon_insert on public.training_feedback
     select 1 from public.training_students s
     where s.student_id = training_feedback.student_id and s.aktif
   ));
+
+-- Nomor WhatsApp siswa/orang tua untuk kirim ID + PIN.
+alter table public.training_students add column if not exists wa_number text;
