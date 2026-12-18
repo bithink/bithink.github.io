@@ -1,0 +1,130 @@
+-- Skema platform Pelatihan TKA (multi-user: siswa ID+PIN, admin Supabase Auth).
+-- Jalankan SEKALI di Supabase SQL Editor pada proyek yang sama dengan
+-- Studio Terpadu (toefl-studio). Aman dijalankan ulang: tabel dibuat bila
+-- belum ada dan policy diganti dengan definisi di berkas ini.
+--
+-- BATAS KEAMANAN (jujur, baca sebelum menjalankan):
+-- 1. Login siswa diverifikasi di browser, jadi peran anon HARUS bisa membaca
+--    baris training_students, termasuk pin_hash. Artinya siapa pun yang tahu
+--    URL proyek + anon key publik dapat mengunduh daftar ID siswa, nama,
+--    track, dan hash PIN, lalu mencoba menebak PIN 6 digit secara offline
+--    (ruang PIN hanya 1.000.000 kemungkinan; SHA-256 tanpa salt cepat diuji).
+-- 2. Mitigasi yang dipakai: PIN hanya disimpan sebagai hash (bukan teks),
+--    tidak ada data sensitif lain di tabel ini, akun bisa dinonaktifkan
+--    admin, dan PIN awal sebaiknya diganti berkala oleh admin (tombol
+--    "Reset PIN" di platform). Jangan memakai PIN yang sama dengan kata
+--    sandi penting lain, dan jangan menaruh data pribadi sensitif di sini.
+-- 3. Anon juga bisa membaca training_attendance dan training_progress
+--    (dibutuhkan siswa untuk melihat progresnya sendiri; tanpa login
+--    Supabase per siswa, RLS tidak bisa membatasi baris "milik sendiri",
+--    filter per student_id hanya dilakukan di browser). Kehadiran dan skor
+--    latihan karena itu tidak rahasia dari pemegang anon key publik.
+-- 4. Anon TIDAK bisa mengubah/menghapus baris apa pun, dan insert
+--    kehadiran/progres hanya diterima untuk student_id yang ada dan aktif.
+--    Skor pertama per sesi yang tercatat; pengerjaan ulang tidak menimpa.
+-- 5. Pengelolaan penuh (buat/nonaktifkan siswa, reset PIN, baca semua data)
+--    hanya untuk peran authenticated, yaitu login admin Supabase Auth yang
+--    sama dengan Studio Terpadu. JANGAN pernah memakai service role key di
+--    browser atau membagikannya; service role melewati seluruh RLS ini.
+-- 6. Bila kelak dibutuhkan kerahasiaan yang lebih kuat, jalur naik kelasnya
+--    adalah akun Supabase Auth per siswa atau verifikasi PIN di Edge
+--    Function, bukan menambah kerumitan di skema ini.
+
+create table if not exists public.training_students (
+  id uuid primary key default gen_random_uuid(),
+  student_id text not null unique,
+  nama text not null,
+  track text not null check (track in ('sd4','sd5','sd6','sma-ipa','sma-ips')),
+  pin_hash text not null,
+  aktif boolean not null default true,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.training_attendance (
+  id uuid primary key default gen_random_uuid(),
+  student_id text not null references public.training_students(student_id) on delete cascade,
+  session_id text not null,
+  tanggal date not null default current_date,
+  hadir boolean not null default true,
+  checked_at timestamptz not null default now(),
+  unique (student_id, session_id)
+);
+
+create table if not exists public.training_progress (
+  id uuid primary key default gen_random_uuid(),
+  student_id text not null references public.training_students(student_id) on delete cascade,
+  session_id text not null,
+  jenis text not null check (jenis in ('materi','uji')),
+  skor numeric not null check (skor >= 0 and skor <= 100),
+  benar int not null check (benar >= 0),
+  total int not null check (total > 0),
+  detail jsonb not null default '{}'::jsonb,
+  selesai_at timestamptz not null default now(),
+  unique (student_id, session_id),
+  check (benar <= total)
+);
+
+create index if not exists training_attendance_student_idx
+  on public.training_attendance (student_id);
+create index if not exists training_progress_student_idx
+  on public.training_progress (student_id);
+
+alter table public.training_students enable row level security;
+alter table public.training_attendance enable row level security;
+alter table public.training_progress enable row level security;
+
+-- Hak akses dasar: cabut dulu dari anon, lalu beri yang persis dibutuhkan.
+revoke all on public.training_students from anon;
+revoke all on public.training_attendance from anon;
+revoke all on public.training_progress from anon;
+-- Anon hanya membaca kolom yang dibutuhkan verifikasi login siswa
+-- (pin_hash tetap terbaca; lihat batas keamanan nomor 1 di atas).
+grant select (student_id, nama, track, pin_hash, aktif)
+  on public.training_students to anon;
+grant select, insert on public.training_attendance to anon;
+grant select, insert on public.training_progress to anon;
+grant select, insert, update, delete
+  on public.training_students, public.training_attendance, public.training_progress
+  to authenticated;
+
+-- Policy admin: authenticated (login Supabase Auth) kelola penuh.
+drop policy if exists training_students_admin on public.training_students;
+create policy training_students_admin on public.training_students
+  for all to authenticated using (true) with check (true);
+
+drop policy if exists training_attendance_admin on public.training_attendance;
+create policy training_attendance_admin on public.training_attendance
+  for all to authenticated using (true) with check (true);
+
+drop policy if exists training_progress_admin on public.training_progress;
+create policy training_progress_admin on public.training_progress
+  for all to authenticated using (true) with check (true);
+
+-- Policy anon terbatas.
+drop policy if exists training_students_anon_select on public.training_students;
+create policy training_students_anon_select on public.training_students
+  for select to anon using (true);
+
+drop policy if exists training_attendance_anon_select on public.training_attendance;
+create policy training_attendance_anon_select on public.training_attendance
+  for select to anon using (true);
+
+drop policy if exists training_attendance_anon_insert on public.training_attendance;
+create policy training_attendance_anon_insert on public.training_attendance
+  for insert to anon
+  with check (exists (
+    select 1 from public.training_students s
+    where s.student_id = training_attendance.student_id and s.aktif
+  ));
+
+drop policy if exists training_progress_anon_select on public.training_progress;
+create policy training_progress_anon_select on public.training_progress
+  for select to anon using (true);
+
+drop policy if exists training_progress_anon_insert on public.training_progress;
+create policy training_progress_anon_insert on public.training_progress
+  for insert to anon
+  with check (exists (
+    select 1 from public.training_students s
+    where s.student_id = training_progress.student_id and s.aktif
+  ));

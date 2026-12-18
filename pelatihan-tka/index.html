@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pelatihan TKA — Program 15 Pekan SD dan SMA</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:1020px;margin:0 auto;padding:24px 18px 64px;line-height:1.6;color:#1c2430;background:#fbfcfe}
+h1{font-size:1.55rem;line-height:1.3}h2{font-size:1.25rem}h3{font-size:1.08rem}
+.card{background:#fff;border:1px solid #dbe3ee;border-radius:14px;padding:20px;margin:16px 0}
+button{background:#2563eb;color:#fff;border:0;border-radius:10px;padding:9px 16px;font-size:1rem;cursor:pointer;margin:4px 4px 4px 0}
+button.alt{background:#e2e8f0;color:#1c2430}button.on{background:#1d4ed8;color:#fff}button:disabled{opacity:.5}
+input,select{font-size:1rem;padding:9px;border:1px solid #b6c2d4;border-radius:9px;width:100%;box-sizing:border-box;margin:6px 0 12px;background:inherit;color:inherit}
+table{border-collapse:collapse;width:100%;font-size:.94rem}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top}
+.meta{color:#475569;font-size:.93rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.stat{background:#eff6ff;border-radius:12px;padding:14px}.stat b{font-size:1.5rem;display:block}
+.bar{background:#e2e8f0;border-radius:6px;height:12px;min-width:120px}.bar i{display:block;height:12px;border-radius:6px;background:#2563eb}
+.opt{display:block;width:100%;text-align:left;background:#f1f5f9;color:#1c2430;margin:8px 0;border:2px solid transparent}
+.opt.sel{border-color:#2563eb;background:#eff6ff}.opt.benar{border-color:#16a34a;background:#f0fdf4}.opt.salah{border-color:#dc2626;background:#fef2f2}
+.badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.82rem;background:#e2e8f0;color:#1c2430;margin-right:6px}
+.badge.uji{background:#fef3c7}.badge.selesai{background:#dcfce7}.badge.prediksi{background:#dbeafe}.badge.sulit{background:#fee2e2}
+.gbar{cursor:pointer}.gbar:hover{opacity:.75}.glabel{font-size:12px;fill:currentColor}
+.detail-grafik{border:1px solid #93c5fd;border-radius:12px;padding:14px;margin:12px 0;display:none}
+.err{border:1px solid #fca5a5;background:#fef2f2;border-radius:12px;padding:14px;margin:12px 0}
+.ok{border:1px solid #86efac;background:#f0fdf4;border-radius:12px;padding:14px;margin:12px 0}
+.scroll{overflow-x:auto}
+@media(prefers-color-scheme:dark){body{background:#0f172a;color:#e2e8f0}.card{background:#16213a;border-color:#334155}
+.stat{background:#1e3a5f}.meta{color:#94a3b8}.opt{background:#1e293b;color:#e2e8f0}
+.opt.sel{background:#1e3a5f}.opt.benar{background:#14532d}.opt.salah{background:#7f1d1d}
+.err{background:#450a0a}.ok{background:#052e16}th,td{border-color:#334155}button.alt{background:#334155;color:#e2e8f0}}
+@media print{button{display:none}}
+</style></head><body>
+<h1>Pelatihan TKA — Program 15 Pekan</h1>
+<p class="meta">Pelatihan Tes Kemampuan Akademik untuk SD kelas 4, 5, 6 dan SMA IPA/IPS:
+15 pekan, Selasa sesi materi dan Jumat sesi uji, 22 Desember 2026 sampai 2 April 2027,
+30 sesi per track. Soal adalah soal prediksi orisinal berdasarkan kerangka asesmen dan
+pola tahun sebelumnya, bukan soal resmi dan bukan bocoran; skor di sini skor latihan.</p>
+<div id="app"><p class="meta">Memuat…</p></div>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), app=$("#app");
+const CFG=window.PELATIHAN_CONFIG||{};
+const P=(window.PELATIHAN&&window.PELATIHAN.tracks)?window.PELATIHAN:null;
+const TRACK_NAMA={sd4:"SD Kelas 4",sd5:"SD Kelas 5",sd6:"SD Kelas 6","sma-ipa":"SMA IPA","sma-ips":"SMA IPS"};
+const TRACK_PREFIX={sd4:"SD4",sd5:"SD5",sd6:"SD6","sma-ipa":"SMAIPA","sma-ips":"SMAIPS"};
+const TRACK_IDS=Object.keys(TRACK_NAMA);
+let siswa=null;            // {student_id,nama,track}
+let adminToken=null;
+let adminData={students:[],attendance:[],progress:[]};
+let kalenderTrack="sd6";
+let sesiAktif=null, jawaban={}, hasilSesi=null;
+
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function tgl(s){if(!s)return "—";const d=new Date(s+"T00:00:00");
+  return isNaN(d)?esc(s):d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}
+function tglSingkat(s){if(!s)return "—";const d=new Date(s);
+  return isNaN(d)?esc(s):d.toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"});}
+function track(id){return P&&P.tracks[id]?P.tracks[id]:null;}
+function sessionsOf(id){const t=track(id);return t&&Array.isArray(t.sessions)?t.sessions:[];}
+function sessionById(sid){for(const id of TRACK_IDS){const s=sessionsOf(id).find(x=>x.id===sid);
+  if(s)return{...s,track:id};}return null;}
+function dataKosongHtml(){return `<div class="err"><strong>Data jadwal dan soal (data.js) belum tersedia.</strong>
+  Platform tetap bisa dibuka, tetapi kalender, sesi materi, dan soal belum dapat ditampilkan
+  sampai berkas data.js diterbitkan di folder yang sama.</div>`;}
+
+/* ---------- Supabase REST ---------- */
+function pesanGalat(status,body){
+  const teks=typeof body==="string"?body:JSON.stringify(body||{});
+  if(status===404||/PGRST205|42P01|does not exist|Could not find the table/i.test(teks))
+    return "Tabel pelatihan belum dibuat di Supabase. Admin perlu menjalankan studio-schema.sql sekali di Supabase SQL Editor proyek yang sama, lalu muat ulang halaman ini.";
+  if(status===401||status===403)
+    return "Akses ditolak (kode "+status+"). Periksa login dan policy RLS dari studio-schema.sql.";
+  return "Permintaan ke server gagal (kode "+status+"). "+teks.slice(0,200);
+}
+async function api(path,opts){
+  opts=opts||{};
+  const headers={apikey:CFG.supabaseAnonKey,
+    Authorization:"Bearer "+(opts.token||CFG.supabaseAnonKey),
+    "Content-Type":"application/json"};
+  if(opts.prefer)headers.Prefer=opts.prefer;
+  let r;
+  try{r=await fetch(CFG.supabaseUrl+"/rest/v1/"+path,
+    {method:opts.method||"GET",headers,body:opts.body?JSON.stringify(opts.body):undefined});}
+  catch(e){throw new Error("Tidak dapat terhubung ke server. Periksa koneksi internet lalu coba lagi.");}
+  const teks=await r.text();
+  let body=null;try{body=teks?JSON.parse(teks):null;}catch(e){body=teks;}
+  if(!r.ok)throw new Error(pesanGalat(r.status,body));
+  return body;
+}
+async function sha256(teks){
+  if(!window.crypto||!crypto.subtle)
+    throw new Error("Browser ini tidak menyediakan SHA-256 (perlu HTTPS atau localhost), jadi PIN tidak dapat diverifikasi.");
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(teks));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+function pinAcak(){const a=new Uint32Array(1);crypto.getRandomValues(a);
+  return String(a[0]%1000000).padStart(6,"0");}
+
+/* ---------- Agregasi & rekomendasi ---------- */
+function agregatTopik(rows){
+  const agg={};
+  rows.forEach(r=>{const d=r.detail||{};
+    Object.entries(d).forEach(([topik,v])=>{
+      if(!Array.isArray(v)||v.length!==2)return;
+      agg[topik]=agg[topik]||{benar:0,total:0,sesi:[]};
+      agg[topik].benar+=+v[0]||0;agg[topik].total+=+v[1]||0;
+      agg[topik].sesi.push({session_id:r.session_id,benar:+v[0]||0,total:+v[1]||0,selesai_at:r.selesai_at});});});
+  return Object.entries(agg).filter(([,v])=>v.total>0)
+    .map(([topik,v])=>({topik,...v,persen:Math.round(v.benar/v.total*100)}))
+    .sort((a,b)=>a.persen-b.persen||b.total-a.total);
+}
+function sesiBerikutnya(trackId,progressRows){
+  const selesai=new Set(progressRows.map(r=>r.session_id));
+  const list=sessionsOf(trackId);
+  return list.find(s=>!selesai.has(s.id))||null;
+}
+function rekomendasi(trackId,progressRows){
+  const lemah=agregatTopik(progressRows).slice(0,3);
+  const berikut=sesiBerikutnya(trackId,progressRows);
+  const out=[];
+  if(lemah.length)out.push("Topik terlemah saat ini: "+
+    lemah.map(x=>x.topik+" ("+x.benar+" dari "+x.total+" benar, "+x.persen+"%)").join("; ")+
+    ". Ulangi materi sesi terkait dan kerjakan lagi latihannya sebelum uji berikutnya.");
+  else out.push("Belum ada hasil latihan/uji yang tercatat, jadi rekomendasi topik belum dapat dibuat.");
+  if(berikut)out.push("Sesi berikutnya yang belum selesai: pekan "+berikut.pekan+", "+
+    tgl(berikut.tanggal)+" — "+(berikut.jenis==="uji"?"Uji":"Materi")+" "+berikut.mapel+
+    ": "+berikut.topik+".");
+  else if(sessionsOf(trackId).length)out.push("Semua 30 sesi track ini sudah selesai. Pertahankan dengan simulasi penuh TKA.");
+  return out;
+}
+
+/* ---------- Grafik batang klik-untuk-detail (pola Studio Terpadu) ---------- */
+function grafikBatang(judul,items){
+  if(!items.length)return "";
+  window._grafik=window._grafik||{};
+  const gid="g"+Math.random().toString(36).slice(2,8);
+  window._grafik[gid]=items;
+  const maks=Math.max(...items.map(x=>x.nilai),1);
+  const h=items.length*34+10;
+  const bars=items.map((x,i)=>{
+    const w=Math.max(2,Math.min(100,x.nilai/maks*100));
+    const label=x.label.length>34?x.label.slice(0,33)+"…":x.label;
+    return `<g class="gbar" onclick="detailGrafik('${gid}',${i})">
+     <title>${esc(x.label)}</title>
+     <text class="glabel" x="0" y="${i*34+16}">${esc(label)}</text>
+     <rect x="230" y="${i*34+4}" width="${w*3.6}" height="18" rx="5" fill="#2563eb"></rect>
+     <text class="glabel" x="${236+w*3.6}" y="${i*34+18}">${esc(x.tampil||x.nilai)}</text></g>`;}).join("");
+  return `<h3>${esc(judul)}</h3><p class="meta">Klik batang grafik untuk melihat detailnya.</p>
+   <div class="scroll"><svg width="720" height="${h}" role="img" aria-label="${esc(judul)}">${bars}</svg></div>
+   <div id="detail-${gid}" class="detail-grafik"></div>`;
+}
+window.detailGrafik=function(gid,i){
+  const x=(window._grafik[gid]||[])[i];if(!x)return;
+  const el=document.getElementById("detail-"+gid);if(!el)return;
+  el.style.display="block";
+  el.innerHTML=`<strong>Detail: ${esc(x.label)}</strong> — ${esc(x.tampil||x.nilai)}.`+
+    (x.detailHtml||"")+
+    `<p><button class="alt" onclick="document.getElementById('detail-${gid}').style.display='none'">Tutup detail</button></p>`;
+  el.scrollIntoView({behavior:"smooth",block:"nearest"});
+};
+
+/* ---------- Layar awal & kalender ---------- */
+function kalenderHtml(trackId){
+  const list=sessionsOf(trackId);
+  if(!P)return dataKosongHtml();
+  if(!list.length)return `<p class="meta">Jadwal track ${esc(TRACK_NAMA[trackId])} belum ada di data.js.</p>`;
+  const perPekan={};
+  list.forEach(s=>{(perPekan[s.pekan]=perPekan[s.pekan]||[]).push(s);});
+  return `<div class="scroll"><table><tr><th>Pekan</th><th>Selasa — Materi</th><th>Jumat — Uji</th></tr>`+
+   Object.keys(perPekan).sort((a,b)=>a-b).map(p=>{
+     const sel=perPekan[p].find(s=>s.jenis==="materi"), jum=perPekan[p].find(s=>s.jenis==="uji");
+     const selHtml=s=>s?`<strong>${tgl(s.tanggal)}</strong><br>${esc(s.mapel)}: ${esc(s.topik)}`:"—";
+     return `<tr><td>${p}</td><td>${selHtml(sel)}</td><td>${selHtml(jum)}</td></tr>`;}).join("")+
+   `</table></div>`;
+}
+function layarAwal(){
+  siswa=null;adminToken=null;sesiAktif=null;
+  sessionStorage.removeItem("pelatihan-siswa");
+  sessionStorage.removeItem("pelatihan-admin");
+  const periode=P&&P.periode?P.periode:{};
+  app.innerHTML=`
+  <div class="card"><h2>Masuk sebagai</h2>
+   <div class="grid">
+    <div class="stat"><b>Siswa</b>Masuk dengan ID siswa dan PIN dari admin.<br>
+     <button id="ke-siswa">Masuk Siswa</button></div>
+    <div class="stat"><b>Admin</b>Login Supabase Auth yang sama dengan Studio Terpadu.<br>
+     <button id="ke-admin">Masuk Admin</button></div>
+   </div>
+   <p class="meta">Periode program: ${esc(periode.mulai||"22 Desember 2026")} sampai
+   ${esc(periode.selesai||"2 April 2027")} · ${periode.pekan||15} pekan ·
+   ${esc(periode.hari_materi||"Selasa")} materi, ${esc(periode.hari_uji||"Jumat")} uji.</p>
+  </div>
+  <div class="card"><h2>Kalender jadwal program</h2>
+   <p>${TRACK_IDS.map(id=>`<button class="${id===kalenderTrack?"on":"alt"}" data-track="${id}">${esc(TRACK_NAMA[id])}</button>`).join("")}</p>
+   ${kalenderHtml(kalenderTrack)}
+  </div>`;
+  $("#ke-siswa").onclick=layarLoginSiswa;
+  $("#ke-admin").onclick=layarLoginAdmin;
+  document.querySelectorAll("[data-track]").forEach(b=>b.onclick=()=>{kalenderTrack=b.dataset.track;layarAwal();});
+}
+
+/* ---------- Siswa ---------- */
+function layarLoginSiswa(){
+  app.innerHTML=`<div class="card"><h2>Masuk Siswa</h2>
+   <label>ID siswa<input id="sid" autocomplete="username" placeholder="mis. SD6-001"></label>
+   <label>PIN 6 digit<input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN dari admin"></label>
+   <button id="masuk-siswa">Masuk</button>
+   <button class="alt" id="kembali">Kembali</button>
+   <p class="meta" id="status-siswa">ID dan PIN dibuatkan admin. Jangan bagikan PIN ke orang lain.</p></div>`;
+  $("#kembali").onclick=layarAwal;
+  $("#masuk-siswa").onclick=async()=>{
+    const st=$("#status-siswa");
+    const sid=$("#sid").value.trim().toUpperCase(), pin=$("#pin").value.trim();
+    if(!sid||!pin){st.textContent="Isi ID siswa dan PIN dulu ya.";return;}
+    st.textContent="Memeriksa ID dan PIN…";
+    try{
+      const rows=await api("training_students?student_id=eq."+encodeURIComponent(sid)+
+        "&select=student_id,nama,track,pin_hash,aktif");
+      const row=Array.isArray(rows)?rows[0]:null;
+      if(!row){st.textContent="ID siswa tidak ditemukan. Periksa lagi ID dari admin.";return;}
+      if(!row.aktif){st.textContent="Akun ini sedang dinonaktifkan admin. Hubungi admin untuk mengaktifkan kembali.";return;}
+      if(await sha256(pin)!==row.pin_hash){st.textContent="PIN salah. Periksa lagi PIN dari admin.";return;}
+      siswa={student_id:row.student_id,nama:row.nama,track:row.track};
+      sessionStorage.setItem("pelatihan-siswa",JSON.stringify(siswa));
+      await dasborSiswa();
+    }catch(e){st.textContent=e.message;}
+  };
+}
+async function dataSiswa(){
+  const q="student_id=eq."+encodeURIComponent(siswa.student_id);
+  const [attendance,progress]=await Promise.all([
+    api("training_attendance?"+q+"&select=session_id,tanggal,hadir,checked_at&order=checked_at.asc"),
+    api("training_progress?"+q+"&select=session_id,jenis,skor,benar,total,detail,selesai_at&order=selesai_at.asc")]);
+  return{attendance:attendance||[],progress:progress||[]};
+}
+async function dasborSiswa(pesan){
+  sesiAktif=null;hasilSesi=null;
+  let d={attendance:[],progress:[]}, galat="";
+  try{d=await dataSiswa();}catch(e){galat=e.message;}
+  const list=sessionsOf(siswa.track);
+  const selesai=new Map(d.progress.map(r=>[r.session_id,r]));
+  const hadir=new Set(d.attendance.map(r=>r.session_id));
+  const totalSesi=list.length||30;
+  app.innerHTML=`
+  <div class="card"><h2>Halo, ${esc(siswa.nama)}</h2>
+   <p class="meta">${esc(siswa.student_id)} · ${esc(TRACK_NAMA[siswa.track]||siswa.track)}</p>
+   <div class="grid">
+    <div class="stat"><b>${selesai.size}/${totalSesi}</b>sesi selesai</div>
+    <div class="stat"><b>${hadir.size}</b>sesi dihadiri (kehadiran tercatat saat sesi dibuka)</div>
+    <div class="stat"><b>${d.progress.filter(r=>r.jenis==="uji").length}</b>uji selesai</div>
+   </div>
+   ${pesan?`<div class="ok">${esc(pesan)}</div>`:""}
+   ${galat?`<div class="err">${esc(galat)}</div>`:""}
+   <h3>Rekomendasi untukmu</h3>
+   <ul>${rekomendasi(siswa.track,d.progress).map(r=>`<li>${esc(r)}</li>`).join("")}</ul>
+   <button class="alt" id="keluar-siswa">Keluar</button>
+  </div>
+  <div class="card"><h2>Jadwal dan sesi ${esc(TRACK_NAMA[siswa.track]||"")}</h2>
+   ${!P?dataKosongHtml():!list.length?`<p class="meta">Sesi track ini belum ada di data.js.</p>`:
+   `<div class="scroll"><table><tr><th>Pekan</th><th>Tanggal</th><th>Jenis</th><th>Mata pelajaran & topik</th><th>Status</th><th></th></tr>`+
+   list.map(s=>{const r=selesai.get(s.id);
+     return `<tr><td>${s.pekan}</td><td>${tgl(s.tanggal)}</td>
+     <td><span class="badge ${s.jenis==="uji"?"uji":""}">${s.jenis==="uji"?"Uji":"Materi"}</span></td>
+     <td><strong>${esc(s.mapel)}</strong>: ${esc(s.topik)}</td>
+     <td>${r?`<span class="badge selesai">Selesai · skor ${r.skor}</span>`:hadir.has(s.id)?"Sudah dibuka, belum selesai":"Belum dibuka"}</td>
+     <td><button data-sesi="${esc(s.id)}">${r?"Buka lagi":"Buka sesi"}</button></td></tr>`;}).join("")+
+   `</table></div>`}
+  </div>`;
+  $("#keluar-siswa").onclick=layarAwal;
+  document.querySelectorAll("[data-sesi]").forEach(b=>b.onclick=()=>bukaSesi(b.dataset.sesi));
+}
+async function bukaSesi(sessionId){
+  const s=sessionsOf(siswa.track).find(x=>x.id===sessionId);
+  if(!s){await dasborSiswa("Sesi tidak ditemukan di data jadwal.");return;}
+  sesiAktif=s;jawaban={};hasilSesi=null;
+  // Kehadiran otomatis saat sesi dibuka; duplikat diabaikan server.
+  let catat="Kehadiran sesi ini tercatat otomatis.";
+  try{
+    await api("training_attendance",{method:"POST",
+      prefer:"resolution=ignore-duplicates,return=minimal",
+      body:{student_id:siswa.student_id,session_id:s.id,
+        tanggal:new Date().toISOString().slice(0,10),hadir:true}});
+  }catch(e){catat="Kehadiran belum dapat dicatat: "+e.message;}
+  renderSesi(catat);
+}
+function renderSesi(catat){
+  const s=sesiAktif, soal=Array.isArray(s.soal)?s.soal:[];
+  app.innerHTML=`
+  <div class="card">
+   <p><span class="badge ${s.jenis==="uji"?"uji":""}">${s.jenis==="uji"?"Uji":"Materi"}</span>
+   <span class="badge">Pekan ${s.pekan}</span><span class="badge">${tgl(s.tanggal)}</span></p>
+   <h2>${esc(s.mapel)}: ${esc(s.topik)}</h2>
+   ${s.kompetensi?`<p class="meta"><strong>Kompetensi:</strong> ${esc(s.kompetensi)}</p>`:""}
+   ${s.target?`<p class="meta"><strong>Target:</strong> ${esc(s.target)}</p>`:""}
+   <p class="meta">${esc(catat||"")}</p>
+   ${s.materi?`<h3>Materi ringkas</h3><div>${s.materi}</div>`:""}
+   ${Array.isArray(s.contoh)&&s.contoh.length?`<h3>Contoh</h3>`+s.contoh.map((c,i)=>
+     `<div class="card"><p><strong>Contoh ${i+1}.</strong> ${esc(c.soal)}</p>
+      <p><strong>Langkah:</strong> ${esc(c.langkah)}</p></div>`).join(""):""}
+   <button class="alt" id="kembali-dasbor">Kembali ke jadwal</button>
+  </div>
+  <div class="card"><h2>${s.jenis==="uji"?"Soal uji":"Latihan"} (${soal.length} soal)</h2>
+   ${soal.length?`<p class="meta">Pilih jawaban untuk tiap soal. Bila soal meminta lebih dari satu
+     jawaban benar, pilih semua yang benar. Label <em>Prediksi</em> berarti level yang diprediksi
+     keluar; <em>Lebih Sulit</em> berarti di atas level prediksi.</p>`:
+     `<p class="meta">Soal sesi ini belum tersedia di data.js.</p>`}
+   <div id="daftar-soal"></div>
+   ${soal.length?`<button id="kirim-jawaban">Selesai dan lihat skor + pembahasan</button>
+   <p class="meta" id="status-simpan"></p>`:""}
+  </div>`;
+  $("#kembali-dasbor").onclick=()=>dasborSiswa();
+  renderSoal();
+  const kirim=$("#kirim-jawaban");
+  if(kirim)kirim.onclick=selesaikanSesi;
+}
+function renderSoal(){
+  const s=sesiAktif, soal=s.soal||[];
+  $("#daftar-soal").innerHTML=soal.map((q,i)=>{
+    const dipilih=jawaban[q.id]||[];
+    const level=q.level==="lebih-sulit"
+      ?`<span class="badge sulit">Lebih Sulit</span>`:`<span class="badge prediksi">Prediksi</span>`;
+    return `<div class="card"><p class="meta">Soal ${i+1} dari ${soal.length} ${level}
+     ${q.mapel?esc(q.mapel)+" · ":""}${esc(q.topik||s.topik)}</p>
+     ${q.stimulus?`<div>${esc(q.stimulus)}</div>`:""}
+     <p style="font-size:1.05rem">${esc(q.stem)}</p>
+     ${(q.options||[]).map((o,j)=>{
+       let kelas="opt"+(dipilih.includes(j)?" sel":"");
+       if(hasilSesi){if((q.answer||[]).includes(j))kelas="opt benar";
+         else if(dipilih.includes(j))kelas="opt salah";}
+       return `<button class="${kelas}" data-soal="${esc(q.id)}" data-i="${j}" ${hasilSesi?"disabled":""}>
+         ${"ABCD"[j]||j+1}. ${esc(o)}${hasilSesi&&(q.answer||[]).includes(j)?" ✓":""}</button>`;}).join("")}
+     ${hasilSesi?`<p><strong>${hasilSesi.perSoal[q.id]?"Benar":"Salah/kosong"}.</strong>
+       <strong>Pembahasan:</strong> ${esc(q.explanation)}</p>`:""}
+    </div>`;}).join("");
+  if(!hasilSesi)document.querySelectorAll("[data-soal]").forEach(b=>b.onclick=()=>{
+    const id=b.dataset.soal,i=+b.dataset.i;
+    const a=jawaban[id]||[];
+    jawaban[id]=a.includes(i)?a.filter(x=>x!==i):[...a,i].sort((x,y)=>x-y);
+    renderSoal();});
+}
+async function selesaikanSesi(){
+  const s=sesiAktif, soal=s.soal||[];
+  const perSoal={}, detail={};let benar=0;
+  soal.forEach(q=>{
+    const a=(jawaban[q.id]||[]).slice().sort((x,y)=>x-y);
+    const k=(q.answer||[]).slice().sort((x,y)=>x-y);
+    const ok=JSON.stringify(a)===JSON.stringify(k)?1:0;
+    perSoal[q.id]=ok;benar+=ok;
+    const topik=q.topik||s.topik;
+    detail[topik]=detail[topik]||[0,0];detail[topik][0]+=ok;detail[topik][1]++;});
+  const skor=soal.length?Math.round(benar/soal.length*100):0;
+  hasilSesi={perSoal,benar,total:soal.length,skor};
+  renderSoal();
+  const st=$("#status-simpan");
+  const ringkas=`Skor kamu ${skor} (${benar} dari ${soal.length} benar). Pelajari pembahasan di atas.`;
+  try{
+    const tersimpan=await api("training_progress",{method:"POST",
+      prefer:"resolution=ignore-duplicates,return=representation",
+      body:{student_id:siswa.student_id,session_id:s.id,jenis:s.jenis,
+        skor,benar,total:soal.length,detail}});
+    st.textContent=ringkas+(Array.isArray(tersimpan)&&tersimpan.length
+      ?" Hasil tersimpan dan tampil di progres serta pantauan admin."
+      :" Sesi ini sudah pernah tersimpan sebelumnya, jadi skor pertama yang tetap tercatat di progres.");
+  }catch(e){
+    st.textContent=ringkas+" Hasil BELUM tersimpan ke server: "+e.message;
+  }
+  const btn=$("#kirim-jawaban");if(btn)btn.disabled=true;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ---------- Admin ---------- */
+function layarLoginAdmin(){
+  app.innerHTML=`<div class="card"><h2>Masuk Admin</h2>
+   <label>Email admin<input id="email" type="email" autocomplete="username"></label>
+   <label>Kata sandi admin<input id="pass" type="password" autocomplete="current-password"></label>
+   <button id="masuk-admin">Masuk dan sinkronkan</button>
+   <button class="alt" id="kembali">Kembali</button>
+   <p class="meta" id="status-admin">Login Supabase Auth yang sama dengan Studio Terpadu.
+   Kata sandi hanya dipakai untuk login ke Supabase dari browser ini.</p></div>`;
+  $("#kembali").onclick=layarAwal;
+  $("#masuk-admin").onclick=async()=>{
+    const st=$("#status-admin");st.textContent="Masuk dan menyinkronkan data pelatihan…";
+    try{
+      const r=await fetch(CFG.supabaseUrl+"/auth/v1/token?grant_type=password",{method:"POST",
+        headers:{apikey:CFG.supabaseAnonKey,"Content-Type":"application/json"},
+        body:JSON.stringify({email:$("#email").value.trim(),password:$("#pass").value})});
+      if(!r.ok)throw new Error("Login gagal (kode "+r.status+"). Periksa email dan kata sandi admin.");
+      adminToken=(await r.json()).access_token;
+      sessionStorage.setItem("pelatihan-admin",adminToken);
+      await muatAdmin();
+      dasborAdmin("Sinkronisasi terakhir "+new Date().toLocaleString("id-ID")+".");
+    }catch(e){st.textContent=e.message;}
+  };
+}
+async function muatAdmin(){
+  const [students,attendance,progress]=await Promise.all([
+    api("training_students?select=student_id,nama,track,aktif,created_at&order=created_at.asc",{token:adminToken}),
+    api("training_attendance?select=student_id,session_id,tanggal,hadir,checked_at&order=checked_at.asc&limit=5000",{token:adminToken}),
+    api("training_progress?select=student_id,session_id,jenis,skor,benar,total,detail,selesai_at&order=selesai_at.asc&limit=5000",{token:adminToken})]);
+  adminData={students:students||[],attendance:attendance||[],progress:progress||[]};
+}
+function progresSiswa(sid){return adminData.progress.filter(r=>r.student_id===sid);}
+function hadirSiswa(sid){return adminData.attendance.filter(r=>r.student_id===sid);}
+function sesiTerakhir(sid){
+  const rows=progresSiswa(sid);
+  if(!rows.length)return "—";
+  const r=rows[rows.length-1], s=sessionById(r.session_id);
+  return (s?"Pekan "+s.pekan+" "+(s.jenis==="uji"?"Uji":"Materi")+" "+s.mapel+": "+s.topik:r.session_id)+
+    " ("+tglSingkat(r.selesai_at)+", skor "+r.skor+")";
+}
+function dasborAdmin(pesan){
+  const aktif=adminData.students.filter(s=>s.aktif).length;
+  app.innerHTML=`
+  <div class="card"><h2>Studio Admin Pelatihan TKA</h2>
+   ${pesan?`<div class="ok">${esc(pesan)}</div>`:""}
+   ${!P?dataKosongHtml():""}
+   <div class="grid">
+    <div class="stat"><b>${adminData.students.length}</b>siswa terdaftar (${aktif} aktif)</div>
+    <div class="stat"><b>${adminData.attendance.length}</b>catatan kehadiran</div>
+    <div class="stat"><b>${adminData.progress.length}</b>sesi selesai tercatat</div>
+   </div>
+   <p><button id="sinkron">Sinkronkan sekarang</button>
+   <button class="alt" id="csv-siswa">Ekspor CSV siswa</button>
+   <button class="alt" id="csv-progres">Ekspor CSV progres</button>
+   <button class="alt" id="keluar-admin">Keluar</button></p>
+   <p class="meta" id="status-admin"></p>
+  </div>
+
+  <div class="card"><h2>Buat ID login siswa</h2>
+   <label>Nama siswa<input id="nama-baru" placeholder="Nama lengkap siswa"></label>
+   <label>Track<select id="track-baru">${TRACK_IDS.map(id=>
+     `<option value="${id}">${esc(TRACK_NAMA[id])}</option>`).join("")}</select></label>
+   <button id="buat-siswa">Buat ID + PIN awal</button>
+   <div id="hasil-buat"></div>
+   <p class="meta">ID dibuat urut per track (mis. SD6-001) dan PIN awal 6 digit acak.
+   PIN hanya ditampilkan sekali di sini; catat dan bagikan ke siswa secara pribadi.</p>
+  </div>
+
+  <div class="card"><h2>Daftar siswa, kehadiran, dan progres materi</h2>
+   ${adminData.students.length?`<div class="scroll"><table>
+    <tr><th>ID</th><th>Nama</th><th>Track</th><th>Status</th><th>Hadir</th><th>Progres</th>
+    <th>Sesi terakhir selesai</th><th>Aksi</th></tr>
+    ${adminData.students.map(s=>{const total=sessionsOf(s.track).length||30;
+      return `<tr><td>${esc(s.student_id)}</td><td>${esc(s.nama)}</td>
+      <td>${esc(TRACK_NAMA[s.track]||s.track)}</td>
+      <td>${s.aktif?"Aktif":"Nonaktif"}</td>
+      <td>${hadirSiswa(s.student_id).length} sesi</td>
+      <td>${progresSiswa(s.student_id).length}/${total}</td>
+      <td>${esc(sesiTerakhir(s.student_id))}</td>
+      <td><button class="alt" data-aktif="${esc(s.student_id)}" data-nilai="${s.aktif?"0":"1"}">
+        ${s.aktif?"Nonaktifkan":"Aktifkan"}</button>
+        <button class="alt" data-reset-pin="${esc(s.student_id)}">Reset PIN</button>
+        <button data-analisa="${esc(s.student_id)}">Analisa</button></td></tr>`;}).join("")}
+    </table></div><div id="hasil-reset"></div>`
+    :`<p class="meta">Belum ada siswa. Buat ID login siswa pertama di formulir di atas.</p>`}
+  </div>
+
+  <div class="card"><h2>Kehadiran per sesi</h2>
+   <label>Track<select id="hadir-track">${TRACK_IDS.map(id=>
+     `<option value="${id}">${esc(TRACK_NAMA[id])}</option>`).join("")}</select></label>
+   <div id="hadir-per-sesi"></div>
+  </div>
+
+  <div class="card"><h2>Analisa pemahaman per siswa</h2>
+   <label>Pilih siswa<select id="analisa-siswa">
+    ${adminData.students.map(s=>`<option value="${esc(s.student_id)}">
+      ${esc(s.student_id)} — ${esc(s.nama)} (${esc(TRACK_NAMA[s.track]||s.track)})</option>`).join("")}
+   </select></label>
+   <div id="hasil-analisa">${adminData.students.length?"":`<p class="meta">Belum ada siswa untuk dianalisa.</p>`}</div>
+  </div>`;
+
+  $("#keluar-admin").onclick=layarAwal;
+  $("#sinkron").onclick=async()=>{try{await muatAdmin();
+    dasborAdmin("Sinkronisasi terakhir "+new Date().toLocaleString("id-ID")+".");}
+    catch(e){$("#status-admin").textContent=e.message;}};
+  $("#csv-siswa").onclick=()=>unduhCsv("pelatihan-tka-siswa.csv",
+    ["student_id","nama","track","aktif","created_at","hadir_sesi","progres_selesai","total_sesi"],
+    adminData.students.map(s=>[s.student_id,s.nama,s.track,s.aktif,s.created_at,
+      hadirSiswa(s.student_id).length,progresSiswa(s.student_id).length,
+      sessionsOf(s.track).length||30]));
+  $("#csv-progres").onclick=()=>unduhCsv("pelatihan-tka-progres.csv",
+    ["student_id","session_id","jenis","skor","benar","total","selesai_at"],
+    adminData.progress.map(r=>[r.student_id,r.session_id,r.jenis,r.skor,r.benar,r.total,r.selesai_at]));
+  $("#buat-siswa").onclick=buatSiswa;
+  document.querySelectorAll("[data-aktif]").forEach(b=>b.onclick=()=>ubahAktif(b.dataset.aktif,b.dataset.nilai==="1"));
+  document.querySelectorAll("[data-reset-pin]").forEach(b=>b.onclick=()=>resetPin(b.dataset.resetPin));
+  document.querySelectorAll("[data-analisa]").forEach(b=>b.onclick=()=>{
+    $("#analisa-siswa").value=b.dataset.analisa;renderAnalisa();
+    $("#hasil-analisa").scrollIntoView({behavior:"smooth"});});
+  $("#hadir-track").onchange=renderHadirPerSesi;
+  renderHadirPerSesi();
+  const sel=$("#analisa-siswa");
+  if(sel&&adminData.students.length){sel.onchange=renderAnalisa;renderAnalisa();}
+}
+function renderHadirPerSesi(){
+  const trackId=$("#hadir-track").value, list=sessionsOf(trackId);
+  const el=$("#hadir-per-sesi");
+  if(!P){el.innerHTML=dataKosongHtml();return;}
+  if(!list.length){el.innerHTML=`<p class="meta">Sesi track ini belum ada di data.js.</p>`;return;}
+  const siswaTrack=adminData.students.filter(s=>s.track===trackId);
+  el.innerHTML=`<div class="scroll"><table>
+   <tr><th>Pekan</th><th>Tanggal</th><th>Jenis</th><th>Mata pelajaran & topik</th><th>Hadir</th><th>Siapa saja</th></tr>
+   ${list.map(s=>{
+     const rows=adminData.attendance.filter(r=>r.session_id===s.id);
+     const nama=rows.map(r=>{const st=adminData.students.find(x=>x.student_id===r.student_id);
+       return st?st.nama+" ("+st.student_id+")":r.student_id;});
+     return `<tr><td>${s.pekan}</td><td>${tgl(s.tanggal)}</td>
+      <td>${s.jenis==="uji"?"Uji":"Materi"}</td><td>${esc(s.mapel)}: ${esc(s.topik)}</td>
+      <td>${rows.length} dari ${siswaTrack.length} siswa track</td>
+      <td>${esc(nama.join(", ")||"—")}</td></tr>`;}).join("")}
+   </table></div>`;
+}
+function renderAnalisa(){
+  const sid=$("#analisa-siswa").value;
+  const st=adminData.students.find(s=>s.student_id===sid);
+  const el=$("#hasil-analisa");if(!st){el.innerHTML="";return;}
+  const rows=progresSiswa(sid), hadir=hadirSiswa(sid);
+  const total=sessionsOf(st.track).length||30;
+  const topik=agregatTopik(rows);
+  const uji=rows.filter(r=>r.jenis==="uji");
+  const itemsTopik=topik.map(x=>({label:x.topik,nilai:x.persen,
+    tampil:x.persen+"% ("+x.benar+"/"+x.total+")",
+    detailHtml:`<table><tr><th>Sesi</th><th>Benar</th><th>Selesai</th></tr>`+
+      x.sesi.map(d=>{const s=sessionById(d.session_id);
+        return `<tr><td>${s?"Pekan "+s.pekan+" "+(s.jenis==="uji"?"Uji":"Materi")+" "+esc(s.mapel)+": "+esc(s.topik):esc(d.session_id)}</td>
+        <td>${d.benar} dari ${d.total}</td><td>${tglSingkat(d.selesai_at)}</td></tr>`;}).join("")+"</table>"}));
+  const itemsUji=uji.map(r=>{const s=sessionById(r.session_id);
+    return{label:s?"Pekan "+s.pekan+" uji "+s.mapel:r.session_id,nilai:+r.skor,
+      tampil:"skor "+r.skor,detailHtml:`<p>${s?esc(s.topik)+" · ":""}${r.benar} dari ${r.total} benar,
+        selesai ${tglSingkat(r.selesai_at)}.</p>`};});
+  el.innerHTML=`
+   <div class="grid">
+    <div class="stat"><b>${rows.length}/${total}</b>sesi selesai</div>
+    <div class="stat"><b>${hadir.length}</b>sesi dihadiri</div>
+    <div class="stat"><b>${uji.length?Math.round(uji.reduce((a,r)=>a+ +r.skor,0)/uji.length):"—"}</b>rerata skor uji</div>
+   </div>
+   <p class="meta">Sesi terakhir selesai: ${esc(sesiTerakhir(sid))}</p>
+   ${topik.length?grafikBatang("Ketepatan per topik/kompetensi — "+st.nama,itemsTopik)
+     :`<p class="meta">Belum ada hasil latihan/uji, grafik topik belum dapat dibuat.</p>`}
+   ${uji.length?`<h3>Tren skor uji (lama ke baru)</h3>
+     <p>${uji.map(r=>r.skor).join(" → ")}</p>`+
+     grafikBatang("Skor uji per pekan — "+st.nama,itemsUji)
+     :`<p class="meta">Belum ada uji yang selesai, tren skor uji belum dapat dibuat.</p>`}
+   <h3>Rekomendasi untuk ${esc(st.nama)}</h3>
+   <ul>${rekomendasi(st.track,rows).map(r=>`<li>${esc(r)}</li>`).join("")}</ul>
+   <h3>Riwayat sesi selesai</h3>
+   ${rows.length?`<div class="scroll"><table>
+     <tr><th>Sesi</th><th>Jenis</th><th>Skor</th><th>Benar</th><th>Selesai</th></tr>
+     ${rows.map(r=>{const s=sessionById(r.session_id);
+       return `<tr><td>${s?"Pekan "+s.pekan+" "+esc(s.mapel)+": "+esc(s.topik):esc(r.session_id)}</td>
+       <td>${r.jenis==="uji"?"Uji":"Materi"}</td><td>${r.skor}</td>
+       <td>${r.benar} dari ${r.total}</td><td>${tglSingkat(r.selesai_at)}</td></tr>`;}).join("")}
+     </table></div>`:`<p class="meta">Belum ada sesi yang selesai.</p>`}`;
+}
+async function buatSiswa(){
+  const nama=$("#nama-baru").value.trim(), trackId=$("#track-baru").value;
+  const el=$("#hasil-buat");
+  if(!nama){el.innerHTML=`<div class="err">Isi nama siswa dulu ya.</div>`;return;}
+  const prefix=TRACK_PREFIX[trackId];
+  const nomor=adminData.students.filter(s=>s.track===trackId)
+    .map(s=>{const m=String(s.student_id).match(/-(\d+)$/);return m?+m[1]:0;})
+    .reduce((a,b)=>Math.max(a,b),0)+1;
+  const studentId=prefix+"-"+String(nomor).padStart(3,"0");
+  const pin=pinAcak();
+  el.innerHTML=`<p class="meta">Membuat akun ${esc(studentId)}…</p>`;
+  try{
+    await api("training_students",{method:"POST",token:adminToken,
+      prefer:"return=minimal",
+      body:{student_id:studentId,nama,track:trackId,pin_hash:await sha256(pin),aktif:true}});
+    await muatAdmin();
+    dasborAdmin();
+    $("#hasil-buat").innerHTML=`<div class="ok"><strong>Akun dibuat. Tampilkan sekali ini saja:</strong><br>
+      ID siswa: <strong>${esc(studentId)}</strong> · Nama: ${esc(nama)} ·
+      Track: ${esc(TRACK_NAMA[trackId])} · PIN awal: <strong>${pin}</strong><br>
+      Catat sekarang dan bagikan ke siswa secara pribadi. PIN tidak disimpan sebagai teks
+      dan tidak dapat ditampilkan lagi; bila hilang, gunakan tombol Reset PIN.</div>`;
+  }catch(e){el.innerHTML=`<div class="err">${esc(e.message)}</div>`;}
+}
+async function ubahAktif(sid,aktif){
+  try{
+    await api("training_students?student_id=eq."+encodeURIComponent(sid),
+      {method:"PATCH",token:adminToken,prefer:"return=minimal",body:{aktif}});
+    await muatAdmin();
+    dasborAdmin("Siswa "+sid+" sekarang "+(aktif?"aktif":"nonaktif")+".");
+  }catch(e){$("#status-admin").textContent=e.message;}
+}
+async function resetPin(sid){
+  const pin=pinAcak();
+  try{
+    await api("training_students?student_id=eq."+encodeURIComponent(sid),
+      {method:"PATCH",token:adminToken,prefer:"return=minimal",
+       body:{pin_hash:await sha256(pin)}});
+    $("#hasil-reset").innerHTML=`<div class="ok"><strong>PIN baru ${esc(sid)}: ${pin}</strong>
+      — ditampilkan sekali ini saja. Bagikan ke siswa secara pribadi; PIN lama tidak berlaku lagi.</div>`;
+    $("#hasil-reset").scrollIntoView({behavior:"smooth"});
+  }catch(e){$("#status-admin").textContent=e.message;}
+}
+function unduhCsv(namaBerkas,kolom,rows){
+  const txt=kolom.join(",")+"\n"+
+    rows.map(r=>r.map(v=>JSON.stringify(v??"")).join(",")).join("\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([txt],{type:"text/csv"}));
+  a.download=namaBerkas;a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* ---------- Mulai: pulihkan sesi dari sessionStorage ---------- */
+(async function mulai(){
+  try{
+    const tersimpanSiswa=sessionStorage.getItem("pelatihan-siswa");
+    const tersimpanAdmin=sessionStorage.getItem("pelatihan-admin");
+    if(tersimpanSiswa){siswa=JSON.parse(tersimpanSiswa);await dasborSiswa();return;}
+    if(tersimpanAdmin){adminToken=tersimpanAdmin;
+      try{await muatAdmin();dasborAdmin();return;}
+      catch(e){sessionStorage.removeItem("pelatihan-admin");adminToken=null;}}
+  }catch(e){/* sesi tersimpan rusak: mulai dari layar awal */}
+  layarAwal();
+})();
+</script></body></html>
