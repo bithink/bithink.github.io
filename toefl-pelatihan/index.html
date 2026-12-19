@@ -36,6 +36,10 @@ table{border-collapse:collapse;width:100%;font-size:.94rem}th,td{border:1px soli
 .err{background:#450a0a}.ok{background:#052e16}th,td{border-color:#334155}button.alt{background:#334155;color:#e2e8f0}}
 #peringatan-idle{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9999;max-width:min(92vw,560px);background:#fef2f2;color:#7f1d1d;border:2px solid #dc2626;border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .badge.sulit{background:#fee2e2;color:#7f1d1d}button.danger{background:#dc2626;color:#fff}
+.ringkas{border:1px solid #dbe3ee;border-radius:10px;padding:10px 14px;margin:8px 0}
+.ringkas summary{cursor:pointer;font-weight:600}
+.ringkas .detail-ringkas{margin-top:8px}
+@media(prefers-color-scheme:dark){.ringkas{border-color:#334155}}
 @media print{button{display:none}}
 </style></head><body>
 <h1>Studio Pelatihan TOEFL — ITP dan iBT</h1>
@@ -889,7 +893,7 @@ async function catatHadir(sessionId){
   try{await studentApi("attendance",{session_id:sessionId,
       tanggal:new Date().toISOString().slice(0,10),hadir:true});}catch(e){}
 }
-async function jadwalKelasSiswa(){
+async function jadwalKelasSiswa(progres){
   if(!siswa.kelas)return "";
   try{
     const rows=await api("toefl_training_classes?nama=eq."+encodeURIComponent(siswa.kelas)+
@@ -898,11 +902,14 @@ async function jadwalKelasSiswa(){
     if(!k||!Array.isArray(k.timeline))return "";
     const fmt=iso=>new Date(iso+"T00:00:00").toLocaleDateString("id-ID",
       {weekday:"long",day:"numeric",month:"short",year:"numeric"});
+    const berikut=k.timeline.find(x=>x.tanggal>=hariIniISO());
     return `<div class="card"><h2>Jadwal kelasmu: ${esc(k.nama)}</h2>
-     <p class="meta">${k.jumlah_pertemuan} pertemuan · mulai ${fmt(k.tanggal_mulai)}</p>
-     <div class="scroll"><table><tr><th>Pertemuan</th><th>Tanggal</th><th>Materi</th></tr>`+
+     <p class="meta">${k.jumlah_pertemuan} pertemuan · mulai ${fmt(k.tanggal_mulai)}${progres?` · progres ${esc(progres)}`:""}</p>
+     <p>${berikut?`Pertemuan berikutnya: <strong>Pertemuan ${berikut.pertemuan} · ${fmt(berikut.tanggal)}</strong> — ${esc(berikut.topik)}`:"Semua pertemuan terjadwal sudah lewat."}</p>
+     <details class="ringkas"><summary>Lihat jadwal lengkap</summary>
+     <div class="detail-ringkas scroll"><table><tr><th>Pertemuan</th><th>Tanggal</th><th>Materi</th></tr>`+
      k.timeline.map(x=>`<tr><td>${x.pertemuan}</td><td>${fmt(x.tanggal)}</td><td>${esc(x.topik)}</td></tr>`).join("")+
-     `</table></div></div>`;
+     `</table></div></details></div>`;
   }catch(e){return "";}
 }
 
@@ -1146,12 +1153,13 @@ async function dasborSiswa(pesan){
     if(e.status===401){layarAwal();$("#login-status").textContent=
       "Sesi siswa berakhir. Masuk lagi dengan ID dan PIN ya.";return;}
     galat=e.message;}
-  const jadwalKelas=await jadwalKelasSiswa();
-  const prestasi=await dataPrestasi();
-  await muatSambutanSiswa();
   const clusters=clustersOf(siswa.program);
   const selesai=new Map(d.progress.map(r=>[r.session_id,r]));
   const dibuka=new Set(d.attendance.map(r=>r.session_id));
+  const jadwalKelas=await jadwalKelasSiswa(d.progress.length+"/"+totalAktivitas(siswa.program)+" aktivitas selesai");
+  const prestasi=await dataPrestasi();
+  await muatSambutanSiswa();
+  const clusterBerikut=clusters.find(c=>!selesai.has("latihan-"+c.id));
   const statusAkt=id=>selesai.has(id)?"Selesai — pembahasan sudah dilihat · skor "+selesai.get(id).skor
     :dibuka.has(id)?"Sudah dibuka — belum selesai":"Belum dibuka";
   app.innerHTML=`
@@ -1172,7 +1180,12 @@ async function dasborSiswa(pesan){
   </div>
   ${badgeSayaHtml(prestasi.find(x=>x.student_id===siswa.student_id))}
   ${papanPrestasiHtml(prestasi)}
-  ${jadwalKelas}
+  ${jadwalKelas||`<div class="card"><h2>Jadwal ${esc(PROGRAM_NAMA[siswa.program]||"")}</h2>
+   <p>${clusterBerikut?`Materi berikutnya: <strong>${esc(clusterBerikut.id)} — ${esc(clusterBerikut.nama)}</strong>`:"Semua skill cluster sudah dilatih. 🎉"}</p>
+   <p class="meta">Progres ${d.progress.length}/${totalAktivitas(siswa.program)} aktivitas selesai · ${d.attendance.filter(r=>!selesai.has(r.session_id)).length} sudah dibuka — belum selesai.</p>
+   <details class="ringkas"><summary>Lihat urutan lengkap</summary>
+   <div class="detail-ringkas"><ol>${clusters.map(c=>`<li>${esc(c.id)} — ${esc(c.nama)} <span class="meta">(${esc(statusAkt("latihan-"+c.id))})</span></li>`).join("")}</ol></div></details>
+  </div>`}
   <div class="card"><h2>Diagnostic & mini-test</h2>
    <p><button data-aktivitas="diagnostic">Diagnostic singkat</button>
    <span class="meta">${esc(statusAkt("diagnostic-"+siswa.program))}</span></p>
@@ -1181,12 +1194,14 @@ async function dasborSiswa(pesan){
    <p class="meta">Simulasi penuh: ${(D&&D.simulasi?D.simulasi:[]).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nama)}</a>`).join(" · ")}</p>
   </div>
   <div class="card"><h2>Materi & latihan per skill cluster</h2>
-   ${clusters.length?`<div class="scroll"><table><tr><th>Skill</th><th>Section</th><th>Status</th><th></th></tr>`+
-     clusters.map(c=>{const r=selesai.get("latihan-"+c.id);
-       return `<tr><td><strong>${esc(c.id)}</strong> — ${esc(c.nama)}</td><td>${esc(c.section||"")}</td>
-       <td>${r?`<span class="badge selesai">Selesai — pembahasan sudah dilihat · skor ${r.skor}</span>`:dibuka.has("latihan-"+c.id)?"Sudah dibuka — belum selesai":"Belum dibuka"}</td>
-       <td><button data-cluster="${esc(c.id)}">${r?"Buka lagi":dibuka.has("latihan-"+c.id)?"Lanjutkan":"Buka materi"}</button></td></tr>`;}).join("")+
-     `</table></div>`:`<p class="meta">Materi program ini belum tersedia.</p>`}
+   <p class="meta">Klik baris skill untuk melihat detail dan tombol membuka materinya.</p>
+   ${clusters.length?clusters.map(c=>{const r=selesai.get("latihan-"+c.id);
+       const status=r?`<span class="badge selesai">Selesai · skor ${r.skor}</span>`:dibuka.has("latihan-"+c.id)?`<span class="badge uji">Sudah dibuka — belum selesai</span>`:`<span class="badge">Belum dibuka</span>`;
+       return `<details class="ringkas"><summary><strong>${esc(c.id)}</strong> — ${esc(c.nama)} ${status}</summary>
+       <div class="detail-ringkas"><p class="meta">Section ${esc(c.section||"—")} · ${r?"Selesai — pembahasan sudah dilihat":dibuka.has("latihan-"+c.id)?"Sudah dibuka — belum selesai sampai pembahasan":"Belum dibuka"}</p>
+       ${c.deskripsi?`<p>${esc(c.deskripsi)}</p>`:""}${c.strategi?`<p>${esc(c.strategi)}</p>`:""}
+       <button data-cluster="${esc(c.id)}">${r?"Buka lagi":dibuka.has("latihan-"+c.id)?"Lanjutkan":"Buka materi"}</button></div></details>`;}).join("")
+     :`<p class="meta">Materi program ini belum tersedia.</p>`}
   </div>
   ${kartuStrategiHtml(siswa.program)}
   <div class="card"><h2>Masukan siswa / orang tua untuk guru</h2>

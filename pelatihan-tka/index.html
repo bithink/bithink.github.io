@@ -35,6 +35,10 @@ table{border-collapse:collapse;width:100%;font-size:.94rem}th,td{border:1px soli
 .err{background:#450a0a}.ok{background:#052e16}th,td{border-color:#334155}button.alt{background:#334155;color:#e2e8f0}}
 #peringatan-idle{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9999;max-width:min(92vw,560px);background:#fef2f2;color:#7f1d1d;border:2px solid #dc2626;border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .badge.sulit{background:#fee2e2;color:#7f1d1d}button.danger{background:#dc2626;color:#fff}
+.ringkas{border:1px solid #dbe3ee;border-radius:10px;padding:10px 14px;margin:8px 0}
+.ringkas summary{cursor:pointer;font-weight:600}
+.ringkas .detail-ringkas{margin-top:8px}
+@media(prefers-color-scheme:dark){.ringkas{border-color:#334155}}
 @media print{button{display:none}}
 </style></head><body>
 <h1>Pelatihan TKA — Program 15 Pekan</h1>
@@ -904,7 +908,7 @@ async function dataSiswa(){
   const d=await studentApi("mine");
   return{attendance:(d&&d.attendance)||[],progress:(d&&d.progress)||[]};
 }
-async function jadwalKelasSiswa(){
+async function jadwalKelasSiswa(progres){
   if(!siswa.kelas)return "";
   try{
     const rows=await api("training_classes?nama=eq."+encodeURIComponent(siswa.kelas)+
@@ -913,11 +917,14 @@ async function jadwalKelasSiswa(){
     if(!k||!Array.isArray(k.timeline))return "";
     const fmt=iso=>new Date(iso+"T00:00:00").toLocaleDateString("id-ID",
       {weekday:"long",day:"numeric",month:"short",year:"numeric"});
+    const berikut=k.timeline.find(x=>x.tanggal>=hariIniISO());
     return `<div class="card"><h2>Jadwal kelasmu: ${esc(k.nama)}</h2>
-     <p class="meta">${k.jumlah_pertemuan} pertemuan · mulai ${fmt(k.tanggal_mulai)}</p>
-     <div class="scroll"><table><tr><th>Pertemuan</th><th>Tanggal</th><th>Materi</th></tr>`+
+     <p class="meta">${k.jumlah_pertemuan} pertemuan · mulai ${fmt(k.tanggal_mulai)}${progres?` · progres ${esc(progres)}`:""}</p>
+     <p>${berikut?`Pertemuan berikutnya: <strong>Pertemuan ${berikut.pertemuan} · ${fmt(berikut.tanggal)}</strong> — ${esc(berikut.topik)}`:"Semua pertemuan terjadwal sudah lewat."}</p>
+     <details class="ringkas"><summary>Lihat jadwal lengkap</summary>
+     <div class="detail-ringkas scroll"><table><tr><th>Pertemuan</th><th>Tanggal</th><th>Materi</th></tr>`+
      k.timeline.map(x=>`<tr><td>${x.pertemuan}</td><td>${fmt(x.tanggal)}</td><td>${esc(x.topik)}</td></tr>`).join("")+
-     `</table></div></div>`;
+     `</table></div></details></div>`;
   }catch(e){return "";}
 }
 
@@ -1162,13 +1169,14 @@ async function dasborSiswa(pesan){
   try{d=await dataSiswa();}catch(e){
     if(e.status===401){layarLoginSiswa("Sesi siswa berakhir. Masuk lagi dengan ID dan PIN ya.");return;}
     galat=e.message;}
-  const jadwalKelas=await jadwalKelasSiswa();
-  const prestasi=await dataPrestasi();
-  await muatSambutanSiswa();
   const list=sessionsOf(siswa.track);
   const selesai=new Map(d.progress.map(r=>[r.session_id,r]));
   const hadir=new Set(d.attendance.map(r=>r.session_id));
   const totalSesi=list.length||30;
+  const jadwalKelas=await jadwalKelasSiswa(selesai.size+"/"+totalSesi+" sesi selesai");
+  const prestasi=await dataPrestasi();
+  await muatSambutanSiswa();
+  const sesiBerikut=list.find(x=>!selesai.has(x.id));
   app.innerHTML=`
   <div class="card"><h2>Halo, ${esc(siswa.nama)}</h2>
    <p class="meta">${esc(siswa.student_id)} · ${esc(TRACK_NAMA[siswa.track]||siswa.track)}${siswa.kelas?" · Kelas "+esc(siswa.kelas):""}${siswa.asal_sekolah?" · "+esc(siswa.asal_sekolah):""}</p>
@@ -1186,16 +1194,21 @@ async function dasborSiswa(pesan){
   ${badgeSayaHtml(prestasi.find(x=>x.student_id===siswa.student_id))}
   ${papanPrestasiHtml(prestasi)}
   ${jadwalKelas}
-  <div class="card"><h2>Jadwal dan sesi ${esc(TRACK_NAMA[siswa.track]||"")}</h2>
+  <div class="card"><h2>Jadwal ${esc(TRACK_NAMA[siswa.track]||"")}</h2>
+   <p>${sesiBerikut?`Sesi berikutnya: <strong>Pekan ${sesiBerikut.pekan} · ${tgl(sesiBerikut.tanggal)} — ${sesiBerikut.jenis==="uji"?"Uji":"Materi"} ${esc(sesiBerikut.mapel)}</strong>: ${esc(sesiBerikut.topik)}`:"Semua sesi sudah selesai. 🎉"}</p>
+   <p class="meta">Progres ${selesai.size}/${totalSesi} sesi selesai · ${[...hadir].filter(id=>!selesai.has(id)).length} sudah dibuka — belum selesai.</p>
+   <details class="ringkas"><summary>Lihat jadwal lengkap</summary>
+   <div class="detail-ringkas">${kalenderHtml(siswa.track)}</div></details>
+  </div>
+  <div class="card"><h2>Materi & sesi</h2>
+   <p class="meta">Klik baris sesi untuk melihat topik dan tombol membukanya.</p>
    ${!P?dataKosongHtml():!list.length?`<p class="meta">Sesi track ini belum ada di data.js.</p>`:
-   `<div class="scroll"><table><tr><th>Pekan</th><th>Tanggal</th><th>Jenis</th><th>Mata pelajaran & topik</th><th>Status</th><th></th></tr>`+
    list.map(s=>{const r=selesai.get(s.id);
-     return `<tr><td>${s.pekan}</td><td>${tgl(s.tanggal)}</td>
-     <td><span class="badge ${s.jenis==="uji"?"uji":""}">${s.jenis==="uji"?"Uji":"Materi"}</span></td>
-     <td><strong>${esc(s.mapel)}</strong>: ${esc(s.topik)}</td>
-     <td>${r?`<span class="badge selesai">Selesai — pembahasan sudah dilihat · skor ${r.skor}</span>`:hadir.has(s.id)?"Sudah dibuka — belum selesai":"Belum dibuka"}</td>
-     <td><button data-sesi="${esc(s.id)}">${r?"Buka lagi":hadir.has(s.id)?"Lanjutkan sesi":"Buka sesi"}</button></td></tr>`;}).join("")+
-   `</table></div>`}
+     const status=r?`<span class="badge selesai">Selesai · skor ${r.skor}</span>`:hadir.has(s.id)?`<span class="badge uji">Sudah dibuka — belum selesai</span>`:`<span class="badge">Belum dibuka</span>`;
+     return `<details class="ringkas"><summary>Pekan ${s.pekan} · <span class="badge ${s.jenis==="uji"?"uji":""}">${s.jenis==="uji"?"Uji":"Materi"}</span> ${esc(s.mapel)} ${status}</summary>
+     <div class="detail-ringkas"><p class="meta">${tgl(s.tanggal)} · ${r?"Selesai — pembahasan sudah dilihat":hadir.has(s.id)?"Sudah dibuka — belum selesai sampai pembahasan":"Belum dibuka"}</p>
+     <p><strong>${esc(s.mapel)}</strong>: ${esc(s.topik)}</p>
+     <button data-sesi="${esc(s.id)}">${r?"Buka lagi":hadir.has(s.id)?"Lanjutkan sesi":"Buka sesi"}</button></div></details>`;}).join("")}
   </div>`+`
 
   <div class="card"><h2>Bank Soal Internasional</h2>
