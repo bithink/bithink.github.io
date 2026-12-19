@@ -15,10 +15,11 @@ label{display:block;margin:10px 0}
 .pilihan{display:block;border:2px solid #dbe3ee;border-radius:12px;padding:12px 14px;margin:10px 0;cursor:pointer}
 .pilihan input{width:auto;margin:0 8px 0 0}
 .meta{color:#475569;font-size:.93rem}
+.petunjuk{display:block;color:#475569;font-size:.9rem;margin:-6px 0 12px}
 .err{border:1px solid #fca5a5;background:#fef2f2;border-radius:12px;padding:14px;margin:12px 0}
 .ok{border:1px solid #86efac;background:#f0fdf4;border-radius:12px;padding:14px;margin:12px 0}
 @media(prefers-color-scheme:dark){body{background:#0f172a;color:#e2e8f0}.card{background:#16213a;border-color:#334155}
-.meta{color:#94a3b8}.err{background:#450a0a}.ok{background:#052e16}.pilihan{border-color:#334155}button.alt{background:#334155;color:#e2e8f0}}
+.meta,.petunjuk{color:#94a3b8}.err{background:#450a0a}.ok{background:#052e16}.pilihan{border-color:#334155}button.alt{background:#334155;color:#e2e8f0}}
 </style></head><body>
 <h1>Persetujuan Orang Tua/Wali atau Siswa Sendiri (18+)</h1>
 <div id="app"><p class="meta">Memeriksa link persetujuan…</p></div>
@@ -159,14 +160,23 @@ function tampilFormulir(info){
   '<label><span data-label-nama>Nama orang tua/wali</span> '+
   '(pengganti tanda tangan basah)'+
   '<input id="nama-pengisi" autocomplete="name" required '+
-  'placeholder="mis. Ibu/Bapak ..."></label>'+
+  'placeholder="mis. Ibu/Bapak ...">'+
+  '<span class="petunjuk">Petunjuk: isi nama lengkap sesuai KTP.</span></label>'+
   '<label><span data-label-hp>Nomor HP orang tua/wali</span> '+
   '(pengganti tanda tangan basah)'+
   '<input id="hp-pengisi" type="tel" inputmode="tel" autocomplete="tel" '+
-  'required placeholder="mis. 0812xxxxxxxx"></label>'+
+  'required placeholder="mis. 0812xxxxxxxx">'+
+  '<span class="petunjuk">Petunjuk: isi nomor HP aktif dengan format '+
+  '08xxxxxxxxxx, contoh 081234567890.</span></label>'+
   '<label><span data-label-lahir>Tanggal lahir orang tua/wali</span> '+
   '(pengganti tanda tangan basah)'+
-  '<input id="lahir-pengisi" type="date" autocomplete="bday" required></label>'+
+  '<input id="lahir-pengisi" type="date" autocomplete="bday" required>'+
+  '<span class="petunjuk">Petunjuk: tanggal lahir berurutan '+
+  'hari/bulan/tahun, contoh 17/08/1990 artinya 17 Agustus 1990. '+
+  'Urutan isian mengikuti tampilan browser: bila tampil '+
+  'mm/dd/yyyy, isi bulan dulu lalu hari lalu tahun, sehingga '+
+  '17 Agustus 1990 diisi 08/17/1990; bila tampil dd/mm/yyyy, isi '+
+  '17/08/1990.</span></label>'+
   '<button id="kirim">Kirim keputusan</button>'+
   '<p class="meta" id="status"></p></div>';
 
