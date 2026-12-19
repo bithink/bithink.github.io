@@ -1041,7 +1041,7 @@ function badgeSayaHtml(info){
    ${esc(BADGE_APRESIASI.nama)}</strong> di Papan Prestasi yang dilihat seluruh peserta.${
    info.peringkat===1?" Kamu yang terdepan — jangan sampai disalip!":" Kejar peringkat di atasmu!"}</p>`:""}</div>`+peringatan;
 }
-/* Ucapan selamat datang personal: memakai area Papan Prestasi yang masih
+/* Ucapan selamat datang personal: tampil sebagai papan tersendiri di atas Papan Prestasi yang masih
    kosong; bila papan sudah ada peraih, sambutan singkat tetap tampil untuk
    siswa yang belum ber-badge (peraih badge sudah disapa kartu badge-nya). */
 /* Sambutan selamat datang tersimpan di server (tabel toefl_training_welcome_templates);
@@ -1098,11 +1098,11 @@ function papanPrestasiHtml(rows){
   const juara=beriPeringkat(rows||[]);
   const sayaBerbadge=siswa&&juara.some(x=>x.student_id===siswa.student_id);
   const sambutan=juara.length?(sayaBerbadge?"":sambutanHtml(false)):sambutanHtml(true);
-  return `<div class="card${juara.length?"":" kartu-sambutan"}"><h2>🏆 Papan Prestasi — ${esc(BADGE_APRESIASI.nama)}</h2>
+  return `${sambutan?`<div class="card kartu-sambutan">${sambutan}</div>`:""}
+  <div class="card"><h2>🏆 Papan Prestasi — ${esc(BADGE_APRESIASI.nama)}</h2>
    <p class="meta">${esc(BADGE_APRESIASI.subjudul)}. Badge ini didapat siswa yang menyelesaikan
    lebih dari 50% aktivitas sampai pembahasan mendahului jadwal kelasnya
    (tanpa kelas, cukup melewati 50% total aktivitas). Peringkat diurutkan dari progres tertinggi; bila seri, rerata skor lebih tinggi menang, lalu yang lebih dulu mencapai progres itu. Ayo kejar, namamu berikutnya!</p>
-   ${sambutan}
    ${juara.length?`<div class="scroll"><table>
     <tr><th>Peringkat</th><th>Nama</th><th>Asal sekolah</th><th>Kelas</th><th>Program</th><th>Progres</th><th>Badge</th></tr>
     ${juara.map(x=>`<tr><td><strong>${medaliPeringkat(x.peringkat)} ${x.peringkat}</strong></td>
@@ -1706,7 +1706,7 @@ function kartuSambutanHtml(){
   const semua=sambutanSemuaAdmin();
   const aktif=semua.filter(t=>t.aktif).length;
   return `<div class="card"><h2>Sambutan siswa — selamat datang di server</h2>
-   <p class="meta">Sambutan tampil di area Papan Prestasi dasbor siswa. Tiap siswa mendapat
+   <p class="meta">Sambutan tampil sebagai papan tersendiri di atas Papan Prestasi dasbor siswa. Tiap siswa mendapat
    satu varian secara acak setiap kali login/membuka dasbor, jadi sambutannya bisa berbeda antar login (peluang merata 1:${aktif||13} dari ${aktif} template aktif),
    intinya sama, redaksinya berbeda; sambutan singkat tampil bila papan sudah ada peraih.
    Bila template ditambah/dihapus/dinonaktifkan, pembagian menyesuaikan jumlah template aktif.
