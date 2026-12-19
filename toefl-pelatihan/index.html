@@ -92,12 +92,47 @@ async function api(path,opts){
 }
 async function sha256(teks){
   if(!window.crypto||!crypto.subtle)
-    throw new Error("Browser ini tidak menyediakan SHA-256 (perlu HTTPS atau localhost), jadi PIN tidak dapat diverifikasi.");
+    throw new Error("Browser ini tidak menyediakan SHA-256 (perlu HTTPS atau localhost), jadi PIN siswa tidak dapat dibuat/di-reset admin.");
   const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(teks));
   return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
 }
 function pinAcak(){const a=new Uint32Array(1);crypto.getRandomValues(a);
   return String(a[0]%1000000).padStart(6,"0");}
+
+/* ---------- Jalur siswa lewat Edge Function student-login ----------
+   PIN diverifikasi server-side; browser tidak lagi membaca pin_hash,
+   daftar siswa, kehadiran, atau progres siswa lain lewat anon key.
+   TIDAK ada fallback ke baca pin_hash publik: bila function belum
+   ter-deploy, siswa melihat pesan layanan belum aktif dan admin yang
+   harus mengaktifkannya (lihat keamanan/edge-student-login/README.md). */
+let siswaToken=null, siswaTokenExp=null;
+const PESAN_LAYANAN_BELUM_AKTIF="Layanan login siswa belum aktif, hubungi admin.";
+async function studentApi(action,extra){
+  if(action!=="login"&&!siswaToken){
+    const e=new Error("Sesi siswa tidak berlaku. Masuk lagi ya.");e.status=401;throw e;}
+  const payload={action,platform:"toefl"};
+  if(action!=="login")payload.token=siswaToken;
+  Object.assign(payload,extra||{});
+  let r;
+  try{r=await fetch(CFG.supabaseUrl+"/functions/v1/student-login",{method:"POST",
+    headers:{apikey:CFG.supabaseAnonKey,"Content-Type":"application/json"},
+    body:JSON.stringify(payload)});}
+  catch(e){const err=new Error(PESAN_LAYANAN_BELUM_AKTIF+
+    " (tidak dapat terhubung ke layanan login; periksa koneksi lalu coba lagi, "+
+    "atau hubungi admin bila tetap gagal.)");err.status=0;throw err;}
+  const teks=await r.text();
+  let body=null;try{body=teks?JSON.parse(teks):null;}catch(e){body=null;}
+  if(r.status===404||r.status===503){
+    const err=new Error(PESAN_LAYANAN_BELUM_AKTIF);err.status=r.status;throw err;}
+  if(!r.ok){
+    const err=new Error((body&&body.error)||("Permintaan ke layanan login gagal (kode "+r.status+")."));
+    err.status=r.status;
+    if(r.status===401&&action!=="login"){
+      siswaToken=null;siswaTokenExp=null;
+      sessionStorage.removeItem("toefl-pelatihan-siswa");}
+    throw err;}
+  return body;
+}
 
 /* ---------- Agregasi skill & rekomendasi ---------- */
 function agregatSkill(rows){
@@ -170,7 +205,7 @@ function kartuStrategiHtml(program){
 
 /* ---------- Layar awal & login ---------- */
 function layarAwal(pesan){
-  siswa=null;adminToken=null;sambutanAcakKunjungan=null;
+  siswa=null;siswaToken=null;siswaTokenExp=null;adminToken=null;sambutanAcakKunjungan=null;
   app.innerHTML=`
   ${pesan?`<div class="ok">${esc(pesan)}</div>`:""}
   ${!D?dataKosongHtml():""}
@@ -205,33 +240,23 @@ async function loginSiswa(){
   if(!sid||!pin){st.textContent="Isi ID siswa dan PIN dulu ya.";return;}
   st.textContent="Memeriksa…";
   try{
-    let rows;
-    try{rows=await api("toefl_training_students?student_id=eq."+encodeURIComponent(sid)+
-      "&select=student_id,nama,program,pin_hash,aktif,kelas,asal_sekolah");}
-    catch(e){try{rows=await api("toefl_training_students?student_id=eq."+encodeURIComponent(sid)+
-      "&select=student_id,nama,program,pin_hash,aktif,kelas");}
-    catch(e2){rows=await api("toefl_training_students?student_id=eq."+encodeURIComponent(sid)+
-      "&select=student_id,nama,program,pin_hash,aktif");}}
-    const row=rows&&rows[0];
-    if(!row||row.pin_hash!==await sha256(pin)){st.textContent="ID atau PIN tidak cocok.";return;}
-    if(!row.aktif){st.textContent="Akun ini nonaktif. Hubungi admin ya.";return;}
+    const hasil=await studentApi("login",{student_id:sid,pin});
+    const row=hasil&&hasil.student;
+    if(!hasil||!hasil.token||!row)throw new Error(PESAN_LAYANAN_BELUM_AKTIF);
     siswa={student_id:row.student_id,nama:row.nama,program:row.program,kelas:row.kelas||null,asal_sekolah:row.asal_sekolah||null};sambutanAcakKunjungan=null;
-    sessionStorage.setItem("toefl-pelatihan-siswa",JSON.stringify(siswa));
+    siswaToken=hasil.token;siswaTokenExp=hasil.expires_at||null;
+    sessionStorage.setItem("toefl-pelatihan-siswa",
+      JSON.stringify({...siswa,token:siswaToken,expires_at:siswaTokenExp}));
     await dasborSiswa();
   }catch(e){st.textContent=e.message;}
 }
 async function dataSiswa(){
-  const q="student_id=eq."+encodeURIComponent(siswa.student_id);
-  const [attendance,progress]=await Promise.all([
-    api("toefl_training_attendance?"+q+"&select=session_id,tanggal,checked_at&order=checked_at.asc"),
-    api("toefl_training_progress?"+q+"&select=session_id,jenis,skor,benar,total,detail,selesai_at&order=selesai_at.asc")]);
-  return {attendance:attendance||[],progress:progress||[]};
+  const d=await studentApi("mine");
+  return {attendance:(d&&d.attendance)||[],progress:(d&&d.progress)||[]};
 }
 async function catatHadir(sessionId){
-  try{await api("toefl_training_attendance?on_conflict=student_id,session_id",{method:"POST",
-    prefer:"resolution=ignore-duplicates,return=minimal",
-    body:{student_id:siswa.student_id,session_id:sessionId,
-      tanggal:new Date().toISOString().slice(0,10),hadir:true}});}catch(e){}
+  try{await studentApi("attendance",{session_id:sessionId,
+      tanggal:new Date().toISOString().slice(0,10),hadir:true});}catch(e){}
 }
 async function jadwalKelasSiswa(){
   if(!siswa.kelas)return "";
@@ -305,12 +330,10 @@ function infoJadwalBadge(tanggalList,skala,selesai){
 }
 async function dataPrestasi(){
   try{
-    let students;
-    try{students=await api("toefl_training_students?select=student_id,nama,program,kelas,asal_sekolah,aktif&order=nama.asc");}
-    catch(e){students=await api("toefl_training_students?select=student_id,nama,program,kelas,aktif&order=nama.asc");}
-    const [progress,classes]=await Promise.all([
-      api("toefl_training_progress?select=student_id,session_id,skor,selesai_at&limit=5000"),
+    const [board,classes]=await Promise.all([
+      studentApi("board"),
       api("toefl_training_classes?select=nama,program,jumlah_pertemuan,timeline").catch(()=>[])]);
+    const students=(board&&board.students)||[], progress=(board&&board.progress)||[];
     const kelasByNama=new Map((classes||[]).map(k=>[k.nama,k]));
     const selesaiBy=new Map(),skorBy=new Map(),capaiBy=new Map();
     (progress||[]).forEach(r=>{
@@ -488,7 +511,10 @@ function badgeSelHtml(s){
 }
 async function dasborSiswa(pesan){
   let d={attendance:[],progress:[]},galat="";
-  try{d=await dataSiswa();}catch(e){galat=e.message;}
+  try{d=await dataSiswa();}catch(e){
+    if(e.status===401){layarAwal();$("#login-status").textContent=
+      "Sesi siswa berakhir. Masuk lagi dengan ID dan PIN ya.";return;}
+    galat=e.message;}
   const jadwalKelas=await jadwalKelasSiswa();
   const prestasi=await dataPrestasi();
   await muatSambutanSiswa();
@@ -567,9 +593,8 @@ async function dasborSiswa(pesan){
     if(!pesanFb){st.textContent="Tulis dulu pesan masukannya ya.";return;}
     st.textContent="Mengirim masukan…";
     try{
-      await api("toefl_training_feedback",{method:"POST",prefer:"return=minimal",
-        body:{student_id:siswa.student_id,pengirim:$("#fb-pengirim").value,nama_pengirim:$("#fb-nama").value.trim()||null,kategori:$("#fb-kategori").value,
-          session_id:$("#fb-sesi").value||null,soal_ref:$("#fb-soal").value.trim()||null,pesan:pesanFb}});
+      await studentApi("feedback",{pengirim:$("#fb-pengirim").value,nama_pengirim:$("#fb-nama").value.trim()||null,kategori:$("#fb-kategori").value,
+          session_id:$("#fb-sesi").value||null,soal_ref:$("#fb-soal").value.trim()||null,pesan:pesanFb});
       $("#fb-pesan").value="";$("#fb-soal").value="";
       st.textContent="Masukan terkirim. Terima kasih, guru akan membacanya di studio admin.";
     }catch(e){st.textContent="Masukan belum terkirim: "+e.message;}
@@ -639,10 +664,8 @@ async function simpanProgres(sessionId,jenis,soal,jawaban,clusterDefault){
   const skor=soal.length?Math.round(benar/soal.length*100):0;
   let catatan="Skor "+skor+" ("+benar+"/"+soal.length+" benar).";
   try{
-    await api("toefl_training_progress?on_conflict=student_id,session_id",{method:"POST",
-      prefer:"resolution=ignore-duplicates,return=minimal",
-      body:{student_id:siswa.student_id,session_id:sessionId,jenis,skor,benar,
-        total:soal.length,detail}});
+    await studentApi("progress",{session_id:sessionId,jenis,skor,benar,
+        total:soal.length,detail});
     catatan+=" Tercatat di progresmu (skor pertama per aktivitas yang disimpan). Aktivitas ini terhitung satu sesi selesai karena sudah sampai pembahasan.";
   }catch(e){catatan+=" Belum dapat dicatat: "+e.message;}
   layarTawaran(sessionId,catatan);
@@ -1488,7 +1511,16 @@ async function resetPin(sid,targetId){
 (async function mulai(){
   try{
     const tersimpanSiswa=sessionStorage.getItem("toefl-pelatihan-siswa");
-    if(tersimpanSiswa){siswa=JSON.parse(tersimpanSiswa);sambutanAcakKunjungan=null;await dasborSiswa();return;}
+    if(tersimpanSiswa){const s=JSON.parse(tersimpanSiswa);
+      if(s&&s.token&&s.student_id&&(!s.expires_at||Date.parse(s.expires_at)>Date.now())){
+        siswa={student_id:s.student_id,nama:s.nama,program:s.program,kelas:s.kelas||null,asal_sekolah:s.asal_sekolah||null};
+        siswaToken=s.token;siswaTokenExp=s.expires_at||null;sambutanAcakKunjungan=null;
+        await dasborSiswa();return;}
+      /* Sesi lama tanpa token server (sebelum migrasi Edge Function) atau
+         token kedaluwarsa: wajib login ulang, tanpa fallback pin_hash. */
+      sessionStorage.removeItem("toefl-pelatihan-siswa");
+      layarAwal();$("#login-status").textContent=
+        "Sesi lama tidak berlaku lagi. Masuk lagi dengan ID dan PIN ya.";return;}
     const tersimpanAdmin=sessionStorage.getItem("toefl-pelatihan-admin");
     if(tersimpanAdmin){adminToken=tersimpanAdmin;await muatAdmin();dasborAdmin();return;}
   }catch(e){sessionStorage.removeItem("toefl-pelatihan-siswa");
