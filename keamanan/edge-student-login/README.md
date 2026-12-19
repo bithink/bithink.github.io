@@ -30,7 +30,7 @@ function ini sendiri (HMAC-SHA256, berlaku **120 menit**), bukan Supabase Auth.
 | `progress` | `{platform, token, session_id, jenis, skor, benar, total, detail}` | `{ok:true, tersimpan:boolean}` — `tersimpan:false` berarti skor pertama sudah tercatat |
 | `feedback` | `{platform, token, pengirim, nama_pengirim, kategori, session_id, soal_ref, pesan}` | `{ok:true}` — `student_id` dari token |
 | `consent-info` | `{token}` | nama anak/program/teks ringkas laman persetujuan; token salah/kedaluwarsa/sudah dipakai = 404 generik |
-| `consent-submit` | `{token, keputusan:"setuju"\|"tidak", nama_orang_tua}` | `{ok:true,keputusan}` — simpan `consent_*`, baris `consent_links` dihapus (sekali pakai) |
+| `consent-submit` | `{token, keputusan:"setuju"\|"tidak", nama_orang_tua, nomor_hp, tanggal_lahir} — nama+HP+tanggal lahir = tanda tangan digital pengganti tanda tangan basah, wajib untuk setuju maupun tidak; tersimpan consent_by/consent_phone/consent_dob` | `{ok:true,keputusan}` — simpan `consent_*`, baris `consent_links` dihapus (sekali pakai) |
 
 Validasi `session_id` ketat per platform/track/program (daftar ditanam di
 `index.ts`, diturunkan dari `data.js` 19 Des 2026): TKA hanya

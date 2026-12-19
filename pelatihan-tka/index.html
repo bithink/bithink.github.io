@@ -575,19 +575,25 @@ function consentFormHtml(awalan,s){
     esc(tanggal)+"\"></label>"+
     "<label>Nama orang tua/wali pemberi persetujuan<input id=\""+awalan+
     "-consent-oleh\" value=\""+esc((s&&s.consent_by)||"")+
-    "\" placeholder=\"mis. Ibu/Bapak ...\"></label>";
+    "\" placeholder=\"mis. Ibu/Bapak ...\"></label>"+
+    (s?consentTandaTanganHtml(s):"");
+}
+function consentTandaTanganHtml(s){
+  if(!s||(!s.consent_by&&!s.consent_phone&&!s.consent_dob))return "";
+  const waktu=s.consent_at?String(s.consent_at).replace("T"," ").slice(0,16):"";
+  return "<br><span class=\"meta\">Tanda tangan digital: "+
+    esc(s.consent_by||"-")+
+    (s.consent_phone?" · HP "+esc(s.consent_phone):"")+
+    (s.consent_dob?" · lahir "+esc(String(s.consent_dob).slice(0,10)):"")+
+    (waktu?" · "+esc(waktu):"")+"</span>";
 }
 function consentSelHtml(s){
   if(!s||s.consent_status===undefined||s.consent_status===null)
     return "<span class=\"badge sulit\">⚠ Persetujuan belum tercatat</span>";
   if(s.consent_status==="tidak")
-    return "<span class=\"badge sulit\">✕ Tidak setuju</span>"+
-      (s.consent_by?"<br>"+esc(s.consent_by):"")+
-      (s.consent_at?"<br>"+esc(String(s.consent_at).slice(0,10)):"");
+    return "<span class=\"badge sulit\">✕ Tidak setuju</span>"+consentTandaTanganHtml(s);
   if(s.consent_status==="sudah")
-    return "<span class=\"badge selesai\">✓ Sudah</span>"+
-      (s.consent_by?"<br>"+esc(s.consent_by):"")+
-      (s.consent_at?"<br>"+esc(String(s.consent_at).slice(0,10)):"");
+    return "<span class=\"badge selesai\">✓ Sudah</span>"+consentTandaTanganHtml(s);
   return "<span class=\"badge sulit\">⚠ Belum ada persetujuan</span>";
 }
 function consentBermakna(c,sLama){
@@ -658,6 +664,7 @@ async function simpanSiswaToleran(path,method,body,opsi){
     if(consentErr&&!kolomLainErr){
       const salinan=Object.assign({},body);
       delete salinan.consent_status;delete salinan.consent_at;delete salinan.consent_by;
+      delete salinan.consent_phone;delete salinan.consent_dob;
       try{await api(path,{method:method,token:adminToken,prefer:"return=minimal",body:salinan});}
       catch(e2){throw new Error(e2.message+" (kolom kelas/asal_sekolah/consent belum ada? "+
         "jalankan SQL terbaru di Supabase)");}
@@ -672,6 +679,7 @@ async function simpanSiswaToleran(path,method,body,opsi){
     const salinan=Object.assign({},body);
     delete salinan.kelas;delete salinan.asal_sekolah;
     delete salinan.consent_status;delete salinan.consent_at;delete salinan.consent_by;
+      delete salinan.consent_phone;delete salinan.consent_dob;
     await api(path,{method:method,token:adminToken,prefer:"return=minimal",body:salinan});
     return opsi.consentBermakna?
       " Catatan: persetujuan orang tua mungkin BELUM tersimpan (kolom consent_* "+
@@ -1515,7 +1523,8 @@ function layarLoginAdmin(pesan){
 }
 async function muatAdmin(){
   const [students,attendance,progress]=await Promise.all([
-    api("training_students?select=student_id,nama,track,aktif,wa_number,kelas,asal_sekolah,consent_status,consent_at,consent_by,created_at&order=created_at.asc",{token:adminToken})
+    api("training_students?select=student_id,nama,track,aktif,wa_number,kelas,asal_sekolah,consent_status,consent_at,consent_by,consent_phone,consent_dob,created_at&order=created_at.asc",{token:adminToken})
+    .catch(()=>api("training_students?select=student_id,nama,track,aktif,wa_number,kelas,asal_sekolah,consent_status,consent_at,consent_by,created_at&order=created_at.asc",{token:adminToken}))
       .catch(()=>api("training_students?select=student_id,nama,track,aktif,wa_number,kelas,asal_sekolah,created_at&order=created_at.asc",{token:adminToken}))
       .catch(()=>api("training_students?select=student_id,nama,track,aktif,wa_number,kelas,created_at&order=created_at.asc",{token:adminToken}))
       .catch(()=>api("training_students?select=student_id,nama,track,aktif,wa_number,created_at&order=created_at.asc",{token:adminToken}))

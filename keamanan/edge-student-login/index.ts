@@ -1266,6 +1266,23 @@ async function aksiConsentInfo(
   });
 }
 
+/** Nomor HP Indonesia -> 628... (7-12 digit sesudah 628), else null. */
+function normalisasiHpConsent(v: string): string | null {
+  let d = v.replace(/[^0-9+]/g, "");
+  if (d.startsWith("+62")) d = "62" + d.slice(3);
+  else if (d.startsWith("0")) d = "62" + d.slice(1);
+  return /^628\d{7,12}$/.test(d) ? d : null;
+}
+
+/** Tanggal lahir YYYY-MM-DD nyata, umur 15-110 tahun. */
+function tanggalLahirWajarConsent(v: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  const t = new Date(v + "T00:00:00Z");
+  if (isNaN(t.getTime()) || t.toISOString().slice(0, 10) !== v) return false;
+  const umur = (Date.now() - t.getTime()) / (365.25 * 24 * 60 * 60 * 1000);
+  return umur >= 15 && umur <= 110;
+}
+
 async function aksiConsentSubmit(
   req: Request,
   env: Env,
@@ -1281,6 +1298,13 @@ async function aksiConsentSubmit(
   const namaOrtuMentah = ambilString(body, "nama_orang_tua", 120);
   const namaOrtu = namaOrtuMentah.trim();
   if (namaOrtu.length === 0) throw inputTidakValid();
+  // Tanda tangan digital pengganti tanda tangan basah: nama + nomor HP
+  // + tanggal lahir, WAJIB untuk keputusan setuju maupun tidak.
+  // Divalidasi SEBELUM link diklaim agar isian salah tidak membakar link.
+  const nomorHp = normalisasiHpConsent(ambilString(body, "nomor_hp", 32));
+  if (!nomorHp) throw inputTidakValid();
+  const tanggalLahir = ambilString(body, "tanggal_lahir", 10);
+  if (!tanggalLahirWajarConsent(tanggalLahir)) throw inputTidakValid();
   const hash = await hashTokenConsent(body);
 
   // Klaim sekali pakai secara atomik: DELETE baris link yang belum
@@ -1308,6 +1332,8 @@ async function aksiConsentSubmit(
           consent_status: keputusan === "setuju" ? "sudah" : "tidak",
           consent_at: sekarangIso,
           consent_by: namaOrtu,
+          consent_phone: nomorHp,
+          consent_dob: tanggalLahir,
         },
       },
     );
