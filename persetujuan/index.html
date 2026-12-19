@@ -18,8 +18,10 @@ label{display:block;margin:10px 0}
 .petunjuk{display:block;color:#475569;font-size:.9rem;margin:-6px 0 12px}
 .err{border:1px solid #fca5a5;background:#fef2f2;border-radius:12px;padding:14px;margin:12px 0}
 .ok{border:1px solid #86efac;background:#f0fdf4;border-radius:12px;padding:14px;margin:12px 0}
+.ringkas{width:100%;border-collapse:collapse;margin:12px 0}.ringkas th,.ringkas td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid #dbe3ee}.ringkas th{width:38%;color:#475569;font-weight:600}
+.tanggal-utama{font-size:1.35rem;font-weight:800;line-height:1.35}
 @media(prefers-color-scheme:dark){body{background:#0f172a;color:#e2e8f0}.card{background:#16213a;border-color:#334155}
-.meta,.petunjuk{color:#94a3b8}.err{background:#450a0a}.ok{background:#052e16}.pilihan{border-color:#334155}button.alt{background:#334155;color:#e2e8f0}}
+.meta,.petunjuk{color:#94a3b8}.ringkas th{color:#94a3b8}.ringkas th,.ringkas td{border-color:#334155}.err{background:#450a0a}.ok{background:#052e16}.pilihan{border-color:#334155}button.alt{background:#334155;color:#e2e8f0}}
 </style></head><body>
 <h1>Persetujuan Orang Tua/Wali atau Siswa Sendiri (18+)</h1>
 <div id="app"><p class="meta">Memeriksa link persetujuan…</p></div>
@@ -90,6 +92,13 @@ function sudahCukupUmur(v){
   const batas=new Date();batas.setUTCFullYear(batas.getUTCFullYear()-18);
   return lahir.getTime()<=batas.getTime();
 }
+const NAMA_BULAN=["Januari","Februari","Maret","April","Mei","Juni","Juli",
+  "Agustus","September","Oktober","November","Desember"];
+function tanggalPanjang(v){
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");
+  if(!m)return v||"";
+  return Number(m[3])+" "+NAMA_BULAN[Number(m[2])-1]+" "+m[1];
+}
 function tampilTidakBerlaku(pesan){
   app.innerHTML='<div class="card"><h2>Link tidak berlaku</h2>'+
     '<p>'+esc(pesan||PESAN_TIDAK_BERLAKU)+'</p></div>';
@@ -132,7 +141,7 @@ function tampilFormulir(info){
   'admin/guru. Data disimpan selama siswa mengikuti program dan paling '+
   'lama 12 bulan setelah program berakhir, lalu dihapus.</p>'+
   '</div>'+
-  '<div class="card"><h2>Siapa yang mengisi?</h2>'+
+  '<div class="card" id="kartu-formulir"><h2>Siapa yang mengisi?</h2>'+
   '<label class="pilihan"><input type="radio" name="pengisi" value="orang_tua" checked>'+
   '<strong>Orang tua/wali</strong> dari '+esc(namaAnak)+'.</label>'+
   (bolehSendiri
@@ -177,8 +186,8 @@ function tampilFormulir(info){
   'mm/dd/yyyy, isi bulan dulu lalu hari lalu tahun, sehingga '+
   '17 Agustus 1990 diisi 08/17/1990; bila tampil dd/mm/yyyy, isi '+
   '17/08/1990.</span></label>'+
-  '<button id="kirim">Kirim keputusan</button>'+
-  '<p class="meta" id="status"></p></div>';
+  '<button id="kirim">Periksa data sebelum kirim</button>'+
+  '<p class="meta" id="status"></p></div><div id="konfirmasi"></div>';
 
   const sendiriDipilih=()=>{
     const r=document.querySelector('input[name="pengisi"]:checked');
@@ -231,33 +240,70 @@ function tampilFormulir(info){
     if(!tanggalLahirWajar(lahirPengisi)){status.textContent="Isi tanggal lahir "+sebutan+" yang benar sebagai pengganti tanda tangan basah ya.";return;}
     if(sendiri&&!sudahCukupUmur(lahirPengisi)){
       status.textContent="Jalur saya sendiri hanya untuk yang sudah berusia 18 tahun atau lebih. Bila belum, mohon orang tua/wali yang mengisi persetujuan ini.";return;}
-    const tombol=document.querySelector("#kirim");
-    tombol.disabled=true;
-    status.textContent="Mengirim keputusan…";
-    try{
-      const hasil=await panggil("consent-submit",
-        {keputusan:dipilih.value,
-         pengisi:sendiri?"sendiri":"orang_tua",
-         nama_pengisi:namaPengisi,nomor_hp:hp,tanggal_lahir:lahirPengisi,
-         pernyataan_cukup_umur:sendiri?true:false});
-      const setuju=hasil&&hasil.keputusan==="setuju";
-      const oleh=sendiri?"Persetujuan Anda sendiri":"Persetujuan orang tua/wali";
-      const keputusanTeks=sendiri
-        ?(setuju?"Anda menyetujui pemrosesan data Anda."
-                :"Anda tidak menyetujui pemrosesan data Anda.")
-        :(setuju?"Bapak/Ibu menyetujui pemrosesan data Ananda."
-                :"Bapak/Ibu tidak menyetujui pemrosesan data Ananda.");
-      app.innerHTML='<div class="card"><h2>Terima kasih</h2><div class="ok">'+
-        oleh+" untuk <strong>"+esc(namaAnak)+"</strong> sudah tercatat: "+
-        keputusanTeks+" Link ini sekarang tidak berlaku lagi."+
-        (setuju?"":" Admin/guru akan menindaklanjuti akun siswa.")+
-        '</div><p class="meta">Bila ada yang ingin diubah atau ditanyakan, '+
-        'hubungi admin/guru program ya.</p></div>';
-    }catch(e){
-      tombol.disabled=false;
-      if(e.status===404){tampilTidakBerlaku(e.message);return;}
-      status.textContent=e.message;
-    }
+    /* Layar konfirmasi sebelum kirim: tampilkan data persis yang akan
+       dikirim, tanggal lahir dikonversi format panjang Indonesia dan
+       ditonjolkan agar tidak tertukar hari/bulan. */
+    const kartu=document.querySelector("#kartu-formulir");
+    const wadah=document.querySelector("#konfirmasi");
+    kartu.hidden=true;
+    status.textContent="";
+    wadah.innerHTML='<div class="card"><h2>Periksa data sebelum dikirim</h2>'+
+      '<p>Mohon periksa data berikut. Bila sudah benar, tekan '+
+      '<strong>Ya, kirim</strong>. Bila ada yang salah, tekan '+
+      '<strong>Kembali perbaiki</strong>.</p>'+
+      '<table class="ringkas">'+
+      '<tr><th>Nama anak / siswa</th><td><strong>'+esc(namaAnak)+'</strong></td></tr>'+
+      '<tr><th>Program</th><td>'+esc(program)+'</td></tr>'+
+      '<tr><th>Pengisi</th><td>'+(sendiri
+        ?"Saya sendiri (sudah cukup umur 18+)":"Orang tua/wali")+'</td></tr>'+
+      '<tr><th>Keputusan</th><td><strong>'+(dipilih.value==="setuju"
+        ?"Setuju":"Tidak setuju")+'</strong></td></tr>'+
+      '<tr><th>Nama penanda tangan</th><td>'+esc(namaPengisi)+'</td></tr>'+
+      '<tr><th>Nomor HP</th><td>'+esc(hpMentah)+'</td></tr>'+
+      '<tr><th>Tanggal lahir penanda tangan</th><td>'+
+      '<span class="tanggal-utama">'+esc(tanggalPanjang(lahirPengisi))+'</span>'+
+      '<br><span class="meta">Pastikan tanggal ini benar — ini tanda '+
+      'tangan digital Anda sebagai pengganti tanda tangan basah.</span>'+
+      '</td></tr></table>'+
+      '<button class="alt" id="kembali-perbaiki">Kembali perbaiki</button>'+
+      '<button id="ya-kirim">Ya, kirim</button>'+
+      '<p class="meta" id="status-konfirmasi"></p></div>';
+    wadah.scrollIntoView({behavior:"smooth",block:"start"});
+    document.querySelector("#kembali-perbaiki").onclick=()=>{
+      wadah.innerHTML="";kartu.hidden=false;
+      kartu.scrollIntoView({behavior:"smooth",block:"start"});
+    };
+    document.querySelector("#ya-kirim").onclick=async()=>{
+      const tombolYa=document.querySelector("#ya-kirim");
+      const tombolKembali=document.querySelector("#kembali-perbaiki");
+      const statusK=document.querySelector("#status-konfirmasi");
+      tombolYa.disabled=true;tombolKembali.disabled=true;
+      statusK.textContent="Mengirim keputusan\u2026";
+      try{
+        const hasil=await panggil("consent-submit",
+          {keputusan:dipilih.value,
+           pengisi:sendiri?"sendiri":"orang_tua",
+           nama_pengisi:namaPengisi,nomor_hp:hp,tanggal_lahir:lahirPengisi,
+           pernyataan_cukup_umur:sendiri?true:false});
+        const setuju=hasil&&hasil.keputusan==="setuju";
+        const oleh=sendiri?"Persetujuan Anda sendiri":"Persetujuan orang tua/wali";
+        const keputusanTeks=sendiri
+          ?(setuju?"Anda menyetujui pemrosesan data Anda."
+                  :"Anda tidak menyetujui pemrosesan data Anda.")
+          :(setuju?"Bapak/Ibu menyetujui pemrosesan data Ananda."
+                  :"Bapak/Ibu tidak menyetujui pemrosesan data Ananda.");
+        app.innerHTML='<div class="card"><h2>Terima kasih</h2><div class="ok">'+
+          oleh+" untuk <strong>"+esc(namaAnak)+"</strong> sudah tercatat: "+
+          keputusanTeks+" Link ini sekarang tidak berlaku lagi."+
+          (setuju?"":" Admin/guru akan menindaklanjuti akun siswa.")+
+          '</div><p class="meta">Bila ada yang ingin diubah atau ditanyakan, '+
+          'hubungi admin/guru program ya.</p></div>';
+      }catch(e){
+        tombolYa.disabled=false;tombolKembali.disabled=false;
+        if(e.status===404){tampilTidakBerlaku(e.message);return;}
+        statusK.textContent=e.message;
+      }
+    };
   };
 }
 
