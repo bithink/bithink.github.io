@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulasi UTBK, TKA, TOEFL &amp; TKA SD — Bithink</title>
+<meta name="description" content="Simulasi online UTBK-SNBT 2027, TKA SMA IPA/IPS, TOEFL ITP & iBT format 2026, dan TKA SD kelas 4, 5, 6, ber-timer seperti ujian asli, lengkap dengan skor, review, dan saran belajar.">
+<style>
+  :root{--bg:#0f172a;--card:#ffffff;--ink:#0f172a;--muted:#475569;--toefl:#2563eb;--tka:#059669;--utbk:#7c3aed;--sd:#d97706}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,#0f172a,#1e3a8a 60%,#065f46);color:#fff;min-height:100vh;padding:48px 20px 40px}
+  .wrap{max-width:1180px;margin:0 auto}
+  header{text-align:center;margin-bottom:36px}
+  .badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+  h1{font-size:clamp(30px,6vw,48px);line-height:1.15;margin-bottom:14px}
+  header p{color:#dbeafe;font-size:clamp(15px,2.5vw,18px);max-width:620px;margin:0 auto;line-height:1.6}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);color:var(--ink);border-radius:20px;padding:28px;box-shadow:0 20px 40px rgba(0,0,0,.35);display:flex;flex-direction:column}
+  .card .icon{font-size:40px;margin-bottom:14px}
+  .card h2{font-size:24px;margin-bottom:8px}
+  .card p{color:var(--muted);line-height:1.6;margin-bottom:16px}
+  .card ul{list-style:none;margin-bottom:24px;color:var(--muted);line-height:1.9;font-size:15px}
+  .card ul li::before{content:"✓ ";font-weight:700}
+  .card.toefl ul li::before{color:var(--toefl)}
+  .card.tka ul li::before{color:var(--tka)}
+  .card.utbk ul li::before{color:var(--utbk)}
+  .card.sd ul li::before{color:var(--sd)}
+  .btn{margin-top:auto;display:block;text-align:center;text-decoration:none;color:#fff;font-weight:700;font-size:17px;padding:15px;border-radius:12px}
+  .toefl .btn{background:var(--toefl)}
+  .tka .btn{background:var(--tka)}
+  .utbk .btn{background:var(--utbk)}
+  .sd .btn{background:var(--sd)}
+  .btn:hover{filter:brightness(1.12)}
+  .note{text-align:center;color:#bfdbfe;margin-top:32px;line-height:1.7;font-size:15px}
+  footer{text-align:center;color:rgba(255,255,255,.65);margin-top:18px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">Simulasi Online Ber-Timer</span>
+    <h1>Latihan Seperti Ujian Asli,<br>Hasil Langsung Direview</h1>
+    <p>Pilih simulasi di bawah ini. Kerjakan dengan timer seperti ujian sebenarnya, lalu terima skor, review jawaban, dan saran belajar per siswa.</p>
+  </header>
+  <div class="grid">
+    <section class="card utbk">
+      <div class="icon">🏛️</div>
+      <h2>Simulasi UTBK-SNBT 2027</h2>
+      <p>Set 1 mengikuti komposisi resmi 2027, termasuk subtes baru Literasi Ilmu Pengetahuan.</p>
+      <ul>
+        <li>160 soal, 195 menit, 9 blok berwaktu</li>
+        <li>7 subtes TPS + Tes Literasi</li>
+        <li>Mode penuh &amp; latihan per subtes</li>
+        <li>Autosave, review &amp; saran per topik</li>
+      </ul>
+      <a class="btn" href="simulasi-utbk-snbt/">Mulai Simulasi UTBK →</a>
+    </section>
+    <section class="card toefl">
+      <div class="icon">🎧</div>
+      <h2>Simulasi TOEFL</h2>
+      <p>Persiapan TOEFL ITP dan iBT format terbaru 2026, lengkap dengan audio Listening.</p>
+      <ul>
+        <li>4 set ITP, masing-masing 140 soal</li>
+        <li>3 set iBT format 2026</li>
+        <li>Audio MP3 + silabus pelatihan</li>
+        <li>Skor estimasi, review &amp; saran belajar</li>
+      </ul>
+      <a class="btn" href="toefl/">Mulai Simulasi TOEFL →</a>
+    </section>
+    <section class="card tka">
+      <div class="icon">🎓</div>
+      <h2>Simulasi TKA SMA</h2>
+      <p>Tes Kemampuan Akademik untuk siswa SMA IPA dan IPS, tingkat kesulitan sesuai aslinya.</p>
+      <ul>
+        <li>5 set IPA + 5 set IPS</li>
+        <li>135 soal per set, timer per mata uji</li>
+        <li>3 mata uji wajib + 2 pilihan</li>
+        <li>Skor estimasi 200–800 &amp; pembahasan</li>
+      </ul>
+      <a class="btn" href="tka/">Mulai Simulasi TKA →</a>
+    </section>
+    <section class="card sd">
+      <div class="icon">🧮</div>
+      <h2>Simulasi TKA SD</h2>
+      <p>Penalaran Matematika untuk kelas 4, 5, dan 6, mengikuti kerangka TKA SD dan capaian pembelajaran terbaru.</p>
+      <ul>
+        <li>30 soal orisinal per kelas</li>
+        <li>Kelas 6 format TKA penuh 75 menit</li>
+        <li>Kelas 4 &amp; 5 latihan format sama 60 menit</li>
+        <li>Hasil per elemen, pembahasan &amp; unduh JSON</li>
+      </ul>
+      <a class="btn" href="simulasi-tka-sd/">Mulai Simulasi TKA SD →</a>
+    </section>
+  </div>
+  <p class="note">Hasil UTBK, TKA SMA, dan TOEFL tercatat otomatis dan direview per siswa; hasil TKA SD diunduh sebagai JSON untuk dikirim ke guru.<br>Gunakan nama yang sama setiap pengerjaan agar riwayat belajarmu terpantau.</p>
+  <footer>Bithink · Simulasi UTBK-SNBT, TKA SMA, TOEFL &amp; TKA SD</footer>
+</div>
+</body>
+</html>

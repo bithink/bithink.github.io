@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulasi UTBK-SNBT 2027 — Set 1 | Bithink</title>
+<meta name="description" content="Simulasi orisinal UTBK-SNBT 2027: 160 soal, 195 menit, 7 subtes termasuk Literasi Ilmu Pengetahuan. Timer per blok, skor estimasi, review dan pembahasan.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand"><span class="brand-mark">B</span> Bithink <span class="brand-sub">Akademik</span></div>
+    <nav>
+      <a href="#struktur">Struktur</a>
+      <a href="#mulai">Mulai</a>
+      <a href="docs/RISET-DAN-BLUEPRINT.md">Riset &amp; Blueprint</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ===== Beranda ===== -->
+  <section id="view-home">
+    <div class="hero">
+      <p class="kicker">UTBK-SNBT 2027 · Set 1</p>
+      <h1>Simulasi Ujian Tulis Berbasis Komputer</h1>
+      <p class="lead">160 soal orisinal dalam 195 menit mengikuti komposisi resmi UTBK-SNBT 2027:
+      Tes Potensi Skolastik dan Tes Literasi, termasuk subtes baru <strong>Literasi Ilmu
+      Pengetahuan</strong> pengganti Literasi dalam Bahasa Indonesia.</p>
+      <div class="hero-stats">
+        <div><strong>160</strong><span>soal</span></div>
+        <div><strong>195</strong><span>menit</span></div>
+        <div><strong>7</strong><span>subtes</span></div>
+        <div><strong>9</strong><span>blok berwaktu</span></div>
+      </div>
+      <p class="note">Soal disusun orisinal oleh Bithink berdasarkan riset aturan SNPMB 2027 dan
+      kerangka UTBK 2026. Ini bukan soal resmi dan tidak berafiliasi dengan SNPMB/Kemdiktisaintek.
+      Skor yang ditampilkan adalah <em>estimasi latihan</em>, bukan skor resmi.</p>
+    </div>
+
+    <div id="resume-box" class="resume hidden"></div>
+
+    <h2 id="struktur">Struktur tes</h2>
+    <div class="table-scroll">
+      <table id="structure-table">
+        <thead><tr><th>Blok</th><th>Subtes</th><th>Soal</th><th>Waktu</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">Penalaran Umum dikerjakan dalam tiga blok berwaktu terpisah (induktif, deduktif,
+    kuantitatif). Durasi per blok mengikuti kerangka UTBK 2026 karena rincian durasi per subtes
+    2027 belum diterbitkan SNPMB per 17 Desember 2026; total 195 menit dan komposisi soal sesuai
+    peluncuran SNPMB 2027. Rincian riset ada di
+    <a href="docs/RISET-DAN-BLUEPRINT.md">docs/RISET-DAN-BLUEPRINT.md</a>.</p>
+
+    <h2 id="mulai">Mulai mengerjakan</h2>
+    <div class="card">
+      <label class="field">Nama peserta
+        <input id="participant-name" type="text" placeholder="Tulis nama kamu" autocomplete="name">
+      </label>
+      <div class="mode-grid">
+        <button id="start-full" class="mode primary">
+          <strong>Simulasi Penuh</strong>
+          <span>9 blok berurutan, 195 menit. Tidak dapat kembali ke blok sebelumnya, seperti ujian sebenarnya.</span>
+        </button>
+        <div class="mode">
+          <strong>Latihan per Subtes</strong>
+          <span>Satu subtes dengan timer resmi, pembahasan dibuka setelah selesai.</span>
+          <div id="practice-buttons" class="practice-buttons"></div>
+        </div>
+      </div>
+      <ul class="rules">
+        <li>Bentuk soal: pilihan ganda A–E, Benar/Salah kompleks, dan isian singkat.</li>
+        <li>Tidak ada nilai minus: jawaban salah atau kosong bernilai 0, jadi isi semua soal.</li>
+        <li>Jawaban tersimpan otomatis di peramban ini; simulasi dapat dilanjutkan setelah halaman dimuat ulang.</li>
+        <li>Tandai soal dengan <em>Ragu-ragu</em> untuk ditinjau kembali selama blok yang sama masih berjalan.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Ujian ===== -->
+  <section id="view-exam" class="hidden">
+    <div class="exam-head card">
+      <div>
+        <p class="kicker" id="exam-mode-label"></p>
+        <h2 id="exam-block-title"></h2>
+        <p class="muted" id="exam-progress-label"></p>
+      </div>
+      <div class="timer-box">
+        <span class="timer-label">Sisa waktu blok</span>
+        <span id="timer" class="timer">--:--</span>
+      </div>
+    </div>
+    <div class="progress-bar"><div id="progress-fill"></div></div>
+
+    <div class="exam-grid">
+      <article class="card question-card">
+        <p class="q-meta"><span id="q-number"></span> · <span id="q-topic"></span> · <span id="q-type"></span></p>
+        <div id="q-passage" class="passage hidden"></div>
+        <p id="q-stem" class="stem"></p>
+        <div id="q-answer-area"></div>
+        <div class="q-actions">
+          <button id="btn-prev" class="btn ghost">← Sebelumnya</button>
+          <button id="btn-flag" class="btn ghost">⚑ Ragu-ragu</button>
+          <button id="btn-next" class="btn">Berikutnya →</button>
+        </div>
+      </article>
+      <aside class="card nav-card">
+        <h3>Navigasi soal</h3>
+        <div id="q-nav" class="q-nav"></div>
+        <p class="legend"><span class="dot answered"></span> terjawab
+          <span class="dot flagged"></span> ragu-ragu
+          <span class="dot current"></span> soal ini</p>
+        <button id="btn-finish-block" class="btn danger full">Selesai blok ini</button>
+        <button id="btn-quit" class="btn ghost full">Keluar (progres tersimpan)</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== Hasil ===== -->
+  <section id="view-result" class="hidden">
+    <div class="card result-head">
+      <p class="kicker">Hasil simulasi</p>
+      <h2 id="result-title"></h2>
+      <p class="muted" id="result-meta"></p>
+      <div class="score-big"><span id="score-total">–</span><small>rerata skor estimasi (skala 200–800)</small></div>
+      <p class="note">Skor resmi UTBK dihitung dengan IRT dari jawaban seluruh peserta dan rentangnya
+      tidak diterbitkan SNPMB. Angka di sini adalah estimasi latihan dari tingkat kesulitan butir
+      soal set ini — gunakan untuk memetakan kekuatan dan kelemahan, bukan sebagai prediksi kelulusan.</p>
+      <p id="studio-status" class="note"></p>
+      <div class="result-actions">
+        <button id="btn-studio-retry" class="btn ghost hidden">Kirim ulang ke Studio</button>
+        <button id="btn-download" class="btn">Unduh hasil (JSON)</button>
+        <button id="btn-print" class="btn ghost">Cetak / simpan PDF</button>
+        <button id="btn-home" class="btn ghost">Kembali ke beranda</button>
+      </div>
+    </div>
+
+    <h2>Skor per subtes</h2>
+    <div id="subtest-scores" class="score-grid"></div>
+
+    <h2>Saran belajar</h2>
+    <div class="card"><ul id="advice-list" class="advice"></ul></div>
+
+    <h2>Review dan pembahasan</h2>
+    <div class="review-filters">
+      <button data-filter="all" class="btn small active">Semua</button>
+      <button data-filter="wrong" class="btn small ghost">Salah / kosong</button>
+      <button data-filter="correct" class="btn small ghost">Benar</button>
+      <button data-filter="flagged" class="btn small ghost">Ragu-ragu</button>
+    </div>
+    <div id="review-list"></div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <p>Simulasi orisinal oleh <strong>Bithink</strong> untuk latihan penerimaan mahasiswa baru.
+  Informasi resmi: <a href="https://www.snpmb.id/jadwal-penting" rel="noopener">snpmb.id</a>.</p>
+</footer>
+
+<script src="config.js"></script>
+<script src="assets/questions.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
