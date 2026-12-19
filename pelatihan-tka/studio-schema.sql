@@ -1,3 +1,32 @@
+-- =====================================================================
+-- #####################################################################
+-- #                                                                   #
+-- #   PERINGATAN ANTI-REGRESI KEAMANAN — BACA SEBELUM MENJALANKAN.    #
+-- #                                                                   #
+-- #   Berkas skema asal ini memuat policy admin lama                  #
+-- #   "to authenticated using (true)" dan grant/policy anon lama.     #
+-- #   Menjalankannya ulang di server yang sudah diamankan akan        #
+-- #   MENGEMBALIKAN keadaan tidak aman itu: akun Supabase Auth        #
+-- #   mana pun menjadi admin lagi dan data siswa kembali terbaca      #
+-- #   pemegang anon key publik.                                       #
+-- #                                                                   #
+-- #   JANGAN jalankan berkas ini ulang, kecuali untuk membuat         #
+-- #   tabel yang benar-benar belum ada — dan bila terpaksa, WAJIB     #
+-- #   segera sesudahnya menjalankan ulang, berurutan:                 #
+-- #     1. keamanan/allowlist-admin.sql                               #
+-- #     2. keamanan/cabut-anon.sql                                    #
+-- #        (hanya bila Edge Function student-login + klien baru       #
+-- #         sudah live; lihat peringatan di berkas itu)               #
+-- #     3. keamanan/batas-kiriman.sql                                 #
+-- #     4. keamanan/mfa-admin.sql                                     #
+-- #        (hanya bila Ant sudah enroll MFA dan login aal2;           #
+-- #         lihat peringatan besar di berkas itu)                     #
+-- #   lalu uji ulang login admin, login siswa, dan kirim hasil        #
+-- #   simulasi sebelum menganggap selesai.                            #
+-- #                                                                   #
+-- #####################################################################
+-- =====================================================================
+
 -- Skema platform Pelatihan TKA (multi-user: siswa ID+PIN, admin Supabase Auth).
 -- Jalankan SEKALI di Supabase SQL Editor pada proyek yang sama dengan
 -- Studio Terpadu (toefl-studio). Aman dijalankan ulang: tabel dibuat bila

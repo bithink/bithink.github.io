@@ -16,6 +16,12 @@ details{margin:6px 0}summary{cursor:pointer;color:#2563eb}
 .gbar{cursor:pointer}.gbar:hover{opacity:.75}.glabel{font-size:12px;fill:currentColor}
 #detail-grafik{border:1px solid #93c5fd;border-radius:12px;padding:14px;margin:12px 0;display:none}
 @media(prefers-color-scheme:dark){body{background:#0f172a;color:#e2e8f0}.card{background:#16213a;border-color:#334155}.stat{background:#1e3a5f}.meta{color:#94a3b8}}
+#peringatan-idle{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9999;max-width:min(92vw,560px);background:#fef2f2;color:#7f1d1d;border:2px solid #dc2626;border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.badge.sulit{background:#fee2e2;color:#7f1d1d}button.danger{background:#dc2626;color:#fff}
+.badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.82rem;background:#e2e8f0}
+.err{border:1px solid #fca5a5;background:#fef2f2;border-radius:12px;padding:14px;margin:12px 0}
+.ok{border:1px solid #86efac;background:#f0fdf4;border-radius:12px;padding:14px;margin:12px 0}
+select{font-size:1rem;padding:9px;border:1px solid #b6c2d4;border-radius:9px;width:100%;box-sizing:border-box;margin:6px 0 12px}
 @media print{button,#login{display:none}}
 </style></head><body>
 <h1>Studio Terpadu Simulasi</h1>
@@ -26,9 +32,10 @@ Data yang sudah ada dipertahankan apa adanya; studio ini hanya membaca record ha
 <label>Email admin<input id="email" type="email" autocomplete="username"></label>
 <label>Kata sandi admin<input id="pass" type="password" autocomplete="current-password"></label>
 <button id="masuk">Masuk dan sinkronkan</button>
+<button class="alt" id="keluar" style="display:none">Keluar (admin)</button>
 <p class="meta" id="status">Belum masuk. Kata sandi hanya dipakai untuk login ke Supabase dari browser ini.</p>
 </div>
-<div id="menu"></div><div id="app"></div>
+<div id="mfa"></div><div id="menu"></div><div id="app"></div>
 <script>
 const CFG={url:"https://yddjsjflzlvjshnmumvh.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlkZGpzamZsemx2anNobm11bXZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNzQ1MDEsImV4cCI6MjExMjc1MDUwMX0.u559jamYt5pdG3EZAUkvA5GQ7w4xJN8T66vu6X9zRto"};
 const SIMS=[
@@ -42,39 +49,592 @@ let token=null,data={},aktif="ringkasan",syncAt=null;
 const $=s=>document.querySelector(s);
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function idAman(s){return String(s??"").replace(/[^a-zA-Z0-9_-]/g,"");}
-async function login(){
- const r=await fetch(CFG.url+"/auth/v1/token?grant_type=password",{method:"POST",
-  headers:{apikey:CFG.key,"Content-Type":"application/json"},
-  body:JSON.stringify({email:$("#email").value.trim(),password:$("#pass").value})});
- if(!r.ok)throw new Error("Login gagal (kode "+r.status+"). Periksa email dan kata sandi admin.");
- token=(await r.json()).access_token;
+const SESI_CFG={url:()=>CFG.url,key:()=>CFG.key,
+ siswaKey:"studio-terpadu-siswa",adminKey:"studio-terpadu-admin",
+ tokenAdmin:()=>token,setTokenAdmin:t=>{token=t;},
+ bersihkanAdmin:()=>{token=null;data={};syncAt=null;},
+ bersihkanSiswa:()=>{},
+ wadahMfa:()=>{document.querySelector("#login").style.display="none";return document.querySelector("#mfa");},
+ tutupMfa:()=>{document.querySelector("#mfa").innerHTML="";document.querySelector("#login").style.display="";},
+ keLoginSiswa:pesan=>tampilLoginStudio(pesan),
+ keLoginAdmin:pesan=>tampilLoginStudio(pesan),
+ setelahMfaSukses:async()=>{await sinkronkanStudio();}};
+
+/* ===== Keamanan sesi: idle timeout, MFA TOTP admin (aal2), logout revoke =====
+   - Siswa: keluar otomatis setelah 120 menit tanpa aktivitas (token Edge
+     kedaluwarsa 120 menit sejak login juga memaksa keluar lewat 401/timer).
+   - Admin: keluar otomatis setelah 60 menit tanpa aktivitas; dasbor admin
+     hanya terbuka dengan token aal2 (kata sandi + kode TOTP).
+   Aktivitas nyata yang mereset timer: klik, ketik (keydown/input), sentuh,
+   scroll, dan navigasi hash. Peringatan tampil 2 menit sebelum keluar. */
+const IDLE_BATAS_MS={siswa:120*60*1000,admin:60*60*1000};
+const IDLE_PERINGATAN_MS=2*60*1000;
+let sesiIdle=null;      // {jenis,loginAt,terakhir,timer,timerPeringatan,timerHitung,timerAbsolut}
+let adminAal=null;      // "aal2" setelah MFA terverifikasi
+let mfaState=null;      // {tokenAal1,factorId,challengeId,mode,qrHtml,secret}
+
+function klaimJwt(token){
+  try{
+    const bagian=String(token||"").split(".");
+    if(bagian.length!==3)return null;
+    const b64=bagian[1].replace(/-/g,"+").replace(/_/g,"/");
+    const json=decodeURIComponent(atob(b64).split("").map(c=>
+      "%"+c.charCodeAt(0).toString(16).padStart(2,"0")).join(""));
+    return JSON.parse(json);
+  }catch(e){return null;}
+}
+function simpanSesiAdmin(token,loginAt){
+  try{sessionStorage.setItem(SESI_CFG.adminKey,JSON.stringify(
+    {token:token,login_at:loginAt||Date.now(),last_activity:Date.now(),aal:"aal2"}));}catch(e){}
+}
+function bacaSesiAdminTersimpan(){
+  /* Mengembalikan {token,loginAt,lastActivity} hanya bila token aal2 dan
+     belum melewati batas idle; selain itu sesi dibersihkan (null). */
+  let mentah=null;
+  try{mentah=sessionStorage.getItem(SESI_CFG.adminKey);}catch(e){}
+  if(!mentah)return null;
+  let token=null,loginAt=null,lastActivity=null;
+  try{const o=JSON.parse(mentah);
+    if(o&&typeof o==="object"){token=o.token;loginAt=o.login_at;lastActivity=o.last_activity;}
+    else token=mentah;
+  }catch(e){token=mentah;} /* format lama: token polos */
+  const klaim=klaimJwt(token);
+  const kedaluwarsa=klaim&&klaim.exp&&klaim.exp*1000<=Date.now();
+  const idleLewat=lastActivity&&(Date.now()-lastActivity>IDLE_BATAS_MS.admin);
+  if(!token||!klaim||klaim.aal!=="aal2"||kedaluwarsa||idleLewat){
+    try{sessionStorage.removeItem(SESI_CFG.adminKey);}catch(e){}
+    return null;
+  }
+  return{token:token,loginAt:loginAt||Date.now(),lastActivity:lastActivity||Date.now()};
+}
+function catatAktivitasTersimpan(){
+  if(!sesiIdle)return;
+  try{
+    const kunci=sesiIdle.jenis==="admin"?SESI_CFG.adminKey:SESI_CFG.siswaKey;
+    const mentah=sessionStorage.getItem(kunci);
+    if(!mentah)return;
+    const o=JSON.parse(mentah);
+    if(o&&typeof o==="object"){o.last_activity=sesiIdle.terakhir;
+      if(!o.login_at)o.login_at=sesiIdle.loginAt;
+      sessionStorage.setItem(kunci,JSON.stringify(o));}
+  }catch(e){}
+}
+function elemenPeringatanIdle(){
+  let el=document.getElementById("peringatan-idle");
+  if(!el){
+    el=document.createElement("div");
+    el.id="peringatan-idle";el.setAttribute("role","alertdialog");
+    el.setAttribute("aria-live","assertive");el.style.display="none";
+    document.body.appendChild(el);
+  }
+  return el;
+}
+function sembunyikanPeringatanIdle(){
+  const el=document.getElementById("peringatan-idle");
+  if(el)el.style.display="none";
+  if(sesiIdle&&sesiIdle.timerHitung){clearInterval(sesiIdle.timerHitung);sesiIdle.timerHitung=null;}
+}
+function tampilPeringatanIdle(){
+  if(!sesiIdle)return;
+  const el=elemenPeringatanIdle();
+  const gambar=()=>{
+    if(!sesiIdle){sembunyikanPeringatanIdle();return;}
+    const sisa=Math.max(0,sesiIdle.terakhir+IDLE_BATAS_MS[sesiIdle.jenis]-Date.now());
+    if(sisa<=0){logoutKarenaIdle();return;}
+    const m=Math.floor(sisa/60000), d=Math.floor(sisa%60000/1000);
+    el.innerHTML="<strong>Sesi akan berakhir karena tidak ada aktivitas.</strong><br>"+
+      "Anda akan keluar otomatis dalam <strong>"+m+":"+String(d).padStart(2,"0")+
+      "</strong>. Klik Tetap masuk untuk melanjutkan sesi "+
+      (sesiIdle.jenis==="admin"?"admin (batas 60 menit tanpa aktivitas)":
+       "siswa (batas 120 menit tanpa aktivitas)")+"."+
+      "<br><button id=\"idle-tetap-masuk\">Tetap masuk</button> "+
+      "<button class=\"alt\" id=\"idle-keluar-sekarang\">Keluar sekarang</button>";
+    el.style.display="block";
+    const tetap=document.getElementById("idle-tetap-masuk");
+    if(tetap)tetap.onclick=()=>catatAktivitas(true);
+    const keluar=document.getElementById("idle-keluar-sekarang");
+    if(keluar)keluar.onclick=()=>{if(sesiIdle&&sesiIdle.jenis==="admin")
+      keluarAdmin("Anda sudah keluar.");else keluarSiswa("Anda sudah keluar. Sampai jumpa!");};
+  };
+  gambar();
+  if(sesiIdle.timerHitung)clearInterval(sesiIdle.timerHitung);
+  sesiIdle.timerHitung=setInterval(gambar,1000);
+}
+function jadwalkanIdle(){
+  if(!sesiIdle)return;
+  clearTimeout(sesiIdle.timer);clearTimeout(sesiIdle.timerPeringatan);
+  const batas=IDLE_BATAS_MS[sesiIdle.jenis];
+  const sisa=sesiIdle.terakhir+batas-Date.now();
+  if(sisa<=0){logoutKarenaIdle();return;}
+  sesiIdle.timer=setTimeout(()=>{
+    if(!sesiIdle)return;
+    if(Date.now()-sesiIdle.terakhir>=IDLE_BATAS_MS[sesiIdle.jenis])logoutKarenaIdle();
+    else jadwalkanIdle();
+  },sisa);
+  const sisaPeringatan=sisa-IDLE_PERINGATAN_MS;
+  if(sisaPeringatan<=0)tampilPeringatanIdle();
+  else sesiIdle.timerPeringatan=setTimeout(()=>{
+    if(!sesiIdle)return;
+    const s=sesiIdle.terakhir+IDLE_BATAS_MS[sesiIdle.jenis]-Date.now();
+    if(s<=IDLE_PERINGATAN_MS)tampilPeringatanIdle();else jadwalkanIdle();
+  },sisaPeringatan);
+}
+function catatAktivitas(paksa){
+  if(!sesiIdle)return;
+  const sekarang=Date.now();
+  const adaPeringatan=document.getElementById("peringatan-idle")&&
+    document.getElementById("peringatan-idle").style.display!=="none";
+  if(!paksa&&!adaPeringatan&&sekarang-sesiIdle.terakhir<1000)return;
+  sesiIdle.terakhir=sekarang;
+  sembunyikanPeringatanIdle();
+  jadwalkanIdle();
+  if(paksa||sekarang-(sesiIdle.terakhirDisimpan||0)>30000){
+    sesiIdle.terakhirDisimpan=sekarang;catatAktivitasTersimpan();}
+}
+["click","keydown","input","touchstart","scroll","hashchange"].forEach(nama=>{
+  window.addEventListener(nama,()=>catatAktivitas(false),
+    {passive:true,capture:true});
+});
+function mulaiIdle(jenis,loginAt,terakhir){
+  hentikanIdle();
+  sesiIdle={jenis:jenis,loginAt:loginAt||Date.now(),
+    terakhir:terakhir||Date.now(),timer:null,timerPeringatan:null,
+    timerHitung:null,timerAbsolut:null,terakhirDisimpan:0};
+  jadwalkanIdle();
+  catatAktivitasTersimpan();
+  if(jenis==="siswa"){
+    sesiIdle.timerAbsolut=setTimeout(()=>{
+      keluarSiswa("Sesi siswa berakhir karena batas 120 menit sejak login tercapai. "+
+        "Masuk lagi dengan ID dan PIN ya.");
+    },Math.max(0,sesiIdle.loginAt+IDLE_BATAS_MS.siswa-Date.now()));
+  }
+}
+function mulaiBatasAbsolutSiswa(expIso){
+  /* Token siswa Edge kedaluwarsa 120 menit sejak login: paksa keluar saat
+     exp tercapai walau siswa aktif; 401 dari server juga ditangani. */
+  if(!sesiIdle||sesiIdle.jenis!=="siswa"||!expIso)return;
+  const exp=Date.parse(expIso);
+  if(!isFinite(exp))return;
+  clearTimeout(sesiIdle.timerAbsolut);
+  const batasAbsolut=Math.min(exp,sesiIdle.loginAt+IDLE_BATAS_MS.siswa);
+  sesiIdle.timerAbsolut=setTimeout(()=>{
+    keluarSiswa("Sesi siswa berakhir karena batas 120 menit sejak login tercapai. "+
+      "Masuk lagi dengan ID dan PIN ya.");
+  },Math.max(0,batasAbsolut-Date.now()));
+}
+function hentikanIdle(){
+  if(sesiIdle){
+    clearTimeout(sesiIdle.timer);clearTimeout(sesiIdle.timerPeringatan);
+    clearTimeout(sesiIdle.timerAbsolut);
+    if(sesiIdle.timerHitung)clearInterval(sesiIdle.timerHitung);
+    sesiIdle=null;
+  }
+  sembunyikanPeringatanIdle();
+}
+function logoutKarenaIdle(){
+  if(!sesiIdle)return;
+  const jenis=sesiIdle.jenis, menit=jenis==="admin"?60:120;
+  const pesan="Anda keluar otomatis karena tidak ada aktivitas selama "+menit+
+    " menit. Masuk lagi untuk melanjutkan.";
+  if(jenis==="admin")keluarAdmin(pesan);else keluarSiswa(pesan);
+}
+function keluarSiswa(pesan){
+  hentikanIdle();
+  SESI_CFG.bersihkanSiswa();
+  try{sessionStorage.removeItem(SESI_CFG.siswaKey);}catch(e){}
+  SESI_CFG.keLoginSiswa(pesan||"Anda sudah keluar. Sampai jumpa!");
+}
+async function revokeTokenAdmin(token){
+  if(!token)return;
+  try{
+    const kontrol=window.AbortController?new AbortController():null;
+    const batas=kontrol?setTimeout(()=>kontrol.abort(),3000):null;
+    await fetch(SESI_CFG.url()+"/auth/v1/logout",{method:"POST",
+      headers:{apikey:SESI_CFG.key(),Authorization:"Bearer "+token,
+        "Content-Type":"application/json"},
+      signal:kontrol?kontrol.signal:undefined,keepalive:true});
+    if(batas)clearTimeout(batas);
+  }catch(e){/* sesi lokal tetap dibersihkan walau revoke gagal */}
+}
+async function keluarAdmin(pesan){
+  const token=SESI_CFG.tokenAdmin()||(mfaState&&mfaState.tokenAal1);
+  hentikanIdle();
+  mfaState=null;adminAal=null;
+  SESI_CFG.bersihkanAdmin();
+  try{sessionStorage.removeItem(SESI_CFG.adminKey);}catch(e){}
+  await revokeTokenAdmin(token);
+  SESI_CFG.keLoginAdmin(pesan||"Anda sudah keluar dari studio admin.");
+}
+
+/* ----- MFA TOTP Supabase Auth (GoTrue) -----
+   Alur: password grant (aal1) -> GET /auth/v1/user (factors) ->
+   belum ada faktor TOTP terverifikasi: POST /auth/v1/factors (enroll,
+   tampil QR/secret) -> POST /auth/v1/factors/{id}/challenge ->
+   POST /auth/v1/factors/{id}/verify {challenge_id,code} -> token aal2.
+   Sudah ada: challenge + verify. Dasbor tidak dibuka sebelum aal2.
+   Catatan urutan: SQL/policy RLS aal2 di server dijalankan SETELAH
+   pendaftaran MFA admin selesai, supaya admin tidak terkunci. */
+async function authApi(path,opts){
+  opts=opts||{};
+  let r;
+  try{
+    r=await fetch(SESI_CFG.url()+"/auth/v1"+path,{
+      method:opts.method||"GET",
+      headers:Object.assign({apikey:SESI_CFG.key(),
+        "Content-Type":"application/json"},
+        opts.token?{Authorization:"Bearer "+opts.token}:{}),
+      body:opts.body?JSON.stringify(opts.body):undefined});
+  }catch(e){
+    const err=new Error("Tidak dapat terhubung ke server autentikasi. "+
+      "Periksa koneksi internet lalu coba lagi.");
+    err.jaringan=true;throw err;
+  }
+  const teks=await r.text();
+  let body=null;try{body=teks?JSON.parse(teks):null;}catch(e){body=null;}
+  if(!r.ok){
+    const pesanServer=(body&&(body.msg||body.message||body.error_description||
+      body.error))||"";
+    const err=new Error(pesanServer||("Permintaan autentikasi gagal (kode "+r.status+")."));
+    err.status=r.status;err.body=body;throw err;
+  }
+  return body;
+}
+function faktorTotpTerdaftar(user,factorsLangsung){
+  let list=[];
+  if(Array.isArray(factorsLangsung))list=factorsLangsung;
+  else if(factorsLangsung&&Array.isArray(factorsLangsung.factors))list=factorsLangsung.factors;
+  else if(user&&Array.isArray(user.factors))list=user.factors;
+  else if(user&&user.user&&Array.isArray(user.user.factors))list=user.user.factors;
+  return list.filter(f=>f&&(f.factor_type==="totp"||f.type==="totp"));
+}
+function qrMfaHtml(totp){
+  if(!totp)return "";
+  const qr=totp.qr_code||totp.qrCode||"";
+  if(typeof qr==="string"&&qr){
+    if(/^data:image\//i.test(qr)||/^https:\/\//i.test(qr))
+      return "<p><img alt=\"Kode QR pendaftaran MFA\" src=\""+esc(qr)+
+        "\" style=\"width:220px;height:220px;background:#fff;padding:8px;border-radius:10px\"></p>";
+    if(qr.indexOf("<svg")>=0){
+      const bersih=qr.replace(/<script[\s\S]*?<\/script>/gi,"")
+        .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi,"");
+      return "<div style=\"width:220px;height:220px;background:#fff;padding:8px;"+
+        "border-radius:10px\">"+bersih+"</div>";
+    }
+  }
+  return "";
+}
+function tampilLayarMfa(judul,isiHtml){
+  const wadah=SESI_CFG.wadahMfa();
+  wadah.innerHTML="<div class=\"card\"><h2>"+esc(judul)+"</h2>"+isiHtml+
+    "<p class=\"meta\">Verifikasi dua langkah (MFA TOTP) wajib untuk admin: "+
+    "dasbor hanya terbuka setelah kode dari aplikasi authenticator terverifikasi "+
+    "(token aal2). Catatan: kebijakan RLS aal2 di server belum dijalankan sampai "+
+    "pendaftaraan MFA ini selesai, agar admin tidak terkunci.</p>"+
+    "<p class=\"meta\" id=\"mfa-status\"></p>"+
+    "<button class=\"alt\" id=\"mfa-batal\">Batal dan keluar</button></div>";
+  const batal=wadah.querySelector("#mfa-batal");
+  if(batal)batal.onclick=async()=>{
+    const t=mfaState&&mfaState.tokenAal1;mfaState=null;hentikanIdle();
+    try{sessionStorage.removeItem(SESI_CFG.adminKey);}catch(e){}
+    await revokeTokenAdmin(t);
+    SESI_CFG.tutupMfa();
+    SESI_CFG.keLoginAdmin("Login admin dibatalkan sebelum verifikasi MFA selesai.");
+  };
+  return wadah;
+}
+function statusMfa(pesan){
+  const el=document.querySelector("#mfa-status");
+  if(el)el.textContent=pesan||"";
+}
+async function buatChallengeMfa(){
+  const hasil=await authApi("/factors/"+encodeURIComponent(mfaState.factorId)+"/challenge",
+    {method:"POST",token:mfaState.tokenAal1,body:{}});
+  mfaState.challengeId=hasil&&(hasil.id||hasil.challenge_id);
+  if(!mfaState.challengeId)
+    throw new Error("Server tidak mengembalikan challenge MFA. Coba lagi ya.");
+}
+function tampilFormKodeMfa(mode,qrHtml,secret){
+  const enroll=mode==="enroll";
+  const wadah=tampilLayarMfa(
+    enroll?"Daftarkan MFA TOTP admin":"Verifikasi MFA admin",
+    (enroll?"<p>Pindai kode QR ini dengan aplikasi authenticator "+
+      "(mis. Google Authenticator/Authy), lalu masukkan kode 6 digit yang tampil.</p>"+
+      (qrHtml||"")+
+      (secret?"<p class=\"meta\">Tidak bisa memindai? Masukkan kunci rahasia ini "+
+        "secara manual di aplikasi authenticator:<br><strong>"+esc(secret)+
+        "</strong><br>Simpan kunci ini di tempat aman; jangan dibagikan.</p>":"")
+      :"<p>Masukkan kode 6 digit dari aplikasi authenticator admin.</p>")+
+    "<label>Kode TOTP 6 digit<input id=\"mfa-kode\" inputmode=\"numeric\" "+
+    "autocomplete=\"one-time-code\" maxlength=\"6\" placeholder=\"mis. 123456\"></label>"+
+    "<button id=\"mfa-verifikasi\">Verifikasi dan masuk dasbor</button>");
+  const input=wadah.querySelector("#mfa-kode");
+  if(input)input.focus();
+  wadah.querySelector("#mfa-verifikasi").onclick=async()=>{
+    const kode=(input?input.value:"").replace(/\D/g,"");
+    if(kode.length!==6){statusMfa("Kode TOTP harus 6 digit angka ya.");return;}
+    statusMfa("Memverifikasi kode…");
+    try{
+      if(!mfaState.challengeId)await buatChallengeMfa();
+      const hasil=await authApi(
+        "/factors/"+encodeURIComponent(mfaState.factorId)+"/verify",
+        {method:"POST",token:mfaState.tokenAal1,
+         body:{challenge_id:mfaState.challengeId,code:kode}});
+      const tokenBaru=hasil&&(hasil.access_token||
+        (hasil.session&&hasil.session.access_token));
+      if(!tokenBaru)
+        throw new Error("Verifikasi diterima tetapi server tidak mengembalikan "+
+          "token sesi baru. Masuk lagi dari awal ya.");
+      const klaim=klaimJwt(tokenBaru);
+      if(!klaim||klaim.aal!=="aal2")
+        throw new Error("Token hasil verifikasi belum berlevel aal2, dasbor belum "+
+          "dibuka. Coba masuk lagi; bila tetap gagal, periksa pengaturan MFA Supabase.");
+      mfaState=null;adminAal="aal2";
+      SESI_CFG.setTokenAdmin(tokenBaru);
+      simpanSesiAdmin(tokenBaru,Date.now());
+      mulaiIdle("admin",Date.now(),Date.now());
+      SESI_CFG.tutupMfa();
+      await SESI_CFG.setelahMfaSukses();
+    }catch(e){
+      /* Challenge sekali pakai/kedaluwarsa: siapkan challenge baru agar
+         percobaan berikutnya dengan kode segar bisa langsung jalan. */
+      if(mfaState)mfaState.challengeId=null;
+      statusMfa(e.jaringan?e.message:
+        "Kode tidak terverifikasi ("+e.message+"). Pastikan jam perangkat tepat, "+
+        "lalu masukkan kode 6 digit terbaru dari aplikasi authenticator dan coba lagi.");
+    }
+  };
+  if(input)input.addEventListener("keydown",ev=>{
+    if(ev.key==="Enter")wadah.querySelector("#mfa-verifikasi").click();});
+}
+async function mulaiMfaAdmin(tokenAal1){
+  /* tokenAal1 hanya di memori, tidak disimpan, sampai aal2 tercapai. */
+  mfaState={tokenAal1:tokenAal1,factorId:null,challengeId:null,mode:null};
+  mulaiIdle("admin",Date.now(),Date.now());
+  const klaim=klaimJwt(tokenAal1);
+  if(klaim&&klaim.aal==="aal2"){
+    mfaState=null;adminAal="aal2";
+    SESI_CFG.setTokenAdmin(tokenAal1);
+    simpanSesiAdmin(tokenAal1,Date.now());
+    mulaiIdle("admin",Date.now(),Date.now());
+    await SESI_CFG.setelahMfaSukses();
+    return;
+  }
+  tampilLayarMfa("Verifikasi MFA admin",
+    "<p class=\"meta\">Memeriksa faktor MFA akun admin…</p>");
+  let user=null,factorsLangsung=null,galat=null;
+  try{user=await authApi("/user",{token:tokenAal1});}catch(e){galat=e;}
+  if(!user||(!Array.isArray(user.factors)&&!(user.user&&Array.isArray(user.user.factors)))){
+    try{factorsLangsung=await authApi("/factors",{token:tokenAal1});galat=null;}
+    catch(e){if(!user)galat=e;}
+  }
+  if(galat){
+    const wadah=tampilLayarMfa("Verifikasi MFA admin",
+      "<div class=\"err\">Pemeriksaan MFA gagal: "+esc(galat.message)+
+      "<br>Dasbor belum dibuka tanpa verifikasi aal2. Periksa koneksi lalu coba lagi; "+
+      "admin tidak terkunci permanen karena kata sandi tetap berlaku untuk mencoba ulang.</div>"+
+      "<button id=\"mfa-coba-lagi\">Coba lagi</button>");
+    wadah.querySelector("#mfa-coba-lagi").onclick=()=>mulaiMfaAdmin(tokenAal1);
+    return;
+  }
+  const factors=faktorTotpTerdaftar(user,factorsLangsung);
+  const terverifikasi=factors.find(f=>f.status==="verified");
+  try{
+    if(terverifikasi){
+      mfaState.factorId=terverifikasi.id;mfaState.mode="challenge";
+      await buatChallengeMfa();
+      tampilFormKodeMfa("challenge","","");
+      return;
+    }
+    /* Faktor belum terverifikasi dari pendaftaran yang terputus: coba hapus
+       dulu (best effort) agar pendaftaran baru bersih; kegagalan hapus tidak
+       mengunci admin, pendaftaran baru tetap dicoba dengan nama unik. */
+    for(const f of factors.filter(x=>x.status!=="verified"&&x.id)){
+      try{await authApi("/factors/"+encodeURIComponent(f.id),
+        {method:"DELETE",token:tokenAal1});}catch(e){}
+    }
+    const enroll=await authApi("/factors",{method:"POST",token:tokenAal1,body:{
+      factor_type:"totp",
+      friendly_name:"Admin "+(location.hostname||"studio")+" "+
+        new Date().toISOString().slice(0,16).replace("T"," "),
+      issuer:"Studio Admin Bithink"}});
+    const totp=(enroll&&enroll.totp)||{};
+    mfaState.factorId=enroll&&(enroll.id||enroll.factor_id);
+    mfaState.mode="enroll";
+    if(!mfaState.factorId)
+      throw new Error("Server tidak mengembalikan ID faktor MFA saat pendaftaran.");
+    await buatChallengeMfa();
+    tampilFormKodeMfa("enroll",qrMfaHtml(totp),totp.secret||"");
+  }catch(e){
+    const wadah=tampilLayarMfa("Verifikasi MFA admin",
+      "<div class=\"err\">Langkah MFA gagal: "+esc(e.message)+
+      "<br>Dasbor belum dibuka tanpa verifikasi aal2. Coba lagi; bila endpoint MFA "+
+      "terus gagal, periksa pengaturan MFA di dashboard Supabase (Authentication → MFA) "+
+      "sebelum menjalankan SQL kebijakan aal2.</div>"+
+      "<button id=\"mfa-coba-lagi\">Coba lagi</button>");
+    wadah.querySelector("#mfa-coba-lagi").onclick=()=>mulaiMfaAdmin(tokenAal1);
+  }
+}
+let logout401Terjadwal=false;
+function tangani401Admin(){
+  if(logout401Terjadwal||!SESI_CFG.tokenAdmin())return;
+  logout401Terjadwal=true;
+  setTimeout(()=>{logout401Terjadwal=false;
+    if(SESI_CFG.tokenAdmin())
+      keluarAdmin("Sesi admin berakhir atau tidak berlaku lagi. "+
+        "Masuk lagi dengan kata sandi + kode MFA ya.");},50);
+}
+function tangani401Siswa(){
+  if(logout401Terjadwal)return;
+  logout401Terjadwal=true;
+  setTimeout(()=>{logout401Terjadwal=false;
+    keluarSiswa("Sesi siswa berakhir atau tidak berlaku lagi "+
+      "(token kedaluwarsa). Masuk lagi dengan ID dan PIN ya.");},50);
+}
+async function loginAdminPasswordMfa(email,password){
+  const hasil=await authApi("/token?grant_type=password",
+    {method:"POST",body:{email:email,password:password}});
+  const token=hasil&&hasil.access_token;
+  if(!token)throw new Error("Login gagal: server tidak mengembalikan token. "+
+    "Periksa email dan kata sandi admin.");
+  await mulaiMfaAdmin(token);
+}
+
+/* ----- Validasi + konfirmasi WhatsApp per siswa ----- */
+function normalWaValid(n){
+  const mentah=String(n||"").trim();
+  if(!mentah||!/^\+?[\d\s().-]+$/.test(mentah))return null;
+  let d=mentah.replace(/\D/g,"");
+  if(d.startsWith("62")){/* sudah format internasional */}
+  else if(d.startsWith("08"))d="62"+d.slice(1);
+  else return null;
+  /* Hasil normalisasi: 628 + 7..12 digit (total 10..15 digit). */
+  if(!/^628\d{7,12}$/.test(d))return null;
+  return d;
+}
+function bukaWaSiswa(siswaObj,url,label){
+  const norm=normalWaValid(siswaObj&&siswaObj.wa_number);
+  if(!norm){
+    alert("Nomor WhatsApp untuk "+((siswaObj&&siswaObj.nama)||"siswa ini")+
+      " tidak valid: \""+((siswaObj&&siswaObj.wa_number)||"(kosong)")+"\".\n"+
+      "Format yang diterima: 08xx, 628xx, atau +628xx (total 10–15 digit setelah "+
+      "normalisasi). Perbaiki nomornya lewat Edit siswa dulu; WhatsApp tidak dibuka.");
+    return false;
+  }
+  const nama=(siswaObj&&siswaObj.nama)||"(tanpa nama)";
+  const id=(siswaObj&&siswaObj.student_id)?" ("+siswaObj.student_id+")":"";
+  if(!confirm("Kirim "+label+" untuk siswa "+nama+id+
+      " ke nomor WhatsApp "+norm+"?\n\n"+
+      "Pastikan nomor tujuan ini benar-benar milik siswa/orang tua tersebut "+
+      "sebelum melanjutkan. Pilih Batal bila ragu."))
+    return false;
+  const urlFinal=String(url).replace(/^https:\/\/wa\.me\/[^?]*\?/,
+    "https://wa.me/"+norm+"?");
+  window.open(urlFinal,"_blank","noopener");
+  return true;
+}
+
+/* ----- Persetujuan orang tua (consent) ----- */
+function consentDariForm(awalan){
+  const statusEl=document.querySelector("#"+awalan+"-consent-status");
+  const tanggalEl=document.querySelector("#"+awalan+"-consent-tanggal");
+  const olehEl=document.querySelector("#"+awalan+"-consent-oleh");
+  const status=statusEl&&statusEl.value==="sudah"?"sudah":"belum";
+  let tanggal=tanggalEl?tanggalEl.value:"";
+  if(status==="sudah"&&!tanggal)tanggal=new Date().toISOString().slice(0,10);
+  return{
+    consent_status:status,
+    consent_at:tanggal?tanggal+"T00:00:00+07:00":null,
+    consent_by:olehEl&&olehEl.value.trim()?olehEl.value.trim():null};
+}
+function consentFormHtml(awalan,s){
+  const status=s&&s.consent_status==="sudah"?"sudah":"belum";
+  const tanggal=s&&s.consent_at?String(s.consent_at).slice(0,10):"";
+  return "<label>Persetujuan orang tua/wali<select id=\""+awalan+"-consent-status\">"+
+    "<option value=\"belum\""+(status==="belum"?" selected":"")+">Belum ada persetujuan</option>"+
+    "<option value=\"sudah\""+(status==="sudah"?" selected":"")+">Sudah ada persetujuan</option>"+
+    "</select></label>"+
+    "<label>Tanggal persetujuan<input type=\"date\" id=\""+awalan+"-consent-tanggal\" value=\""+
+    esc(tanggal)+"\"></label>"+
+    "<label>Nama orang tua/wali pemberi persetujuan<input id=\""+awalan+
+    "-consent-oleh\" value=\""+esc((s&&s.consent_by)||"")+
+    "\" placeholder=\"mis. Ibu/Bapak ...\"></label>";
+}
+function consentSelHtml(s){
+  if(!s||s.consent_status===undefined||s.consent_status===null)
+    return "<span class=\"badge sulit\">⚠ Persetujuan belum tercatat</span>";
+  if(s.consent_status==="sudah")
+    return "<span class=\"badge selesai\">✓ Sudah</span>"+
+      (s.consent_by?"<br>"+esc(s.consent_by):"")+
+      (s.consent_at?"<br>"+esc(String(s.consent_at).slice(0,10)):"");
+  return "<span class=\"badge sulit\">⚠ Belum ada persetujuan</span>";
+}
+function consentBermakna(c,sLama){
+  if(!c)return false;
+  if(c.consent_status==="sudah"||c.consent_by||c.consent_at)return true;
+  return !!(sLama&&(sLama.consent_status==="sudah"||sLama.consent_by||sLama.consent_at));
+}
+
+/* ----- CSV injection guard (pola Studio Terpadu) ----- */
+function selCsvAman(v){
+  if(typeof v==="number"&&isFinite(v))return JSON.stringify(v);
+  if(typeof v==="boolean")return JSON.stringify(v);
+  const t=String(v??"");
+  return JSON.stringify(/^\s*[=+\-@]/.test(t)?"'"+t:t);
+}
+function tampilLoginStudio(pesan){
+ hentikanIdle();adminAal=null;
+ $("#mfa").innerHTML="";
+ $("#login").style.display="";
+ $("#menu").innerHTML="";$("#app").innerHTML="";
+ const keluar=$("#keluar");if(keluar)keluar.style.display="none";
+ const masuk=$("#masuk");if(masuk)masuk.style.display="";
+ if(pesan)$("#status").textContent=pesan;
+}
+async function sinkronkanStudio(){
+ const gagal=[];
+ for(const s of SIMS.slice(1)){try{data[s.id]=await tarik(s.tabel);}
+  catch(e){data[s.id]=[];gagal.push(s.nama+" ("+e.message+")");}}
+ syncAt=new Date();
+ $("#status").textContent="Sinkronisasi terakhir "+syncAt.toLocaleString("id-ID")+" — "+
+  SIMS.slice(1).map(s=>s.nama+" "+data[s.id].length+" record").join(", ")+"."+
+  (gagal.length?" Tabel belum terbaca: "+gagal.join(", ")+" — jalankan skema SQL-nya di Supabase.":"");
+ const keluar=$("#keluar");if(keluar)keluar.style.display="";
+ render();
 }
 async function tarik(tabel){
  const r=await fetch(CFG.url+"/rest/v1/"+tabel+"?select=*&order=created_at.desc&limit=1000",
   {headers:{apikey:CFG.key,Authorization:"Bearer "+token}});
- if(!r.ok)throw new Error(tabel+" kode "+r.status);
+ if(!r.ok){if(r.status===401)tangani401Admin();throw new Error(tabel+" kode "+r.status);}
  return r.json();
 }
 $("#masuk").onclick=async()=>{
- $("#status").textContent="Masuk dan menyinkronkan kelima tabel…";
+ $("#status").textContent="Memeriksa kata sandi, lalu verifikasi MFA TOTP…";
  try{
-  await login();
-  const gagal=[];
-  for(const s of SIMS.slice(1)){try{data[s.id]=await tarik(s.tabel);}
-   catch(e){data[s.id]=[];gagal.push(s.nama+" ("+e.message+")");}}
-  syncAt=new Date();
-  $("#status").textContent="Sinkronisasi terakhir "+syncAt.toLocaleString("id-ID")+" — "+
-   SIMS.slice(1).map(s=>s.nama+" "+data[s.id].length+" record").join(", ")+"."+
-   (gagal.length?" Tabel belum terbaca: "+gagal.join(", ")+" — jalankan skema SQL-nya di Supabase.":"");
-  render();
- }catch(e){$("#status").textContent=e.message;}
+  await loginAdminPasswordMfa($("#email").value.trim(),$("#pass").value);
+ }catch(e){const el=$("#status");
+  if(el)el.textContent=(e.status===400||e.status===401)?
+   "Login gagal. Periksa email dan kata sandi admin. ("+e.message+")":e.message;}
 };
+$("#keluar").onclick=()=>keluarAdmin();
+/* Pulihkan sesi admin aal2 dari sessionStorage bila belum idle 60 menit. */
+(async function pulihkanStudio(){
+ const sesi=bacaSesiAdminTersimpan();
+ if(!sesi)return;
+ token=sesi.token;adminAal="aal2";
+ mulaiIdle("admin",sesi.loginAt,sesi.lastActivity);
+ $("#status").textContent="Sesi admin dipulihkan, menyinkronkan kelima tabel…";
+ try{await sinkronkanStudio();}
+ catch(e){await keluarAdmin("Sesi admin tersimpan tidak berlaku lagi. Masuk lagi ya.");}
+})();
 function rerata(rows){const v=rows.map(r=>+r.total_score).filter(x=>isFinite(x));
  return v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):"—";}
 function peserta(rows){return new Set(rows.map(r=>String(r.participant_name||"").toLowerCase())).size;}
 function menu(){
  $("#menu").innerHTML=SIMS.map(s=>
-  `<button class="${s.id===aktif?"on":"alt"}" onclick="aktif='${esc(idAman(s.id))}';render()">${esc(s.nama)}</button>`).join("");
+  `<button class="${s.id===aktif?"on":"alt"}" onclick="aktif='${esc(idAman(s.id))}';render()">${esc(s.nama)}</button>`).join("")+
+   `<button class="alt" id="keluar-menu">Keluar (admin)</button>`;
+ const km=document.querySelector("#keluar-menu");
+ if(km)km.onclick=()=>keluarAdmin();
 }
 function kartu(rows,label){
  return `<div class="grid">
@@ -265,6 +825,7 @@ function csv(id){
  a.download="studio-terpadu-"+id+".csv";a.click();
 }
 function render(){
+ if(adminAal!=="aal2"){tampilLoginStudio("Masuk admin dengan kata sandi + kode MFA TOTP dulu ya.");return;}
  menu();
  if(aktif==="ringkasan"){
   const semua=SIMS.slice(1).flatMap(s=>data[s.id]||[]);

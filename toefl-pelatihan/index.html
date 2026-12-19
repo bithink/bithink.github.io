@@ -34,6 +34,8 @@ table{border-collapse:collapse;width:100%;font-size:.94rem}th,td{border:1px soli
 .stat{background:#1e3a5f}.meta{color:#94a3b8}.opt{background:#1e293b;color:#e2e8f0}.stimulus{background:#1e293b;border-color:#334155}
 .opt.sel{background:#1e3a5f}.opt.benar{background:#14532d}.opt.salah{background:#7f1d1d}
 .err{background:#450a0a}.ok{background:#052e16}th,td{border-color:#334155}button.alt{background:#334155;color:#e2e8f0}}
+#peringatan-idle{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9999;max-width:min(92vw,560px);background:#fef2f2;color:#7f1d1d;border:2px solid #dc2626;border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.badge.sulit{background:#fee2e2;color:#7f1d1d}button.danger{background:#dc2626;color:#fff}
 @media print{button{display:none}}
 </style></head><body>
 <h1>Studio Pelatihan TOEFL — ITP dan iBT</h1>
@@ -58,6 +60,631 @@ let adminData={students:[],attendance:[],progress:[],feedback:[],classes:[],prom
 const pinTerakhir={};
 
 function esc(s){return String(s??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+const SESI_CFG={url:()=>CFG.supabaseUrl,key:()=>CFG.supabaseAnonKey,
+ siswaKey:"toefl-pelatihan-siswa",adminKey:"toefl-pelatihan-admin",
+ tabel:{students:"toefl_training_students",attendance:"toefl_training_attendance",progress:"toefl_training_progress",feedback:"toefl_training_feedback"},
+ tokenAdmin:()=>adminToken,setTokenAdmin:t=>{adminToken=t;},
+ bersihkanAdmin:()=>{adminToken=null;},
+ bersihkanSiswa:()=>{siswa=null;siswaToken=null;siswaTokenExp=null;sambutanAcakKunjungan=null;},
+ wadahMfa:()=>app,tutupMfa:()=>{},
+ keLoginSiswa:pesan=>layarAwal(pesan),
+ keLoginAdmin:pesan=>layarAwal(pesan),
+ setelahMfaSukses:async()=>{try{await muatAdmin();dasborAdmin("Sinkronisasi terakhir "+new Date().toLocaleString("id-ID")+".");}catch(e){dasborAdmin("MFA terverifikasi, tetapi sinkronisasi data gagal: "+e.message+" Klik Sinkronkan sekarang untuk mencoba lagi.");}}};
+
+/* ===== Keamanan sesi: idle timeout, MFA TOTP admin (aal2), logout revoke =====
+   - Siswa: keluar otomatis setelah 120 menit tanpa aktivitas (token Edge
+     kedaluwarsa 120 menit sejak login juga memaksa keluar lewat 401/timer).
+   - Admin: keluar otomatis setelah 60 menit tanpa aktivitas; dasbor admin
+     hanya terbuka dengan token aal2 (kata sandi + kode TOTP).
+   Aktivitas nyata yang mereset timer: klik, ketik (keydown/input), sentuh,
+   scroll, dan navigasi hash. Peringatan tampil 2 menit sebelum keluar. */
+const IDLE_BATAS_MS={siswa:120*60*1000,admin:60*60*1000};
+const IDLE_PERINGATAN_MS=2*60*1000;
+let sesiIdle=null;      // {jenis,loginAt,terakhir,timer,timerPeringatan,timerHitung,timerAbsolut}
+let adminAal=null;      // "aal2" setelah MFA terverifikasi
+let mfaState=null;      // {tokenAal1,factorId,challengeId,mode,qrHtml,secret}
+
+function klaimJwt(token){
+  try{
+    const bagian=String(token||"").split(".");
+    if(bagian.length!==3)return null;
+    const b64=bagian[1].replace(/-/g,"+").replace(/_/g,"/");
+    const json=decodeURIComponent(atob(b64).split("").map(c=>
+      "%"+c.charCodeAt(0).toString(16).padStart(2,"0")).join(""));
+    return JSON.parse(json);
+  }catch(e){return null;}
+}
+function simpanSesiAdmin(token,loginAt){
+  try{sessionStorage.setItem(SESI_CFG.adminKey,JSON.stringify(
+    {token:token,login_at:loginAt||Date.now(),last_activity:Date.now(),aal:"aal2"}));}catch(e){}
+}
+function bacaSesiAdminTersimpan(){
+  /* Mengembalikan {token,loginAt,lastActivity} hanya bila token aal2 dan
+     belum melewati batas idle; selain itu sesi dibersihkan (null). */
+  let mentah=null;
+  try{mentah=sessionStorage.getItem(SESI_CFG.adminKey);}catch(e){}
+  if(!mentah)return null;
+  let token=null,loginAt=null,lastActivity=null;
+  try{const o=JSON.parse(mentah);
+    if(o&&typeof o==="object"){token=o.token;loginAt=o.login_at;lastActivity=o.last_activity;}
+    else token=mentah;
+  }catch(e){token=mentah;} /* format lama: token polos */
+  const klaim=klaimJwt(token);
+  const kedaluwarsa=klaim&&klaim.exp&&klaim.exp*1000<=Date.now();
+  const idleLewat=lastActivity&&(Date.now()-lastActivity>IDLE_BATAS_MS.admin);
+  if(!token||!klaim||klaim.aal!=="aal2"||kedaluwarsa||idleLewat){
+    try{sessionStorage.removeItem(SESI_CFG.adminKey);}catch(e){}
+    return null;
+  }
+  return{token:token,loginAt:loginAt||Date.now(),lastActivity:lastActivity||Date.now()};
+}
+function catatAktivitasTersimpan(){
+  if(!sesiIdle)return;
+  try{
+    const kunci=sesiIdle.jenis==="admin"?SESI_CFG.adminKey:SESI_CFG.siswaKey;
+    const mentah=sessionStorage.getItem(kunci);
+    if(!mentah)return;
+    const o=JSON.parse(mentah);
+    if(o&&typeof o==="object"){o.last_activity=sesiIdle.terakhir;
+      if(!o.login_at)o.login_at=sesiIdle.loginAt;
+      sessionStorage.setItem(kunci,JSON.stringify(o));}
+  }catch(e){}
+}
+function elemenPeringatanIdle(){
+  let el=document.getElementById("peringatan-idle");
+  if(!el){
+    el=document.createElement("div");
+    el.id="peringatan-idle";el.setAttribute("role","alertdialog");
+    el.setAttribute("aria-live","assertive");el.style.display="none";
+    document.body.appendChild(el);
+  }
+  return el;
+}
+function sembunyikanPeringatanIdle(){
+  const el=document.getElementById("peringatan-idle");
+  if(el)el.style.display="none";
+  if(sesiIdle&&sesiIdle.timerHitung){clearInterval(sesiIdle.timerHitung);sesiIdle.timerHitung=null;}
+}
+function tampilPeringatanIdle(){
+  if(!sesiIdle)return;
+  const el=elemenPeringatanIdle();
+  const gambar=()=>{
+    if(!sesiIdle){sembunyikanPeringatanIdle();return;}
+    const sisa=Math.max(0,sesiIdle.terakhir+IDLE_BATAS_MS[sesiIdle.jenis]-Date.now());
+    if(sisa<=0){logoutKarenaIdle();return;}
+    const m=Math.floor(sisa/60000), d=Math.floor(sisa%60000/1000);
+    el.innerHTML="<strong>Sesi akan berakhir karena tidak ada aktivitas.</strong><br>"+
+      "Anda akan keluar otomatis dalam <strong>"+m+":"+String(d).padStart(2,"0")+
+      "</strong>. Klik Tetap masuk untuk melanjutkan sesi "+
+      (sesiIdle.jenis==="admin"?"admin (batas 60 menit tanpa aktivitas)":
+       "siswa (batas 120 menit tanpa aktivitas)")+"."+
+      "<br><button id=\"idle-tetap-masuk\">Tetap masuk</button> "+
+      "<button class=\"alt\" id=\"idle-keluar-sekarang\">Keluar sekarang</button>";
+    el.style.display="block";
+    const tetap=document.getElementById("idle-tetap-masuk");
+    if(tetap)tetap.onclick=()=>catatAktivitas(true);
+    const keluar=document.getElementById("idle-keluar-sekarang");
+    if(keluar)keluar.onclick=()=>{if(sesiIdle&&sesiIdle.jenis==="admin")
+      keluarAdmin("Anda sudah keluar.");else keluarSiswa("Anda sudah keluar. Sampai jumpa!");};
+  };
+  gambar();
+  if(sesiIdle.timerHitung)clearInterval(sesiIdle.timerHitung);
+  sesiIdle.timerHitung=setInterval(gambar,1000);
+}
+function jadwalkanIdle(){
+  if(!sesiIdle)return;
+  clearTimeout(sesiIdle.timer);clearTimeout(sesiIdle.timerPeringatan);
+  const batas=IDLE_BATAS_MS[sesiIdle.jenis];
+  const sisa=sesiIdle.terakhir+batas-Date.now();
+  if(sisa<=0){logoutKarenaIdle();return;}
+  sesiIdle.timer=setTimeout(()=>{
+    if(!sesiIdle)return;
+    if(Date.now()-sesiIdle.terakhir>=IDLE_BATAS_MS[sesiIdle.jenis])logoutKarenaIdle();
+    else jadwalkanIdle();
+  },sisa);
+  const sisaPeringatan=sisa-IDLE_PERINGATAN_MS;
+  if(sisaPeringatan<=0)tampilPeringatanIdle();
+  else sesiIdle.timerPeringatan=setTimeout(()=>{
+    if(!sesiIdle)return;
+    const s=sesiIdle.terakhir+IDLE_BATAS_MS[sesiIdle.jenis]-Date.now();
+    if(s<=IDLE_PERINGATAN_MS)tampilPeringatanIdle();else jadwalkanIdle();
+  },sisaPeringatan);
+}
+function catatAktivitas(paksa){
+  if(!sesiIdle)return;
+  const sekarang=Date.now();
+  const adaPeringatan=document.getElementById("peringatan-idle")&&
+    document.getElementById("peringatan-idle").style.display!=="none";
+  if(!paksa&&!adaPeringatan&&sekarang-sesiIdle.terakhir<1000)return;
+  sesiIdle.terakhir=sekarang;
+  sembunyikanPeringatanIdle();
+  jadwalkanIdle();
+  if(paksa||sekarang-(sesiIdle.terakhirDisimpan||0)>30000){
+    sesiIdle.terakhirDisimpan=sekarang;catatAktivitasTersimpan();}
+}
+["click","keydown","input","touchstart","scroll","hashchange"].forEach(nama=>{
+  window.addEventListener(nama,()=>catatAktivitas(false),
+    {passive:true,capture:true});
+});
+function mulaiIdle(jenis,loginAt,terakhir){
+  hentikanIdle();
+  sesiIdle={jenis:jenis,loginAt:loginAt||Date.now(),
+    terakhir:terakhir||Date.now(),timer:null,timerPeringatan:null,
+    timerHitung:null,timerAbsolut:null,terakhirDisimpan:0};
+  jadwalkanIdle();
+  catatAktivitasTersimpan();
+  if(jenis==="siswa"){
+    sesiIdle.timerAbsolut=setTimeout(()=>{
+      keluarSiswa("Sesi siswa berakhir karena batas 120 menit sejak login tercapai. "+
+        "Masuk lagi dengan ID dan PIN ya.");
+    },Math.max(0,sesiIdle.loginAt+IDLE_BATAS_MS.siswa-Date.now()));
+  }
+}
+function mulaiBatasAbsolutSiswa(expIso){
+  /* Token siswa Edge kedaluwarsa 120 menit sejak login: paksa keluar saat
+     exp tercapai walau siswa aktif; 401 dari server juga ditangani. */
+  if(!sesiIdle||sesiIdle.jenis!=="siswa"||!expIso)return;
+  const exp=Date.parse(expIso);
+  if(!isFinite(exp))return;
+  clearTimeout(sesiIdle.timerAbsolut);
+  const batasAbsolut=Math.min(exp,sesiIdle.loginAt+IDLE_BATAS_MS.siswa);
+  sesiIdle.timerAbsolut=setTimeout(()=>{
+    keluarSiswa("Sesi siswa berakhir karena batas 120 menit sejak login tercapai. "+
+      "Masuk lagi dengan ID dan PIN ya.");
+  },Math.max(0,batasAbsolut-Date.now()));
+}
+function hentikanIdle(){
+  if(sesiIdle){
+    clearTimeout(sesiIdle.timer);clearTimeout(sesiIdle.timerPeringatan);
+    clearTimeout(sesiIdle.timerAbsolut);
+    if(sesiIdle.timerHitung)clearInterval(sesiIdle.timerHitung);
+    sesiIdle=null;
+  }
+  sembunyikanPeringatanIdle();
+}
+function logoutKarenaIdle(){
+  if(!sesiIdle)return;
+  const jenis=sesiIdle.jenis, menit=jenis==="admin"?60:120;
+  const pesan="Anda keluar otomatis karena tidak ada aktivitas selama "+menit+
+    " menit. Masuk lagi untuk melanjutkan.";
+  if(jenis==="admin")keluarAdmin(pesan);else keluarSiswa(pesan);
+}
+function keluarSiswa(pesan){
+  hentikanIdle();
+  SESI_CFG.bersihkanSiswa();
+  try{sessionStorage.removeItem(SESI_CFG.siswaKey);}catch(e){}
+  SESI_CFG.keLoginSiswa(pesan||"Anda sudah keluar. Sampai jumpa!");
+}
+async function revokeTokenAdmin(token){
+  if(!token)return;
+  try{
+    const kontrol=window.AbortController?new AbortController():null;
+    const batas=kontrol?setTimeout(()=>kontrol.abort(),3000):null;
+    await fetch(SESI_CFG.url()+"/auth/v1/logout",{method:"POST",
+      headers:{apikey:SESI_CFG.key(),Authorization:"Bearer "+token,
+        "Content-Type":"application/json"},
+      signal:kontrol?kontrol.signal:undefined,keepalive:true});
+    if(batas)clearTimeout(batas);
+  }catch(e){/* sesi lokal tetap dibersihkan walau revoke gagal */}
+}
+async function keluarAdmin(pesan){
+  const token=SESI_CFG.tokenAdmin()||(mfaState&&mfaState.tokenAal1);
+  hentikanIdle();
+  mfaState=null;adminAal=null;
+  SESI_CFG.bersihkanAdmin();
+  try{sessionStorage.removeItem(SESI_CFG.adminKey);}catch(e){}
+  await revokeTokenAdmin(token);
+  SESI_CFG.keLoginAdmin(pesan||"Anda sudah keluar dari studio admin.");
+}
+
+/* ----- MFA TOTP Supabase Auth (GoTrue) -----
+   Alur: password grant (aal1) -> GET /auth/v1/user (factors) ->
+   belum ada faktor TOTP terverifikasi: POST /auth/v1/factors (enroll,
+   tampil QR/secret) -> POST /auth/v1/factors/{id}/challenge ->
+   POST /auth/v1/factors/{id}/verify {challenge_id,code} -> token aal2.
+   Sudah ada: challenge + verify. Dasbor tidak dibuka sebelum aal2.
+   Catatan urutan: SQL/policy RLS aal2 di server dijalankan SETELAH
+   pendaftaran MFA admin selesai, supaya admin tidak terkunci. */
+async function authApi(path,opts){
+  opts=opts||{};
+  let r;
+  try{
+    r=await fetch(SESI_CFG.url()+"/auth/v1"+path,{
+      method:opts.method||"GET",
+      headers:Object.assign({apikey:SESI_CFG.key(),
+        "Content-Type":"application/json"},
+        opts.token?{Authorization:"Bearer "+opts.token}:{}),
+      body:opts.body?JSON.stringify(opts.body):undefined});
+  }catch(e){
+    const err=new Error("Tidak dapat terhubung ke server autentikasi. "+
+      "Periksa koneksi internet lalu coba lagi.");
+    err.jaringan=true;throw err;
+  }
+  const teks=await r.text();
+  let body=null;try{body=teks?JSON.parse(teks):null;}catch(e){body=null;}
+  if(!r.ok){
+    const pesanServer=(body&&(body.msg||body.message||body.error_description||
+      body.error))||"";
+    const err=new Error(pesanServer||("Permintaan autentikasi gagal (kode "+r.status+")."));
+    err.status=r.status;err.body=body;throw err;
+  }
+  return body;
+}
+function faktorTotpTerdaftar(user,factorsLangsung){
+  let list=[];
+  if(Array.isArray(factorsLangsung))list=factorsLangsung;
+  else if(factorsLangsung&&Array.isArray(factorsLangsung.factors))list=factorsLangsung.factors;
+  else if(user&&Array.isArray(user.factors))list=user.factors;
+  else if(user&&user.user&&Array.isArray(user.user.factors))list=user.user.factors;
+  return list.filter(f=>f&&(f.factor_type==="totp"||f.type==="totp"));
+}
+function qrMfaHtml(totp){
+  if(!totp)return "";
+  const qr=totp.qr_code||totp.qrCode||"";
+  if(typeof qr==="string"&&qr){
+    if(/^data:image\//i.test(qr)||/^https:\/\//i.test(qr))
+      return "<p><img alt=\"Kode QR pendaftaran MFA\" src=\""+esc(qr)+
+        "\" style=\"width:220px;height:220px;background:#fff;padding:8px;border-radius:10px\"></p>";
+    if(qr.indexOf("<svg")>=0){
+      const bersih=qr.replace(/<script[\s\S]*?<\/script>/gi,"")
+        .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi,"");
+      return "<div style=\"width:220px;height:220px;background:#fff;padding:8px;"+
+        "border-radius:10px\">"+bersih+"</div>";
+    }
+  }
+  return "";
+}
+function tampilLayarMfa(judul,isiHtml){
+  const wadah=SESI_CFG.wadahMfa();
+  wadah.innerHTML="<div class=\"card\"><h2>"+esc(judul)+"</h2>"+isiHtml+
+    "<p class=\"meta\">Verifikasi dua langkah (MFA TOTP) wajib untuk admin: "+
+    "dasbor hanya terbuka setelah kode dari aplikasi authenticator terverifikasi "+
+    "(token aal2). Catatan: kebijakan RLS aal2 di server belum dijalankan sampai "+
+    "pendaftaraan MFA ini selesai, agar admin tidak terkunci.</p>"+
+    "<p class=\"meta\" id=\"mfa-status\"></p>"+
+    "<button class=\"alt\" id=\"mfa-batal\">Batal dan keluar</button></div>";
+  const batal=wadah.querySelector("#mfa-batal");
+  if(batal)batal.onclick=async()=>{
+    const t=mfaState&&mfaState.tokenAal1;mfaState=null;hentikanIdle();
+    try{sessionStorage.removeItem(SESI_CFG.adminKey);}catch(e){}
+    await revokeTokenAdmin(t);
+    SESI_CFG.tutupMfa();
+    SESI_CFG.keLoginAdmin("Login admin dibatalkan sebelum verifikasi MFA selesai.");
+  };
+  return wadah;
+}
+function statusMfa(pesan){
+  const el=document.querySelector("#mfa-status");
+  if(el)el.textContent=pesan||"";
+}
+async function buatChallengeMfa(){
+  const hasil=await authApi("/factors/"+encodeURIComponent(mfaState.factorId)+"/challenge",
+    {method:"POST",token:mfaState.tokenAal1,body:{}});
+  mfaState.challengeId=hasil&&(hasil.id||hasil.challenge_id);
+  if(!mfaState.challengeId)
+    throw new Error("Server tidak mengembalikan challenge MFA. Coba lagi ya.");
+}
+function tampilFormKodeMfa(mode,qrHtml,secret){
+  const enroll=mode==="enroll";
+  const wadah=tampilLayarMfa(
+    enroll?"Daftarkan MFA TOTP admin":"Verifikasi MFA admin",
+    (enroll?"<p>Pindai kode QR ini dengan aplikasi authenticator "+
+      "(mis. Google Authenticator/Authy), lalu masukkan kode 6 digit yang tampil.</p>"+
+      (qrHtml||"")+
+      (secret?"<p class=\"meta\">Tidak bisa memindai? Masukkan kunci rahasia ini "+
+        "secara manual di aplikasi authenticator:<br><strong>"+esc(secret)+
+        "</strong><br>Simpan kunci ini di tempat aman; jangan dibagikan.</p>":"")
+      :"<p>Masukkan kode 6 digit dari aplikasi authenticator admin.</p>")+
+    "<label>Kode TOTP 6 digit<input id=\"mfa-kode\" inputmode=\"numeric\" "+
+    "autocomplete=\"one-time-code\" maxlength=\"6\" placeholder=\"mis. 123456\"></label>"+
+    "<button id=\"mfa-verifikasi\">Verifikasi dan masuk dasbor</button>");
+  const input=wadah.querySelector("#mfa-kode");
+  if(input)input.focus();
+  wadah.querySelector("#mfa-verifikasi").onclick=async()=>{
+    const kode=(input?input.value:"").replace(/\D/g,"");
+    if(kode.length!==6){statusMfa("Kode TOTP harus 6 digit angka ya.");return;}
+    statusMfa("Memverifikasi kode…");
+    try{
+      if(!mfaState.challengeId)await buatChallengeMfa();
+      const hasil=await authApi(
+        "/factors/"+encodeURIComponent(mfaState.factorId)+"/verify",
+        {method:"POST",token:mfaState.tokenAal1,
+         body:{challenge_id:mfaState.challengeId,code:kode}});
+      const tokenBaru=hasil&&(hasil.access_token||
+        (hasil.session&&hasil.session.access_token));
+      if(!tokenBaru)
+        throw new Error("Verifikasi diterima tetapi server tidak mengembalikan "+
+          "token sesi baru. Masuk lagi dari awal ya.");
+      const klaim=klaimJwt(tokenBaru);
+      if(!klaim||klaim.aal!=="aal2")
+        throw new Error("Token hasil verifikasi belum berlevel aal2, dasbor belum "+
+          "dibuka. Coba masuk lagi; bila tetap gagal, periksa pengaturan MFA Supabase.");
+      mfaState=null;adminAal="aal2";
+      SESI_CFG.setTokenAdmin(tokenBaru);
+      simpanSesiAdmin(tokenBaru,Date.now());
+      mulaiIdle("admin",Date.now(),Date.now());
+      SESI_CFG.tutupMfa();
+      await SESI_CFG.setelahMfaSukses();
+    }catch(e){
+      /* Challenge sekali pakai/kedaluwarsa: siapkan challenge baru agar
+         percobaan berikutnya dengan kode segar bisa langsung jalan. */
+      if(mfaState)mfaState.challengeId=null;
+      statusMfa(e.jaringan?e.message:
+        "Kode tidak terverifikasi ("+e.message+"). Pastikan jam perangkat tepat, "+
+        "lalu masukkan kode 6 digit terbaru dari aplikasi authenticator dan coba lagi.");
+    }
+  };
+  if(input)input.addEventListener("keydown",ev=>{
+    if(ev.key==="Enter")wadah.querySelector("#mfa-verifikasi").click();});
+}
+async function mulaiMfaAdmin(tokenAal1){
+  /* tokenAal1 hanya di memori, tidak disimpan, sampai aal2 tercapai. */
+  mfaState={tokenAal1:tokenAal1,factorId:null,challengeId:null,mode:null};
+  mulaiIdle("admin",Date.now(),Date.now());
+  const klaim=klaimJwt(tokenAal1);
+  if(klaim&&klaim.aal==="aal2"){
+    mfaState=null;adminAal="aal2";
+    SESI_CFG.setTokenAdmin(tokenAal1);
+    simpanSesiAdmin(tokenAal1,Date.now());
+    mulaiIdle("admin",Date.now(),Date.now());
+    await SESI_CFG.setelahMfaSukses();
+    return;
+  }
+  tampilLayarMfa("Verifikasi MFA admin",
+    "<p class=\"meta\">Memeriksa faktor MFA akun admin…</p>");
+  let user=null,factorsLangsung=null,galat=null;
+  try{user=await authApi("/user",{token:tokenAal1});}catch(e){galat=e;}
+  if(!user||(!Array.isArray(user.factors)&&!(user.user&&Array.isArray(user.user.factors)))){
+    try{factorsLangsung=await authApi("/factors",{token:tokenAal1});galat=null;}
+    catch(e){if(!user)galat=e;}
+  }
+  if(galat){
+    const wadah=tampilLayarMfa("Verifikasi MFA admin",
+      "<div class=\"err\">Pemeriksaan MFA gagal: "+esc(galat.message)+
+      "<br>Dasbor belum dibuka tanpa verifikasi aal2. Periksa koneksi lalu coba lagi; "+
+      "admin tidak terkunci permanen karena kata sandi tetap berlaku untuk mencoba ulang.</div>"+
+      "<button id=\"mfa-coba-lagi\">Coba lagi</button>");
+    wadah.querySelector("#mfa-coba-lagi").onclick=()=>mulaiMfaAdmin(tokenAal1);
+    return;
+  }
+  const factors=faktorTotpTerdaftar(user,factorsLangsung);
+  const terverifikasi=factors.find(f=>f.status==="verified");
+  try{
+    if(terverifikasi){
+      mfaState.factorId=terverifikasi.id;mfaState.mode="challenge";
+      await buatChallengeMfa();
+      tampilFormKodeMfa("challenge","","");
+      return;
+    }
+    /* Faktor belum terverifikasi dari pendaftaran yang terputus: coba hapus
+       dulu (best effort) agar pendaftaran baru bersih; kegagalan hapus tidak
+       mengunci admin, pendaftaran baru tetap dicoba dengan nama unik. */
+    for(const f of factors.filter(x=>x.status!=="verified"&&x.id)){
+      try{await authApi("/factors/"+encodeURIComponent(f.id),
+        {method:"DELETE",token:tokenAal1});}catch(e){}
+    }
+    const enroll=await authApi("/factors",{method:"POST",token:tokenAal1,body:{
+      factor_type:"totp",
+      friendly_name:"Admin "+(location.hostname||"studio")+" "+
+        new Date().toISOString().slice(0,16).replace("T"," "),
+      issuer:"Studio Admin Bithink"}});
+    const totp=(enroll&&enroll.totp)||{};
+    mfaState.factorId=enroll&&(enroll.id||enroll.factor_id);
+    mfaState.mode="enroll";
+    if(!mfaState.factorId)
+      throw new Error("Server tidak mengembalikan ID faktor MFA saat pendaftaran.");
+    await buatChallengeMfa();
+    tampilFormKodeMfa("enroll",qrMfaHtml(totp),totp.secret||"");
+  }catch(e){
+    const wadah=tampilLayarMfa("Verifikasi MFA admin",
+      "<div class=\"err\">Langkah MFA gagal: "+esc(e.message)+
+      "<br>Dasbor belum dibuka tanpa verifikasi aal2. Coba lagi; bila endpoint MFA "+
+      "terus gagal, periksa pengaturan MFA di dashboard Supabase (Authentication → MFA) "+
+      "sebelum menjalankan SQL kebijakan aal2.</div>"+
+      "<button id=\"mfa-coba-lagi\">Coba lagi</button>");
+    wadah.querySelector("#mfa-coba-lagi").onclick=()=>mulaiMfaAdmin(tokenAal1);
+  }
+}
+let logout401Terjadwal=false;
+function tangani401Admin(){
+  if(logout401Terjadwal||!SESI_CFG.tokenAdmin())return;
+  logout401Terjadwal=true;
+  setTimeout(()=>{logout401Terjadwal=false;
+    if(SESI_CFG.tokenAdmin())
+      keluarAdmin("Sesi admin berakhir atau tidak berlaku lagi. "+
+        "Masuk lagi dengan kata sandi + kode MFA ya.");},50);
+}
+function tangani401Siswa(){
+  if(logout401Terjadwal)return;
+  logout401Terjadwal=true;
+  setTimeout(()=>{logout401Terjadwal=false;
+    keluarSiswa("Sesi siswa berakhir atau tidak berlaku lagi "+
+      "(token kedaluwarsa). Masuk lagi dengan ID dan PIN ya.");},50);
+}
+async function loginAdminPasswordMfa(email,password){
+  const hasil=await authApi("/token?grant_type=password",
+    {method:"POST",body:{email:email,password:password}});
+  const token=hasil&&hasil.access_token;
+  if(!token)throw new Error("Login gagal: server tidak mengembalikan token. "+
+    "Periksa email dan kata sandi admin.");
+  await mulaiMfaAdmin(token);
+}
+
+/* ----- Validasi + konfirmasi WhatsApp per siswa ----- */
+function normalWaValid(n){
+  const mentah=String(n||"").trim();
+  if(!mentah||!/^\+?[\d\s().-]+$/.test(mentah))return null;
+  let d=mentah.replace(/\D/g,"");
+  if(d.startsWith("62")){/* sudah format internasional */}
+  else if(d.startsWith("08"))d="62"+d.slice(1);
+  else return null;
+  /* Hasil normalisasi: 628 + 7..12 digit (total 10..15 digit). */
+  if(!/^628\d{7,12}$/.test(d))return null;
+  return d;
+}
+function bukaWaSiswa(siswaObj,url,label){
+  const norm=normalWaValid(siswaObj&&siswaObj.wa_number);
+  if(!norm){
+    alert("Nomor WhatsApp untuk "+((siswaObj&&siswaObj.nama)||"siswa ini")+
+      " tidak valid: \""+((siswaObj&&siswaObj.wa_number)||"(kosong)")+"\".\n"+
+      "Format yang diterima: 08xx, 628xx, atau +628xx (total 10–15 digit setelah "+
+      "normalisasi). Perbaiki nomornya lewat Edit siswa dulu; WhatsApp tidak dibuka.");
+    return false;
+  }
+  const nama=(siswaObj&&siswaObj.nama)||"(tanpa nama)";
+  const id=(siswaObj&&siswaObj.student_id)?" ("+siswaObj.student_id+")":"";
+  if(!confirm("Kirim "+label+" untuk siswa "+nama+id+
+      " ke nomor WhatsApp "+norm+"?\n\n"+
+      "Pastikan nomor tujuan ini benar-benar milik siswa/orang tua tersebut "+
+      "sebelum melanjutkan. Pilih Batal bila ragu."))
+    return false;
+  const urlFinal=String(url).replace(/^https:\/\/wa\.me\/[^?]*\?/,
+    "https://wa.me/"+norm+"?");
+  window.open(urlFinal,"_blank","noopener");
+  return true;
+}
+
+/* ----- Persetujuan orang tua (consent) ----- */
+function consentDariForm(awalan){
+  const statusEl=document.querySelector("#"+awalan+"-consent-status");
+  const tanggalEl=document.querySelector("#"+awalan+"-consent-tanggal");
+  const olehEl=document.querySelector("#"+awalan+"-consent-oleh");
+  const status=statusEl&&statusEl.value==="sudah"?"sudah":"belum";
+  let tanggal=tanggalEl?tanggalEl.value:"";
+  if(status==="sudah"&&!tanggal)tanggal=new Date().toISOString().slice(0,10);
+  return{
+    consent_status:status,
+    consent_at:tanggal?tanggal+"T00:00:00+07:00":null,
+    consent_by:olehEl&&olehEl.value.trim()?olehEl.value.trim():null};
+}
+function consentFormHtml(awalan,s){
+  const status=s&&s.consent_status==="sudah"?"sudah":"belum";
+  const tanggal=s&&s.consent_at?String(s.consent_at).slice(0,10):"";
+  return "<label>Persetujuan orang tua/wali<select id=\""+awalan+"-consent-status\">"+
+    "<option value=\"belum\""+(status==="belum"?" selected":"")+">Belum ada persetujuan</option>"+
+    "<option value=\"sudah\""+(status==="sudah"?" selected":"")+">Sudah ada persetujuan</option>"+
+    "</select></label>"+
+    "<label>Tanggal persetujuan<input type=\"date\" id=\""+awalan+"-consent-tanggal\" value=\""+
+    esc(tanggal)+"\"></label>"+
+    "<label>Nama orang tua/wali pemberi persetujuan<input id=\""+awalan+
+    "-consent-oleh\" value=\""+esc((s&&s.consent_by)||"")+
+    "\" placeholder=\"mis. Ibu/Bapak ...\"></label>";
+}
+function consentSelHtml(s){
+  if(!s||s.consent_status===undefined||s.consent_status===null)
+    return "<span class=\"badge sulit\">⚠ Persetujuan belum tercatat</span>";
+  if(s.consent_status==="sudah")
+    return "<span class=\"badge selesai\">✓ Sudah</span>"+
+      (s.consent_by?"<br>"+esc(s.consent_by):"")+
+      (s.consent_at?"<br>"+esc(String(s.consent_at).slice(0,10)):"");
+  return "<span class=\"badge sulit\">⚠ Belum ada persetujuan</span>";
+}
+function consentBermakna(c,sLama){
+  if(!c)return false;
+  if(c.consent_status==="sudah"||c.consent_by||c.consent_at)return true;
+  return !!(sLama&&(sLama.consent_status==="sudah"||sLama.consent_by||sLama.consent_at));
+}
+
+/* ----- CSV injection guard (pola Studio Terpadu) ----- */
+function selCsvAman(v){
+  if(typeof v==="number"&&isFinite(v))return JSON.stringify(v);
+  if(typeof v==="boolean")return JSON.stringify(v);
+  const t=String(v??"");
+  return JSON.stringify(/^\s*[=+\-@]/.test(t)?"'"+t:t);
+}
+
+/* ----- Simpan siswa toleran kolom belum ada (kelas/asal_sekolah/consent) -----
+   Pola asal_sekolah: bila kolom consent_* belum dibuat SQL, simpan ulang
+   tanpa kolom consent dan kembalikan peringatan agar admin menjalankan SQL;
+   data consent yang diisi tidak hilang diam-diam tanpa pesan. */
+async function simpanSiswaToleran(path,method,body,opsi){
+  opsi=opsi||{};
+  try{
+    await api(path,{method:method,token:adminToken,prefer:"return=minimal",body:body});
+    return "";
+  }catch(e){
+    const pesan=String(e&&e.message||"");
+    const consentErr=/consent_/i.test(pesan);
+    const kolomLainErr=/kelas|asal_sekolah/i.test(pesan);
+    if(consentErr&&!kolomLainErr){
+      const salinan=Object.assign({},body);
+      delete salinan.consent_status;delete salinan.consent_at;delete salinan.consent_by;
+      try{await api(path,{method:method,token:adminToken,prefer:"return=minimal",body:salinan});}
+      catch(e2){throw new Error(e2.message+" (kolom kelas/asal_sekolah/consent belum ada? "+
+        "jalankan SQL terbaru di Supabase)");}
+      return opsi.consentBermakna?
+        " Catatan: persetujuan orang tua BELUM tersimpan karena kolom consent_* "+
+        "belum ada di server — jalankan SQL consent terbaru di Supabase, lalu isi ulang "+
+        "persetujuan siswa ini lewat Edit siswa.":"";
+    }
+    if(opsi.kelasAtauSekolahPenting)
+      throw new Error(pesan+" (kolom kelas/asal_sekolah/consent belum ada? "+
+        "jalankan SQL terbaru di Supabase)");
+    const salinan=Object.assign({},body);
+    delete salinan.kelas;delete salinan.asal_sekolah;
+    delete salinan.consent_status;delete salinan.consent_at;delete salinan.consent_by;
+    await api(path,{method:method,token:adminToken,prefer:"return=minimal",body:salinan});
+    return opsi.consentBermakna?
+      " Catatan: persetujuan orang tua mungkin BELUM tersimpan (kolom consent_* "+
+      "belum ada?) — jalankan SQL consent terbaru di Supabase, lalu periksa lewat Edit siswa.":"";
+  }
+}
+
+/* ----- Hapus siswa permanen (admin aal2, konfirmasi ketik ID) ----- */
+async function hapusSiswa(sid){
+  if(adminAal!=="aal2"){
+    alert("Hapus siswa hanya untuk admin yang sudah verifikasi MFA (aal2). "+
+      "Keluar lalu masuk lagi dengan kata sandi + kode TOTP.");
+    return;
+  }
+  const s=adminData.students.find(x=>x.student_id===sid);
+  if(!s)return;
+  const jmlHadir=hadirSiswa(sid).length;
+  const jmlProgres=progresSiswa(sid).length;
+  const jmlMasukan=(adminData.feedback||[]).filter(f=>f.student_id===sid).length;
+  if(!confirm("HAPUS PERMANEN siswa "+s.nama+" ("+sid+")?\n\n"+
+      "Kehadiran ("+jmlHadir+" catatan), progres ("+jmlProgres+" catatan), dan "+
+      "masukan ("+jmlMasukan+" catatan) siswa ini ikut terhapus dan tidak dapat "+
+      "dikembalikan.\n\nPilih OK untuk lanjut ke konfirmasi terakhir, Batal untuk berhenti."))
+    return;
+  const ketik=prompt("Konfirmasi terakhir: ketik ID siswa persis \""+sid+
+    "\" untuk menghapus "+s.nama+" beserta kehadiran/progresnya.");
+  if(ketik===null)return;
+  if(ketik.trim()!==sid){
+    alert("ID yang diketik tidak sama persis dengan \""+sid+
+      "\", penghapusan dibatalkan. Data siswa tidak berubah.");
+    return;
+  }
+  const tabel=SESI_CFG.tabel;
+  const q="?student_id=eq."+encodeURIComponent(sid);
+  try{
+    try{
+      await api(tabel.students+q,{method:"DELETE",token:adminToken,prefer:"return=minimal"});
+    }catch(ePertama){
+      /* Cascade mungkin belum ada / FK menahan: hapus data anak dulu
+         (kehadiran, progres, masukan), lalu siswa. */
+      const gagalAnak=[];
+      for(const nama of ["attendance","progress","feedback"]){
+        try{await api(tabel[nama]+q,{method:"DELETE",token:adminToken,
+          prefer:"return=minimal"});}
+        catch(e){gagalAnak.push(tabel[nama]+": "+e.message);}
+      }
+      if(gagalAnak.length)
+        throw new Error("Hapus siswa ditahan server ("+ePertama.message+
+          ") dan sebagian data terkait gagal dihapus — "+gagalAnak.join("; ")+
+          ". Periksa policy/FK tabel terkait; data mungkin terhapus sebagian.");
+      await api(tabel.students+q,{method:"DELETE",token:adminToken,prefer:"return=minimal"});
+    }
+    delete pinTerakhir[sid];
+    await muatAdmin();
+    dasborAdmin("Siswa "+s.nama+" ("+sid+") beserta kehadiran, progres, dan "+
+      "masukannya sudah dihapus permanen.");
+  }catch(e){
+    const st=document.querySelector("#status-admin");
+    if(st)st.textContent="Hapus siswa "+sid+" gagal: "+e.message;
+    alert("Hapus siswa "+s.nama+" ("+sid+") gagal: "+e.message);
+  }
+}
 function tglSingkat(s){if(!s)return "—";const d=new Date(s);
   return isNaN(d)?esc(s):d.toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"});}
 function clustersOf(program){return D?(D.clusters||[]).filter(c=>(c.program||[]).includes(program)):[];}
@@ -87,7 +714,8 @@ async function api(path,opts){
   catch(e){throw new Error("Tidak dapat terhubung ke server. Periksa koneksi internet lalu coba lagi.");}
   const teks=await r.text();
   let body=null;try{body=teks?JSON.parse(teks):null;}catch(e){body=teks;}
-  if(!r.ok)throw new Error(pesanGalat(r.status,body));
+  if(!r.ok){if(r.status===401&&opts.token&&adminToken&&opts.token===adminToken)tangani401Admin();
+    throw new Error(pesanGalat(r.status,body));}
   return body;
 }
 async function sha256(teks){
@@ -127,9 +755,7 @@ async function studentApi(action,extra){
   if(!r.ok){
     const err=new Error((body&&body.error)||("Permintaan ke layanan login gagal (kode "+r.status+")."));
     err.status=r.status;
-    if(r.status===401&&action!=="login"){
-      siswaToken=null;siswaTokenExp=null;
-      sessionStorage.removeItem("toefl-pelatihan-siswa");}
+    if(r.status===401&&action!=="login")tangani401Siswa();
     throw err;}
   return body;
 }
@@ -205,7 +831,11 @@ function kartuStrategiHtml(program){
 
 /* ---------- Layar awal & login ---------- */
 function layarAwal(pesan){
+  if(typeof pesan!=="string")pesan="";
+  hentikanIdle();adminAal=null;
   siswa=null;siswaToken=null;siswaTokenExp=null;adminToken=null;sambutanAcakKunjungan=null;
+  try{sessionStorage.removeItem("toefl-pelatihan-siswa");
+  sessionStorage.removeItem("toefl-pelatihan-admin");}catch(e){}
   app.innerHTML=`
   ${pesan?`<div class="ok">${esc(pesan)}</div>`:""}
   ${!D?dataKosongHtml():""}
@@ -245,8 +875,9 @@ async function loginSiswa(){
     if(!hasil||!hasil.token||!row)throw new Error(PESAN_LAYANAN_BELUM_AKTIF);
     siswa={student_id:row.student_id,nama:row.nama,program:row.program,kelas:row.kelas||null,asal_sekolah:row.asal_sekolah||null};sambutanAcakKunjungan=null;
     siswaToken=hasil.token;siswaTokenExp=hasil.expires_at||null;
-    sessionStorage.setItem("toefl-pelatihan-siswa",
-      JSON.stringify({...siswa,token:siswaToken,expires_at:siswaTokenExp}));
+    sessionStorage.setItem("toefl-pelatihan-siswa",JSON.stringify({...siswa,token:siswaToken,expires_at:siswaTokenExp,login_at:Date.now(),last_activity:Date.now()}));
+    mulaiIdle("siswa",Date.now(),Date.now());
+    mulaiBatasAbsolutSiswa(siswaTokenExp);
     await dasborSiswa();
   }catch(e){st.textContent=e.message;}
 }
@@ -585,7 +1216,7 @@ async function dasborSiswa(pesan){
    <p class="meta" id="fb-status"></p>
   </div>`;
   pasangGrafikSkill(d.progress);
-  $("#keluar-siswa").onclick=()=>{sessionStorage.removeItem("toefl-pelatihan-siswa");layarAwal();};
+  $("#keluar-siswa").onclick=()=>keluarSiswa();
   document.querySelectorAll("[data-cluster]").forEach(b=>b.onclick=()=>bukaCluster(b.dataset.cluster));
   document.querySelectorAll("[data-aktivitas]").forEach(b=>b.onclick=()=>bukaAktivitas(b.dataset.aktivitas));
   $("#fb-kirim").onclick=async()=>{
@@ -798,21 +1429,17 @@ async function bukaAktivitas(jenis,opts){
 /* ---------- Admin ---------- */
 async function loginAdmin(){
   const st=$("#admin-status");
-  st.textContent="Memeriksa…";
+  st.textContent="Memeriksa kata sandi, lalu verifikasi MFA TOTP…";
   try{
-    const r=await fetch(CFG.supabaseUrl+"/auth/v1/token?grant_type=password",{method:"POST",
-      headers:{apikey:CFG.supabaseAnonKey,"Content-Type":"application/json"},
-      body:JSON.stringify({email:$("#admin-email").value.trim(),password:$("#admin-pass").value})});
-    if(!r.ok)throw new Error("Login gagal (kode "+r.status+"). Periksa email dan kata sandi admin.");
-    adminToken=(await r.json()).access_token;
-    sessionStorage.setItem("toefl-pelatihan-admin",adminToken);
-    await muatAdmin();
-    dasborAdmin("Sinkronisasi terakhir "+new Date().toLocaleString("id-ID")+".");
-  }catch(e){st.textContent=e.message;}
+    await loginAdminPasswordMfa($("#admin-email").value.trim(),$("#admin-pass").value);
+  }catch(e){const el=$("#admin-status");
+    if(el)el.textContent=(e.status===400||e.status===401)?
+      "Login gagal. Periksa email dan kata sandi admin. ("+e.message+")":e.message;}
 }
 async function muatAdmin(){
   const [students,attendance,progress]=await Promise.all([
-    api("toefl_training_students?select=student_id,nama,program,aktif,wa_number,kelas,asal_sekolah,created_at&order=created_at.asc",{token:adminToken})
+    api("toefl_training_students?select=student_id,nama,program,aktif,wa_number,kelas,asal_sekolah,consent_status,consent_at,consent_by,created_at&order=created_at.asc",{token:adminToken})
+      .catch(()=>api("toefl_training_students?select=student_id,nama,program,aktif,wa_number,kelas,asal_sekolah,created_at&order=created_at.asc",{token:adminToken}))
       .catch(()=>api("toefl_training_students?select=student_id,nama,program,aktif,wa_number,kelas,created_at&order=created_at.asc",{token:adminToken}))
       .catch(()=>api("toefl_training_students?select=student_id,nama,program,aktif,wa_number,created_at&order=created_at.asc",{token:adminToken})),
     api("toefl_training_attendance?select=student_id,session_id,tanggal,hadir,checked_at&order=checked_at.asc&limit=5000",{token:adminToken}),
@@ -841,7 +1468,7 @@ PIN: ${pin||"[isi PIN]"}
 Buka https://bithink.github.io/toefl-pelatihan/ lalu pilih Masuk Siswa.
 Mulai dari diagnostic singkat, lalu materi per skill cluster.
 PIN ini pribadi, jangan dibagikan dan jangan dipakai sebagai kata sandi lain. Selamat belajar!`;
-  return "https://wa.me/"+normalWa(sw.wa_number)+"?text="+encodeURIComponent(teks);
+  return "https://wa.me/"+(normalWaValid(sw.wa_number)||normalWa(sw.wa_number))+"?text="+encodeURIComponent(teks);
 }
 function tautanInfoOrtu(sw){
   const p=progresSiswa(sw.student_id);
@@ -853,13 +1480,15 @@ Aktivitas terakhir: ${aktivitasTerakhir(sw.student_id)}
 Skill yang sedang diperkuat: ${lemah?namaCluster(lemah.cluster)+" ("+lemah.persen+"%)":"belum ada data"}
 Platform: https://bithink.github.io/toefl-pelatihan/
 Terima kasih atas pendampingannya di rumah.`;
-  return "https://wa.me/"+normalWa(sw.wa_number)+"?text="+encodeURIComponent(teks);
+  return "https://wa.me/"+(normalWaValid(sw.wa_number)||normalWa(sw.wa_number))+"?text="+encodeURIComponent(teks);
 }
 function unduhCsv(namaBerkas,kolom,rows){
-  const txt=kolom.join(",")+"\n"+rows.map(r=>r.map(v=>JSON.stringify(v??"")).join(",")).join("\n");
+  const txt=kolom.map(selCsvAman).join(",")+"\n"+
+    rows.map(r=>r.map(selCsvAman).join(",")).join("\n");
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([txt],{type:"text/csv"}));
-  a.download=namaBerkas;a.click();URL.revokeObjectURL(a.href);
+  a.download=namaBerkas;a.click();
+  URL.revokeObjectURL(a.href);
 }
 
 const TOPIK_30=["Diagnostic pre-test","Listening: dialog pendek","Listening: percakapan panjang","Structure: kalimat satu klausa","Structure: klausa majemuk","Reading: ide pokok & detail","Listening: negatives & functions","Structure: reduced clauses","Reading: kosakata & referensi","Mini-test 1","Listening: lecture & organisasi","Structure: inverted & agreement","Reading: inferensi & tujuan penulis","Speaking/Writing dasar (iBT) / Structure lanjutan (ITP)","Mini-test 2","Listening: attitude & inference","Structure: parallel & comparison","Reading: ringkasan & tabel","Simulasi penuh 1","Review simulasi & skill terlemah","Listening: idiom & phrasal verbs","Structure: error correction campuran","Reading: teks akademik panjang","Mini-test 3","Simulasi penuh 2","Review & strategi waktu","Latihan skill terlemah pribadi","Mini-test 4","Simulasi penuh 3","Post-test & laporan akhir"];
@@ -988,6 +1617,13 @@ function pasangPemasaran(){
     if(t)teks.value=promoIsiPlaceholder(t.isi,siswaTerpilih()); perbaruiWa();};
   sel.onchange=muatTemplate; $("#promo-siswa").onchange=muatTemplate;
   teks.oninput=perbaruiWa; muatTemplate();
+  wa.onclick=ev=>{
+    const s=siswaTerpilih();
+    if(!s)return; /* broadcast umum: penerima dipilih di WhatsApp */
+    ev.preventDefault();
+    bukaWaSiswa(s,"https://wa.me/?text="+encodeURIComponent(teks.value),
+      "pesan broadcast/pemasaran yang menyebut nama siswa ini");
+  };
   $("#promo-salin").onclick=async()=>{try{await navigator.clipboard.writeText(teks.value);
     status.textContent="Teks tersalin, siap ditempel ke grup/status/broadcast.";}
     catch(e){status.textContent="Salin otomatis gagal, salin manual dari kotak teks ya.";}};
@@ -1166,6 +1802,7 @@ function pasangSambutan(){
 }
 
 function dasborAdmin(pesan){
+  if(adminAal!=="aal2"){layarAwal("Masuk admin dengan kata sandi + kode MFA TOTP dulu ya.");return;}
   const aktif=adminData.students.filter(s=>s.aktif).length;
   app.innerHTML=`
   <div class="card"><h2>Studio Admin Pelatihan TOEFL</h2>
@@ -1189,12 +1826,12 @@ function dasborAdmin(pesan){
      const prog=adminData.progress.filter(r=>ids.has(r.student_id));
      const fb=adminData.feedback.filter(f=>ids.has(f.student_id)&&f.status==="baru").length;
      return `<h3>${esc(PROGRAM_NAMA[pid])} — ${list.length} siswa (${list.filter(x=>x.aktif).length} aktif) · dibuka ${adminData.attendance.filter(r=>list.some(x=>x.student_id===r.student_id)).length} · selesai sampai pembahasan ${prog.length} · masukan baru ${fb}</h3>`+
-     (list.length?`<div class="scroll"><table><tr><th>ID</th><th>Nama</th><th>Asal sekolah</th><th>Kelas</th><th>Nomor WhatsApp</th><th>Hadir</th><th>Aktivitas selesai</th><th>Badge</th><th>Skill terlemah</th><th>Aktivitas terakhir</th><th></th></tr>`+
+     (list.length?`<div class="scroll"><table><tr><th>ID</th><th>Nama</th><th>Asal sekolah</th><th>Kelas</th><th>Nomor WhatsApp</th><th>Persetujuan ortu</th><th>Hadir</th><th>Aktivitas selesai</th><th>Badge</th><th>Skill terlemah</th><th>Aktivitas terakhir</th><th></th></tr>`+
        list.map(x=>{const lemah=agregatSkill(progresSiswa(x.student_id))[0];
          return `<tr><td>${esc(x.student_id)}</td><td>${esc(x.nama)}${x.aktif?"":" (nonaktif)"}</td>
           <td>${x.asal_sekolah?esc(x.asal_sekolah):"—"}</td>
           <td>${x.kelas?esc(x.kelas):"—"}</td>
-          <td>${x.wa_number?esc(x.wa_number):"—"}</td><td>${hadirSiswa(x.student_id).length}</td>
+          <td>${x.wa_number?esc(x.wa_number):"—"}</td><td>${consentSelHtml(x)}</td><td>${hadirSiswa(x.student_id).length}</td>
           <td>${progresSiswa(x.student_id).length}/${totalAktivitas(x.program)} (${badgeAdmin(x).persen}%)</td><td>${badgeSelHtml(x)}</td>
           <td>${lemah?esc(lemah.cluster)+" ("+lemah.persen+"%)":"—"}</td>
           <td>${esc(aktivitasTerakhir(x.student_id))}</td>
@@ -1261,6 +1898,7 @@ function dasborAdmin(pesan){
    <label>Kelas<select id="kelas-baru"><option value="">— belum ada kelas —</option>
    ${(adminData.classes||[]).map(k=>`<option value="${esc(k.nama)}">${esc(k.nama)} (${esc(PROGRAM_NAMA[k.program]||k.program)})</option>`).join("")}
    </select></label>
+   ${consentFormHtml("baru",null)}
    <button id="buat-siswa">Buat ID + PIN awal</button>
    <div id="hasil-buat"></div>
    <p class="meta">ID dibuat urut per program (mis. ITP-001, IBT-001) dan PIN awal 6 digit acak.
@@ -1268,18 +1906,19 @@ function dasborAdmin(pesan){
   </div>
   <div class="card"><h2>Tabel siswa — nama, asal sekolah, kelas, progres, badge</h2>
    ${adminData.students.length?`<div class="scroll"><table>
-    <tr><th>ID</th><th>Nama</th><th>Asal sekolah</th><th>Kelas</th><th>WhatsApp</th><th>Program</th><th>Progres</th><th>Badge</th><th>Status</th><th>Aksi</th></tr>
+    <tr><th>ID</th><th>Nama</th><th>Asal sekolah</th><th>Kelas</th><th>WhatsApp</th><th>Persetujuan ortu</th><th>Program</th><th>Progres</th><th>Badge</th><th>Status</th><th>Aksi</th></tr>
     ${adminData.students.map(s=>`<tr><td>${esc(s.student_id)}</td><td>${esc(s.nama)}</td>
       <td>${s.asal_sekolah?esc(s.asal_sekolah):"—"}</td>
       <td>${s.kelas?esc(s.kelas):"—"}</td>
-      <td>${s.wa_number?esc(s.wa_number):"—"}</td><td>${esc(PROGRAM_NAMA[s.program]||s.program)}</td>
+      <td>${s.wa_number?esc(s.wa_number):"—"}</td><td>${consentSelHtml(s)}</td><td>${esc(PROGRAM_NAMA[s.program]||s.program)}</td>
       <td>${progresSiswa(s.student_id).length}/${totalAktivitas(s.program)} (${badgeAdmin(s).persen}%)</td>
       <td>${badgeSelHtml(s)}</td>
       <td>${s.aktif?"Aktif":"Nonaktif"}</td>
       <td><button data-edit-siswa="${esc(s.student_id)}">Edit</button>
         <button class="alt" data-aktif="${esc(s.student_id)}" data-nilai="${s.aktif?"0":"1"}">
         ${s.aktif?"Nonaktifkan":"Aktifkan"}</button>
-        <button class="alt" data-reset-pin="${esc(s.student_id)}">Reset PIN</button></td></tr>`).join("")}
+        <button class="alt" data-reset-pin="${esc(s.student_id)}">Reset PIN</button>
+        <button class="danger" data-hapus-siswa="${esc(s.student_id)}">Hapus</button></td></tr>`).join("")}
     </table></div><div id="edit-area"></div><div id="hasil-reset"></div>`
     :`<p class="meta">Belum ada siswa. Buat ID login siswa pertama di formulir di atas.</p>`}
   </div>`;
@@ -1289,11 +1928,11 @@ function dasborAdmin(pesan){
   }catch(e){$("#status-admin").textContent=e.message;}};
   pasangPemasaran();
   pasangSambutan();
-  $("#keluar-admin").onclick=()=>{sessionStorage.removeItem("toefl-pelatihan-admin");layarAwal();};
+  $("#keluar-admin").onclick=()=>keluarAdmin();
   $("#csv-siswa").onclick=()=>unduhCsv("siswa-toefl.csv",
-    ["student_id","nama","asal_sekolah","program","kelas","wa_number","aktif","hadir","aktivitas_selesai","total_aktivitas","progres_persen","badge","peringkat_badge"],
+    ["student_id","nama","asal_sekolah","program","kelas","wa_number","aktif","hadir","aktivitas_selesai","total_aktivitas","progres_persen","badge","peringkat_badge","consent_status","consent_at","consent_by"],
     adminData.students.map(s=>{const b=badgeAdmin(s);return [s.student_id,s.nama,s.asal_sekolah||"",s.program,s.kelas||"",s.wa_number||"",s.aktif,
-      hadirSiswa(s.student_id).length,progresSiswa(s.student_id).length,totalAktivitas(s.program),b.persen,b.dapat?BADGE_APRESIASI.nama:"",(s.aktif&&peringkatAdmin(s))?peringkatAdmin(s).peringkat:""];}) );
+      hadirSiswa(s.student_id).length,progresSiswa(s.student_id).length,totalAktivitas(s.program),b.persen,b.dapat?BADGE_APRESIASI.nama:"",(s.aktif&&peringkatAdmin(s))?peringkatAdmin(s).peringkat:"",s.consent_status||"",s.consent_at||"",s.consent_by||""];}) );
   $("#csv-progres").onclick=()=>unduhCsv("progres-toefl.csv",
     ["student_id","session_id","jenis","skor","benar","total","selesai_at"],
     adminData.progress.map(r=>[r.student_id,r.session_id,r.jenis,r.skor,r.benar,r.total,r.selesai_at]));
@@ -1374,10 +2013,10 @@ function dasborAdmin(pesan){
   $("#buat-siswa").onclick=buatSiswa;
   document.querySelectorAll("[data-kirim-wa]").forEach(b=>b.onclick=()=>{
     const sw=adminData.students.find(x=>x.student_id===b.dataset.kirimWa);
-    if(sw)window.open(tautanWa(sw,pinTerakhir[sw.student_id]),"_blank");});
+    if(sw)bukaWaSiswa(sw,tautanWa(sw,pinTerakhir[sw.student_id]),"ID + PIN siswa");});
   document.querySelectorAll("[data-info-ortu]").forEach(b=>b.onclick=()=>{
     const sw=adminData.students.find(x=>x.student_id===b.dataset.infoOrtu);
-    if(sw)window.open(tautanInfoOrtu(sw),"_blank");});
+    if(sw)bukaWaSiswa(sw,tautanInfoOrtu(sw),"info perkembangan ke orang tua");});
   document.querySelectorAll("[data-analisa]").forEach(b=>b.onclick=()=>{
     const sw=adminData.students.find(x=>x.student_id===b.dataset.analisa);
     const rows=progresSiswa(b.dataset.analisa);
@@ -1397,6 +2036,7 @@ function dasborAdmin(pesan){
   document.querySelectorAll("[data-aktif]").forEach(b=>b.onclick=()=>ubahAktif(b.dataset.aktif,b.dataset.nilai==="1"));
   document.querySelectorAll("[data-reset-pin]").forEach(b=>b.onclick=()=>resetPin(b.dataset.resetPin));
   document.querySelectorAll("[data-edit-siswa]").forEach(b=>b.onclick=()=>bukaEditSiswa(b.dataset.editSiswa));
+  document.querySelectorAll("[data-hapus-siswa]").forEach(b=>b.onclick=()=>hapusSiswa(b.dataset.hapusSiswa));
 }
 async function buatSiswa(){
   const nama=$("#nama-baru").value.trim(), program=$("#program-baru").value;
@@ -1404,6 +2044,8 @@ async function buatSiswa(){
   const kelas=$("#kelas-baru")?$("#kelas-baru").value:"";
   const asalSekolah=$("#sekolah-baru")?$("#sekolah-baru").value.trim():"";
   if(!nama){el.innerHTML=`<div class="err">Isi nama siswa dulu ya.</div>`;return;}
+  if(wa&&!normalWaValid(wa)){el.innerHTML=`<div class="err">Nomor WhatsApp tidak valid: "${esc(wa)}". Format yang diterima 08xx, 628xx, atau +628xx (total 10–15 digit setelah normalisasi).</div>`;return;}
+  const consent=consentDariForm("baru");
   const nomor=adminData.students.filter(s=>s.program===program)
     .map(s=>{const m=String(s.student_id).match(/-(\d+)$/);return m?+m[1]:0;})
     .reduce((a,b)=>Math.max(a,b),0)+1;
@@ -1412,16 +2054,11 @@ async function buatSiswa(){
   el.innerHTML=`<p class="meta">Membuat akun ${esc(studentId)}…</p>`;
   try{
     const bodySiswa={student_id:studentId,nama,program,pin_hash:await sha256(pin),
-      aktif:true,wa_number:wa||null,kelas:kelas||null,asal_sekolah:asalSekolah||null};
-    try{
-      await api("toefl_training_students",{method:"POST",token:adminToken,
-        prefer:"return=minimal",body:bodySiswa});
-    }catch(e){
-      if(kelas||asalSekolah)throw new Error(e.message+" (kolom kelas/asal_sekolah belum ada? jalankan SQL terbaru)");
-      delete bodySiswa.kelas;delete bodySiswa.asal_sekolah;
-      await api("toefl_training_students",{method:"POST",token:adminToken,
-        prefer:"return=minimal",body:bodySiswa});
-    }
+      aktif:true,wa_number:wa?normalWaValid(wa):null,kelas:kelas||null,asal_sekolah:asalSekolah||null,...consent};
+    const peringatanConsent=await simpanSiswaToleran(
+      "toefl_training_students","POST",bodySiswa,
+      {kelasAtauSekolahPenting:!!(kelas||asalSekolah),
+       consentBermakna:consentBermakna(consent,null)});
     pinTerakhir[studentId]=pin;
     await muatAdmin();dasborAdmin();
     $("#hasil-buat").innerHTML=`<div class="ok"><strong>Akun dibuat. Tampilkan sekali ini saja:</strong><br>
@@ -1429,7 +2066,12 @@ async function buatSiswa(){
       Program: ${esc(PROGRAM_NAMA[program])}${kelas?" · Kelas: <strong>"+esc(kelas)+"</strong>":""} · PIN awal: <strong>${pin}</strong><br>
       Catat sekarang dan bagikan ke siswa secara pribadi. PIN tidak disimpan sebagai teks
       dan tidak dapat ditampilkan lagi; bila hilang, gunakan tombol Reset PIN.
-      ${wa?`<br><a href="${tautanWa({nama,program,student_id:studentId,wa_number:wa},pin)}" target="_blank" rel="noopener"><button>Kirim ID + PIN via WhatsApp</button></a>`:""}</div>`;
+      ${wa?`<br><button id="kirim-wa-baru">Kirim ID + PIN via WhatsApp</button>`:""}${peringatanConsent?`<br><strong>${esc(peringatanConsent)}</strong>`:""}</div>`;
+    const btnWaBaru=$("#kirim-wa-baru");
+    if(btnWaBaru)btnWaBaru.onclick=()=>bukaWaSiswa(
+      {nama:nama,student_id:studentId,wa_number:wa},
+      tautanWa({nama:nama,program:program,student_id:studentId,wa_number:wa},pin),
+      "ID + PIN siswa baru");
   }catch(e){el.innerHTML=`<div class="err">${esc(e.message)}</div>`;}
 }
 function bukaEditSiswa(sid){
@@ -1447,6 +2089,7 @@ function bukaEditSiswa(sid){
    <label>Status<select id="edit-aktif">
     <option value="1" ${s.aktif?"selected":""}>Aktif</option>
     <option value="0" ${s.aktif?"":"selected"}>Nonaktif</option></select></label>
+   ${consentFormHtml("edit",s)}
    <p class="meta">Pindah kelas hanya mengubah kelas siswa ini; progres, kehadiran, dan
    jadwal materi yang sudah diambil tidak berubah.</p>
    <button id="edit-simpan">Simpan perubahan</button>
@@ -1465,23 +2108,20 @@ async function simpanEditSiswa(sid){
   const asalSekolah=$("#edit-sekolah")?$("#edit-sekolah").value.trim():"";
   const st=$("#edit-status");
   if(!nama){st.textContent="Nama siswa tidak boleh kosong ya.";return;}
-  const body={nama,wa_number:wa||null,aktif,kelas:kelas||null,asal_sekolah:asalSekolah||null};
+  if(wa&&!normalWaValid(wa)){st.textContent="Nomor WhatsApp tidak valid: \""+wa+"\". Format yang diterima 08xx, 628xx, atau +628xx (total 10–15 digit setelah normalisasi).";return;}
+  const consent=consentDariForm("edit");
+  const body={nama,wa_number:wa?normalWaValid(wa):null,aktif,kelas:kelas||null,asal_sekolah:asalSekolah||null,...consent};
   st.textContent="Menyimpan perubahan "+sid+"…";
   try{
-    try{
-      await api("toefl_training_students?student_id=eq."+encodeURIComponent(sid),
-        {method:"PATCH",token:adminToken,prefer:"return=minimal",body});
-    }catch(e){
-      if(kelas!==(s?s.kelas||"":"")||asalSekolah!==(s?s.asal_sekolah||"":""))
-        throw new Error(e.message+" (kolom kelas/asal_sekolah belum ada? jalankan SQL terbaru)");
-      delete body.kelas;delete body.asal_sekolah;
-      await api("toefl_training_students?student_id=eq."+encodeURIComponent(sid),
-        {method:"PATCH",token:adminToken,prefer:"return=minimal",body});
-    }
+    const peringatanConsent=await simpanSiswaToleran(
+      "toefl_training_students?student_id=eq."+encodeURIComponent(sid),"PATCH",body,
+      {kelasAtauSekolahPenting:kelas!==(s?s.kelas||"":"")||
+        asalSekolah!==(s?s.asal_sekolah||"":""),
+       consentBermakna:consentBermakna(consent,s)});
     await muatAdmin();
     dasborAdmin("Data siswa "+sid+" ("+nama+") tersimpan"+
       (kelas?"; kelas: "+kelas:"; belum ada kelas")+
-      ". Progres dan jadwal materi yang sudah diambil tidak berubah.");
+      ". Progres dan jadwal materi yang sudah diambil tidak berubah."+peringatanConsent);
   }catch(e){st.textContent="Perubahan belum tersimpan: "+e.message;}
 }
 async function ubahAktif(sid,aktif){
@@ -1502,7 +2142,9 @@ async function resetPin(sid,targetId){
     const sw=adminData.students.find(x=>x.student_id===sid);
     $("#"+target).innerHTML=`<div class="ok"><strong>PIN baru ${esc(sid)}: ${pin}</strong>
       — ditampilkan sekali ini saja. Bagikan ke siswa secara pribadi; PIN lama tidak berlaku lagi.
-      ${sw&&sw.wa_number?`<br><a href="${tautanWa(sw,pin)}" target="_blank" rel="noopener"><button>Kirim PIN baru via WhatsApp</button></a>`:""}</div>`;
+      ${sw&&sw.wa_number?`<br><button id="kirim-wa-reset">Kirim PIN baru via WhatsApp</button>`:""}</div>`;
+    const btnWaReset=$("#kirim-wa-reset");
+    if(btnWaReset&&sw)btnWaReset.onclick=()=>bukaWaSiswa(sw,tautanWa(sw,pin),"PIN baru siswa");
     $("#"+target).scrollIntoView({behavior:"smooth"});
   }catch(e){$("#status-admin").textContent=e.message;}
 }
@@ -1512,19 +2154,25 @@ async function resetPin(sid,targetId){
   try{
     const tersimpanSiswa=sessionStorage.getItem("toefl-pelatihan-siswa");
     if(tersimpanSiswa){const s=JSON.parse(tersimpanSiswa);
-      if(s&&s.token&&s.student_id&&(!s.expires_at||Date.parse(s.expires_at)>Date.now())){
+      const idleLewat=s&&s.last_activity&&(Date.now()-s.last_activity>IDLE_BATAS_MS.siswa);
+      const absolutLewat=s&&s.login_at&&(Date.now()-s.login_at>IDLE_BATAS_MS.siswa);
+      if(s&&s.token&&s.student_id&&!idleLewat&&!absolutLewat&&(!s.expires_at||Date.parse(s.expires_at)>Date.now())){
         siswa={student_id:s.student_id,nama:s.nama,program:s.program,kelas:s.kelas||null,asal_sekolah:s.asal_sekolah||null};
         siswaToken=s.token;siswaTokenExp=s.expires_at||null;sambutanAcakKunjungan=null;
+        mulaiIdle("siswa",s.login_at||Date.now(),s.last_activity||Date.now());
+        mulaiBatasAbsolutSiswa(siswaTokenExp);
         await dasborSiswa();return;}
       /* Sesi lama tanpa token server (sebelum migrasi Edge Function) atau
          token kedaluwarsa: wajib login ulang, tanpa fallback pin_hash. */
       sessionStorage.removeItem("toefl-pelatihan-siswa");
       layarAwal();$("#login-status").textContent=
-        "Sesi lama tidak berlaku lagi. Masuk lagi dengan ID dan PIN ya.";return;}
-    const tersimpanAdmin=sessionStorage.getItem("toefl-pelatihan-admin");
-    if(tersimpanAdmin){adminToken=tersimpanAdmin;await muatAdmin();dasborAdmin();return;}
-  }catch(e){sessionStorage.removeItem("toefl-pelatihan-siswa");
-    sessionStorage.removeItem("toefl-pelatihan-admin");siswa=null;adminToken=null;}
+        idleLewat?"Anda keluar otomatis karena tidak ada aktivitas selama 120 menit. Masuk lagi dengan ID dan PIN ya.":"Sesi lama tidak berlaku lagi. Masuk lagi dengan ID dan PIN ya.";return;}
+    const sesiAdmin=bacaSesiAdminTersimpan();
+    if(sesiAdmin){adminToken=sesiAdmin.token;adminAal="aal2";
+      mulaiIdle("admin",sesiAdmin.loginAt,sesiAdmin.lastActivity);
+      await muatAdmin();dasborAdmin();return;}
+  }catch(e){hentikanIdle();sessionStorage.removeItem("toefl-pelatihan-siswa");
+    sessionStorage.removeItem("toefl-pelatihan-admin");siswa=null;adminToken=null;adminAal=null;}
   layarAwal();
 })();
 </script>

@@ -31,9 +31,17 @@
 //   unduh hash oleh anon, tetapi bila basis data bocor PIN 6 digit tetap
 //   mudah ditebak offline. Migrasi Argon2id + pepper = tahap berikut,
 //   bersamaan reset PIN.
-// - Token berlaku 12 jam dan tidak bisa dicabut per token; menonaktifkan
-//   siswa (aktif=false) langsung menolak aksi berikutnya, dan mengganti
+// - Token berlaku 120 menit. Token membawa klaim ver = token_version
+//   siswa saat login; reset PIN menaikkan token_version lewat trigger
+//   basis data (keamanan/batas-kiriman.sql) sehingga token lama langsung
+//   ditolak pada aksi berikutnya. Menonaktifkan siswa (aktif=false) juga
+//   langsung menolak aksi berikutnya, dan mengganti
 //   STUDENT_TOKEN_SECRET membatalkan semua token yang beredar.
+// - session_id divalidasi ketat per platform/track/program (daftar sesi
+//   sah ditanam di bawah, diturunkan dari data.js kedua platform);
+//   session_id karangan ditolak dan baris lama yang tidak sah tidak
+//   dihitung di mine/board, jadi progres tidak bisa digelembungkan
+//   melewati 100% atau meraih badge tanpa belajar.
 
 type Platform = "tka" | "toefl";
 
@@ -86,12 +94,107 @@ const KATEGORI_FEEDBACK = new Set([
 ]);
 const PENGIRIM_FEEDBACK = new Set(["siswa", "orang-tua"]);
 
-const TOKEN_TTL_DETIK = 12 * 60 * 60;
+// ---------------------------------------------------------------------------
+// Daftar sesi/aktivitas sah, diturunkan dari data lokal 19 Des 2026:
+// - TKA (pelatihan-tka/data.js): 8 track x 15 pekan x (materi+uji) = 240
+//   sesi, id "<track>-w<01..15>-<materi|uji>", 30 sesi per track.
+// - TOEFL (toefl-pelatihan/data.js): 28 cluster; program itp dan ibt
+//   masing-masing 20 cluster, aktivitas = diagnostic-<program>,
+//   latihan-<cluster milik program>, mini-test-<program> = 22 aktivitas.
+// Bila data.js menambah track/pekan/cluster, daftar ini WAJIB diperbarui
+// dan function di-deploy ulang, kalau tidak sesi baru ditolak server.
+// ---------------------------------------------------------------------------
+const TRACK_TKA = new Set([
+  "sd4", "sd5", "sd6", "smp7", "smp8", "smp9", "sma-ipa", "sma-ips",
+]);
+const PEKAN_TKA_MAKS = 15;
+const SESI_PER_TRACK_TKA = PEKAN_TKA_MAKS * 2; // 30
+
+const CLUSTER_TOEFL: Record<string, ReadonlySet<string>> = {
+  itp: new Set([
+    "L-STRATEGI", "L-SIAPA-APA-DIMANA", "L-NEGATIF", "L-FUNGSI",
+    "L-ANDAIAN", "L-IDIOM", "L-PERCAKAPAN-PANJANG", "L-CERAMAH",
+    "S-KLAUSA-TUNGGAL", "S-KLAUSA-GANDA", "S-BENTUK-KATA", "S-VERBA",
+    "S-STRUKTUR-KHUSUS", "S-KATA-FUNGSI",
+    "R-KOSAKATA", "R-REFERENSI", "R-DETAIL", "R-INFERENSI",
+    "R-GAGASAN-UTAMA", "R-ORGANISASI",
+  ]),
+  ibt: new Set([
+    "L-STRATEGI", "L-SIAPA-APA-DIMANA", "L-NEGATIF", "L-FUNGSI",
+    "L-ANDAIAN", "L-IDIOM", "L-PERCAKAPAN-PANJANG", "L-CERAMAH",
+    "L-RESPONS",
+    "R-KOSAKATA", "R-REFERENSI", "R-DETAIL", "R-INFERENSI",
+    "R-GAGASAN-UTAMA", "R-ORGANISASI", "R-KATA", "R-HARIAN",
+    "W-SUSUN", "W-EMAIL", "W-DISKUSI",
+  ]),
+};
+const AKTIVITAS_PER_PROGRAM_TOEFL = 22; // diagnostic + 20 latihan + mini-test
+
+/** Jenis yang sah untuk session_id siswa ini, atau null bila karangan. */
+function jenisSesiSah(
+  platform: Platform,
+  grup: string,
+  sessionId: string,
+): string | null {
+  if (platform === "tka") {
+    if (!TRACK_TKA.has(grup)) return null;
+    const m = sessionId.match(
+      /^([a-z0-9-]+)-w(\d{2})-(materi|uji)$/,
+    );
+    if (!m || m[1] !== grup) return null;
+    const pekan = Number(m[2]);
+    if (pekan < 1 || pekan > PEKAN_TKA_MAKS) return null;
+    return m[3];
+  }
+  const cluster = CLUSTER_TOEFL[grup];
+  if (!cluster) return null;
+  if (sessionId === `diagnostic-${grup}`) return "diagnostic";
+  if (sessionId === `mini-test-${grup}`) return "mini-test";
+  if (sessionId.startsWith("latihan-")) {
+    const id = sessionId.slice("latihan-".length);
+    if (cluster.has(id)) return "latihan";
+  }
+  return null;
+}
+
+function sesiSah(
+  platform: Platform,
+  grup: string,
+  sessionId: unknown,
+): sessionId is string {
+  return typeof sessionId === "string" &&
+    jenisSesiSah(platform, grup, sessionId) !== null;
+}
+
+/** session_id feedback: TKA = id sesi track sendiri; TOEFL = id cluster
+ *  program sendiri (persis opsi <select> kedua klien). */
+function sesiFeedbackSah(
+  platform: Platform,
+  grup: string,
+  sessionId: string,
+): boolean {
+  if (platform === "tka") return sesiSah(platform, grup, sessionId);
+  return CLUSTER_TOEFL[grup]?.has(sessionId) ?? false;
+}
+
+function totalSesiGrup(platform: Platform, grup: string): number {
+  if (platform === "tka") return TRACK_TKA.has(grup) ? SESI_PER_TRACK_TKA : 0;
+  return CLUSTER_TOEFL[grup] ? AKTIVITAS_PER_PROGRAM_TOEFL : 0;
+}
+
+const TOKEN_TTL_DETIK = 120 * 60; // 120 menit (dulu 12 jam)
 const MAX_BODY_BYTES = 32_768;
 const MAX_DETAIL_BYTES = 8_192;
 const RATE_MAX_GAGAL = 5;
 const RATE_JENDELA_MS = 15 * 60 * 1000;
 const RATE_KUNCI_MS = 15 * 60 * 1000;
+// Batas per IP (in-memory, keterbatasan sama seperti per ID): gagal login
+// dari satu IP dan total percobaan login dari satu IP. Angka longgar
+// karena satu sekolah/kelas bisa berbagi satu IP publik (NAT): 40 siswa
+// login bersamaan tetap lolos, penebak PIN dari satu IP yang menyebar
+// ke banyak ID tetap kena rem.
+const RATE_IP_MAX_GAGAL = 20;
+const RATE_IP_MAX_PERCOBAAN = 120;
 
 const PESAN_BELUM_AKTIF = "Layanan login siswa belum aktif, hubungi admin.";
 const PESAN_LOGIN_GAGAL = "ID atau PIN tidak cocok.";
@@ -162,6 +265,11 @@ interface Env {
   supabaseUrl: string;
   serviceRoleKey: string;
   tokenSecret: string;
+  // Masa transisi token lama (tanpa klaim ver, TTL 12 jam): epoch detik.
+  // Token tanpa ver HANYA diterima sebelum waktu ini dan hanya bila
+  // token_version siswa masih 0. Kosong/tidak diset = token tanpa ver
+  // selalu ditolak (semua siswa login ulang sekali sesudah deploy).
+  legacyTokenSampai: number;
 }
 
 function bacaEnv(): Env {
@@ -171,7 +279,13 @@ function bacaEnv(): Env {
   if (!supabaseUrl || !serviceRoleKey || tokenSecret.length < 32) {
     throw new HttpError(503, PESAN_BELUM_AKTIF);
   }
-  return { supabaseUrl, serviceRoleKey, tokenSecret };
+  const legacy = Number(Deno.env.get("STUDENT_TOKEN_LEGACY_UNTIL") ?? "0");
+  return {
+    supabaseUrl,
+    serviceRoleKey,
+    tokenSecret,
+    legacyTokenSampai: Number.isFinite(legacy) && legacy > 0 ? legacy : 0,
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -212,6 +326,17 @@ async function rest(
   } catch {
     console.error("student-login: respons PostgREST bukan JSON");
     throw new HttpError(500, PESAN_SERVER);
+  }
+}
+
+/** Seperti rest(), tetapi kegagalan mengembalikan null (bukan melempar).
+ *  Dipakai membaca token_version yang kolomnya mungkin belum dibuat
+ *  (batas-kiriman.sql belum dijalankan): login tidak boleh mati karenanya. */
+async function restOpsional(env: Env, path: string): Promise<unknown> {
+  try {
+    return await rest(env, path);
+  } catch {
+    return null;
   }
 }
 
@@ -283,12 +408,15 @@ interface TokenPayload {
   platform: Platform;
   iat: number;
   exp: number;
+  // token_version siswa saat login; null = token lama pra-ver (transisi).
+  ver: number | null;
 }
 
 async function buatToken(
   secret: string,
   studentId: string,
   platform: Platform,
+  ver: number,
 ): Promise<{ token: string; expiresAt: string }> {
   const iat = Math.floor(Date.now() / 1000);
   const exp = iat + TOKEN_TTL_DETIK;
@@ -297,7 +425,9 @@ async function buatToken(
   );
   const payload = base64UrlEncode(
     encoder.encode(
-      JSON.stringify({ sub: studentId, platform, iat, exp } satisfies TokenPayload),
+      JSON.stringify(
+        { sub: studentId, platform, iat, exp, ver } satisfies TokenPayload,
+      ),
     ),
   );
   const data = `${header}.${payload}`;
@@ -313,9 +443,10 @@ async function buatToken(
 }
 
 async function verifikasiToken(
-  secret: string,
+  env: Env,
   token: unknown,
 ): Promise<TokenPayload> {
+  const secret = env.tokenSecret;
   const gagal = () => new HttpError(401, PESAN_SESI_TIDAK_BERLAKU);
   if (typeof token !== "string" || token.length === 0 || token.length > 2048) {
     throw gagal();
@@ -350,19 +481,29 @@ async function verifikasiToken(
   ) {
     throw gagal();
   }
-  const { sub, platform, iat, exp } = payload as Record<string, unknown>;
+  const { sub, platform, iat, exp, ver } = payload as Record<string, unknown>;
   const sekarang = Math.floor(Date.now() / 1000);
+  const verSah = ver === undefined
+    ? null // token lama pra-ver; diterima/tidaknya diputuskan wajibSesi
+    : (typeof ver === "number" && Number.isInteger(ver) && ver >= 0
+      ? ver
+      : undefined);
+  // Token lama ber-TTL 12 jam; rentang itu hanya ditoleransi selama masa
+  // transisi yang diset eksplisit lewat STUDENT_TOKEN_LEGACY_UNTIL.
+  const rentangMaks = verSah === null && sekarang < env.legacyTokenSampai
+    ? 12 * 60 * 60 + 300
+    : TOKEN_TTL_DETIK + 300;
   if (
     typeof sub !== "string" || !polaStudentId(sub) ||
     (platform !== "tka" && platform !== "toefl") ||
     typeof iat !== "number" || typeof exp !== "number" ||
     !Number.isFinite(iat) || !Number.isFinite(exp) ||
     exp <= sekarang || iat > sekarang + 300 ||
-    exp - iat > TOKEN_TTL_DETIK + 300
+    exp - iat > rentangMaks || verSah === undefined
   ) {
     throw gagal();
   }
-  return { sub, platform, iat, exp };
+  return { sub, platform, iat, exp, ver: verSah };
 }
 
 // ---------------------------------------------------------------------------
@@ -420,6 +561,78 @@ function catatGagalLogin(platform: Platform, studentId: string): void {
 
 function resetGagalLogin(platform: Platform, studentId: string): void {
   catatanLogin.delete(kunciRate(platform, studentId));
+}
+
+// ---------------------------------------------------------------------------
+// Rate limit per IP (in-memory, keterbatasan sama: per instance, hilang
+// saat cold start). IP diambil dari x-forwarded-for (diisi platform
+// Edge) entri pertama; tanpa header itu batas IP dilewati dan batas
+// per ID tetap berlaku. Login berhasil TIDAK mereset catatan IP, agar
+// penebak yang sesekali berhasil tidak mendapat jatah baru.
+// ---------------------------------------------------------------------------
+interface CatatanIp {
+  gagalPada: number[];
+  percobaanPada: number[];
+  terkunciSampai: number;
+}
+const catatanIp = new Map<string, CatatanIp>();
+
+function ipKlien(req: Request): string | null {
+  const mentah = req.headers.get("x-forwarded-for") ??
+    req.headers.get("x-real-ip") ?? "";
+  const ip = mentah.split(",")[0].trim();
+  // IPv4 atau IPv6 sederhana; selain itu anggap tidak diketahui.
+  return /^[0-9a-fA-F:.]{3,45}$/.test(ip) ? ip : null;
+}
+
+function bersihkanCatatanIp(sekarang: number): void {
+  if (catatanIp.size <= 10_000) return;
+  for (const [k, v] of catatanIp) {
+    const masihRelevan = v.terkunciSampai > sekarang ||
+      v.percobaanPada.some((t) => sekarang - t < RATE_JENDELA_MS);
+    if (!masihRelevan) catatanIp.delete(k);
+  }
+}
+
+/** Catat satu percobaan login dari IP ini; kembalikan sisa kunci detik. */
+function catatPercobaanIp(ip: string | null): number {
+  if (!ip) return 0;
+  const sekarang = Date.now();
+  bersihkanCatatanIp(sekarang);
+  const catatan = catatanIp.get(ip) ??
+    { gagalPada: [], percobaanPada: [], terkunciSampai: 0 };
+  catatan.percobaanPada = catatan.percobaanPada.filter(
+    (t) => sekarang - t < RATE_JENDELA_MS,
+  );
+  catatan.percobaanPada.push(sekarang);
+  if (catatan.percobaanPada.length > RATE_IP_MAX_PERCOBAAN) {
+    catatan.terkunciSampai = Math.max(
+      catatan.terkunciSampai,
+      sekarang + RATE_KUNCI_MS,
+    );
+  }
+  catatanIp.set(ip, catatan);
+  const sisa = catatan.terkunciSampai - sekarang;
+  return sisa > 0 ? Math.ceil(sisa / 1000) : 0;
+}
+
+function catatGagalIp(ip: string | null): void {
+  if (!ip) return;
+  const sekarang = Date.now();
+  const catatan = catatanIp.get(ip) ??
+    { gagalPada: [], percobaanPada: [], terkunciSampai: 0 };
+  catatan.gagalPada = catatan.gagalPada.filter(
+    (t) => sekarang - t < RATE_JENDELA_MS,
+  );
+  catatan.gagalPada.push(sekarang);
+  if (catatan.gagalPada.length >= RATE_IP_MAX_GAGAL) {
+    catatan.terkunciSampai = Math.max(
+      catatan.terkunciSampai,
+      sekarang + RATE_KUNCI_MS,
+    );
+    catatan.gagalPada = [];
+  }
+  catatanIp.set(ip, catatan);
 }
 
 // ---------------------------------------------------------------------------
@@ -551,10 +764,15 @@ async function aksiLogin(
     // Format salah diperlakukan sama seperti PIN salah (generik, dan tetap
     // dihitung rate limit bila ID-nya berbentuk wajar).
     if (polaStudentId(studentId)) catatGagalLogin(platform, studentId);
+    catatGagalIp(ipKlien(req));
     throw new HttpError(401, PESAN_LOGIN_GAGAL);
   }
 
-  const sisaKunci = cekKunciLogin(platform, studentId);
+  const ip = ipKlien(req);
+  const sisaKunci = Math.max(
+    cekKunciLogin(platform, studentId),
+    catatPercobaanIp(ip),
+  );
   if (sisaKunci > 0) {
     return jsonResponse(req, 429, { error: PESAN_RATE_LIMIT }, {
       "Retry-After": String(sisaKunci),
@@ -577,11 +795,18 @@ async function aksiLogin(
 
   if (!row || row.aktif !== true || !cocok) {
     catatGagalLogin(platform, studentId);
+    catatGagalIp(ip);
     throw new HttpError(401, PESAN_LOGIN_GAGAL);
   }
 
   resetGagalLogin(platform, studentId);
-  const { token, expiresAt } = await buatToken(env.tokenSecret, studentId, platform);
+  const ver = await ambilTokenVersion(env, cfg, studentId) ?? 0;
+  const { token, expiresAt } = await buatToken(
+    env.tokenSecret,
+    studentId,
+    platform,
+    ver,
+  );
   const student: Record<string, unknown> = {
     student_id: row.student_id,
     nama: row.nama,
@@ -596,6 +821,27 @@ async function aksiLogin(
 interface SesiSiswa {
   payload: TokenPayload;
   cfg: PlatformConfig;
+  // track (TKA) / program (TOEFL) siswa menurut basis data saat ini.
+  grup: string;
+}
+
+/** token_version siswa, atau null bila kolomnya belum ada / tak terbaca
+ *  (batas-kiriman.sql belum dijalankan). Null = pemeriksaan ver dilewati,
+ *  perilaku lama; begitu kolom ada, pemeriksaan langsung berlaku. */
+async function ambilTokenVersion(
+  env: Env,
+  cfg: PlatformConfig,
+  studentId: string,
+): Promise<number | null> {
+  const rows = rowsArray(
+    await restOpsional(
+      env,
+      `${cfg.studentsTable}?student_id=eq.${encodeURIComponent(studentId)}` +
+        `&select=token_version&limit=1`,
+    ),
+  );
+  const v = rows[0]?.token_version;
+  return typeof v === "number" && Number.isInteger(v) && v >= 0 ? v : null;
 }
 
 /**
@@ -607,7 +853,7 @@ async function wajibSesi(
   env: Env,
   body: Record<string, unknown>,
 ): Promise<SesiSiswa> {
-  const payload = await verifikasiToken(env.tokenSecret, body.token);
+  const payload = await verifikasiToken(env, body.token);
   if (body.platform !== undefined && body.platform !== payload.platform) {
     throw new HttpError(401, PESAN_SESI_TIDAK_BERLAKU);
   }
@@ -616,13 +862,36 @@ async function wajibSesi(
     await rest(
       env,
       `${cfg.studentsTable}?student_id=eq.${encodeURIComponent(payload.sub)}` +
-        `&select=student_id,aktif&limit=1`,
+        `&select=student_id,aktif,${cfg.groupColumn}&limit=1`,
     ),
   );
   if (!rows[0] || rows[0].aktif !== true) {
     throw new HttpError(401, PESAN_SESI_TIDAK_BERLAKU);
   }
-  return { payload, cfg };
+  // Reset PIN menaikkan token_version (trigger di batas-kiriman.sql):
+  // token yang ver-nya tidak sama lagi langsung batal di sini.
+  const versiKini = await ambilTokenVersion(env, cfg, payload.sub);
+  if (versiKini !== null) {
+    const sekarang = Math.floor(Date.now() / 1000);
+    const tokenLamaDitoleransi = payload.ver === null && versiKini === 0 &&
+      sekarang < env.legacyTokenSampai;
+    if (payload.ver !== versiKini && !tokenLamaDitoleransi) {
+      throw new HttpError(401, PESAN_SESI_TIDAK_BERLAKU);
+    }
+  } else if (
+    payload.ver === null &&
+    Math.floor(Date.now() / 1000) >= env.legacyTokenSampai
+  ) {
+    // Kolom belum ada tetapi masa transisi tidak diset/sudah lewat:
+    // token pra-ver tetap ditolak agar TTL 120 menit berlaku penuh.
+    throw new HttpError(401, PESAN_SESI_TIDAK_BERLAKU);
+  }
+  const grup = rows[0][cfg.groupColumn];
+  return {
+    payload,
+    cfg,
+    grup: typeof grup === "string" ? grup : "",
+  };
 }
 
 async function aksiMine(
@@ -630,7 +899,7 @@ async function aksiMine(
   env: Env,
   body: Record<string, unknown>,
 ): Promise<Response> {
-  const { payload, cfg } = await wajibSesi(env, body);
+  const { payload, cfg, grup } = await wajibSesi(env, body);
   const q = `student_id=eq.${encodeURIComponent(payload.sub)}`;
   const [attendance, progress] = await Promise.all([
     rest(
@@ -644,9 +913,16 @@ async function aksiMine(
         `&order=selesai_at.asc&limit=5000`,
     ),
   ]);
+  // Baris lama ber-session_id karangan (atau track/program sebelum siswa
+  // dipindah admin) tidak dikembalikan: progres tampilan tidak pernah
+  // melewati total sesi sah. Admin tetap melihat semua baris di studio.
   return jsonResponse(req, 200, {
-    attendance: rowsArray(attendance),
-    progress: rowsArray(progress),
+    attendance: rowsArray(attendance).filter((r) =>
+      sesiSah(payload.platform, grup, r.session_id)
+    ),
+    progress: rowsArray(progress).filter((r) =>
+      sesiSah(payload.platform, grup, r.session_id)
+    ),
   });
 }
 
@@ -655,7 +931,7 @@ async function aksiBoard(
   env: Env,
   body: Record<string, unknown>,
 ): Promise<Response> {
-  const { cfg } = await wajibSesi(env, body);
+  const { payload, cfg } = await wajibSesi(env, body);
   // Hanya agregat yang dibutuhkan papan/badge/peringkat klien sekarang:
   // tanpa pin_hash, tanpa wa_number, tanpa detail per topik.
   const [studentsMentah, progressMentah] = await Promise.all([
@@ -670,12 +946,50 @@ async function aksiBoard(
       `${cfg.progressTable}?select=student_id,session_id,skor,selesai_at&limit=5000`,
     ),
   ]);
-  // Klien papan hanya memakai siswa aktif; saring di server agar nama dan
-  // progres siswa nonaktif tidak ikut terkirim ke peserta lain.
-  const students = rowsArray(studentsMentah);
-  const idAktif = new Set(students.map((s) => s.student_id));
-  const progress = rowsArray(progressMentah).filter((r) =>
-    idAktif.has(r.student_id)
+  // Pangkas di server (temuan DB-09): klien papan hanya menampilkan
+  // peraih badge (selesai >50% DAN mendahului jadwal) plus kartu badge/
+  // peringatan milik pemanggil sendiri. Syarat perlu peraih adalah
+  // selesai >50% sesi SAH track/programnya, jadi yang dikembalikan
+  // hanya pemanggil sendiri + calon peraih itu, beserta progres sesi
+  // sah mereka (skor calon memang perlu untuk rerata penentu seri
+  // peringkat). Nama/asal sekolah/kelas/skor siswa lain tidak lagi
+  // terkirim ke setiap siswa yang login. Bentuk respons tidak berubah,
+  // klien lama tetap bekerja; peringkat yang dihitung klien sama
+  // karena peraih selalu subset calon.
+  const studentsAktif = rowsArray(studentsMentah);
+  const grupById = new Map<string, string>();
+  for (const st of studentsAktif) {
+    const g = st[cfg.groupColumn];
+    if (typeof st.student_id === "string" && typeof g === "string") {
+      grupById.set(st.student_id, g);
+    }
+  }
+  const progressSah = rowsArray(progressMentah).filter((r) => {
+    const g = typeof r.student_id === "string"
+      ? grupById.get(r.student_id)
+      : undefined;
+    return g !== undefined && sesiSah(payload.platform, g, r.session_id);
+  });
+  const selesaiById = new Map<string, Set<string>>();
+  for (const r of progressSah) {
+    const id = r.student_id as string;
+    if (!selesaiById.has(id)) selesaiById.set(id, new Set());
+    selesaiById.get(id)!.add(r.session_id as string);
+  }
+  const idDikembalikan = new Set<string>([payload.sub]);
+  for (const st of studentsAktif) {
+    const id = st.student_id;
+    const g = grupById.get(id as string);
+    if (typeof id !== "string" || !g) continue;
+    const total = totalSesiGrup(payload.platform, g);
+    const selesai = selesaiById.get(id)?.size ?? 0;
+    if (total > 0 && selesai / total > 0.5) idDikembalikan.add(id);
+  }
+  const students = studentsAktif.filter((st) =>
+    idDikembalikan.has(st.student_id as string)
+  );
+  const progress = progressSah.filter((r) =>
+    idDikembalikan.has(r.student_id as string)
   );
   return jsonResponse(req, 200, { students, progress });
 }
@@ -685,18 +999,20 @@ async function aksiAttendance(
   env: Env,
   body: Record<string, unknown>,
 ): Promise<Response> {
-  const { payload, cfg } = await wajibSesi(env, body);
+  const { payload, cfg, grup } = await wajibSesi(env, body);
   const sessionId = ambilSessionId(body);
+  if (!sesiSah(payload.platform, grup, sessionId)) throw inputTidakValid();
+  if (body.hadir !== undefined && typeof body.hadir !== "boolean") {
+    throw inputTidakValid();
+  }
   const baris: Record<string, unknown> = {
     // student_id WAJIB dari token; nilai di body diabaikan sepenuhnya.
+    // hadir selalu true: membuka sesi = hadir; kiriman hadir=false tidak
+    // boleh mengunci baris kehadiran (temuan DB-03).
     student_id: payload.sub,
     session_id: sessionId,
     hadir: true,
   };
-  if (body.hadir !== undefined) {
-    if (typeof body.hadir !== "boolean") throw inputTidakValid();
-    baris.hadir = body.hadir;
-  }
   if (body.tanggal !== undefined && body.tanggal !== null) {
     if (typeof body.tanggal !== "string" || !tanggalValid(body.tanggal)) {
       throw inputTidakValid();
@@ -716,10 +1032,15 @@ async function aksiProgress(
   env: Env,
   body: Record<string, unknown>,
 ): Promise<Response> {
-  const { payload, cfg } = await wajibSesi(env, body);
+  const { payload, cfg, grup } = await wajibSesi(env, body);
   const sessionId = ambilSessionId(body);
   const jenis = ambilString(body, "jenis", 32);
   if (!cfg.jenisProgress.has(jenis)) throw inputTidakValid();
+  // session_id harus sesi sah track/program siswa ini dan jenisnya harus
+  // cocok dengan sesi itu (materi/uji, diagnostic/latihan/mini-test).
+  if (jenisSesiSah(payload.platform, grup, sessionId) !== jenis) {
+    throw inputTidakValid();
+  }
   const skor = body.skor;
   if (
     typeof skor !== "number" || !Number.isFinite(skor) || skor < 0 || skor > 100
@@ -761,7 +1082,7 @@ async function aksiFeedback(
   env: Env,
   body: Record<string, unknown>,
 ): Promise<Response> {
-  const { payload, cfg } = await wajibSesi(env, body);
+  const { payload, cfg, grup } = await wajibSesi(env, body);
   const pengirim = body.pengirim === undefined ? "siswa" : body.pengirim;
   if (typeof pengirim !== "string" || !PENGIRIM_FEEDBACK.has(pengirim)) {
     throw inputTidakValid();
@@ -772,7 +1093,10 @@ async function aksiFeedback(
   const pesan = pesanMentah.trim();
   if (pesan.length === 0) throw inputTidakValid();
   const sessionId = ambilStringOpsional(body, "session_id", 120);
-  if (sessionId !== null && !polaSessionId(sessionId)) {
+  if (
+    sessionId !== null &&
+    !sesiFeedbackSah(payload.platform, grup, sessionId)
+  ) {
     throw inputTidakValid();
   }
   await rest(env, cfg.feedbackTable, {
