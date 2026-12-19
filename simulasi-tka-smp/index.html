@@ -49,7 +49,7 @@ function start(){
   <option value="9" selected>Kelas 9 — 30 soal, 75 menit (format TKA)</option></select></label>
   <label>Mata uji<select id="mapel"><option>Bahasa Indonesia</option><option>Matematika</option></select></label>
   <button id="mulai">Mulai simulasi</button>
-  ${S&&!S.done?`<p class="meta">Ada pengerjaan tersimpan yang belum selesai (${esc(S.subject)} kelas ${S.grade}).</p><button class="alt" id="lanjut">Lanjutkan pengerjaan tersimpan</button>`:''}</div>`;
+  ${S&&!S.done?`<p class="meta">Ada pengerjaan tersimpan yang belum selesai (${esc(S.subject)} kelas ${esc(S.grade)}).</p><button class="alt" id="lanjut">Lanjutkan pengerjaan tersimpan</button>`:''}</div>`;
   $('#mulai').onclick=()=>{
     const nama=$('#nama').value.trim(); if(!nama){alert('Isi nama dulu ya.');return;}
     const grade=+$('#kelas').value;
@@ -64,7 +64,7 @@ function exam(){
   const typeLabel={pg:'Pilihan ganda — pilih satu jawaban',bs:'Benar/Salah kompleks — pilih semua pernyataan yang BENAR',multi:'Jawaban benar lebih dari satu — pilih semua yang benar'}[it.type];
   app.innerHTML=`<div class="card">
   <div style="display:flex;justify-content:space-between;flex-wrap:wrap">
-  <span class="meta">${esc(S.nama)} · ${esc(S.subject)} Kelas ${S.grade} · ${esc(it.element)} · ${esc(it.topic)}</span>
+  <span class="meta">${esc(S.nama)} · ${esc(S.subject)} Kelas ${esc(S.grade)} · ${esc(it.element)} · ${esc(it.topic)}</span>
   <span class="timer" id="timer"></span></div>
   <p class="meta">Soal ${S.idx+1} dari ${list.length} · ${typeLabel}</p>
   ${it.stimulus?`<div class="stim">${esc(it.stimulus)}</div>`:''}
@@ -100,7 +100,7 @@ function finish(){
     per[it.element]=per[it.element]||[0,0]; per[it.element][0]+=s; per[it.element][1]++;});
   const pct=Math.round(total/list.length*100);
   const label=S.subject==='Matematika'?'Elemen':'Kompetensi';
-  app.innerHTML=`<div class="card"><h2>Hasil ${esc(S.nama)} — ${esc(S.subject)} Kelas ${S.grade}</h2>
+  app.innerHTML=`<div class="card"><h2>Hasil ${esc(S.nama)} — ${esc(S.subject)} Kelas ${esc(S.grade)}</h2>
   <p style="font-size:1.3rem"><strong>${total} dari ${list.length} benar (${pct}%)</strong></p>
   <table><tr><th>${label}</th><th>Benar</th></tr>
   ${Object.entries(per).map(([e,[b,t]])=>`<tr><td>${esc(e)}</td><td>${b} dari ${t}</td></tr>`).join('')}</table>

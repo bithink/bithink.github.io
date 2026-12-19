@@ -967,7 +967,7 @@ document.getElementById('elAdd').addEventListener('click',function(){
 });
 document.getElementById('elDownload').addEventListener('click',function(){
   var csv='Section,Tipe soal,Penyebab,Aturan yang diingat\n'+logRows.map(function(r){
-    return r.map(function(c){return '"'+c.replace(/"/g,'""')+'"'}).join(',');
+    return r.map(function(c){var t=String(c??'');if(/^\s*[=+\-@]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'}).join(',');
   }).join('\n');
   var a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));

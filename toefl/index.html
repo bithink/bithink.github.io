@@ -611,7 +611,9 @@
 
   var banner = document.getElementById("last-opened");
   var last = readLast();
-  if (last && last.name && last.href) {
+  var hrefAman = last && typeof last.href === "string" &&
+    /^\.\.\/simulasi-toefl-(itp|ibt)(-set-[0-9]+)?\/$/.test(last.href);
+  if (last && last.name && hrefAman) {
     var when = "";
     if (last.openedAt) {
       var d = new Date(last.openedAt);

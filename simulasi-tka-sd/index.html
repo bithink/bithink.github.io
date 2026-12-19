@@ -33,6 +33,7 @@ const DUR={4:60,5:60,6:75};
 let S=JSON.parse(localStorage.getItem('tka-sd')||'null');
 function save(){localStorage.setItem('tka-sd',JSON.stringify(S));}
 function items(){return window.BANK.items.filter(i=>i.grade===S.grade);}
+function esc(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function start(){
   app.innerHTML=`<div class="card"><label>Nama peserta (pakai nama yang sama persis setiap pengerjaan)
   <input id="nama" placeholder="Nama lengkap"></label>
@@ -54,7 +55,7 @@ function exam(){
   const typeLabel={pg:'Pilihan ganda — pilih satu jawaban',bs:'Benar/Salah kompleks — pilih semua pernyataan yang BENAR',multi:'Jawaban benar lebih dari satu — pilih semua yang benar'}[it.type];
   app.innerHTML=`<div class="card">
   <div style="display:flex;justify-content:space-between;flex-wrap:wrap">
-  <span class="meta">${S.nama} · Kelas ${S.grade} · ${it.element} · ${it.topic}</span>
+  <span class="meta">${esc(S.nama)} · Kelas ${esc(S.grade)} · ${it.element} · ${it.topic}</span>
   <span class="timer" id="timer"></span></div>
   <p class="meta">Soal ${S.idx+1} dari ${list.length} · ${typeLabel}</p>
   <p style="font-size:1.08rem">${it.stem}</p>
@@ -88,7 +89,7 @@ function finish(){
   list.forEach(it=>{const s=score(it); total+=s;
     per[it.element]=per[it.element]||[0,0]; per[it.element][0]+=s; per[it.element][1]++;});
   const pct=Math.round(total/list.length*100);
-  app.innerHTML=`<div class="card"><h2>Hasil ${S.nama} — Kelas ${S.grade}</h2>
+  app.innerHTML=`<div class="card"><h2>Hasil ${esc(S.nama)} — Kelas ${esc(S.grade)}</h2>
   <p style="font-size:1.3rem"><strong>${total} dari ${list.length} benar (${pct}%)</strong></p>
   <table><tr><th>Elemen</th><th>Benar</th></tr>
   ${Object.entries(per).map(([e,[b,t]])=>`<tr><td>${e}</td><td>${b} dari ${t}</td></tr>`).join('')}</table>
