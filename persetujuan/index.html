@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Persetujuan Orang Tua/Wali — Program Pelatihan</title>
+<title>Persetujuan Orang Tua/Wali atau Siswa 18+ — Program Pelatihan</title>
 <style>
 body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:760px;margin:0 auto;padding:24px 18px 64px;line-height:1.6;color:#1c2430;background:#fbfcfe}
 h1{font-size:1.45rem;line-height:1.3}h2{font-size:1.15rem}
@@ -20,11 +20,13 @@ label{display:block;margin:10px 0}
 @media(prefers-color-scheme:dark){body{background:#0f172a;color:#e2e8f0}.card{background:#16213a;border-color:#334155}
 .meta{color:#94a3b8}.err{background:#450a0a}.ok{background:#052e16}.pilihan{border-color:#334155}button.alt{background:#334155;color:#e2e8f0}}
 </style></head><body>
-<h1>Persetujuan Orang Tua/Wali</h1>
+<h1>Persetujuan Orang Tua/Wali atau Siswa Sendiri (18+)</h1>
 <div id="app"><p class="meta">Memeriksa link persetujuan…</p></div>
 <script>
 "use strict";
-/* Laman persetujuan orang tua per siswa. Token acak di URL (?t=...)
+/* Laman persetujuan per siswa: diisi orang tua/wali, atau siswa
+   sendiri bila SMA/TOEFL dan sudah cukup umur 18+ (pernyataan +
+   tanggal lahir divalidasi server). Token acak di URL (?t=...)
    hanya disimpan server sebagai SHA-256 (tabel consent_links) dan
    sekali pakai: begitu keputusan Setuju/Tidak setuju terkirim, link
    dihapus server dan tidak bisa dipakai lagi. Laman ini tidak membaca
@@ -80,6 +82,13 @@ function tanggalLahirWajar(v){
   const umur=(Date.now()-t.getTime())/(365.25*24*60*60*1000);
   return umur>=15&&umur<=110;
 }
+function sudahCukupUmur(v){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(v||""))return false;
+  const lahir=new Date(v+"T00:00:00Z");
+  if(isNaN(lahir)||lahir.toISOString().slice(0,10)!==v)return false;
+  const batas=new Date();batas.setUTCFullYear(batas.getUTCFullYear()-18);
+  return lahir.getTime()<=batas.getTime();
+}
 function tampilTidakBerlaku(pesan){
   app.innerHTML='<div class="card"><h2>Link tidak berlaku</h2>'+
     '<p>'+esc(pesan||PESAN_TIDAK_BERLAKU)+'</p></div>';
@@ -88,76 +97,150 @@ function tampilTidakBerlaku(pesan){
 function tampilFormulir(info){
   const namaAnak=info&&info.nama_anak?String(info.nama_anak):"Ananda";
   const program=info&&info.program?String(info.program):"program pelatihan";
+  const bolehSendiri=!!(info&&info.boleh_sendiri);
   app.innerHTML=
   '<div class="card">'+
-  '<p>Assalamu\'alaikum Bapak/Ibu orang tua/wali dari <strong>'+esc(namaAnak)+'</strong>.</p>'+
-  '<p>Untuk mengikuti <strong>'+esc(program)+'</strong>, Ananda akan memiliki akun '+
-  'belajar pribadi. Mohon Bapak/Ibu membaca pemberitahuan singkat berikut, lalu '+
-  'memilih <strong>Setuju</strong> atau <strong>Tidak setuju</strong> di bawah. '+
-  'Link ini khusus untuk Ananda dan hanya bisa dipakai satu kali.</p>'+
+  '<p>Assalamu\'alaikum. Laman ini adalah persetujuan untuk '+
+  '<strong>'+esc(namaAnak)+'</strong> mengikuti <strong>'+esc(program)+
+  '</strong> dan memiliki akun belajar pribadi. Persetujuan diisi oleh '+
+  '<strong>orang tua/wali</strong>'+(bolehSendiri
+    ?', atau oleh <strong>siswa sendiri bila sudah berusia 18 tahun '+
+     'atau lebih</strong>':'')+
+  '. Mohon membaca pemberitahuan singkat berikut, lalu memilih '+
+  '<strong>Setuju</strong> atau <strong>Tidak setuju</strong> di bawah. '+
+  'Link ini khusus untuk siswa tersebut dan hanya bisa dipakai satu kali.</p>'+
   '<h2>Data yang disimpan</h2>'+
-  '<p>Nama anak, asal sekolah, kelas/program pelatihan, nomor WhatsApp orang tua, '+
-  'jadwal kehadiran, hasil latihan dan simulasi (skor dan jawaban), serta masukan '+
-  'yang dikirim melalui platform.</p>'+
+  '<p>Nama siswa, asal sekolah, kelas/program pelatihan, nomor WhatsApp '+
+  'orang tua/siswa, jadwal kehadiran, hasil latihan dan simulasi (skor '+
+  'dan jawaban), serta masukan yang dikirim melalui platform.</p>'+
   '<h2>Tujuan pemakaian</h2>'+
-  '<p>Data dipakai hanya untuk menjalankan pembelajaran: login siswa, mencatat '+
-  'kehadiran dan perkembangan, memberi rekomendasi belajar, dan melaporkan '+
-  'perkembangan Ananda kepada Bapak/Ibu.</p>'+
+  '<p>Data dipakai hanya untuk menjalankan pembelajaran: login siswa, '+
+  'mencatat kehadiran dan perkembangan, memberi rekomendasi belajar, dan '+
+  'melaporkan perkembangan siswa kepada orang tua/wali atau siswa '+
+  'sendiri.</p>'+
   '<h2>Papan Prestasi</h2>'+
-  '<p>Nama, asal sekolah, kelas, dan progres Ananda dapat tampil di Papan Prestasi '+
-  'yang hanya dapat dilihat peserta pelatihan yang sudah login, bila Ananda '+
-  'meraih badge prestasi.</p>'+
-  '<h2>Penyimpanan dan hak Bapak/Ibu</h2>'+
+  '<p>Nama, asal sekolah, kelas, dan progres siswa dapat tampil di Papan '+
+  'Prestasi yang hanya dapat dilihat peserta pelatihan yang sudah login, '+
+  'bila siswa meraih badge prestasi.</p>'+
+  '<h2>Penyimpanan dan hak pengisi</h2>'+
   '<p>Data disimpan pada server penyedia basis data kami (Supabase, region '+
-  'Singapore) dan hanya diakses guru/admin program. Data tidak dijual dan tidak '+
-  'dibagikan untuk iklan. Bapak/Ibu berhak meminta salinan data Ananda, meminta '+
-  'perbaikan, atau meminta penghapusan akun dan datanya kapan saja dengan '+
-  'menghubungi admin/guru. Data disimpan selama Ananda mengikuti program dan '+
-  'paling lama 12 bulan setelah program berakhir, lalu dihapus.</p>'+
+  'Singapore) dan hanya diakses guru/admin program. Data tidak dijual dan '+
+  'tidak dibagikan untuk iklan. Orang tua/wali atau siswa yang sudah '+
+  'cukup umur berhak meminta salinan data, meminta perbaikan, atau '+
+  'meminta penghapusan akun dan datanya kapan saja dengan menghubungi '+
+  'admin/guru. Data disimpan selama siswa mengikuti program dan paling '+
+  'lama 12 bulan setelah program berakhir, lalu dihapus.</p>'+
   '</div>'+
-  '<div class="card"><h2>Keputusan Bapak/Ibu</h2>'+
+  '<div class="card"><h2>Siapa yang mengisi?</h2>'+
+  '<label class="pilihan"><input type="radio" name="pengisi" value="orang_tua" checked>'+
+  '<strong>Orang tua/wali</strong> dari '+esc(namaAnak)+'.</label>'+
+  (bolehSendiri
+    ?'<label class="pilihan"><input type="radio" name="pengisi" value="sendiri">'+
+     '<strong>Saya sendiri</strong> — saya '+esc(namaAnak)+
+     ' dan sudah cukup umur (18 tahun atau lebih).</label>'
+    :'')+
+  '<h2>Keputusan</h2>'+
   '<label class="pilihan"><input type="radio" name="keputusan" value="setuju">'+
-  '<strong>Setuju</strong> — saya menyetujui pemrosesan data Ananda seperti di atas.</label>'+
+  '<strong>Setuju</strong> — <span data-teks-setuju>saya menyetujui '+
+  'pemrosesan data Ananda seperti di atas.</span></label>'+
   '<label class="pilihan"><input type="radio" name="keputusan" value="tidak">'+
-  '<strong>Tidak setuju</strong> — saya tidak menyetujui pemrosesan data Ananda.</label>'+
+  '<strong>Tidak setuju</strong> — <span data-teks-tidak>saya tidak '+
+  'menyetujui pemrosesan data Ananda.</span></label>'+
+  '<div id="pernyataan-umur" hidden>'+
+  '<label class="pilihan"><input type="checkbox" id="cukup-umur">'+
+  '<span id="teks-pernyataan">Saya menyatakan sudah berusia 18 tahun '+
+  'atau lebih dan menyetujui/tidak menyetujui pemrosesan data saya '+
+  'seperti di atas.</span></label></div>'+
   '<h2>Tanda tangan digital</h2>'+
-  '<p>Sebagai pengganti tanda tangan basah, mohon Bapak/Ibu mengisi nama, '+
-  'nomor HP, dan tanggal lahir berikut. Ketiganya <strong>wajib diisi</strong>, '+
-  'baik Bapak/Ibu memilih Setuju maupun Tidak setuju, sebagai bukti bahwa '+
-  'keputusan ini dibuat sendiri oleh orang tua/wali Ananda.</p>'+
-  '<label>Nama orang tua/wali (pengganti tanda tangan basah)'+
-  '<input id="nama-ortu" autocomplete="name" required '+
+  '<p>Sebagai pengganti tanda tangan basah, mohon mengisi nama, nomor '+
+  'HP, dan tanggal lahir pengisi berikut. Ketiganya <strong>wajib '+
+  'diisi</strong>, baik memilih Setuju maupun Tidak setuju, sebagai '+
+  'bukti bahwa keputusan ini dibuat sendiri oleh pengisi.</p>'+
+  '<label><span data-label-nama>Nama orang tua/wali</span> '+
+  '(pengganti tanda tangan basah)'+
+  '<input id="nama-pengisi" autocomplete="name" required '+
   'placeholder="mis. Ibu/Bapak ..."></label>'+
-  '<label>Nomor HP orang tua/wali (pengganti tanda tangan basah)'+
-  '<input id="hp-ortu" type="tel" inputmode="tel" autocomplete="tel" required '+
-  'placeholder="mis. 0812xxxxxxxx"></label>'+
-  '<label>Tanggal lahir orang tua/wali (pengganti tanda tangan basah)'+
-  '<input id="lahir-ortu" type="date" autocomplete="bday" required></label>'+
+  '<label><span data-label-hp>Nomor HP orang tua/wali</span> '+
+  '(pengganti tanda tangan basah)'+
+  '<input id="hp-pengisi" type="tel" inputmode="tel" autocomplete="tel" '+
+  'required placeholder="mis. 0812xxxxxxxx"></label>'+
+  '<label><span data-label-lahir>Tanggal lahir orang tua/wali</span> '+
+  '(pengganti tanda tangan basah)'+
+  '<input id="lahir-pengisi" type="date" autocomplete="bday" required></label>'+
   '<button id="kirim">Kirim keputusan</button>'+
   '<p class="meta" id="status"></p></div>';
 
+  const sendiriDipilih=()=>{
+    const r=document.querySelector('input[name="pengisi"]:checked');
+    return !!(r&&r.value==="sendiri");
+  };
+  function segarkanLabel(){
+    const sendiri=sendiriDipilih();
+    document.querySelector("[data-teks-setuju]").textContent=sendiri
+      ?"saya menyetujui pemrosesan data saya seperti di atas."
+      :"saya menyetujui pemrosesan data Ananda seperti di atas.";
+    document.querySelector("[data-teks-tidak]").textContent=sendiri
+      ?"saya tidak menyetujui pemrosesan data saya."
+      :"saya tidak menyetujui pemrosesan data Ananda.";
+    document.querySelector("[data-label-nama]").textContent=sendiri
+      ?"Nama siswa":"Nama orang tua/wali";
+    document.querySelector("[data-label-hp]").textContent=sendiri
+      ?"Nomor HP siswa":"Nomor HP orang tua/wali";
+    document.querySelector("[data-label-lahir]").textContent=sendiri
+      ?"Tanggal lahir siswa":"Tanggal lahir orang tua/wali";
+    document.querySelector("#nama-pengisi").placeholder=sendiri
+      ?"nama lengkap siswa":"mis. Ibu/Bapak ...";
+    if(sendiri&&!document.querySelector("#nama-pengisi").value.trim())
+      document.querySelector("#nama-pengisi").value=namaAnak;
+    document.querySelector("#pernyataan-umur").hidden=!sendiri;
+    const dipilih=document.querySelector('input[name="keputusan"]:checked');
+    document.querySelector("#teks-pernyataan").textContent=
+      "Saya menyatakan sudah berusia 18 tahun atau lebih dan "+
+      (dipilih&&dipilih.value==="tidak"
+        ?"tidak menyetujui":"menyetujui")+
+      " pemrosesan data saya seperti di atas.";
+  }
+  document.querySelectorAll('input[name="pengisi"],input[name="keputusan"]')
+    .forEach(r=>r.addEventListener("change",segarkanLabel));
+  segarkanLabel();
+
   document.querySelector("#kirim").onclick=async()=>{
     const status=document.querySelector("#status");
+    const sendiri=sendiriDipilih();
     const dipilih=document.querySelector('input[name="keputusan"]:checked');
-    const namaOrtu=document.querySelector("#nama-ortu").value.trim();
-    const hpMentah=document.querySelector("#hp-ortu").value.trim();
-    const lahirOrtu=document.querySelector("#lahir-ortu").value;
+    const namaPengisi=document.querySelector("#nama-pengisi").value.trim();
+    const hpMentah=document.querySelector("#hp-pengisi").value.trim();
+    const lahirPengisi=document.querySelector("#lahir-pengisi").value;
+    const sebutan=sendiri?"siswa":"orang tua/wali";
     if(!dipilih){status.textContent="Pilih Setuju atau Tidak setuju dulu ya.";return;}
-    if(!namaOrtu){status.textContent="Isi nama orang tua/wali sebagai pengganti tanda tangan basah dulu ya.";return;}
+    if(sendiri&&!document.querySelector("#cukup-umur").checked){
+      status.textContent="Centang pernyataan sudah berusia 18 tahun atau lebih dulu ya.";return;}
+    if(!namaPengisi){status.textContent="Isi nama "+sebutan+" sebagai pengganti tanda tangan basah dulu ya.";return;}
     const hp=normalisasiHp(hpMentah);
     if(!hp){status.textContent="Nomor HP belum valid. Isi nomor HP Indonesia yang aktif, mis. 0812xxxxxxxx.";return;}
-    if(!tanggalLahirWajar(lahirOrtu)){status.textContent="Isi tanggal lahir orang tua/wali yang benar sebagai pengganti tanda tangan basah ya.";return;}
+    if(!tanggalLahirWajar(lahirPengisi)){status.textContent="Isi tanggal lahir "+sebutan+" yang benar sebagai pengganti tanda tangan basah ya.";return;}
+    if(sendiri&&!sudahCukupUmur(lahirPengisi)){
+      status.textContent="Jalur saya sendiri hanya untuk yang sudah berusia 18 tahun atau lebih. Bila belum, mohon orang tua/wali yang mengisi persetujuan ini.";return;}
     const tombol=document.querySelector("#kirim");
     tombol.disabled=true;
     status.textContent="Mengirim keputusan…";
     try{
       const hasil=await panggil("consent-submit",
-        {keputusan:dipilih.value,nama_orang_tua:namaOrtu,nomor_hp:hp,tanggal_lahir:lahirOrtu});
+        {keputusan:dipilih.value,
+         pengisi:sendiri?"sendiri":"orang_tua",
+         nama_pengisi:namaPengisi,nomor_hp:hp,tanggal_lahir:lahirPengisi,
+         pernyataan_cukup_umur:sendiri?true:false});
       const setuju=hasil&&hasil.keputusan==="setuju";
+      const oleh=sendiri?"Persetujuan Anda sendiri":"Persetujuan orang tua/wali";
+      const keputusanTeks=sendiri
+        ?(setuju?"Anda menyetujui pemrosesan data Anda."
+                :"Anda tidak menyetujui pemrosesan data Anda.")
+        :(setuju?"Bapak/Ibu menyetujui pemrosesan data Ananda."
+                :"Bapak/Ibu tidak menyetujui pemrosesan data Ananda.");
       app.innerHTML='<div class="card"><h2>Terima kasih</h2><div class="ok">'+
-        (setuju
-          ?"Persetujuan Bapak/Ibu untuk Ananda <strong>"+esc(namaAnak)+"</strong> sudah tercatat. Link ini sekarang tidak berlaku lagi."
-          :"Keputusan Bapak/Ibu untuk Ananda <strong>"+esc(namaAnak)+"</strong> sudah tercatat: tidak menyetujui pemrosesan data. Admin/guru akan menindaklanjuti akun Ananda. Link ini sekarang tidak berlaku lagi.")+
+        oleh+" untuk <strong>"+esc(namaAnak)+"</strong> sudah tercatat: "+
+        keputusanTeks+" Link ini sekarang tidak berlaku lagi."+
+        (setuju?"":" Admin/guru akan menindaklanjuti akun siswa.")+
         '</div><p class="meta">Bila ada yang ingin diubah atau ditanyakan, '+
         'hubungi admin/guru program ya.</p></div>';
     }catch(e){

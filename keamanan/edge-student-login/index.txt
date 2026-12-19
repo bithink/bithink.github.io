@@ -1133,9 +1133,12 @@ async function aksiFeedback(
 }
 
 // ---------------------------------------------------------------------------
-// Persetujuan orang tua lewat link sekali pakai (laman /persetujuan/).
-// Token dibuat admin (acak 32 byte); server hanya menyimpan SHA-256-nya
-// di consent_links. consent-info menampilkan nama anak + ringkasan;
+// Persetujuan lewat link sekali pakai (laman /persetujuan/): diisi
+// orang tua/wali, atau siswa sendiri bila SMA/TOEFL dan sudah berusia
+// 18 tahun atau lebih (pernyataan cukup umur + tanggal lahir >= 18
+// divalidasi server; penanda consent_self). Token dibuat admin (acak
+// 32 byte); server hanya menyimpan SHA-256-nya di consent_links.
+// consent-info menampilkan nama siswa + ringkasan + boleh_sendiri;
 // consent-submit mengklaim link dengan DELETE ... RETURNING (atomik:
 // dua kiriman bersamaan hanya satu yang menang), menyimpan keputusan
 // ke consent_* tabel siswa, dan link tidak bisa dipakai lagi.
@@ -1217,6 +1220,17 @@ const LABEL_PROGRAM_CONSENT: Record<Platform, string> = {
   toefl: "Studio Pelatihan TOEFL",
 };
 
+/** Jalur persetujuan sendiri hanya untuk siswa SMA dan TOEFL
+ *  (dan tetap wajib berusia 18+; dicek dari tanggal lahir). */
+function bolehPersetujuanSendiri(
+  platform: Platform,
+  siswa: Record<string, unknown>,
+): boolean {
+  if (platform === "toefl") return true;
+  const track = siswa[PLATFORMS[platform].groupColumn];
+  return track === "sma-ipa" || track === "sma-ips";
+}
+
 async function aksiConsentInfo(
   req: Request,
   env: Env,
@@ -1249,6 +1263,7 @@ async function aksiConsentInfo(
   const siswa = await siswaDariLink(env, link);
   return jsonResponse(req, 200, {
     nama_anak: siswa.nama,
+    boleh_sendiri: bolehPersetujuanSendiri(link.platform, siswa),
     platform: link.platform,
     program: LABEL_PROGRAM_CONSENT[link.platform],
     lembaga: "admin/guru program pelatihan",
@@ -1283,6 +1298,18 @@ function tanggalLahirWajarConsent(v: string): boolean {
   return umur >= 15 && umur <= 110;
 }
 
+/** Sudah berusia 18 tahun atau lebih pada hari ini (UTC)? */
+function sudahCukupUmurConsent(v: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  const lahir = new Date(v + "T00:00:00Z");
+  if (isNaN(lahir.getTime()) || lahir.toISOString().slice(0, 10) !== v) {
+    return false;
+  }
+  const batas = new Date();
+  batas.setUTCFullYear(batas.getUTCFullYear() - 18);
+  return lahir.getTime() <= batas.getTime();
+}
+
 async function aksiConsentSubmit(
   req: Request,
   env: Env,
@@ -1295,17 +1322,65 @@ async function aksiConsentSubmit(
   if (keputusan !== "setuju" && keputusan !== "tidak") {
     throw inputTidakValid();
   }
-  const namaOrtuMentah = ambilString(body, "nama_orang_tua", 120);
-  const namaOrtu = namaOrtuMentah.trim();
-  if (namaOrtu.length === 0) throw inputTidakValid();
+  // Pengisi: "orang_tua" (bawaan, termasuk laman lama) atau "sendiri"
+  // untuk siswa SMA/TOEFL yang sudah cukup umur 18+.
+  const pengisi = body.pengisi === undefined ? "orang_tua" : body.pengisi;
+  if (pengisi !== "orang_tua" && pengisi !== "sendiri") {
+    throw inputTidakValid();
+  }
+  const sendiri = pengisi === "sendiri";
+  const namaMentah = ambilString(
+    body,
+    typeof body.nama_pengisi === "string" ? "nama_pengisi" : "nama_orang_tua",
+    120,
+  );
+  const namaPengisi = namaMentah.trim();
+  if (namaPengisi.length === 0) throw inputTidakValid();
   // Tanda tangan digital pengganti tanda tangan basah: nama + nomor HP
-  // + tanggal lahir, WAJIB untuk keputusan setuju maupun tidak.
-  // Divalidasi SEBELUM link diklaim agar isian salah tidak membakar link.
+  // + tanggal lahir, WAJIB untuk keputusan setuju maupun tidak, dan
+  // untuk kedua pengisi. Divalidasi SEBELUM link diklaim agar isian
+  // salah (termasuk belum cukup umur) tidak membakar link sekali pakai.
   const nomorHp = normalisasiHpConsent(ambilString(body, "nomor_hp", 32));
   if (!nomorHp) throw inputTidakValid();
   const tanggalLahir = ambilString(body, "tanggal_lahir", 10);
   if (!tanggalLahirWajarConsent(tanggalLahir)) throw inputTidakValid();
+  if (sendiri) {
+    if (body.pernyataan_cukup_umur !== true) {
+      throw new HttpError(
+        400,
+        "Centang pernyataan sudah berusia 18 tahun atau lebih dulu ya.",
+      );
+    }
+    if (!sudahCukupUmurConsent(tanggalLahir)) {
+      throw new HttpError(
+        400,
+        "Jalur persetujuan sendiri hanya untuk yang sudah berusia " +
+          "18 tahun atau lebih. Bila belum, mohon orang tua/wali " +
+          "yang mengisi persetujuan ini.",
+      );
+    }
+  }
   const hash = await hashTokenConsent(body);
+  if (sendiri) {
+    // Pastikan siswa memang SMA/TOEFL sebelum link diklaim, agar
+    // penolakan jalur sendiri tidak membakar link sekali pakai.
+    const rows = rowsArray(
+      await rest(
+        env,
+        `consent_links?token_hash=eq.${hash}` +
+          `&select=platform,student_id,expires_at&limit=1`,
+      ),
+    );
+    const linkAwal = linkDariBaris(rows[0]);
+    const siswa = await siswaDariLink(env, linkAwal);
+    if (!bolehPersetujuanSendiri(linkAwal.platform, siswa)) {
+      throw new HttpError(
+        400,
+        "Persetujuan untuk siswa ini harus diisi orang tua/wali. " +
+          "Pilih pengisi Orang tua/wali ya.",
+      );
+    }
+  }
 
   // Klaim sekali pakai secara atomik: DELETE baris link yang belum
   // kedaluwarsa. Array kosong = token salah/kedaluwarsa/sudah dipakai
@@ -1331,7 +1406,8 @@ async function aksiConsentSubmit(
         body: {
           consent_status: keputusan === "setuju" ? "sudah" : "tidak",
           consent_at: sekarangIso,
-          consent_by: namaOrtu,
+          consent_by: namaPengisi,
+          consent_self: sendiri,
           consent_phone: nomorHp,
           consent_dob: tanggalLahir,
         },
@@ -1341,7 +1417,7 @@ async function aksiConsentSubmit(
       throw new HttpError(404, PESAN_LINK_TIDAK_BERLAKU);
     }
   } catch (e) {
-    // Keputusan gagal tersimpan: kembalikan baris link agar orang tua
+    // Keputusan gagal tersimpan: kembalikan baris link agar pengisi
     // bisa mencoba lagi, kecuali siswanya memang sudah tidak ada.
     if (!(e instanceof HttpError && e.status === 404)) {
       await restOpsional(env, "consent_links", {
@@ -1360,6 +1436,7 @@ async function aksiConsentSubmit(
   return jsonResponse(req, 200, {
     ok: true,
     keputusan,
+    pengisi,
     program: LABEL_PROGRAM_CONSENT[link.platform],
   });
 }

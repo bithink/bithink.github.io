@@ -550,7 +550,7 @@ function bukaWaSiswa(siswaObj,url,label){
   return true;
 }
 
-/* ----- Persetujuan orang tua (consent) ----- */
+/* ----- Persetujuan (consent): orang tua/wali atau siswa sendiri 18+ ----- */
 function consentDariForm(awalan){
   const statusEl=document.querySelector("#"+awalan+"-consent-status");
   const tanggalEl=document.querySelector("#"+awalan+"-consent-tanggal");
@@ -566,14 +566,14 @@ function consentDariForm(awalan){
 function consentFormHtml(awalan,s){
   const status=s&&["sudah","tidak"].includes(s.consent_status)?s.consent_status:"belum";
   const tanggal=s&&s.consent_at?String(s.consent_at).slice(0,10):"";
-  return "<label>Persetujuan orang tua/wali<select id=\""+awalan+"-consent-status\">"+
+  return "<label>Persetujuan (orang tua/wali atau siswa sendiri 18+)<select id=\""+awalan+"-consent-status\">"+
     "<option value=\"belum\""+(status==="belum"?" selected":"")+">Belum ada persetujuan</option>"+
     "<option value=\"sudah\""+(status==="sudah"?" selected":"")+">Sudah ada persetujuan</option>"+
     "<option value=\"tidak\""+(status==="tidak"?" selected":"")+">Tidak setuju</option>"+
     "</select></label>"+
     "<label>Tanggal persetujuan<input type=\"date\" id=\""+awalan+"-consent-tanggal\" value=\""+
     esc(tanggal)+"\"></label>"+
-    "<label>Nama orang tua/wali pemberi persetujuan<input id=\""+awalan+
+    "<label>Nama pemberi persetujuan (orang tua/wali atau siswa 18+)<input id=\""+awalan+
     "-consent-oleh\" value=\""+esc((s&&s.consent_by)||"")+
     "\" placeholder=\"mis. Ibu/Bapak ...\"></label>"+
     (s?consentTandaTanganHtml(s):"");
@@ -581,7 +581,8 @@ function consentFormHtml(awalan,s){
 function consentTandaTanganHtml(s){
   if(!s||(!s.consent_by&&!s.consent_phone&&!s.consent_dob))return "";
   const waktu=s.consent_at?String(s.consent_at).replace("T"," ").slice(0,16):"";
-  return "<br><span class=\"meta\">Tanda tangan digital: "+
+  return "<br><span class=\"meta\">Tanda tangan digital "+
+    (s.consent_self?"oleh siswa sendiri (18+)":"oleh orang tua/wali")+": "+
     esc(s.consent_by||"-")+
     (s.consent_phone?" · HP "+esc(s.consent_phone):"")+
     (s.consent_dob?" · lahir "+esc(String(s.consent_dob).slice(0,10)):"")+
@@ -664,7 +665,7 @@ async function simpanSiswaToleran(path,method,body,opsi){
     if(consentErr&&!kolomLainErr){
       const salinan=Object.assign({},body);
       delete salinan.consent_status;delete salinan.consent_at;delete salinan.consent_by;
-      delete salinan.consent_phone;delete salinan.consent_dob;
+      delete salinan.consent_phone;delete salinan.consent_dob;delete salinan.consent_self;
       try{await api(path,{method:method,token:adminToken,prefer:"return=minimal",body:salinan});}
       catch(e2){throw new Error(e2.message+" (kolom kelas/asal_sekolah/consent belum ada? "+
         "jalankan SQL terbaru di Supabase)");}
@@ -679,7 +680,7 @@ async function simpanSiswaToleran(path,method,body,opsi){
     const salinan=Object.assign({},body);
     delete salinan.kelas;delete salinan.asal_sekolah;
     delete salinan.consent_status;delete salinan.consent_at;delete salinan.consent_by;
-      delete salinan.consent_phone;delete salinan.consent_dob;
+      delete salinan.consent_phone;delete salinan.consent_dob;delete salinan.consent_self;
     await api(path,{method:method,token:adminToken,prefer:"return=minimal",body:salinan});
     return opsi.consentBermakna?
       " Catatan: persetujuan orang tua mungkin BELUM tersimpan (kolom consent_* "+
@@ -1523,7 +1524,8 @@ function layarLoginAdmin(pesan){
 }
 async function muatAdmin(){
   const [students,attendance,progress]=await Promise.all([
-    api("training_students?select=student_id,nama,track,aktif,wa_number,kelas,asal_sekolah,consent_status,consent_at,consent_by,consent_phone,consent_dob,created_at&order=created_at.asc",{token:adminToken})
+    api("training_students?select=student_id,nama,track,aktif,wa_number,kelas,asal_sekolah,consent_status,consent_at,consent_by,consent_phone,consent_dob,consent_self,created_at&order=created_at.asc",{token:adminToken})
+    .catch(()=>api("training_students?select=student_id,nama,track,aktif,wa_number,kelas,asal_sekolah,consent_status,consent_at,consent_by,consent_phone,consent_dob,created_at&order=created_at.asc",{token:adminToken}))
     .catch(()=>api("training_students?select=student_id,nama,track,aktif,wa_number,kelas,asal_sekolah,consent_status,consent_at,consent_by,created_at&order=created_at.asc",{token:adminToken}))
       .catch(()=>api("training_students?select=student_id,nama,track,aktif,wa_number,kelas,asal_sekolah,created_at&order=created_at.asc",{token:adminToken}))
       .catch(()=>api("training_students?select=student_id,nama,track,aktif,wa_number,kelas,created_at&order=created_at.asc",{token:adminToken}))
@@ -2017,10 +2019,10 @@ function dasborAdmin(pesan){
     dasborAdmin("Sinkronisasi terakhir "+new Date().toLocaleString("id-ID")+".");}
     catch(e){$("#status-admin").textContent=e.message;}};
   $("#csv-siswa").onclick=()=>unduhCsv("pelatihan-tka-siswa.csv",
-    ["student_id","nama","asal_sekolah","track","kelas","aktif","created_at","hadir_sesi","progres_selesai","total_sesi","progres_persen","badge","peringkat_badge","consent_status","consent_at","consent_by"],
+    ["student_id","nama","asal_sekolah","track","kelas","aktif","created_at","hadir_sesi","progres_selesai","total_sesi","progres_persen","badge","peringkat_badge","consent_status","consent_at","consent_by","consent_self"],
     adminData.students.map(s=>{const b=badgeAdmin(s);return [s.student_id,s.nama,s.asal_sekolah||"",s.track,s.kelas||"",s.aktif,s.created_at,
       hadirSiswa(s.student_id).length,progresSiswa(s.student_id).length,
-      sessionsOf(s.track).length||30,b.persen,b.dapat?BADGE_APRESIASI.nama:"",(s.aktif&&peringkatAdmin(s))?peringkatAdmin(s).peringkat:"",s.consent_status||"",s.consent_at||"",s.consent_by||""];}) );
+      sessionsOf(s.track).length||30,b.persen,b.dapat?BADGE_APRESIASI.nama:"",(s.aktif&&peringkatAdmin(s))?peringkatAdmin(s).peringkat:"",s.consent_status||"",s.consent_at||"",s.consent_by||"",s.consent_self?"sendiri_18+":"orang_tua/wali"];}) );
   $("#csv-progres").onclick=()=>unduhCsv("pelatihan-tka-progres.csv",
     ["student_id","session_id","jenis","skor","benar","total","selesai_at"],
     adminData.progress.map(r=>[r.student_id,r.session_id,r.jenis,r.skor,r.benar,r.total,r.selesai_at]));

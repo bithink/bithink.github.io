@@ -29,8 +29,8 @@ function ini sendiri (HMAC-SHA256, berlaku **120 menit**), bukan Supabase Auth.
 | `attendance` | `{platform, token, session_id, tanggal, hadir}` | `{ok:true}` — insert ignore-duplicates, `student_id` dari token |
 | `progress` | `{platform, token, session_id, jenis, skor, benar, total, detail}` | `{ok:true, tersimpan:boolean}` — `tersimpan:false` berarti skor pertama sudah tercatat |
 | `feedback` | `{platform, token, pengirim, nama_pengirim, kategori, session_id, soal_ref, pesan}` | `{ok:true}` — `student_id` dari token |
-| `consent-info` | `{token}` | nama anak/program/teks ringkas laman persetujuan; token salah/kedaluwarsa/sudah dipakai = 404 generik |
-| `consent-submit` | `{token, keputusan:"setuju"\|"tidak", nama_orang_tua, nomor_hp, tanggal_lahir} — nama+HP+tanggal lahir = tanda tangan digital pengganti tanda tangan basah, wajib untuk setuju maupun tidak; tersimpan consent_by/consent_phone/consent_dob` | `{ok:true,keputusan}` — simpan `consent_*`, baris `consent_links` dihapus (sekali pakai) |
+| `consent-info` | `{token}` | nama siswa/program/teks ringkas/boleh_sendiri (true hanya SMA/TOEFL) laman persetujuan; token salah/kedaluwarsa/sudah dipakai = 404 generik |
+| `consent-submit` | `{token, keputusan:"setuju"\|"tidak", pengisi:"orang_tua"\|"sendiri", nama_pengisi, nomor_hp, tanggal_lahir, pernyataan_cukup_umur} — nama+HP+tanggal lahir = tanda tangan digital pengganti tanda tangan basah, wajib untuk setuju maupun tidak dan kedua pengisi; jalur sendiri hanya SMA/TOEFL, wajib centang pernyataan 18+ dan tanggal lahir >=18 (ditolak 400 tanpa membakar link bila belum); tersimpan consent_by/consent_phone/consent_dob/consent_self` | `{ok:true,keputusan}` — simpan `consent_*`, baris `consent_links` dihapus (sekali pakai) |
 
 Validasi `session_id` ketat per platform/track/program (daftar ditanam di
 `index.ts`, diturunkan dari `data.js` 19 Des 2026): TKA hanya

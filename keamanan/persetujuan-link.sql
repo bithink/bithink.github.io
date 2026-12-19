@@ -1,6 +1,10 @@
 -- =====================================================================
 -- persetujuan-link.sql
--- Tanda tangan digital orang tua (19 Des 2026): nama + nomor HP +
+-- Persetujuan sendiri 18+ (19 Des 2026): siswa SMA/TOEFL yang sudah
+-- cukup umur boleh mengisi sendiri dengan pernyataan sudah berusia
+-- 18 tahun atau lebih; penanda consent_self=true (false = orang
+-- tua/wali). Umur >=18 divalidasi Edge Function dari tanggal lahir.
+-- Tanda tangan digital (19 Des 2026): nama + nomor HP +
 -- tanggal lahir sebagai pengganti tanda tangan basah, wajib untuk
 -- keputusan Setuju maupun Tidak setuju. Disimpan di kolom
 -- consent_by (nama), consent_phone (nomor HP ternormalisasi 628...),
@@ -148,7 +152,8 @@ end
 $$;
 
 -- ---------------------------------------------------------------------
--- 3) Kolom tanda tangan digital consent_phone + consent_dob di kedua
+-- 3) Kolom tanda tangan digital consent_phone + consent_dob +
+--    penanda consent_self (true = diisi siswa sendiri 18+) di kedua
 --    tabel siswa (idempoten). consent_by yang sudah ada = nama.
 --    anon tidak diberi grant kolom ini; hanya admin is_admin() dan
 --    Edge Function service role yang membaca/menulisnya.
@@ -169,8 +174,11 @@ begin
       'alter table public.%I add column if not exists consent_dob date '
       'check (consent_dob is null or (consent_dob > date ''1900-01-01'' '
       'and consent_dob < current_date))', t);
-    execute format('revoke select (consent_phone, consent_dob) '
-      'on table public.%I from anon', t);
+    execute format(
+      'alter table public.%I add column if not exists consent_self '
+      'boolean not null default false', t);
+    execute format('revoke select (consent_phone, consent_dob, '
+      'consent_self) on table public.%I from anon', t);
   end loop;
 end
 $$;
