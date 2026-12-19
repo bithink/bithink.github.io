@@ -666,7 +666,7 @@ function renderReview(){
 function csvCell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';}
 
 /* ----- Pengiriman hasil ke Studio TKA (Supabase) -----
-   Konfigurasi dimuat dari https://bithink.github.io/tka/config.js yang
+   Konfigurasi dimuat dari https://pintaralakita.pages.dev/tka/config.js yang
    mendefinisikan window.TKA_STUDIO_CONFIG = {supabaseUrl, supabaseAnonKey}.
    Bila gagal dimuat/kosong, dipakai nilai cadangan di bawah (anon key yang
    sama dengan konfigurasi TOEFL; memang dirancang untuk browser, keamanan
@@ -694,7 +694,7 @@ function loadStudioConfig(){
     function finish(){if(done)return;done=true;resolve(studioConfig());}
     try{
       var s=document.createElement("script");
-      s.src="https://bithink.github.io/tka/config.js";
+      s.src="https://pintaralakita.pages.dev/tka/config.js";
       s.onload=finish;s.onerror=finish;
       document.head.appendChild(s);
       setTimeout(finish,4000);

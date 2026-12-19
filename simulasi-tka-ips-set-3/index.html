@@ -567,7 +567,7 @@ function renderDone(id,auto){view={name:"done",id};const s=subj(id),r=subjectRes
   '<button class="btn" data-act="home">Beranda</button></div></section>';
   window.scrollTo(0,0);}
 /* ----- Pengiriman hasil ke Studio TKA (Supabase) -----
-   Konfigurasi bersama dimuat dari https://bithink.github.io/tka/config.js
+   Konfigurasi bersama dimuat dari https://pintaralakita.pages.dev/tka/config.js
    (window.TKA_STUDIO_CONFIG = {supabaseUrl, supabaseAnonKey}); bila gagal
    dimuat, dipakai nilai cadangan di bawah (anon key yang sama seperti
    konfigurasi TOEFL — memang dirancang untuk browser, keamanan dijaga RLS:
@@ -576,7 +576,7 @@ function renderDone(id,auto){view={name:"done",id};const s=subj(id),r=subjectRes
    yang sama, dan respons 409 (sudah tercatat) dianggap terkirim. Tidak ada
    data yang dikirim sebelum laporan akhir Simulasi / laporan mata uji
    Latihan tampil, dan kegagalan kirim tidak mengganggu laporan. */
-const STUDIO_CONFIG_URL="https://bithink.github.io/tka/config.js";
+const STUDIO_CONFIG_URL="https://pintaralakita.pages.dev/tka/config.js";
 const STUDIO_FALLBACK={supabaseUrl:"https://yddjsjflzlvjshnmumvh.supabase.co",
   supabaseAnonKey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlkZGpzamZsemx2anNobm11bXZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNzQ1MDEsImV4cCI6MjExMjc1MDUwMX0.u559jamYt5pdG3EZAUkvA5GQ7w4xJN8T66vu6X9zRto"};
 let studioConfigPromise=null,studioConfigSettled=false;

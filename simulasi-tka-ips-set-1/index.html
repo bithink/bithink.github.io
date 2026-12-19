@@ -1303,7 +1303,7 @@ function downloadCSV(onlyId){
   toast("Error log CSV diunduh ("+count+" soal untuk diulang).");}
 
 /* ---------- pengiriman hasil ke Studio TKA (Supabase) ----------
-   Konfigurasi bersama dimuat dari https://bithink.github.io/tka/config.js
+   Konfigurasi bersama dimuat dari https://pintaralakita.pages.dev/tka/config.js
    (window.TKA_STUDIO_CONFIG = {supabaseUrl, supabaseAnonKey}); bila gagal
    dimuat/kosong, dipakai nilai cadangan di bawah (anon key yang sama
    seperti konfigurasi TOEFL; keamanan dijaga RLS: anon hanya INSERT).
@@ -1333,7 +1333,7 @@ function loadStudioConfig(){
       resolve(studioConfigFromWindow()||STUDIO_FALLBACK);}
     try{
       var s=document.createElement("script");
-      s.src="https://bithink.github.io/tka/config.js";
+      s.src="https://pintaralakita.pages.dev/tka/config.js";
       s.onload=finish;s.onerror=finish;
       document.head.appendChild(s);
       setTimeout(finish,4000);

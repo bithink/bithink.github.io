@@ -2872,31 +2872,31 @@ window.TOEFL_PELATIHAN = {
   "simulasi": [
     {
       "nama": "Simulasi TOEFL ITP Set 1",
-      "url": "https://bithink.github.io/simulasi-toefl-itp/"
+      "url": "https://pintaralakita.pages.dev/simulasi-toefl-itp/"
     },
     {
       "nama": "Simulasi TOEFL ITP Set 2",
-      "url": "https://bithink.github.io/simulasi-toefl-itp-set-2/"
+      "url": "https://pintaralakita.pages.dev/simulasi-toefl-itp-set-2/"
     },
     {
       "nama": "Simulasi TOEFL ITP Set 3",
-      "url": "https://bithink.github.io/simulasi-toefl-itp-set-3/"
+      "url": "https://pintaralakita.pages.dev/simulasi-toefl-itp-set-3/"
     },
     {
       "nama": "Simulasi TOEFL ITP Set 4",
-      "url": "https://bithink.github.io/simulasi-toefl-itp-set-4/"
+      "url": "https://pintaralakita.pages.dev/simulasi-toefl-itp-set-4/"
     },
     {
       "nama": "Simulasi TOEFL iBT Set 1",
-      "url": "https://bithink.github.io/simulasi-toefl-ibt-set-1/"
+      "url": "https://pintaralakita.pages.dev/simulasi-toefl-ibt-set-1/"
     },
     {
       "nama": "Simulasi TOEFL iBT Set 2",
-      "url": "https://bithink.github.io/simulasi-toefl-ibt-set-2/"
+      "url": "https://pintaralakita.pages.dev/simulasi-toefl-ibt-set-2/"
     },
     {
       "nama": "Simulasi TOEFL iBT Set 3",
-      "url": "https://bithink.github.io/simulasi-toefl-ibt-set-3/"
+      "url": "https://pintaralakita.pages.dev/simulasi-toefl-ibt-set-3/"
     }
   ]
 };

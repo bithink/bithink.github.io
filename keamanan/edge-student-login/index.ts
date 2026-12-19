@@ -233,9 +233,11 @@ class HttpError extends Error {
 // ---------------------------------------------------------------------------
 // CORS: hanya origin platform + localhost untuk uji lokal. Origin lain tidak
 // mendapat header Access-Control-Allow-Origin sehingga browser memblokirnya.
+// Alamat baru Cloudflare Pages + alamat lama GitHub Pages selama transisi.
 // ---------------------------------------------------------------------------
 function originDiizinkan(origin: string | null): string | null {
   if (!origin) return null;
+  if (origin === "https://pintaralakita.pages.dev") return origin;
   if (origin === "https://bithink.github.io") return origin;
   if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) return origin;
   return null;

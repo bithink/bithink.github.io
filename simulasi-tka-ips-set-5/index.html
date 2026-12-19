@@ -327,7 +327,7 @@ function loadStudioConfig(){
       function finish(cfg){if(done)return;done=true;resolve(cfg);}
       const timer=setTimeout(function(){finish(STUDIO_FALLBACK);},4000);
       const sc=document.createElement("script");
-      sc.src="https://bithink.github.io/tka/config.js";
+      sc.src="https://pintaralakita.pages.dev/tka/config.js";
       sc.onload=function(){
         clearTimeout(timer);
         const c=window.TKA_STUDIO_CONFIG;

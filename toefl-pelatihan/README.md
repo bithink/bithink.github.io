@@ -121,8 +121,8 @@ dipakai. Jalur naik kelas: akun Auth per siswa atau Edge Function.
 1. Jalankan `studio-schema.sql` sekali di Supabase SQL Editor proyek
    toefl-studio (membuat 4 tabel `toefl_training_*`, tidak mengubah tabel
    lain).
-2. Push folder `toefl-pelatihan/` ke repo `bithink/bithink.github.io`
+2. Push folder `toefl-pelatihan/` ke repo `bithink/pintaralakita.pages.dev`
    branch `master`.
-3. Verifikasi https://bithink.github.io/toefl-pelatihan/ HTTP 200 dan
+3. Verifikasi https://pintaralakita.pages.dev/toefl-pelatihan/ HTTP 200 dan
    teks kunci tampil; uji anon baca tabel kosong.
 4. Ant login admin, buat ID siswa pertama, kirim ID + PIN via WhatsApp.
