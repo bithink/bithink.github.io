@@ -1162,6 +1162,16 @@ async function dasborSiswa(pesan){
   const clusterBerikut=clusters.find(c=>!selesai.has("latihan-"+c.id));
   const statusAkt=id=>selesai.has(id)?"Selesai — pembahasan sudah dilihat · skor "+selesai.get(id).skor
     :dibuka.has(id)?"Sudah dibuka — belum selesai":"Belum dibuka";
+  const barisCluster=c=>{const r=selesai.get("latihan-"+c.id);
+    const status=r?`<span class="badge selesai">Selesai · skor ${r.skor}</span>`:dibuka.has("latihan-"+c.id)?`<span class="badge uji">Sudah dibuka — belum selesai</span>`:`<span class="badge">Belum dibuka</span>`;
+    return `<details class="ringkas"><summary><strong>${esc(c.id)}</strong> — ${esc(c.nama)} ${status}</summary>
+    <div class="detail-ringkas"><p class="meta">Section ${esc(c.section||"—")} · ${r?"Selesai — pembahasan sudah dilihat":dibuka.has("latihan-"+c.id)?"Sudah dibuka — belum selesai sampai pembahasan":"Belum dibuka"}</p>
+    ${c.deskripsi?`<p>${esc(c.deskripsi)}</p>`:""}${c.strategi?`<p>${esc(c.strategi)}</p>`:""}
+    <button data-cluster="${esc(c.id)}">${r?"Buka lagi":dibuka.has("latihan-"+c.id)?"Lanjutkan":"Buka materi"}</button></div></details>`;};
+  const clusterSudah=clusters.filter(c=>selesai.has("latihan-"+c.id));
+  const clusterBelum=clusters.filter(c=>!selesai.has("latihan-"+c.id));
+  const kelompokCluster=(judul,items,kosong)=>`<details class="ringkas"><summary><strong>${judul}</strong> <span class="badge">${items.length} materi</span></summary>
+   <div class="detail-ringkas">${items.length?items.map(barisCluster).join(""):`<p class="meta">${kosong}</p>`}</div></details>`;
   app.innerHTML=`
   <div class="card"><h2>Halo, ${esc(siswa.nama)}</h2>
    <p class="meta">${esc(siswa.student_id)} · ${esc(PROGRAM_NAMA[siswa.program]||siswa.program)}${siswa.kelas?" · Kelas "+esc(siswa.kelas):""}${siswa.asal_sekolah?" · "+esc(siswa.asal_sekolah):""}</p>
@@ -1194,13 +1204,10 @@ async function dasborSiswa(pesan){
    <p class="meta">Simulasi penuh: ${(D&&D.simulasi?D.simulasi:[]).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nama)}</a>`).join(" · ")}</p>
   </div>
   <div class="card"><h2>Materi & latihan per skill cluster</h2>
-   <p class="meta">Klik baris skill untuk melihat detail dan tombol membuka materinya.</p>
-   ${clusters.length?clusters.map(c=>{const r=selesai.get("latihan-"+c.id);
-       const status=r?`<span class="badge selesai">Selesai · skor ${r.skor}</span>`:dibuka.has("latihan-"+c.id)?`<span class="badge uji">Sudah dibuka — belum selesai</span>`:`<span class="badge">Belum dibuka</span>`;
-       return `<details class="ringkas"><summary><strong>${esc(c.id)}</strong> — ${esc(c.nama)} ${status}</summary>
-       <div class="detail-ringkas"><p class="meta">Section ${esc(c.section||"—")} · ${r?"Selesai — pembahasan sudah dilihat":dibuka.has("latihan-"+c.id)?"Sudah dibuka — belum selesai sampai pembahasan":"Belum dibuka"}</p>
-       ${c.deskripsi?`<p>${esc(c.deskripsi)}</p>`:""}${c.strategi?`<p>${esc(c.strategi)}</p>`:""}
-       <button data-cluster="${esc(c.id)}">${r?"Buka lagi":dibuka.has("latihan-"+c.id)?"Lanjutkan":"Buka materi"}</button></div></details>`;}).join("")
+   <p class="meta">Klik kelompok untuk melihat daftarnya, lalu klik baris skill untuk detail dan tombol membuka materinya.</p>
+   ${clusters.length?
+     kelompokCluster("Sudah dikerjakan",clusterSudah,"Belum ada materi yang selesai sampai pembahasan.")+
+     kelompokCluster("Belum dikerjakan",clusterBelum,"Semua materi sudah dikerjakan. 🎉")
      :`<p class="meta">Materi program ini belum tersedia.</p>`}
   </div>
   ${kartuStrategiHtml(siswa.program)}

@@ -1177,6 +1177,16 @@ async function dasborSiswa(pesan){
   const prestasi=await dataPrestasi();
   await muatSambutanSiswa();
   const sesiBerikut=list.find(x=>!selesai.has(x.id));
+  const barisSesi=s=>{const r=selesai.get(s.id);
+    const status=r?`<span class="badge selesai">Selesai · skor ${r.skor}</span>`:hadir.has(s.id)?`<span class="badge uji">Sudah dibuka — belum selesai</span>`:`<span class="badge">Belum dibuka</span>`;
+    return `<details class="ringkas"><summary>Pekan ${s.pekan} · <span class="badge ${s.jenis==="uji"?"uji":""}">${s.jenis==="uji"?"Uji":"Materi"}</span> ${esc(s.mapel)} ${status}</summary>
+    <div class="detail-ringkas"><p class="meta">${tgl(s.tanggal)} · ${r?"Selesai — pembahasan sudah dilihat":hadir.has(s.id)?"Sudah dibuka — belum selesai sampai pembahasan":"Belum dibuka"}</p>
+    <p><strong>${esc(s.mapel)}</strong>: ${esc(s.topik)}</p>
+    <button data-sesi="${esc(s.id)}">${r?"Buka lagi":hadir.has(s.id)?"Lanjutkan sesi":"Buka sesi"}</button></div></details>`;};
+  const sesiSudah=list.filter(s=>selesai.has(s.id));
+  const sesiBelum=list.filter(s=>!selesai.has(s.id));
+  const kelompokSesi=(judul,items,kosong)=>`<details class="ringkas"><summary><strong>${judul}</strong> <span class="badge">${items.length} sesi</span></summary>
+   <div class="detail-ringkas">${items.length?items.map(barisSesi).join(""):`<p class="meta">${kosong}</p>`}</div></details>`;
   app.innerHTML=`
   <div class="card"><h2>Halo, ${esc(siswa.nama)}</h2>
    <p class="meta">${esc(siswa.student_id)} · ${esc(TRACK_NAMA[siswa.track]||siswa.track)}${siswa.kelas?" · Kelas "+esc(siswa.kelas):""}${siswa.asal_sekolah?" · "+esc(siswa.asal_sekolah):""}</p>
@@ -1201,14 +1211,10 @@ async function dasborSiswa(pesan){
    <div class="detail-ringkas">${kalenderHtml(siswa.track)}</div></details>
   </div>
   <div class="card"><h2>Materi & sesi</h2>
-   <p class="meta">Klik baris sesi untuk melihat topik dan tombol membukanya.</p>
+   <p class="meta">Klik kelompok untuk melihat daftarnya, lalu klik baris sesi untuk topik dan tombol membukanya.</p>
    ${!P?dataKosongHtml():!list.length?`<p class="meta">Sesi track ini belum ada di data.js.</p>`:
-   list.map(s=>{const r=selesai.get(s.id);
-     const status=r?`<span class="badge selesai">Selesai · skor ${r.skor}</span>`:hadir.has(s.id)?`<span class="badge uji">Sudah dibuka — belum selesai</span>`:`<span class="badge">Belum dibuka</span>`;
-     return `<details class="ringkas"><summary>Pekan ${s.pekan} · <span class="badge ${s.jenis==="uji"?"uji":""}">${s.jenis==="uji"?"Uji":"Materi"}</span> ${esc(s.mapel)} ${status}</summary>
-     <div class="detail-ringkas"><p class="meta">${tgl(s.tanggal)} · ${r?"Selesai — pembahasan sudah dilihat":hadir.has(s.id)?"Sudah dibuka — belum selesai sampai pembahasan":"Belum dibuka"}</p>
-     <p><strong>${esc(s.mapel)}</strong>: ${esc(s.topik)}</p>
-     <button data-sesi="${esc(s.id)}">${r?"Buka lagi":hadir.has(s.id)?"Lanjutkan sesi":"Buka sesi"}</button></div></details>`;}).join("")}
+   kelompokSesi("Sudah dikerjakan",sesiSudah,"Belum ada sesi yang selesai sampai pembahasan.")+
+   kelompokSesi("Belum dikerjakan",sesiBelum,"Semua sesi sudah dikerjakan. 🎉")}
   </div>`+`
 
   <div class="card"><h2>Bank Soal Internasional</h2>
