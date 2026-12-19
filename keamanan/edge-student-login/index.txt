@@ -1,0 +1,848 @@
+// Edge Function "student-login" — verifikasi PIN siswa server-side (K3).
+//
+// Tujuan: browser TIDAK lagi membaca pin_hash / daftar siswa / kehadiran /
+// progres semua siswa lewat anon key. Semua jalur siswa Pelatihan TKA dan
+// Pelatihan TOEFL lewat function ini; admin (Supabase Auth) tidak berubah.
+//
+// Deploy (detail + urutan transisi lengkap ada di README.md folder ini):
+//   supabase secrets set STUDENT_TOKEN_SECRET="<acak >=32 karakter>"
+//   supabase functions deploy student-login --no-verify-jwt
+// --no-verify-jwt wajib: siswa bukan pengguna Supabase Auth, token siswa
+// diterbitkan dan diverifikasi function ini sendiri (HMAC-SHA256).
+// Klien tetap mengirim header apikey (anon key) seperti kontrak API.
+//
+// Env yang dipakai:
+//   SUPABASE_URL               (otomatis di Edge Functions ter-hosting)
+//   SUPABASE_SERVICE_ROLE_KEY  (otomatis; JANGAN pernah ke browser/repo)
+//   STUDENT_TOKEN_SECRET       (wajib diset manual; kosong/pendek = gagal
+//                               tertutup, semua permintaan ditolak 503)
+//
+// Urutan transisi: (1) set secret, (2) deploy function, (3) uji manual,
+// (4) terbitkan klien baru, (5) BARU cabut grant/policy anon tabel siswa
+// (SQL terpisah). Mencabut grant sebelum function+klien live akan mematikan
+// login siswa lama; menerbitkan klien sebelum function live membuat login
+// menampilkan pesan "layanan login siswa belum aktif".
+//
+// Keterbatasan yang disadari:
+// - Rate limit in-memory per instance (lihat catatan di bawah): reset saat
+//   cold start dan tidak dibagi antar-instance. Ganti dengan tabel
+//   login_attempts / RPC atomik bila skala naik.
+// - pin_hash lama masih SHA-256 tanpa salt: function ini menutup jalur
+//   unduh hash oleh anon, tetapi bila basis data bocor PIN 6 digit tetap
+//   mudah ditebak offline. Migrasi Argon2id + pepper = tahap berikut,
+//   bersamaan reset PIN.
+// - Token berlaku 12 jam dan tidak bisa dicabut per token; menonaktifkan
+//   siswa (aktif=false) langsung menolak aksi berikutnya, dan mengganti
+//   STUDENT_TOKEN_SECRET membatalkan semua token yang beredar.
+
+type Platform = "tka" | "toefl";
+
+interface PlatformConfig {
+  studentsTable: string;
+  attendanceTable: string;
+  progressTable: string;
+  feedbackTable: string;
+  groupColumn: "track" | "program";
+  jenisProgress: ReadonlySet<string>;
+  // Kolom persis seperti query klien sebelum migrasi ini.
+  mineAttendanceSelect: string;
+  mineProgressSelect: string;
+}
+
+const PLATFORMS: Record<Platform, PlatformConfig> = {
+  tka: {
+    studentsTable: "training_students",
+    attendanceTable: "training_attendance",
+    progressTable: "training_progress",
+    feedbackTable: "training_feedback",
+    groupColumn: "track",
+    jenisProgress: new Set(["materi", "uji"]),
+    mineAttendanceSelect: "session_id,tanggal,hadir,checked_at",
+    mineProgressSelect: "session_id,jenis,skor,benar,total,detail,selesai_at",
+  },
+  toefl: {
+    studentsTable: "toefl_training_students",
+    attendanceTable: "toefl_training_attendance",
+    progressTable: "toefl_training_progress",
+    feedbackTable: "toefl_training_feedback",
+    groupColumn: "program",
+    jenisProgress: new Set(["diagnostic", "latihan", "mini-test"]),
+    mineAttendanceSelect: "session_id,tanggal,checked_at",
+    mineProgressSelect: "session_id,jenis,skor,benar,total,detail,selesai_at",
+  },
+};
+
+const KATEGORI_FEEDBACK = new Set([
+  "soal-tidak-ada-jawaban",
+  "soal-salah",
+  "suara-tidak-jelas",
+  "paragraf-tidak-ada",
+  "request-soal",
+  "request-tingkat-kesulitan",
+  "request-materi",
+  "request-jadwal",
+  "tanya-perkembangan",
+  "lainnya",
+]);
+const PENGIRIM_FEEDBACK = new Set(["siswa", "orang-tua"]);
+
+const TOKEN_TTL_DETIK = 12 * 60 * 60;
+const MAX_BODY_BYTES = 32_768;
+const MAX_DETAIL_BYTES = 8_192;
+const RATE_MAX_GAGAL = 5;
+const RATE_JENDELA_MS = 15 * 60 * 1000;
+const RATE_KUNCI_MS = 15 * 60 * 1000;
+
+const PESAN_BELUM_AKTIF = "Layanan login siswa belum aktif, hubungi admin.";
+const PESAN_LOGIN_GAGAL = "ID atau PIN tidak cocok.";
+const PESAN_RATE_LIMIT =
+  "Terlalu banyak percobaan masuk. Tunggu beberapa menit lalu coba lagi.";
+const PESAN_SESI_TIDAK_BERLAKU = "Sesi siswa tidak berlaku. Masuk lagi ya.";
+const PESAN_INPUT_TIDAK_VALID = "Permintaan tidak valid.";
+const PESAN_SERVER = "Layanan sedang bermasalah. Coba lagi nanti.";
+
+// Hash dummy untuk menyamakan waktu verifikasi saat ID tidak ditemukan
+// (SHA-256 dari string kosong; bukan PIN siswa mana pun yang diharapkan).
+const DUMMY_PIN_HASH =
+  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
+
+class HttpError extends Error {
+  status: number;
+  constructor(status: number, message: string) {
+    super(message);
+    this.status = status;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// CORS: hanya origin platform + localhost untuk uji lokal. Origin lain tidak
+// mendapat header Access-Control-Allow-Origin sehingga browser memblokirnya.
+// ---------------------------------------------------------------------------
+function originDiizinkan(origin: string | null): string | null {
+  if (!origin) return null;
+  if (origin === "https://bithink.github.io") return origin;
+  if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) return origin;
+  return null;
+}
+
+function corsHeaders(req: Request): Record<string, string> {
+  const origin = originDiizinkan(req.headers.get("origin"));
+  const headers: Record<string, string> = {
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers":
+      "apikey, authorization, content-type, x-client-info",
+    "Access-Control-Max-Age": "86400",
+    Vary: "Origin",
+  };
+  if (origin) headers["Access-Control-Allow-Origin"] = origin;
+  return headers;
+}
+
+function jsonResponse(
+  req: Request,
+  status: number,
+  body: unknown,
+  extraHeaders: Record<string, string> = {},
+): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      ...corsHeaders(req),
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      ...extraHeaders,
+    },
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Env: gagal tertutup bila secret belum diset / terlalu pendek.
+// ---------------------------------------------------------------------------
+interface Env {
+  supabaseUrl: string;
+  serviceRoleKey: string;
+  tokenSecret: string;
+}
+
+function bacaEnv(): Env {
+  const supabaseUrl = (Deno.env.get("SUPABASE_URL") ?? "").replace(/\/+$/, "");
+  const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+  const tokenSecret = Deno.env.get("STUDENT_TOKEN_SECRET") ?? "";
+  if (!supabaseUrl || !serviceRoleKey || tokenSecret.length < 32) {
+    throw new HttpError(503, PESAN_BELUM_AKTIF);
+  }
+  return { supabaseUrl, serviceRoleKey, tokenSecret };
+}
+
+// ---------------------------------------------------------------------------
+// PostgREST dengan service role (melewati RLS; hanya di dalam function ini).
+// Tanpa dependensi eksternal agar deploy mudah.
+// ---------------------------------------------------------------------------
+async function rest(
+  env: Env,
+  path: string,
+  init: { method?: string; body?: unknown; prefer?: string } = {},
+): Promise<unknown> {
+  let res: Response;
+  try {
+    res = await fetch(`${env.supabaseUrl}/rest/v1/${path}`, {
+      method: init.method ?? "GET",
+      headers: {
+        apikey: env.serviceRoleKey,
+        Authorization: `Bearer ${env.serviceRoleKey}`,
+        "Content-Type": "application/json",
+        ...(init.prefer ? { Prefer: init.prefer } : {}),
+      },
+      body: init.body === undefined ? undefined : JSON.stringify(init.body),
+    });
+  } catch {
+    // Jangan bocorkan detail jaringan/internal ke klien.
+    console.error("student-login: gagal menghubungi PostgREST");
+    throw new HttpError(500, PESAN_SERVER);
+  }
+  const teks = await res.text();
+  if (!res.ok) {
+    // Status saja yang dicatat; body PostgREST bisa memuat detail skema.
+    console.error(`student-login: PostgREST menolak (status ${res.status})`);
+    throw new HttpError(500, PESAN_SERVER);
+  }
+  if (!teks) return null;
+  try {
+    return JSON.parse(teks);
+  } catch {
+    console.error("student-login: respons PostgREST bukan JSON");
+    throw new HttpError(500, PESAN_SERVER);
+  }
+}
+
+function rowsArray(value: unknown): Record<string, unknown>[] {
+  return Array.isArray(value)
+    ? value.filter(
+      (r): r is Record<string, unknown> =>
+        typeof r === "object" && r !== null && !Array.isArray(r),
+    )
+    : [];
+}
+
+// ---------------------------------------------------------------------------
+// Kripto: SHA-256 PIN (format hash lama), HMAC token, banding constant-time.
+// ---------------------------------------------------------------------------
+const encoder = new TextEncoder();
+
+function hexDariBuffer(buf: ArrayBuffer): string {
+  return [...new Uint8Array(buf)]
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+async function sha256Hex(teks: string): Promise<string> {
+  return hexDariBuffer(
+    await crypto.subtle.digest("SHA-256", encoder.encode(teks)),
+  );
+}
+
+function samaConstantTime(a: string, b: string): boolean {
+  const panjang = Math.max(a.length, b.length);
+  let beda = a.length ^ b.length;
+  for (let i = 0; i < panjang; i++) {
+    beda |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+  }
+  return beda === 0;
+}
+
+function base64UrlEncode(bytes: Uint8Array): string {
+  let bin = "";
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function base64UrlDecode(teks: string): Uint8Array | null {
+  if (!/^[A-Za-z0-9_-]+$/.test(teks)) return null;
+  const b64 = teks.replace(/-/g, "+").replace(/_/g, "/") +
+    "=".repeat((4 - (teks.length % 4)) % 4);
+  try {
+    const bin = atob(b64);
+    return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+  } catch {
+    return null;
+  }
+}
+
+async function kunciHmac(secret: string): Promise<CryptoKey> {
+  return await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign", "verify"],
+  );
+}
+
+interface TokenPayload {
+  sub: string;
+  platform: Platform;
+  iat: number;
+  exp: number;
+}
+
+async function buatToken(
+  secret: string,
+  studentId: string,
+  platform: Platform,
+): Promise<{ token: string; expiresAt: string }> {
+  const iat = Math.floor(Date.now() / 1000);
+  const exp = iat + TOKEN_TTL_DETIK;
+  const header = base64UrlEncode(
+    encoder.encode(JSON.stringify({ alg: "HS256", typ: "STU" })),
+  );
+  const payload = base64UrlEncode(
+    encoder.encode(
+      JSON.stringify({ sub: studentId, platform, iat, exp } satisfies TokenPayload),
+    ),
+  );
+  const data = `${header}.${payload}`;
+  const sig = await crypto.subtle.sign(
+    "HMAC",
+    await kunciHmac(secret),
+    encoder.encode(data),
+  );
+  return {
+    token: `${data}.${base64UrlEncode(new Uint8Array(sig))}`,
+    expiresAt: new Date(exp * 1000).toISOString(),
+  };
+}
+
+async function verifikasiToken(
+  secret: string,
+  token: unknown,
+): Promise<TokenPayload> {
+  const gagal = () => new HttpError(401, PESAN_SESI_TIDAK_BERLAKU);
+  if (typeof token !== "string" || token.length === 0 || token.length > 2048) {
+    throw gagal();
+  }
+  const bagian = token.split(".");
+  if (bagian.length !== 3) throw gagal();
+  const [headerB64, payloadB64, sigB64] = bagian;
+  const headerBytes = base64UrlDecode(headerB64);
+  const payloadBytes = base64UrlDecode(payloadB64);
+  const sigBytes = base64UrlDecode(sigB64);
+  if (!headerBytes || !payloadBytes || !sigBytes) throw gagal();
+
+  const valid = await crypto.subtle.verify(
+    "HMAC",
+    await kunciHmac(secret),
+    new Uint8Array(sigBytes),
+    encoder.encode(`${headerB64}.${payloadB64}`),
+  );
+  if (!valid) throw gagal();
+
+  let header: unknown;
+  let payload: unknown;
+  try {
+    header = JSON.parse(new TextDecoder().decode(headerBytes));
+    payload = JSON.parse(new TextDecoder().decode(payloadBytes));
+  } catch {
+    throw gagal();
+  }
+  if (
+    !isRecord(header) || header.alg !== "HS256" || header.typ !== "STU" ||
+    !isRecord(payload)
+  ) {
+    throw gagal();
+  }
+  const { sub, platform, iat, exp } = payload as Record<string, unknown>;
+  const sekarang = Math.floor(Date.now() / 1000);
+  if (
+    typeof sub !== "string" || !polaStudentId(sub) ||
+    (platform !== "tka" && platform !== "toefl") ||
+    typeof iat !== "number" || typeof exp !== "number" ||
+    !Number.isFinite(iat) || !Number.isFinite(exp) ||
+    exp <= sekarang || iat > sekarang + 300 ||
+    exp - iat > TOKEN_TTL_DETIK + 300
+  ) {
+    throw gagal();
+  }
+  return { sub, platform, iat, exp };
+}
+
+// ---------------------------------------------------------------------------
+// Rate limit login in-memory per platform+student_id.
+// KETERBATASAN: state per instance Edge Function — hilang saat cold start,
+// tidak dibagi antar-instance paralel, jadi penyerang yang menyebar request
+// bisa mendapat jatah lebih dari 5/15 menit. Ini rem, bukan dinding.
+// Pengganti yang dirancang: tabel public.login_attempts (platform,
+// student_id, gagal_pada / terkunci_sampai) + fungsi SQL atomik; cukup
+// ganti tiga fungsi di bawah (cekKunci/catatGagal/resetGagal) menjadi
+// panggilan PostgREST/RPC, kontrak API dan klien tidak berubah.
+// ---------------------------------------------------------------------------
+interface CatatanGagal {
+  gagalPada: number[];
+  terkunciSampai: number;
+}
+const catatanLogin = new Map<string, CatatanGagal>();
+
+function kunciRate(platform: Platform, studentId: string): string {
+  return `${platform}:${studentId}`;
+}
+
+function bersihkanCatatanLogin(sekarang: number): void {
+  if (catatanLogin.size <= 10_000) return;
+  for (const [k, v] of catatanLogin) {
+    const masihRelevan = v.terkunciSampai > sekarang ||
+      v.gagalPada.some((t) => sekarang - t < RATE_JENDELA_MS);
+    if (!masihRelevan) catatanLogin.delete(k);
+  }
+}
+
+/** Mengembalikan sisa kunci dalam detik, atau 0 bila boleh mencoba. */
+function cekKunciLogin(platform: Platform, studentId: string): number {
+  const catatan = catatanLogin.get(kunciRate(platform, studentId));
+  if (!catatan) return 0;
+  const sisa = catatan.terkunciSampai - Date.now();
+  return sisa > 0 ? Math.ceil(sisa / 1000) : 0;
+}
+
+function catatGagalLogin(platform: Platform, studentId: string): void {
+  const sekarang = Date.now();
+  bersihkanCatatanLogin(sekarang);
+  const k = kunciRate(platform, studentId);
+  const catatan = catatanLogin.get(k) ?? { gagalPada: [], terkunciSampai: 0 };
+  catatan.gagalPada = catatan.gagalPada.filter(
+    (t) => sekarang - t < RATE_JENDELA_MS,
+  );
+  catatan.gagalPada.push(sekarang);
+  if (catatan.gagalPada.length >= RATE_MAX_GAGAL) {
+    catatan.terkunciSampai = sekarang + RATE_KUNCI_MS;
+    catatan.gagalPada = [];
+  }
+  catatanLogin.set(k, catatan);
+}
+
+function resetGagalLogin(platform: Platform, studentId: string): void {
+  catatanLogin.delete(kunciRate(platform, studentId));
+}
+
+// ---------------------------------------------------------------------------
+// Validasi input ketat. Semua penolakan memakai pesan generik yang sama.
+// ---------------------------------------------------------------------------
+function isRecord(v: unknown): v is Record<string, unknown> {
+  return typeof v === "object" && v !== null && !Array.isArray(v);
+}
+
+function polaStudentId(v: string): boolean {
+  return /^[A-Z0-9][A-Z0-9-]{2,31}$/.test(v);
+}
+
+function polaSessionId(v: string): boolean {
+  // Mencakup id sesi TKA (sd4-w01-materi), aktivitas TOEFL
+  // (diagnostic-itp, latihan-L-STRATEGI, mini-test-ibt), dan id cluster
+  // feedback TOEFL (L-STRATEGI).
+  return /^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/.test(v);
+}
+
+function inputTidakValid(): HttpError {
+  return new HttpError(400, PESAN_INPUT_TIDAK_VALID);
+}
+
+function ambilPlatform(body: Record<string, unknown>): Platform {
+  if (body.platform === "tka" || body.platform === "toefl") {
+    return body.platform;
+  }
+  throw inputTidakValid();
+}
+
+function ambilString(
+  body: Record<string, unknown>,
+  field: string,
+  maks: number,
+): string {
+  const v = body[field];
+  if (typeof v !== "string" || v.length === 0 || v.length > maks) {
+    throw inputTidakValid();
+  }
+  return v;
+}
+
+function ambilStringOpsional(
+  body: Record<string, unknown>,
+  field: string,
+  maks: number,
+): string | null {
+  const v = body[field];
+  if (v === undefined || v === null || v === "") return null;
+  if (typeof v !== "string" || v.length > maks) throw inputTidakValid();
+  const trim = v.trim();
+  return trim === "" ? null : trim;
+}
+
+function ambilSessionId(body: Record<string, unknown>): string {
+  const v = ambilString(body, "session_id", 120);
+  if (!polaSessionId(v)) throw inputTidakValid();
+  return v;
+}
+
+function ambilInt(
+  body: Record<string, unknown>,
+  field: string,
+  min: number,
+  maks: number,
+): number {
+  const v = body[field];
+  if (
+    typeof v !== "number" || !Number.isInteger(v) || v < min || v > maks
+  ) {
+    throw inputTidakValid();
+  }
+  return v;
+}
+
+/**
+ * detail progres dari kedua klien selalu berbentuk
+ * { "<topik/cluster>": [benar, total], ... } — validasi persis bentuk itu
+ * agar jsonb tidak bisa diisi sampah besar.
+ */
+function ambilDetail(body: Record<string, unknown>): Record<string, [number, number]> {
+  const v = body.detail;
+  if (v === undefined || v === null) return {};
+  if (!isRecord(v)) throw inputTidakValid();
+  if (JSON.stringify(v).length > MAX_DETAIL_BYTES) throw inputTidakValid();
+  const hasil: Record<string, [number, number]> = {};
+  const entri = Object.entries(v);
+  if (entri.length > 100) throw inputTidakValid();
+  for (const [kunci, nilai] of entri) {
+    if (kunci.length === 0 || kunci.length > 120) throw inputTidakValid();
+    if (
+      !Array.isArray(nilai) || nilai.length !== 2 ||
+      !Number.isInteger(nilai[0]) || !Number.isInteger(nilai[1]) ||
+      nilai[0] < 0 || nilai[1] < 0 || nilai[0] > 1000 || nilai[1] > 1000 ||
+      nilai[0] > nilai[1]
+    ) {
+      throw inputTidakValid();
+    }
+    hasil[kunci] = [nilai[0], nilai[1]];
+  }
+  return hasil;
+}
+
+function tanggalValid(v: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  const d = new Date(`${v}T00:00:00Z`);
+  if (isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== v) return false;
+  // Kehadiran hanya untuk hari berjalan (klien mengirim tanggal UTC hari
+  // ini); beri kelonggaran zona waktu ±2 hari, tolak backdating jauh.
+  const selisihHari = Math.abs(Date.now() - d.getTime()) / 86_400_000;
+  return selisihHari <= 2;
+}
+
+// ---------------------------------------------------------------------------
+// Aksi-aksi API.
+// ---------------------------------------------------------------------------
+async function aksiLogin(
+  req: Request,
+  env: Env,
+  body: Record<string, unknown>,
+): Promise<Response> {
+  const platform = ambilPlatform(body);
+  const cfg = PLATFORMS[platform];
+  const studentIdMentah = ambilString(body, "student_id", 64);
+  const studentId = studentIdMentah.trim().toUpperCase();
+  const pin = ambilString(body, "pin", 64);
+  if (!polaStudentId(studentId) || !/^\d{4,12}$/.test(pin)) {
+    // Format salah diperlakukan sama seperti PIN salah (generik, dan tetap
+    // dihitung rate limit bila ID-nya berbentuk wajar).
+    if (polaStudentId(studentId)) catatGagalLogin(platform, studentId);
+    throw new HttpError(401, PESAN_LOGIN_GAGAL);
+  }
+
+  const sisaKunci = cekKunciLogin(platform, studentId);
+  if (sisaKunci > 0) {
+    return jsonResponse(req, 429, { error: PESAN_RATE_LIMIT }, {
+      "Retry-After": String(sisaKunci),
+    });
+  }
+
+  const select = `student_id,nama,${cfg.groupColumn},pin_hash,aktif,kelas,asal_sekolah`;
+  const rows = rowsArray(
+    await rest(
+      env,
+      `${cfg.studentsTable}?student_id=eq.${encodeURIComponent(studentId)}` +
+        `&select=${select}&limit=1`,
+    ),
+  );
+  const row = rows[0];
+  const hashTersimpan = row && typeof row.pin_hash === "string"
+    ? row.pin_hash.toLowerCase()
+    : DUMMY_PIN_HASH;
+  const cocok = samaConstantTime(await sha256Hex(pin), hashTersimpan);
+
+  if (!row || row.aktif !== true || !cocok) {
+    catatGagalLogin(platform, studentId);
+    throw new HttpError(401, PESAN_LOGIN_GAGAL);
+  }
+
+  resetGagalLogin(platform, studentId);
+  const { token, expiresAt } = await buatToken(env.tokenSecret, studentId, platform);
+  const student: Record<string, unknown> = {
+    student_id: row.student_id,
+    nama: row.nama,
+    [cfg.groupColumn]: row[cfg.groupColumn],
+    kelas: row.kelas ?? null,
+    asal_sekolah: row.asal_sekolah ?? null,
+    aktif: true,
+  };
+  return jsonResponse(req, 200, { token, expires_at: expiresAt, student });
+}
+
+interface SesiSiswa {
+  payload: TokenPayload;
+  cfg: PlatformConfig;
+}
+
+/**
+ * Verifikasi token + pastikan siswa masih ada dan aktif (menonaktifkan
+ * siswa langsung memutus sesi). platform di body, bila dikirim klien,
+ * wajib cocok dengan platform token.
+ */
+async function wajibSesi(
+  env: Env,
+  body: Record<string, unknown>,
+): Promise<SesiSiswa> {
+  const payload = await verifikasiToken(env.tokenSecret, body.token);
+  if (body.platform !== undefined && body.platform !== payload.platform) {
+    throw new HttpError(401, PESAN_SESI_TIDAK_BERLAKU);
+  }
+  const cfg = PLATFORMS[payload.platform];
+  const rows = rowsArray(
+    await rest(
+      env,
+      `${cfg.studentsTable}?student_id=eq.${encodeURIComponent(payload.sub)}` +
+        `&select=student_id,aktif&limit=1`,
+    ),
+  );
+  if (!rows[0] || rows[0].aktif !== true) {
+    throw new HttpError(401, PESAN_SESI_TIDAK_BERLAKU);
+  }
+  return { payload, cfg };
+}
+
+async function aksiMine(
+  req: Request,
+  env: Env,
+  body: Record<string, unknown>,
+): Promise<Response> {
+  const { payload, cfg } = await wajibSesi(env, body);
+  const q = `student_id=eq.${encodeURIComponent(payload.sub)}`;
+  const [attendance, progress] = await Promise.all([
+    rest(
+      env,
+      `${cfg.attendanceTable}?${q}&select=${cfg.mineAttendanceSelect}` +
+        `&order=checked_at.asc&limit=5000`,
+    ),
+    rest(
+      env,
+      `${cfg.progressTable}?${q}&select=${cfg.mineProgressSelect}` +
+        `&order=selesai_at.asc&limit=5000`,
+    ),
+  ]);
+  return jsonResponse(req, 200, {
+    attendance: rowsArray(attendance),
+    progress: rowsArray(progress),
+  });
+}
+
+async function aksiBoard(
+  req: Request,
+  env: Env,
+  body: Record<string, unknown>,
+): Promise<Response> {
+  const { cfg } = await wajibSesi(env, body);
+  // Hanya agregat yang dibutuhkan papan/badge/peringkat klien sekarang:
+  // tanpa pin_hash, tanpa wa_number, tanpa detail per topik.
+  const [studentsMentah, progressMentah] = await Promise.all([
+    rest(
+      env,
+      `${cfg.studentsTable}?aktif=eq.true` +
+        `&select=student_id,nama,${cfg.groupColumn},kelas,asal_sekolah,aktif` +
+        `&order=nama.asc&limit=5000`,
+    ),
+    rest(
+      env,
+      `${cfg.progressTable}?select=student_id,session_id,skor,selesai_at&limit=5000`,
+    ),
+  ]);
+  // Klien papan hanya memakai siswa aktif; saring di server agar nama dan
+  // progres siswa nonaktif tidak ikut terkirim ke peserta lain.
+  const students = rowsArray(studentsMentah);
+  const idAktif = new Set(students.map((s) => s.student_id));
+  const progress = rowsArray(progressMentah).filter((r) =>
+    idAktif.has(r.student_id)
+  );
+  return jsonResponse(req, 200, { students, progress });
+}
+
+async function aksiAttendance(
+  req: Request,
+  env: Env,
+  body: Record<string, unknown>,
+): Promise<Response> {
+  const { payload, cfg } = await wajibSesi(env, body);
+  const sessionId = ambilSessionId(body);
+  const baris: Record<string, unknown> = {
+    // student_id WAJIB dari token; nilai di body diabaikan sepenuhnya.
+    student_id: payload.sub,
+    session_id: sessionId,
+    hadir: true,
+  };
+  if (body.hadir !== undefined) {
+    if (typeof body.hadir !== "boolean") throw inputTidakValid();
+    baris.hadir = body.hadir;
+  }
+  if (body.tanggal !== undefined && body.tanggal !== null) {
+    if (typeof body.tanggal !== "string" || !tanggalValid(body.tanggal)) {
+      throw inputTidakValid();
+    }
+    baris.tanggal = body.tanggal;
+  }
+  await rest(env, `${cfg.attendanceTable}?on_conflict=student_id,session_id`, {
+    method: "POST",
+    prefer: "resolution=ignore-duplicates,return=minimal",
+    body: baris,
+  });
+  return jsonResponse(req, 200, { ok: true });
+}
+
+async function aksiProgress(
+  req: Request,
+  env: Env,
+  body: Record<string, unknown>,
+): Promise<Response> {
+  const { payload, cfg } = await wajibSesi(env, body);
+  const sessionId = ambilSessionId(body);
+  const jenis = ambilString(body, "jenis", 32);
+  if (!cfg.jenisProgress.has(jenis)) throw inputTidakValid();
+  const skor = body.skor;
+  if (
+    typeof skor !== "number" || !Number.isFinite(skor) || skor < 0 || skor > 100
+  ) {
+    throw inputTidakValid();
+  }
+  const benar = ambilInt(body, "benar", 0, 1000);
+  const total = ambilInt(body, "total", 1, 1000);
+  if (benar > total) throw inputTidakValid();
+  const detail = ambilDetail(body);
+
+  const hasil = await rest(
+    env,
+    `${cfg.progressTable}?on_conflict=student_id,session_id`,
+    {
+      method: "POST",
+      // return=representation + ignore-duplicates: array kosong berarti
+      // skor pertama sudah tercatat sebelumnya (semantik klien lama).
+      prefer: "resolution=ignore-duplicates,return=representation",
+      body: {
+        student_id: payload.sub,
+        session_id: sessionId,
+        jenis,
+        skor,
+        benar,
+        total,
+        detail,
+      },
+    },
+  );
+  return jsonResponse(req, 200, {
+    ok: true,
+    tersimpan: rowsArray(hasil).length > 0,
+  });
+}
+
+async function aksiFeedback(
+  req: Request,
+  env: Env,
+  body: Record<string, unknown>,
+): Promise<Response> {
+  const { payload, cfg } = await wajibSesi(env, body);
+  const pengirim = body.pengirim === undefined ? "siswa" : body.pengirim;
+  if (typeof pengirim !== "string" || !PENGIRIM_FEEDBACK.has(pengirim)) {
+    throw inputTidakValid();
+  }
+  const kategori = ambilString(body, "kategori", 64);
+  if (!KATEGORI_FEEDBACK.has(kategori)) throw inputTidakValid();
+  const pesanMentah = ambilString(body, "pesan", 2000);
+  const pesan = pesanMentah.trim();
+  if (pesan.length === 0) throw inputTidakValid();
+  const sessionId = ambilStringOpsional(body, "session_id", 120);
+  if (sessionId !== null && !polaSessionId(sessionId)) {
+    throw inputTidakValid();
+  }
+  await rest(env, cfg.feedbackTable, {
+    method: "POST",
+    prefer: "return=minimal",
+    body: {
+      student_id: payload.sub,
+      pengirim,
+      nama_pengirim: ambilStringOpsional(body, "nama_pengirim", 120),
+      kategori,
+      session_id: sessionId,
+      soal_ref: ambilStringOpsional(body, "soal_ref", 120),
+      pesan,
+    },
+  });
+  return jsonResponse(req, 200, { ok: true });
+}
+
+// ---------------------------------------------------------------------------
+Deno.serve(async (req: Request): Promise<Response> => {
+  if (req.method === "OPTIONS") {
+    if (req.headers.get("origin") && !originDiizinkan(req.headers.get("origin"))) {
+      return jsonResponse(req, 403, { error: PESAN_INPUT_TIDAK_VALID });
+    }
+    return new Response(null, { status: 204, headers: corsHeaders(req) });
+  }
+  if (req.method !== "POST") {
+    return jsonResponse(req, 405, { error: PESAN_INPUT_TIDAK_VALID });
+  }
+
+  try {
+    const env = bacaEnv();
+
+    const panjang = Number(req.headers.get("content-length") ?? "0");
+    if (Number.isFinite(panjang) && panjang > MAX_BODY_BYTES) {
+      throw new HttpError(413, PESAN_INPUT_TIDAK_VALID);
+    }
+    const teks = await req.text();
+    if (teks.length > MAX_BODY_BYTES) {
+      throw new HttpError(413, PESAN_INPUT_TIDAK_VALID);
+    }
+    let body: unknown;
+    try {
+      body = JSON.parse(teks);
+    } catch {
+      throw inputTidakValid();
+    }
+    if (!isRecord(body)) throw inputTidakValid();
+
+    switch (body.action) {
+      case "login":
+        return await aksiLogin(req, env, body);
+      case "mine":
+        return await aksiMine(req, env, body);
+      case "board":
+        return await aksiBoard(req, env, body);
+      case "attendance":
+        return await aksiAttendance(req, env, body);
+      case "progress":
+        return await aksiProgress(req, env, body);
+      case "feedback":
+        return await aksiFeedback(req, env, body);
+      default:
+        throw inputTidakValid();
+    }
+  } catch (e) {
+    if (e instanceof HttpError) {
+      return jsonResponse(req, e.status, { error: e.message });
+    }
+    console.error("student-login: galat tak terduga");
+    return jsonResponse(req, 500, { error: PESAN_SERVER });
+  }
+});
