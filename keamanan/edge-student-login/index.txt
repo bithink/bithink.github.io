@@ -37,6 +37,13 @@
 //   ditolak pada aksi berikutnya. Menonaktifkan siswa (aktif=false) juga
 //   langsung menolak aksi berikutnya, dan mengganti
 //   STUDENT_TOKEN_SECRET membatalkan semua token yang beredar.
+// - Aksi consent-info/consent-submit melayani laman persetujuan orang
+//   tua (/persetujuan/?t=<token>): token acak 32+ byte hanya disimpan
+//   sebagai SHA-256 di tabel consent_links (keamanan/
+//   persetujuan-link.sql), sekali pakai — baris link dihapus atomik
+//   saat keputusan setuju/tidak terkirim, jadi link yang sama tidak
+//   bisa dipakai lagi. Token salah/kedaluwarsa/sudah dipakai dijawab
+//   pesan generik yang sama.
 // - session_id divalidasi ketat per platform/track/program (daftar sesi
 //   sah ditanam di bawah, diturunkan dari data.js kedua platform);
 //   session_id karangan ditolak dan baris lama yang tidak sah tidak
@@ -203,6 +210,12 @@ const PESAN_RATE_LIMIT =
 const PESAN_SESI_TIDAK_BERLAKU = "Sesi siswa tidak berlaku. Masuk lagi ya.";
 const PESAN_INPUT_TIDAK_VALID = "Permintaan tidak valid.";
 const PESAN_SERVER = "Layanan sedang bermasalah. Coba lagi nanti.";
+const PESAN_LINK_TIDAK_BERLAKU =
+  "Link persetujuan ini tidak berlaku lagi. Minta link baru ke admin/guru ya.";
+// Rem percobaan link persetujuan per IP (in-memory, keterbatasan sama
+// seperti rate limit login): token 32 byte tidak bisa ditebak, rem ini
+// hanya menahan banjir permintaan.
+const RATE_CONSENT_MAX_PERCOBAAN = 30;
 
 // Hash dummy untuk menyamakan waktu verifikasi saat ID tidak ditemukan
 // (SHA-256 dari string kosong; bukan PIN siswa mana pun yang diharapkan).
@@ -332,9 +345,13 @@ async function rest(
 /** Seperti rest(), tetapi kegagalan mengembalikan null (bukan melempar).
  *  Dipakai membaca token_version yang kolomnya mungkin belum dibuat
  *  (batas-kiriman.sql belum dijalankan): login tidak boleh mati karenanya. */
-async function restOpsional(env: Env, path: string): Promise<unknown> {
+async function restOpsional(
+  env: Env,
+  path: string,
+  init: { method?: string; body?: unknown; prefer?: string } = {},
+): Promise<unknown> {
   try {
-    return await rest(env, path);
+    return await rest(env, path, init);
   } catch {
     return null;
   }
@@ -1116,6 +1133,212 @@ async function aksiFeedback(
 }
 
 // ---------------------------------------------------------------------------
+// Persetujuan orang tua lewat link sekali pakai (laman /persetujuan/).
+// Token dibuat admin (acak 32 byte); server hanya menyimpan SHA-256-nya
+// di consent_links. consent-info menampilkan nama anak + ringkasan;
+// consent-submit mengklaim link dengan DELETE ... RETURNING (atomik:
+// dua kiriman bersamaan hanya satu yang menang), menyimpan keputusan
+// ke consent_* tabel siswa, dan link tidak bisa dipakai lagi.
+// ---------------------------------------------------------------------------
+const catatanConsentIp = new Map<string, CatatanIp>();
+
+/** Catat percobaan akses link dari IP ini; true bila harus ditolak 429. */
+function consentKenaRateLimit(ip: string | null): boolean {
+  if (!ip) return false;
+  const sekarang = Date.now();
+  if (catatanConsentIp.size > 10_000) {
+    for (const [k, v] of catatanConsentIp) {
+      if (!v.percobaanPada.some((t) => sekarang - t < RATE_JENDELA_MS)) {
+        catatanConsentIp.delete(k);
+      }
+    }
+  }
+  const catatan = catatanConsentIp.get(ip) ??
+    { gagalPada: [], percobaanPada: [], terkunciSampai: 0 };
+  catatan.percobaanPada = catatan.percobaanPada.filter(
+    (t) => sekarang - t < RATE_JENDELA_MS,
+  );
+  catatan.percobaanPada.push(sekarang);
+  catatanConsentIp.set(ip, catatan);
+  return catatan.percobaanPada.length > RATE_CONSENT_MAX_PERCOBAAN;
+}
+
+interface LinkConsent {
+  platform: Platform;
+  studentId: string;
+  expiresAt: string;
+}
+
+/** Token dari body -> hash; format salah = link tidak berlaku (generik). */
+async function hashTokenConsent(body: Record<string, unknown>): Promise<string> {
+  const token = body.token;
+  if (
+    typeof token !== "string" || token.length < 32 || token.length > 128 ||
+    !/^[A-Za-z0-9_-]+$/.test(token)
+  ) {
+    throw new HttpError(404, PESAN_LINK_TIDAK_BERLAKU);
+  }
+  return await sha256Hex(token);
+}
+
+function linkDariBaris(row: Record<string, unknown> | undefined): LinkConsent {
+  const platform = row?.platform;
+  const studentId = row?.student_id;
+  const expiresAt = row?.expires_at;
+  if (
+    (platform !== "tka" && platform !== "toefl") ||
+    typeof studentId !== "string" || !polaStudentId(studentId) ||
+    typeof expiresAt !== "string" ||
+    !(Date.parse(expiresAt) > Date.now())
+  ) {
+    throw new HttpError(404, PESAN_LINK_TIDAK_BERLAKU);
+  }
+  return { platform, studentId, expiresAt };
+}
+
+async function siswaDariLink(
+  env: Env,
+  link: LinkConsent,
+): Promise<Record<string, unknown>> {
+  const cfg = PLATFORMS[link.platform];
+  const rows = rowsArray(
+    await rest(
+      env,
+      `${cfg.studentsTable}?student_id=eq.${encodeURIComponent(link.studentId)}` +
+        `&select=student_id,nama,${cfg.groupColumn},kelas,asal_sekolah&limit=1`,
+    ),
+  );
+  if (!rows[0]) throw new HttpError(404, PESAN_LINK_TIDAK_BERLAKU);
+  return rows[0];
+}
+
+const LABEL_PROGRAM_CONSENT: Record<Platform, string> = {
+  tka: "Pelatihan TKA",
+  toefl: "Studio Pelatihan TOEFL",
+};
+
+async function aksiConsentInfo(
+  req: Request,
+  env: Env,
+  body: Record<string, unknown>,
+): Promise<Response> {
+  if (consentKenaRateLimit(ipKlien(req))) {
+    return jsonResponse(req, 429, { error: PESAN_RATE_LIMIT });
+  }
+  const hash = await hashTokenConsent(body);
+  const rows = rowsArray(
+    await rest(
+      env,
+      `consent_links?token_hash=eq.${hash}` +
+        `&select=platform,student_id,expires_at&limit=1`,
+    ),
+  );
+  let link: LinkConsent;
+  try {
+    link = linkDariBaris(rows[0]);
+  } catch (e) {
+    // Link kedaluwarsa sekalian dibersihkan; jawaban tetap generik.
+    if (rows[0]) {
+      await restOpsional(env, `consent_links?token_hash=eq.${hash}`, {
+        method: "DELETE",
+        prefer: "return=minimal",
+      });
+    }
+    throw e;
+  }
+  const siswa = await siswaDariLink(env, link);
+  return jsonResponse(req, 200, {
+    nama_anak: siswa.nama,
+    platform: link.platform,
+    program: LABEL_PROGRAM_CONSENT[link.platform],
+    lembaga: "admin/guru program pelatihan",
+    expires_at: link.expiresAt,
+    teks_ringkas:
+      "Data Ananda (nama, asal sekolah, kelas/program, nomor WhatsApp " +
+      "orang tua, kehadiran, hasil latihan/simulasi, dan masukan) dipakai " +
+      "hanya untuk menjalankan pembelajaran dan melaporkan perkembangan " +
+      "kepada Bapak/Ibu. Nama, asal sekolah, kelas, dan progres dapat " +
+      "tampil di Papan Prestasi yang hanya dilihat peserta yang sudah " +
+      "login bila Ananda meraih badge. Data disimpan di server Supabase " +
+      "region Singapore, tidak dijual dan tidak dibagikan untuk iklan. " +
+      "Bapak/Ibu berhak meminta salinan, perbaikan, atau penghapusan data " +
+      "Ananda kapan saja lewat admin/guru.",
+  });
+}
+
+async function aksiConsentSubmit(
+  req: Request,
+  env: Env,
+  body: Record<string, unknown>,
+): Promise<Response> {
+  if (consentKenaRateLimit(ipKlien(req))) {
+    return jsonResponse(req, 429, { error: PESAN_RATE_LIMIT });
+  }
+  const keputusan = body.keputusan;
+  if (keputusan !== "setuju" && keputusan !== "tidak") {
+    throw inputTidakValid();
+  }
+  const namaOrtuMentah = ambilString(body, "nama_orang_tua", 120);
+  const namaOrtu = namaOrtuMentah.trim();
+  if (namaOrtu.length === 0) throw inputTidakValid();
+  const hash = await hashTokenConsent(body);
+
+  // Klaim sekali pakai secara atomik: DELETE baris link yang belum
+  // kedaluwarsa. Array kosong = token salah/kedaluwarsa/sudah dipakai
+  // (termasuk kalah balapan dari kiriman bersamaan) -> generik.
+  const sekarangIso = new Date().toISOString();
+  const terhapus = rowsArray(
+    await rest(
+      env,
+      `consent_links?token_hash=eq.${hash}` +
+        `&expires_at=gt.${encodeURIComponent(sekarangIso)}`,
+      { method: "DELETE", prefer: "return=representation" },
+    ),
+  );
+  const link = linkDariBaris(terhapus[0]);
+  const cfg = PLATFORMS[link.platform];
+  try {
+    const hasil = await rest(
+      env,
+      `${cfg.studentsTable}?student_id=eq.${encodeURIComponent(link.studentId)}`,
+      {
+        method: "PATCH",
+        prefer: "return=representation",
+        body: {
+          consent_status: keputusan === "setuju" ? "sudah" : "tidak",
+          consent_at: sekarangIso,
+          consent_by: namaOrtu,
+        },
+      },
+    );
+    if (rowsArray(hasil).length === 0) {
+      throw new HttpError(404, PESAN_LINK_TIDAK_BERLAKU);
+    }
+  } catch (e) {
+    // Keputusan gagal tersimpan: kembalikan baris link agar orang tua
+    // bisa mencoba lagi, kecuali siswanya memang sudah tidak ada.
+    if (!(e instanceof HttpError && e.status === 404)) {
+      await restOpsional(env, "consent_links", {
+        method: "POST",
+        prefer: "return=minimal",
+        body: {
+          platform: link.platform,
+          student_id: link.studentId,
+          token_hash: hash,
+          expires_at: link.expiresAt,
+        },
+      });
+    }
+    throw e;
+  }
+  return jsonResponse(req, 200, {
+    ok: true,
+    keputusan,
+    program: LABEL_PROGRAM_CONSENT[link.platform],
+  });
+}
+
+// ---------------------------------------------------------------------------
 Deno.serve(async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") {
     if (req.headers.get("origin") && !originDiizinkan(req.headers.get("origin"))) {
@@ -1159,6 +1382,10 @@ Deno.serve(async (req: Request): Promise<Response> => {
         return await aksiProgress(req, env, body);
       case "feedback":
         return await aksiFeedback(req, env, body);
+      case "consent-info":
+        return await aksiConsentInfo(req, env, body);
+      case "consent-submit":
+        return await aksiConsentSubmit(req, env, body);
       default:
         throw inputTidakValid();
     }

@@ -553,20 +553,21 @@ function consentDariForm(awalan){
   const statusEl=document.querySelector("#"+awalan+"-consent-status");
   const tanggalEl=document.querySelector("#"+awalan+"-consent-tanggal");
   const olehEl=document.querySelector("#"+awalan+"-consent-oleh");
-  const status=statusEl&&statusEl.value==="sudah"?"sudah":"belum";
+  const status=statusEl&&["sudah","tidak"].includes(statusEl.value)?statusEl.value:"belum";
   let tanggal=tanggalEl?tanggalEl.value:"";
-  if(status==="sudah"&&!tanggal)tanggal=new Date().toISOString().slice(0,10);
+  if(status!=="belum"&&!tanggal)tanggal=new Date().toISOString().slice(0,10);
   return{
     consent_status:status,
     consent_at:tanggal?tanggal+"T00:00:00+07:00":null,
     consent_by:olehEl&&olehEl.value.trim()?olehEl.value.trim():null};
 }
 function consentFormHtml(awalan,s){
-  const status=s&&s.consent_status==="sudah"?"sudah":"belum";
+  const status=s&&["sudah","tidak"].includes(s.consent_status)?s.consent_status:"belum";
   const tanggal=s&&s.consent_at?String(s.consent_at).slice(0,10):"";
   return "<label>Persetujuan orang tua/wali<select id=\""+awalan+"-consent-status\">"+
     "<option value=\"belum\""+(status==="belum"?" selected":"")+">Belum ada persetujuan</option>"+
     "<option value=\"sudah\""+(status==="sudah"?" selected":"")+">Sudah ada persetujuan</option>"+
+    "<option value=\"tidak\""+(status==="tidak"?" selected":"")+">Tidak setuju</option>"+
     "</select></label>"+
     "<label>Tanggal persetujuan<input type=\"date\" id=\""+awalan+"-consent-tanggal\" value=\""+
     esc(tanggal)+"\"></label>"+
@@ -577,6 +578,10 @@ function consentFormHtml(awalan,s){
 function consentSelHtml(s){
   if(!s||s.consent_status===undefined||s.consent_status===null)
     return "<span class=\"badge sulit\">⚠ Persetujuan belum tercatat</span>";
+  if(s.consent_status==="tidak")
+    return "<span class=\"badge sulit\">✕ Tidak setuju</span>"+
+      (s.consent_by?"<br>"+esc(s.consent_by):"")+
+      (s.consent_at?"<br>"+esc(String(s.consent_at).slice(0,10)):"");
   if(s.consent_status==="sudah")
     return "<span class=\"badge selesai\">✓ Sudah</span>"+
       (s.consent_by?"<br>"+esc(s.consent_by):"")+
@@ -585,9 +590,47 @@ function consentSelHtml(s){
 }
 function consentBermakna(c,sLama){
   if(!c)return false;
-  if(c.consent_status==="sudah"||c.consent_by||c.consent_at)return true;
-  return !!(sLama&&(sLama.consent_status==="sudah"||sLama.consent_by||sLama.consent_at));
+  if(c.consent_status!=="belum"||c.consent_by||c.consent_at)return true;
+  return !!(sLama&&((sLama.consent_status&&sLama.consent_status!=="belum")||sLama.consent_by||sLama.consent_at));
 }
+
+/* ----- Link persetujuan orang tua sekali pakai -----
+   Token acak 32 byte dibuat di browser admin; server hanya menyimpan
+   SHA-256-nya (tabel consent_links, keamanan/persetujuan-link.sql).
+   Link disertakan saat ID dibuat dan bisa dibuat ulang lewat Edit
+   siswa (link lama dihapus). Begitu orang tua mengirim keputusan
+   Setuju/Tidak setuju, server menghapus link: tidak bisa dipakai
+   lagi. Link hanya tampil di sesi admin ini, tidak disimpan. */
+const linkPersetujuanTerakhir={};
+function tokenAcakConsent(){
+  const b=new Uint8Array(32);crypto.getRandomValues(b);
+  let bin="";for(const x of b)bin+=String.fromCharCode(x);
+  return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+async function buatLinkPersetujuan(sid){
+  const token=tokenAcakConsent();
+  const hash=await sha256(token);
+  /* Hapus link lama siswa ini dulu (satu link aktif per siswa). */
+  await api("consent_links?platform=eq.toefl&student_id=eq."+
+    encodeURIComponent(sid),
+    {method:"DELETE",token:adminToken,prefer:"return=minimal"});
+  await api("consent_links",{method:"POST",token:adminToken,
+    prefer:"return=minimal",
+    body:{platform:"toefl",student_id:sid,token_hash:hash,
+      expires_at:new Date(Date.now()+30*24*60*60*1000).toISOString()}});
+  const url="https://bithink.github.io/persetujuan/?t="+token;
+  linkPersetujuanTerakhir[sid]=url;
+  return url;
+}
+function htmlLinkPersetujuan(url){
+  return "<br>Link persetujuan orang tua (sekali pakai, berlaku 30 hari; "+
+    "terhapus otomatis setelah orang tua memilih Setuju/Tidak setuju):<br>"+
+    "<input readonly value=\""+esc(url)+"\" onclick=\"this.select()\">";
+}
+const PESAN_LINK_CONSENT_GAGAL="Link persetujuan orang tua BELUM dibuat "+
+  "(tabel consent_links belum ada? jalankan keamanan/persetujuan-link.sql "+
+  "di Supabase). ID siswa tetap dibuat; buat linknya lewat Edit siswa "+
+  "setelah SQL dijalankan.";
 
 /* ----- CSV injection guard (pola Studio Terpadu) ----- */
 function selCsvAman(v){
@@ -1482,14 +1525,16 @@ function aktivitasTerakhir(sid){
   return r.session_id+" ("+tglSingkat(r.selesai_at)+", skor "+r.skor+")";
 }
 function normalWa(n){let d=String(n||"").replace(/\D/g,"");if(d.startsWith("0"))d="62"+d.slice(1);return d;}
-function tautanWa(sw,pin){
+function tautanWa(sw,pin,linkConsent){
   const teks=`Halo ${sw.nama}, ini ID login Studio Pelatihan TOEFL kamu:
 Program: ${PROGRAM_NAMA[sw.program]||sw.program}${sw.kelas?"\nKelas: "+sw.kelas:""}
 ID: ${sw.student_id}
 PIN: ${pin||"[isi PIN]"}
 Buka https://bithink.github.io/toefl-pelatihan/ lalu pilih Masuk Siswa.
 Mulai dari diagnostic singkat, lalu materi per skill cluster.
-PIN ini pribadi, jangan dibagikan dan jangan dipakai sebagai kata sandi lain. Selamat belajar!`;
+PIN ini pribadi, jangan dibagikan dan jangan dipakai sebagai kata sandi lain.${linkConsent?`
+Untuk Bapak/Ibu orang tua/wali: mohon isi persetujuan pemrosesan data Ananda lewat link sekali pakai ini: ${linkConsent}`:""}
+Selamat belajar!`;
   return "https://wa.me/"+(normalWaValid(sw.wa_number)||normalWa(sw.wa_number))+"?text="+encodeURIComponent(teks);
 }
 function tautanInfoOrtu(sw){
@@ -2035,7 +2080,7 @@ function dasborAdmin(pesan){
   $("#buat-siswa").onclick=buatSiswa;
   document.querySelectorAll("[data-kirim-wa]").forEach(b=>b.onclick=()=>{
     const sw=adminData.students.find(x=>x.student_id===b.dataset.kirimWa);
-    if(sw)bukaWaSiswa(sw,tautanWa(sw,pinTerakhir[sw.student_id]),"ID + PIN siswa");});
+    if(sw)bukaWaSiswa(sw,tautanWa(sw,pinTerakhir[sw.student_id],linkPersetujuanTerakhir[sw.student_id]),"ID + PIN siswa");});
   document.querySelectorAll("[data-info-ortu]").forEach(b=>b.onclick=()=>{
     const sw=adminData.students.find(x=>x.student_id===b.dataset.infoOrtu);
     if(sw)bukaWaSiswa(sw,tautanInfoOrtu(sw),"info perkembangan ke orang tua");});
@@ -2082,17 +2127,21 @@ async function buatSiswa(){
       {kelasAtauSekolahPenting:!!(kelas||asalSekolah),
        consentBermakna:consentBermakna(consent,null)});
     pinTerakhir[studentId]=pin;
+    let linkConsent=null,peringatanLink="";
+    try{linkConsent=await buatLinkPersetujuan(studentId);}
+    catch(e){peringatanLink=PESAN_LINK_CONSENT_GAGAL+" ("+e.message+")";}
     await muatAdmin();dasborAdmin();
     $("#hasil-buat").innerHTML=`<div class="ok"><strong>Akun dibuat. Tampilkan sekali ini saja:</strong><br>
       ID siswa: <strong>${esc(studentId)}</strong> · Nama: ${esc(nama)} ·
       Program: ${esc(PROGRAM_NAMA[program])}${kelas?" · Kelas: <strong>"+esc(kelas)+"</strong>":""} · PIN awal: <strong>${pin}</strong><br>
       Catat sekarang dan bagikan ke siswa secara pribadi. PIN tidak disimpan sebagai teks
       dan tidak dapat ditampilkan lagi; bila hilang, gunakan tombol Reset PIN.
+      ${linkConsent?htmlLinkPersetujuan(linkConsent):""}${peringatanLink?`<br><strong>${esc(peringatanLink)}</strong>`:""}
       ${wa?`<br><button id="kirim-wa-baru">Kirim ID + PIN via WhatsApp</button>`:""}${peringatanConsent?`<br><strong>${esc(peringatanConsent)}</strong>`:""}</div>`;
     const btnWaBaru=$("#kirim-wa-baru");
     if(btnWaBaru)btnWaBaru.onclick=()=>bukaWaSiswa(
       {nama:nama,student_id:studentId,wa_number:wa},
-      tautanWa({nama:nama,program:program,student_id:studentId,wa_number:wa},pin),
+      tautanWa({nama:nama,program:program,student_id:studentId,wa_number:wa},pin,linkConsent),
       "ID + PIN siswa baru");
   }catch(e){el.innerHTML=`<div class="err">${esc(e.message)}</div>`;}
 }
@@ -2116,11 +2165,36 @@ function bukaEditSiswa(sid){
    jadwal materi yang sudah diambil tidak berubah.</p>
    <button id="edit-simpan">Simpan perubahan</button>
    <button class="alt" id="edit-reset-pin">Reset PIN</button>
+   <button class="alt" id="edit-link-consent">Buat ulang link persetujuan</button>
    <button class="alt" id="edit-batal">Batal</button>
-   <div id="hasil-edit-reset"></div><p class="meta" id="edit-status"></p></div>`;
+   <div id="hasil-edit-reset"></div><div id="hasil-link-consent"></div><p class="meta" id="edit-status"></p></div>`;
   $("#edit-area").scrollIntoView({behavior:"smooth"});
   $("#edit-batal").onclick=()=>{$("#edit-area").innerHTML="";};
   $("#edit-reset-pin").onclick=()=>resetPin(sid,"hasil-edit-reset");
+  $("#edit-link-consent").onclick=async()=>{
+    const el=$("#hasil-link-consent"),btn=$("#edit-link-consent");
+    if(!confirm("Buat link persetujuan baru untuk "+s.nama+" ("+sid+")?\n\n"+
+        "Link lama (bila ada) langsung tidak berlaku. Link baru sekali pakai "+
+        "dan terhapus otomatis setelah orang tua memilih Setuju/Tidak setuju."))
+      return;
+    btn.disabled=true;el.innerHTML=`<p class="meta">Membuat link persetujuan…</p>`;
+    try{
+      const url=await buatLinkPersetujuan(sid);
+      el.innerHTML=`<div class="ok"><strong>Link persetujuan baru ${esc(sid)}:</strong>`+
+        htmlLinkPersetujuan(url)+
+        (s.wa_number?`<br><button id="kirim-wa-consent">Kirim link persetujuan via WhatsApp</button>`:"")+
+        `</div>`;
+      const btnWa=$("#kirim-wa-consent");
+      if(btnWa)btnWa.onclick=()=>{
+        const teks="Assalamu'alaikum Bapak/Ibu, mohon isi persetujuan pemrosesan "+
+          "data Ananda "+s.nama+" untuk program pelatihan lewat link sekali "+
+          "pakai ini: "+url+" Terima kasih.";
+        bukaWaSiswa(s,"https://wa.me/"+(normalWaValid(s.wa_number)||normalWa(s.wa_number))+
+          "?text="+encodeURIComponent(teks),"Link persetujuan orang tua");};
+    }catch(e){
+      el.innerHTML=`<div class="err">${esc(PESAN_LINK_CONSENT_GAGAL)} (${esc(e.message)})</div>`;
+    }finally{btn.disabled=false;}
+  };
   $("#edit-simpan").onclick=()=>simpanEditSiswa(sid);
 }
 async function simpanEditSiswa(sid){

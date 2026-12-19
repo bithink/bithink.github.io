@@ -11,7 +11,7 @@ Berkas:
   dipanggil dengan `fetch` + service role dari env function).
 - Klien yang sudah diubah: `pelatihan-tka/index.html`,
   `toefl-pelatihan/index.html` (login/mine/board/attendance/progress/
-  feedback siswa lewat function; **tanpa fallback** membaca `pin_hash`
+  feedback siswa dan persetujuan orang tua sekali pakai lewat function; **tanpa fallback** membaca `pin_hash`
   publik bila function belum aktif).
 
 ## Kontrak API
@@ -29,6 +29,8 @@ function ini sendiri (HMAC-SHA256, berlaku **120 menit**), bukan Supabase Auth.
 | `attendance` | `{platform, token, session_id, tanggal, hadir}` | `{ok:true}` — insert ignore-duplicates, `student_id` dari token |
 | `progress` | `{platform, token, session_id, jenis, skor, benar, total, detail}` | `{ok:true, tersimpan:boolean}` — `tersimpan:false` berarti skor pertama sudah tercatat |
 | `feedback` | `{platform, token, pengirim, nama_pengirim, kategori, session_id, soal_ref, pesan}` | `{ok:true}` — `student_id` dari token |
+| `consent-info` | `{token}` | nama anak/program/teks ringkas laman persetujuan; token salah/kedaluwarsa/sudah dipakai = 404 generik |
+| `consent-submit` | `{token, keputusan:"setuju"\|"tidak", nama_orang_tua}` | `{ok:true,keputusan}` — simpan `consent_*`, baris `consent_links` dihapus (sekali pakai) |
 
 Validasi `session_id` ketat per platform/track/program (daftar ditanam di
 `index.ts`, diturunkan dari `data.js` 19 Des 2026): TKA hanya

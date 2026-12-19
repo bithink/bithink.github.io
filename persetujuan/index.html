@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Persetujuan Orang Tua/Wali — Program Pelatihan</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:760px;margin:0 auto;padding:24px 18px 64px;line-height:1.6;color:#1c2430;background:#fbfcfe}
+h1{font-size:1.45rem;line-height:1.3}h2{font-size:1.15rem}
+.card{background:#fff;border:1px solid #dbe3ee;border-radius:14px;padding:20px;margin:16px 0}
+button{background:#2563eb;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-size:1rem;cursor:pointer;margin:4px 4px 4px 0}
+button.alt{background:#e2e8f0;color:#1c2430}button:disabled{opacity:.5;cursor:default}
+input{font-size:1rem;padding:9px;border:1px solid #b6c2d4;border-radius:9px;width:100%;box-sizing:border-box;margin:6px 0 12px;background:inherit;color:inherit}
+label{display:block;margin:10px 0}
+.pilihan{display:block;border:2px solid #dbe3ee;border-radius:12px;padding:12px 14px;margin:10px 0;cursor:pointer}
+.pilihan input{width:auto;margin:0 8px 0 0}
+.meta{color:#475569;font-size:.93rem}
+.err{border:1px solid #fca5a5;background:#fef2f2;border-radius:12px;padding:14px;margin:12px 0}
+.ok{border:1px solid #86efac;background:#f0fdf4;border-radius:12px;padding:14px;margin:12px 0}
+@media(prefers-color-scheme:dark){body{background:#0f172a;color:#e2e8f0}.card{background:#16213a;border-color:#334155}
+.meta{color:#94a3b8}.err{background:#450a0a}.ok{background:#052e16}.pilihan{border-color:#334155}button.alt{background:#334155;color:#e2e8f0}}
+</style></head><body>
+<h1>Persetujuan Orang Tua/Wali</h1>
+<div id="app"><p class="meta">Memeriksa link persetujuan…</p></div>
+<script>
+"use strict";
+/* Laman persetujuan orang tua per siswa. Token acak di URL (?t=...)
+   hanya disimpan server sebagai SHA-256 (tabel consent_links) dan
+   sekali pakai: begitu keputusan Setuju/Tidak setuju terkirim, link
+   dihapus server dan tidak bisa dipakai lagi. Laman ini tidak membaca
+   tabel apa pun langsung; semua lewat Edge Function student-login
+   (aksi consent-info/consent-submit). Anon key di bawah memang publik
+   (sama seperti config.js platform); keamanan dijaga token + server. */
+const SUPABASE_URL="https://yddjsjflzlvjshnmumvh.supabase.co";
+const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlkZGpzamZsemx2anNobm11bXZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNzQ1MDEsImV4cCI6MjExMjc1MDUwMX0.u559jamYt5pdG3EZAUkvA5GQ7w4xJN8T66vu6X9zRto";
+const app=document.querySelector("#app");
+const PESAN_TIDAK_BERLAKU="Link persetujuan ini tidak berlaku lagi. "+
+  "Link mungkin sudah dipakai, kedaluwarsa, atau salah salin. "+
+  "Minta link baru ke admin/guru ya.";
+
+function esc(s){return String(s??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+/* Token dibaca sekali lalu dihapus dari bilah alamat agar tidak
+   tertinggal di riwayat/tangkapan layar; token hanya di memori. */
+const params=new URLSearchParams(location.search);
+const token=params.get("t")||params.get("token")||"";
+try{history.replaceState(null,"",location.pathname);}catch(e){}
+
+async function panggil(action,extra){
+  let r;
+  try{
+    r=await fetch(SUPABASE_URL+"/functions/v1/student-login",{
+      method:"POST",
+      headers:{apikey:SUPABASE_ANON_KEY,"Content-Type":"application/json"},
+      body:JSON.stringify(Object.assign({action:action,token:token},extra||{}))});
+  }catch(e){
+    throw new Error("Tidak dapat terhubung ke server. Periksa koneksi internet lalu muat ulang laman ini.");
+  }
+  const teks=await r.text();
+  let body=null;try{body=teks?JSON.parse(teks):null;}catch(e){body=null;}
+  if(!r.ok){
+    const err=new Error((body&&body.error)||"Permintaan gagal (kode "+r.status+").");
+    err.status=r.status;throw err;
+  }
+  return body;
+}
+
+function tampilTidakBerlaku(pesan){
+  app.innerHTML='<div class="card"><h2>Link tidak berlaku</h2>'+
+    '<p>'+esc(pesan||PESAN_TIDAK_BERLAKU)+'</p></div>';
+}
+
+function tampilFormulir(info){
+  const namaAnak=info&&info.nama_anak?String(info.nama_anak):"Ananda";
+  const program=info&&info.program?String(info.program):"program pelatihan";
+  app.innerHTML=
+  '<div class="card">'+
+  '<p>Assalamu\'alaikum Bapak/Ibu orang tua/wali dari <strong>'+esc(namaAnak)+'</strong>.</p>'+
+  '<p>Untuk mengikuti <strong>'+esc(program)+'</strong>, Ananda akan memiliki akun '+
+  'belajar pribadi. Mohon Bapak/Ibu membaca pemberitahuan singkat berikut, lalu '+
+  'memilih <strong>Setuju</strong> atau <strong>Tidak setuju</strong> di bawah. '+
+  'Link ini khusus untuk Ananda dan hanya bisa dipakai satu kali.</p>'+
+  '<h2>Data yang disimpan</h2>'+
+  '<p>Nama anak, asal sekolah, kelas/program pelatihan, nomor WhatsApp orang tua, '+
+  'jadwal kehadiran, hasil latihan dan simulasi (skor dan jawaban), serta masukan '+
+  'yang dikirim melalui platform.</p>'+
+  '<h2>Tujuan pemakaian</h2>'+
+  '<p>Data dipakai hanya untuk menjalankan pembelajaran: login siswa, mencatat '+
+  'kehadiran dan perkembangan, memberi rekomendasi belajar, dan melaporkan '+
+  'perkembangan Ananda kepada Bapak/Ibu.</p>'+
+  '<h2>Papan Prestasi</h2>'+
+  '<p>Nama, asal sekolah, kelas, dan progres Ananda dapat tampil di Papan Prestasi '+
+  'yang hanya dapat dilihat peserta pelatihan yang sudah login, bila Ananda '+
+  'meraih badge prestasi.</p>'+
+  '<h2>Penyimpanan dan hak Bapak/Ibu</h2>'+
+  '<p>Data disimpan pada server penyedia basis data kami (Supabase, region '+
+  'Singapore) dan hanya diakses guru/admin program. Data tidak dijual dan tidak '+
+  'dibagikan untuk iklan. Bapak/Ibu berhak meminta salinan data Ananda, meminta '+
+  'perbaikan, atau meminta penghapusan akun dan datanya kapan saja dengan '+
+  'menghubungi admin/guru. Data disimpan selama Ananda mengikuti program dan '+
+  'paling lama 12 bulan setelah program berakhir, lalu dihapus.</p>'+
+  '</div>'+
+  '<div class="card"><h2>Keputusan Bapak/Ibu</h2>'+
+  '<label class="pilihan"><input type="radio" name="keputusan" value="setuju">'+
+  '<strong>Setuju</strong> — saya menyetujui pemrosesan data Ananda seperti di atas.</label>'+
+  '<label class="pilihan"><input type="radio" name="keputusan" value="tidak">'+
+  '<strong>Tidak setuju</strong> — saya tidak menyetujui pemrosesan data Ananda.</label>'+
+  '<label>Nama orang tua/wali<input id="nama-ortu" autocomplete="name" '+
+  'placeholder="mis. Ibu/Bapak ..."></label>'+
+  '<button id="kirim">Kirim keputusan</button>'+
+  '<p class="meta" id="status"></p></div>';
+
+  document.querySelector("#kirim").onclick=async()=>{
+    const status=document.querySelector("#status");
+    const dipilih=document.querySelector('input[name="keputusan"]:checked');
+    const namaOrtu=document.querySelector("#nama-ortu").value.trim();
+    if(!dipilih){status.textContent="Pilih Setuju atau Tidak setuju dulu ya.";return;}
+    if(!namaOrtu){status.textContent="Isi nama orang tua/wali dulu ya.";return;}
+    const tombol=document.querySelector("#kirim");
+    tombol.disabled=true;
+    status.textContent="Mengirim keputusan…";
+    try{
+      const hasil=await panggil("consent-submit",
+        {keputusan:dipilih.value,nama_orang_tua:namaOrtu});
+      const setuju=hasil&&hasil.keputusan==="setuju";
+      app.innerHTML='<div class="card"><h2>Terima kasih</h2><div class="ok">'+
+        (setuju
+          ?"Persetujuan Bapak/Ibu untuk Ananda <strong>"+esc(namaAnak)+"</strong> sudah tercatat. Link ini sekarang tidak berlaku lagi."
+          :"Keputusan Bapak/Ibu untuk Ananda <strong>"+esc(namaAnak)+"</strong> sudah tercatat: tidak menyetujui pemrosesan data. Admin/guru akan menindaklanjuti akun Ananda. Link ini sekarang tidak berlaku lagi.")+
+        '</div><p class="meta">Bila ada yang ingin diubah atau ditanyakan, '+
+        'hubungi admin/guru program ya.</p></div>';
+    }catch(e){
+      tombol.disabled=false;
+      if(e.status===404){tampilTidakBerlaku(e.message);return;}
+      status.textContent=e.message;
+    }
+  };
+}
+
+(async function mulai(){
+  if(!token||token.length<32){tampilTidakBerlaku();return;}
+  try{
+    const info=await panggil("consent-info");
+    tampilFormulir(info);
+  }catch(e){
+    if(e.status===404){tampilTidakBerlaku(e.message);return;}
+    app.innerHTML='<div class="err">'+esc(e.message)+'</div>'+
+      '<p><button class="alt" onclick="location.reload()">Coba lagi</button></p>';
+  }
+})();
+</script></body></html>
